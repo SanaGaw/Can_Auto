@@ -1,0 +1,14 @@
+﻿/*@!Encoding:65001*/
+includes
+{
+  
+}
+
+variables
+{
+  
+}
+
+MainTest(){
+  resetCanEx(1);
+}

@@ -1,0 +1,4604 @@
+/*@!Encoding:1252*/
+includes
+{
+	#include "\Misc\Usual_Function.cin"
+	#include "\Misc\Read_Profile.cin"
+	#include "\Misc\Writing.cin"
+	#include "\Misc\Commands.cin"
+	#include "\Misc\Endurances_Function.cin"
+}
+
+
+variables
+{
+	 //Number of Uses Cases
+	const UsesCases = 68;
+	
+	// Current Gap
+	float 	Current_Gap = 8;
+	
+	// Fixed Check Timers
+	int 	Latch_Check = 100,
+		COE_Check = 1500,
+		Folding_Check = 4000;
+	
+	// Variables used for checks
+	int CHK_Detect_Duration;
+	float Buffer_Check_Voltage;
+	float 	Buffer_Check_IMA_FD_UD,
+			Buffer_Check_IMA_FD_RL,
+			Buffer_Check_IMA_FP_UD,
+			Buffer_Check_IMA_FP_RL;
+	int 	Sleeping_Bug[2];
+	
+	// permet de voir si on a une perte de com
+	int losecom[4] = {0,0,0,0};// pour les 4 DCU
+	
+	// Variables for the filenames
+	char Current_Panel[255] = "Random2";
+	char Current_Configuration[128];
+	char Filename_clean[100];
+	
+	// Functions wanted in the panel
+	int Active_Functions[12]; 
+	
+	// Misc
+	int 	First_Cycle = 0,
+		Overpass_Sleep = 0;
+	int64 Baseline_Duration;
+	int Duration_Next_Cycle;
+	
+	// Cycle Information
+	int	Cycle_Number = 0;
+	char Cycle_Information[10][255];		
+		/*
+		Cycle_Information
+			0 -> NOK/OK
+			1 -> N°Cycle
+			2 -> Date + Heure début
+			3 -> Date + Heure fin
+			4 -> Tension début -- To_Remove
+			5 -> Tension fin -- To_Remove
+			6 -> Intensité début -- To_Remove
+			7 -> Intensité fin -- To_Remove
+			8 -> TimeNow_Start
+			9 -> Asleep_Duration
+		*/
+	
+	// Cycle number which is NOK
+	char	NOK_List[65535][9];
+	
+	// Logging Variables
+	char Logs_Filename_Base[128];
+	int64 Logs_Line;
+	
+	// Report File reference
+	dword FileHandle = 0;
+	
+	// Steps wanted in the panel
+	int Active_Steps[UsesCases];
+	
+	// Waking Up Causes wanted in the panel
+	int Active_Causes[9]; // Amodifier pour ajouter toutes les causes de reveils.
+	
+	// Values to calculate the Asleep duration
+	float Asleep_Duration[2];
+	
+	// Statistics about the endurance
+	int Endurance_Stats[3] = {0,0,0};
+		/*
+		Endurance_Stats
+			0  -> Number of cycles
+			1  -> Number of OK
+			2  -> Number of NOK
+		*/
+	
+	char	Endurance_Information[2][22];
+		/*
+		Endurance_Information
+			0 -> Beginning timestamp
+			1 -> Ending timestamp
+		*/
+	
+	// State of each steps
+	int Steps_State[UsesCases];
+	
+	// Errors of each steps
+	char Steps_Error[UsesCases][1028];
+	
+	// Timers of the Steps
+	int Steps_Delays[UsesCases]= {	0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0};
+		
+	int Steps_Duration[UsesCases] = {  	0, 	// Waking up the DCU.    	getValue(EV_Time2Wake) + 100
+							0, 	// Sleeping the DCU.		getValue(EV_Time2Sleep)
+							200, // Authorize RVM and WL.
+							200, // De-authorize RVM and WL.
+							// Front Latches
+							500, // Set the front driver latch to 'External unlock'.
+							500, // Set the front driver latch to 'Internal unlock'.
+							500, // Set the front passenger latch to 'External unlock'.
+							500, // Set the front passenger latch to 'Internal unlock'.
+							500, // Set the front driver latch to 'External lock'.
+							500, // Set the front driver latch to 'Internal lock'.
+							500, // Set the front passenger latch to 'External lock'.10
+							500, // Set the front passenger latch to 'Internal lock'.
+							// Rear Latches
+							500, // Set the rear left latch to 'External unlock'.
+							500, // Set the rear left latch to 'Internal unlock'.
+							500, // Set the rear right latch to 'External unlock'.
+							500, // Set the rear right latch to 'Internal unlock'.
+							500, // Set the rear left latch to 'External lock'.
+							500, // Set the rear left latch to 'Internal lock'.
+							500, // Set the rear right latch to 'External lock'.
+							500, // Set the rear right latch to 'Internal lock'.
+							// COE
+							700, // Send command 'Extract' to the COE Flush.20
+							700, // Send command 'Retract' to the COE Flush.
+							// RVM
+							500, // Unfold the rear view mirrors.
+							500, // Fold the rear view mirrors.
+							0, 	// Send command 'up' to the front driver RVM.
+							0, 	// Send command 'down' to the front driver RVM.
+							0, 	// Send command 'right' to the front driver RVM.
+							0, 	// Send command 'left' to the front driver RVM.
+							0, 	// Send command 'up' to the front passenger RVM.
+							0, 	// Send command 'down' to the front passenger RVM.
+							0, 	// Send command 'right' to the front passenger RVM.30
+							0, 	// Send command 'left' to the front passenger RVM.
+							// Blinker
+							0, 	// Set command 'blinker' of the front driver RVM to 'Request'.
+							0, 	// Set command 'blinker' of the front passenger RVM to 'Request'.
+							// BSD
+							0, 	// Set command 'blindspot detection' of the front driver RVM to 'Night request'.
+							0, 	// Set command 'blindspot detection' of the front driver RVM to 'Day request'.
+							0, 	// Set command 'blindspot detection' of the front driver RVM to 'Night Blinking request'.
+							0, 	// Set command 'blindspot detection' of the front driver RVM to 'Day Blinking request'.
+							0, 	// Set command 'blindspot detection' of the front passenger RVM to 'Night request'.
+							0, 	// Set command 'blindspot detection' of the front passenger RVM to 'Day request'.
+							0, 	// Set command 'blindspot detection' of the front passenger RVM to 'Night Blinking request'.40
+							0, 	// Set command 'blindspot detection' of the front passenger RVM to 'Day Blinking request'.
+							// WL manual
+							0, 	// Send command 'up' to the front driver WL.
+							0, 	// Send command 'down' to the front driver WL.
+							0, 	// Send command 'up' to the front passenger WL.
+							0, 	// Send command 'down' to the front passenger WL.
+							0, 	// Send command 'up' to the rear left WL.
+							0, 	// Send command 'down' to the rear left WL.
+							0, 	// Send command 'up' to the rear right WL.
+							0, 	// Send command 'down' to the rear right WL.
+							// Lightings
+							0, 	// Increase intensity levels of the lightings (from 0 to 6).50
+							0, 	// Decrease intensity levels of the lightings (from 6 to 0).
+							// WL sequential
+							400,
+							400,
+							400,
+							400,
+							400,
+							400,
+							400,
+							400,
+							// IMA
+							1000,
+							//Entrées filaire réveillantes
+							0,
+							//push 
+							200,
+							200,
+							200,
+							200,
+							200,
+							200
+						};	
+	
+	// Fixed Steps before and after the user cases
+	int Fixed_Steps_Before = 3;
+	int Fixed_Steps_After = 2;
+	
+	// Array with Steps Index which will be shuffled
+	int Shuffled_Steps[UsesCases] = {0,2,61,4,5,6,7,8,9,10,11,12,13,14,15,16,
+						17,18,19,20,21,22,23,24,25,26,27,28,29,30,
+						31,32,33,34,35,36,37,38,39,40,41,42,43,44,
+						45,46,47,48,49,50,51,52,53,54,55,56,57,
+						58,59,60,62,63,64,65,66,67,3,1};
+	
+	// Array with the timers used
+	int Cycle_Timer_Used[50] = {	0,0,0,0,0,0,0,0,0,0,
+							0,0,0,0,0,0,0,0,0,0,
+							0,0,0,0,0,0,0,0,0,0,
+							0,0,0,0,0,0,0,0,0,0,
+							0,0,0,0,0,0,0,0,0,0 };
+	// Steps Timers
+	msTimer	Step_Profile,
+			Step_Next_cycle,
+			Step_0,
+			Step_0_1,
+			Step_0_3,
+			Step_0_4,
+			Step_0_4_1,
+			Step_0_5,
+			Step_0_5_1,
+			Step_0_5_2,
+			Step_0_6,
+			Step_0_6_1,
+			Step_0_7,
+			Step_0_7_1,
+			Step_0_8,
+			Step_0_8_1,
+			Step_1,
+			Step_2,
+			Step_3,
+			Step_4,
+			Step_4_1,
+			Step_5,
+			Step_5_1,
+			Step_6,
+			Step_6_1,
+			Step_7,
+			Step_7_1,
+			Step_8,
+			Step_8_1,
+			Step_9,
+			Step_9_1,
+			Step_10,
+			Step_10_1,
+			Step_11,
+			Step_11_1,
+			Step_12,
+			Step_12_1,
+			Step_13,
+			Step_13_1,
+			Step_14,
+			Step_14_1,
+			Step_15,
+			Step_15_1,
+			Step_16,
+			Step_16_1,
+			Step_17,
+			Step_17_1,
+			Step_18,
+			Step_18_1,
+			Step_19,
+			Step_19_1,
+			Step_20,
+			Step_20_1,
+			Step_21,
+			Step_21_1,
+			Step_22,
+			Step_23,
+			Step_24,
+			Step_24_1,
+			Step_25,
+			Step_25_1,
+			Step_26,
+			Step_26_1,
+			Step_27,
+			Step_27_1,
+			Step_28,
+			Step_28_1,
+			Step_29,
+			Step_29_1,
+			Step_30,
+			Step_30_1,
+			Step_31,
+			Step_31_1,
+			Step_32,
+			Step_32_1,
+			Step_33,
+			Step_33_1,
+			Step_34,
+			Step_34_1,
+			Step_35,
+			Step_35_1,
+			Step_36,
+			Step_36_1,
+			Step_37,
+			Step_37_1,
+			Step_38,
+			Step_38_1,
+			Step_39,
+			Step_39_1,
+			Step_40,
+			Step_40_1,
+			Step_41,
+			Step_41_1,
+			Step_42,
+			Step_42_1,
+			Step_43,
+			Step_43_1,
+			Step_44,
+			Step_44_1,
+			Step_45,
+			Step_45_1,
+			Step_46,
+			Step_46_1,
+			Step_47,
+			Step_47_1,
+			Step_48,
+			Step_48_1,
+			Step_49,
+			Step_49_1,
+			Step_50,
+			Step_50_1,
+			Step_50_2,
+			Step_50_3,
+			Step_50_4,
+			Step_50_5,
+			Step_50_6,
+			Step_51,
+			Step_51_1,
+			Step_51_2,
+			Step_51_3,
+			Step_51_4,
+			Step_51_5,
+			Step_51_6,
+			Step_52,
+			Step_53,
+			Step_54,
+			Step_55,
+			Step_56,
+			Step_57,
+			Step_58,
+			Step_59,
+			Step_60,
+			Step_60_1,
+			Step_61,
+			Step_62,
+			Step_63,
+			Step_64,
+			Step_64_1,
+			Step_65,
+			Step_65_1,
+			Step_66,
+			Step_67,
+			Step_67_1,
+			Step_isSleeping;
+	
+	// Checks timers
+	msTimer	Check_4,
+			Check_5,
+			Check_6,
+			Check_7,
+			Check_8,
+			Check_9,
+			Check_10,
+			Check_11,
+			Check_12,
+			Check_13,
+			Check_14,
+			Check_15,
+			Check_16,
+			Check_17,
+			Check_18,
+			Check_19,
+			Check_20,
+			Check_21,
+			Check_22,
+			Check_23,
+			Check_24,
+			Check_25,
+			Check_26,
+			Check_27,
+			Check_28,
+			Check_29,
+			Check_30,
+			Check_31,
+			Check_42,
+			Check_43,
+			Check_44,
+			Check_45,
+			Check_46,
+			Check_47,
+			Check_48,
+			Check_49,
+			Check_52,
+			Check_53,
+			Check_54,
+			Check_55,
+			Check_56,
+			Check_57,
+			Check_58,
+			Check_59,
+			Check_60,
+			Check_60_1,
+			Check_62,
+			Check_63,
+			Check_64,
+			Check_65,
+			Check_66,
+			Check_67;	
+	
+	// Steps label
+	char Steps[UsesCases][254] = {  "Waking up the DCU.",
+						"Sleeping the DCU.",
+						"Authorize RVM and WL.",
+						"De-authorize RVM and WL.",
+						// Front Latches
+						"Set the front driver latch to 'External unlock'.",
+						"Set the front driver latch to 'Internal unlock'.",
+						"Set the front passenger latch to 'External unlock'.",
+						"Set the front passenger latch to 'Internal unlock'.",
+						"Set the front driver latch to 'External lock'.",
+						"Set the front driver latch to 'Internal lock'.",
+						"Set the front passenger latch to 'External lock'.",
+						"Set the front passenger latch to 'Internal lock'.",
+						// Rear Latches
+						"Set the rear left latch to 'External unlock'.",
+						"Set the rear left latch to 'Internal unlock'.",
+						"Set the rear right latch to 'External unlock'.",
+						"Set the rear right latch to 'Internal unlock'.",
+						"Set the rear left latch to 'External lock'.",
+						"Set the rear left latch to 'Internal lock'.",
+						"Set the rear right latch to 'External lock'.",
+						"Set the rear right latch to 'Internal lock'.",
+						// COE
+						"Send command 'Extract' to the COE Flush.",
+						"Send command 'Retract' to the COE Flush.",
+						// RVM
+						"Unfold the rear view mirrors.",
+						"Fold the rear view mirrors",
+						"Send command 'up' to the front driver RVM.",
+						"Send command 'down' to the front driver RVM.",
+						"Send command 'right' to the front driver RVM.",
+						"Send command 'left' to the front driver RVM.",
+						"Send command 'up' to the front passenger RVM.",
+						"Send command 'down' to the front passenger RVM.",
+						"Send command 'right' to the front passenger RVM.",
+						"Send command 'left' to the front passenger RVM.",
+						// Blinker
+						"Set command 'blinker' of the front driver RVM to 'Request'.",
+						"Set command 'blinker' of the front passenger RVM to 'Request'.",
+						// BSD
+						"Set command 'blindspot detection' of the front driver RVM to 'Night request'.",
+						"Set command 'blindspot detection' of the front driver RVM to 'Day request'.",
+						"Set command 'blindspot detection' of the front driver RVM to 'Night Blinking request'.",
+						"Set command 'blindspot detection' of the front driver RVM to 'Day Blinking request'.",
+						"Set command 'blindspot detection' of the front passenger RVM to 'Night request'.",
+						"Set command 'blindspot detection' of the front passenger RVM to 'Day request'.",
+						"Set command 'blindspot detection' of the front passenger RVM to 'Night Blinking request'.",
+						"Set command 'blindspot detection' of the front passenger RVM to 'Day Blinking request'.",
+						// WL manual
+						"Send command 'up' to the front driver WL.",
+						"Send command 'down' to the front driver WL.",
+						"Send command 'up' to the front passenger WL.",
+						"Send command 'down' to the front passenger WL.",
+						"Send command 'up' to the rear left WL.",
+						"Send command 'down' to the rear left WL.",
+						"Send command 'up' to the rear right WL.",
+						"Send command 'down' to the rear right WL.",
+						// Lightings
+						"Increase intensity levels of the lightings (from 0 to 6).",
+						"Decrease intensity levels of the lightings (from 6 to 0).",
+						// WL sequential
+						"Sequential 'up' of the front driver WL.",
+						"Sequential 'down' of the front driver WL.",
+						"Sequential 'up' of the front passenger WL.",
+						"Sequential 'down' of the front passenger WL.",
+						"Sequential 'up' of the rear left WL.",
+						"Sequential 'down' of the rear left WL.",
+						"Sequential 'up' of the rear right WL.",
+						"Sequential 'down' of the rear right WL.",
+						// IMA
+						"Set the RVM_REV_INDEX_RQST to 'Request'.",
+						//Perte de communication
+						"Communication between DCU FD/FP to VSM",
+						//Push
+						"Internal Closing  Lock Request.",
+						"Internal Opening Unlocking Request.",
+						"Tail Gate Request.",
+						"Key Bolt Request.",
+						"Fuel trap Opening Request.",
+						"Car Condemnation."
+					};
+	
+	// CSV variables
+	int	CSV_States[30][8192];
+	char CSV_Filename[100];
+}
+
+// Management of the configuration
+on envVar EDV_RNG_CONFIGURATION
+{
+	write("config");
+	// Mainstream configuration
+	if(getValue(this)==0)
+	{
+		putValue(EDV_RNG_ACTIVATED_LATCHES_FRONT,1);
+		putValue(EDV_RNG_ACTIVATED_LATCHES_REAR,0);
+		putValue(EDV_RNG_ACTIVATED_COE,0);
+		putValue(EDV_RNG_ACTIVATED_RVM,1);
+		putValue(EDV_RNG_ACTIVATED_BLINKER,1);
+		putValue(EDV_RNG_ACTIVATED_BSD,1);
+		putValue(EDV_RNG_ACTIVATED_WL,1);
+		putValue(EDV_RNG_ACTIVATED_LIGHTINGS,1);
+		putValue(EDV_RNG_ACTIVATED_DEAUT,1);
+     }
+	// Premium configuration
+	else
+	{
+		putValue(EDV_RNG_ACTIVATED_LATCHES_FRONT,1);
+		putValue(EDV_RNG_ACTIVATED_LATCHES_REAR,1);
+		putValue(EDV_RNG_ACTIVATED_COE,1);
+		putValue(EDV_RNG_ACTIVATED_RVM,1);
+		putValue(EDV_RNG_ACTIVATED_BLINKER,1);
+		putValue(EDV_RNG_ACTIVATED_BSD,1);
+		putValue(EDV_RNG_ACTIVATED_WL,1);
+		putValue(EDV_RNG_ACTIVATED_LIGHTINGS,1);
+		putValue(EDV_RNG_ACTIVATED_DEAUT,1);
+     }
+}
+
+// Set the Steps_Duration and Steps_Delay Arrays with good values
+void SetTimers()
+{
+	int pas;
+	SetTimersByType();
+	// Waking Up and Sleeping DCU
+	if(Current_Cycle_Timers[17] < 1000)
+	{
+		Duration_Next_Cycle = 1000 + Current_Cycle_Timers[17];
+	}
+	else
+	{
+		Duration_Next_Cycle = Current_Cycle_Timers[17];
+	}
+	
+	Steps_Duration[0] = getValue(EV_Time2Wake) + 100;
+	Steps_Duration[1] = getValue(EV_Time2Sleep);
+	Steps_Delays[0] = Current_Cycle_Timers[0];
+	Steps_Delays[1] = Current_Cycle_Timers[5];
+	
+	// Authorization and de-authorization
+	Steps_Delays[2] = Current_Cycle_Timers[7];
+	Steps_Delays[3] = Current_Cycle_Timers[7];
+	
+	// Unlock Latches
+	for(pas=4; pas<=7;pas++)
+	{
+		Steps_Delays[pas]=Current_Cycle_Timers[9];
+		Steps_Duration[pas]=Current_Cycle_Timers[11];
+     }
+		
+	for(pas=12; pas<=15;pas++)
+	{
+		Steps_Delays[pas]=Current_Cycle_Timers[9];
+		Steps_Duration[pas]=Current_Cycle_Timers[11];
+     }
+	
+	// Lock Latches
+	for(pas=8; pas<=11;pas++)
+	{
+		Steps_Delays[pas]=Current_Cycle_Timers[8];
+		Steps_Duration[pas]=Current_Cycle_Timers[11];
+     }
+	for(pas=16; pas<=19;pas++)
+	{
+		Steps_Delays[pas]=Current_Cycle_Timers[8];
+		Steps_Duration[pas]=Current_Cycle_Timers[11];
+     }
+	
+	//COE
+	Steps_Delays[20]=Current_Cycle_Timers[18];
+	Steps_Delays[21]=Current_Cycle_Timers[18];
+	
+	// Folding RVM
+	Steps_Duration[22]=Current_Cycle_Timers[10];
+	// Unfolding RVM
+	Steps_Duration[23]=Current_Cycle_Timers[10];
+	
+	// RVM Movements
+	for(pas=24; pas<=31;pas++)
+	{
+		Steps_Delays[pas]=Current_Cycle_Timers[12];
+		Steps_Duration[pas]=Current_Cycle_Timers[1];	
+     }
+	
+	// Blinker and BSD
+	for(pas=32; pas<=41;pas++)
+	{
+		Steps_Delays[pas]=Current_Cycle_Timers[13];
+		Steps_Duration[pas]=Current_Cycle_Timers[2];
+     }
+	
+	// Rising WL
+	for(pas=42; pas<=48;pas=pas+2)
+	{
+		Steps_Delays[pas]=Current_Cycle_Timers[6];
+		Steps_Duration[pas]=Current_Cycle_Timers[3];
+     }
+	
+	// Dropping WL
+	for(pas=43; pas<=49;pas=pas+2)
+	{
+		Steps_Delays[pas]=Current_Cycle_Timers[6];
+		Steps_Duration[pas]=Current_Cycle_Timers[4];
+     }
+	
+	for(pas=52; pas<=59; pas++)
+		Steps_Delays[pas]=Current_Cycle_Timers[6];
+	
+	// Lightings
+	Steps_Delays[50]=Current_Cycle_Timers[13];
+	Steps_Delays[51]=Current_Cycle_Timers[13];
+	Steps_Duration[50]=Current_Cycle_Timers[16];
+	Steps_Duration[51]=Current_Cycle_Timers[16];
+	
+	// IMA
+	Steps_Delays[60]=Current_Cycle_Timers[20];
+	Steps_Duration[60]=Current_Cycle_Timers[19];
+	
+	//Push
+	Steps_Duration[62]=Current_Cycle_Timers[21];
+	Steps_Duration[63]=Current_Cycle_Timers[22];
+	Steps_Duration[64]=Current_Cycle_Timers[23];
+	Steps_Duration[65]=Current_Cycle_Timers[24];
+	Steps_Duration[66]=Current_Cycle_Timers[25];
+	Steps_Duration[67]=Current_Cycle_Timers[26];
+}
+
+// Get the Active Functions
+void GetActiveFunctions()
+{
+	// Mandatory steps timers
+	Cycle_Timer_Used[0] = 1;
+	Cycle_Timer_Used[5] = 1;
+	Cycle_Timer_Used[17] = 1;
+	write("active fonction");
+	//Push
+	Active_Functions[11] = getValue(EDV_RNG_ACTIVATED_PUSH);
+	if(Active_Functions[11]==1)
+	{
+		Cycle_Timer_Used[21]=getValue(EDV_PUSH_LOCK);
+		Cycle_Timer_Used[22]=getValue(EDV_PUSH_UNLOCK);
+		Cycle_Timer_Used[23]=getValue(EDV_PUSH_TAILGATE);
+		Cycle_Timer_Used[24]=getValue(EDV_PUSH_KEYB);
+		Cycle_Timer_Used[25]=getValue(EDV_PUSH_FUEL_TRAP);
+		Cycle_Timer_Used[26]=getValue(EDV_PUSH_DOW);
+     }
+	// Front Latches
+	Active_Functions[0] = getValue(EDV_RNG_ACTIVATED_LATCHES_FRONT);
+	// Rear Latches
+	Active_Functions[1] = getValue(EDV_RNG_ACTIVATED_LATCHES_REAR);
+	if(Active_Functions[0] || Active_Functions[1])
+	{
+		Cycle_Timer_Used[8] = 1;
+		Cycle_Timer_Used[9] = 1;
+     }
+	
+	// COE
+	Active_Functions[2] = getValue(EDV_RNG_ACTIVATED_COE);
+	Cycle_Timer_Used[15] = Active_Functions[2];
+	Cycle_Timer_Used[18] = Active_Functions[2];
+	
+	// RVM
+	Active_Functions[3] = getValue(EDV_RNG_ACTIVATED_RVM);
+	Cycle_Timer_Used[1] = Active_Functions[3];
+	Cycle_Timer_Used[10] = Active_Functions[3];
+	Cycle_Timer_Used[11] = Active_Functions[3];
+	Cycle_Timer_Used[12] = Active_Functions[3];
+	
+	// Blinker
+	Active_Functions[4] = getValue(EDV_RNG_ACTIVATED_BLINKER);
+	// BSD
+	Active_Functions[5] = getValue(EDV_RNG_ACTIVATED_BSD);
+	if(Active_Functions[4] || Active_Functions[5])
+	{
+		Cycle_Timer_Used[2] = 1;
+		Cycle_Timer_Used[13] = 1;
+     }
+	
+	// WL manual
+	Active_Functions[6] = getValue(EDV_RNG_ACTIVATED_WL);
+	Cycle_Timer_Used[3] = Active_Functions[6];
+	Cycle_Timer_Used[4] = Active_Functions[6];
+	
+	// WL sequential
+	Active_Functions[9] = getValue(EDV_RNG_ACTIVATED_WL_SEQUENTIAL);
+	
+	// Lightings
+	Active_Functions[7] = getValue(EDV_RNG_ACTIVATED_LIGHTINGS);
+	Cycle_Timer_Used[16] = Active_Functions[7];
+	
+	// De-authorization
+	Active_Functions[8] = getValue(EDV_RNG_ACTIVATED_DEAUT);
+	
+	// IMA
+	Active_Functions[10] = getValue(EDV_RNG_ACTIVATED_IMA);
+	Cycle_Timer_Used[19] = Active_Functions[10];
+	Cycle_Timer_Used[20] = Active_Functions[10];
+}
+
+// Get the Active Wake Up Causes
+void GetActiveWakeUpCauses()
+{
+	// Life Phase
+	Active_Causes[0] = getValue(EDV_RNG_WAKEUP_00);
+	// CPO FD (Diag)
+	Active_Causes[1] = getValue(EDV_RNG_WAKEUP_01);
+	// CPO FD (No diag)
+	Active_Causes[2] = getValue(EDV_RNG_WAKEUP_02);
+	// CPO FP
+	Active_Causes[3] = getValue(EDV_RNG_WAKEUP_03);
+	// Push LOCK/UNLOCK FD
+	Active_Causes[4] = getValue(EDV_RNG_WAKEUP_04);
+	// Push LOCK/UNLOCK FP USA Config
+	Active_Causes[5] = getValue(EDV_RNG_WAKEUP_05);
+	// Key Bolt
+	Active_Causes[6] = getValue(EDV_RNG_WAKEUP_06);
+	// USER ACTION /TRAP FUEL
+	Active_Causes[7] = getValue(EDV_RNG_WAKEUP_07);
+	
+	Active_Causes[8] = getValue(EDV_RNG_WAKEUP_08);
+	
+	write("choose your wakeup");
+}
+
+// Get the Active Steps
+void GetActiveSteps()
+{
+	write("activeSteps");
+	// Always Active
+		Active_Steps[0]=1;
+		Active_Steps[1]=1;
+		Active_Steps[2]=1;
+		Active_Steps[61]=1;
+	
+	
+	// De-Authorization
+		Active_Steps[3]=Active_Functions[8];
+	
+	// Front Latches
+		Active_Steps[4]=Active_Functions[0];
+		Active_Steps[5]=Active_Functions[0];
+		Active_Steps[6]=Active_Functions[0];
+		Active_Steps[7]=Active_Functions[0];
+		Active_Steps[8]=Active_Functions[0];
+		Active_Steps[9]=Active_Functions[0];
+		Active_Steps[10]=Active_Functions[0];
+		Active_Steps[11]=Active_Functions[0];
+	
+	// Rear Latches
+		Active_Steps[12]=Active_Functions[1];
+		Active_Steps[13]=Active_Functions[1];
+		Active_Steps[14]=Active_Functions[1];
+		Active_Steps[15]=Active_Functions[1];
+		Active_Steps[16]=Active_Functions[1];
+		Active_Steps[17]=Active_Functions[1];
+		Active_Steps[18]=Active_Functions[1];
+		Active_Steps[19]=Active_Functions[1];
+	
+	// COE
+		Active_Steps[20]=Active_Functions[2];
+		Active_Steps[21]=Active_Functions[2];
+	
+	// RVM
+		Active_Steps[22]=Active_Functions[3];
+		Active_Steps[23]=Active_Functions[3];
+		Active_Steps[24]=Active_Functions[3];
+		Active_Steps[25]=Active_Functions[3];
+		Active_Steps[26]=Active_Functions[3];
+		Active_Steps[27]=Active_Functions[3];
+		Active_Steps[28]=Active_Functions[3];
+		Active_Steps[29]=Active_Functions[3];
+		Active_Steps[30]=Active_Functions[3];
+		Active_Steps[31]=Active_Functions[3];
+	
+	// Blinker
+		Active_Steps[32]=Active_Functions[4];
+		Active_Steps[33]=Active_Functions[4];
+	
+	// BSD
+		Active_Steps[34]=Active_Functions[5];
+		Active_Steps[35]=Active_Functions[5];
+		Active_Steps[36]=Active_Functions[5];
+		Active_Steps[37]=Active_Functions[5];
+		Active_Steps[38]=Active_Functions[5];
+		Active_Steps[39]=Active_Functions[5];
+		Active_Steps[40]=Active_Functions[5];
+		Active_Steps[41]=Active_Functions[5];
+	
+	// WL manual
+		Active_Steps[42]=Active_Functions[6];
+		Active_Steps[43]=Active_Functions[6];
+		Active_Steps[44]=Active_Functions[6];
+		Active_Steps[45]=Active_Functions[6];
+		Active_Steps[46]=Active_Functions[6];
+		Active_Steps[47]=Active_Functions[6];
+		Active_Steps[48]=Active_Functions[6];
+		Active_Steps[49]=Active_Functions[6];
+	
+	// WL sequential
+		Active_Steps[52]=Active_Functions[9];
+		Active_Steps[53]=Active_Functions[9];
+		Active_Steps[54]=Active_Functions[9];
+		Active_Steps[55]=Active_Functions[9];
+		Active_Steps[56]=Active_Functions[9];
+		Active_Steps[57]=Active_Functions[9];
+		Active_Steps[58]=Active_Functions[9];
+		Active_Steps[59]=Active_Functions[9];
+	
+	// Lightings
+		Active_Steps[50]=Active_Functions[7];
+		Active_Steps[51]=Active_Functions[7];
+	
+	// IMA
+		Active_Steps[60]=Active_Functions[10];
+	
+	//push
+	if(Active_Functions[11]==1)
+	{
+		Active_Steps[62]=getValue(EDV_PUSH_LOCK);
+		Active_Steps[63]=getValue(EDV_PUSH_UNLOCK);
+		Active_Steps[64]=getValue(EDV_PUSH_TAILGATE);
+		Active_Steps[65]=getValue(EDV_PUSH_KEYB);
+		Active_Steps[66]=getValue(EDV_PUSH_FUEL_TRAP);
+		Active_Steps[67]=getValue(EDV_PUSH_DOW);//DOW= DOOR opening warning
+     }
+	
+}
+
+// Shuffle the Shuffled_Steps Array using Fisher-Yates Algorithm
+void ShuffleSteps()
+{
+	write("shuffle");
+	if(getValue(EDV_ENDU_TYPE)==2)// mode random
+	{
+	int 	i,
+		j,
+		swap;
+	
+		for(i=elcount(Shuffled_Steps)-Fixed_Steps_After-1; i>Fixed_Steps_Before; i--)
+		{
+			j = Fixed_Steps_Before+_round(_floor(random(elcount(Shuffled_Steps)-Fixed_Steps_After-2)))%i;
+			swap = Shuffled_Steps[i];
+			Shuffled_Steps[i] = Shuffled_Steps[j];
+			Shuffled_Steps[j] = swap;
+     	}
+	}
+	else if(getValue(EDV_ENDU_TYPE)==0)//mode mainstream uses cases
+	{
+		//liste des fonctions à exécuter dans l'ordre en fonction du mode.
+						/*		  Balise Aide florent      	*/
+		int i=0;
+						/*Début du de la séquence*/
+		int UsesCases[UsesCases] = {0,2,60,23,22,3,1,13,14,15,16
+						,13,13,13,13,13,13,13,13,13,13,13
+						,44,45,45,46,47,48,49,50,51,52
+						,53,54,55,56,57,58,59,13,32,33
+						,34,35,37,38,39,40,41,51,52
+						,17,18,19,20,9,10,11,12,13,63,62,64,65,66,66,66,67};
+						/*Fin de la séquence*/
+		
+		/*
+		{0,2,61,4,5,6,7,13,14,15,16
+						,22,24,25,26,27,28,29,30,31,42,43
+						,44,45,45,46,47,48,49,50,51,52
+						,53,54,55,56,57,58,59,60,32,33
+						,34,35,37,38,39,40,41,51,52
+						,17,18,19,20,9,10,11,12,23,63,62,64,65,66,3,1};*/
+		//entre le tableau interne (local) et externe(argument de la fonction).
+		for(i=0;i<elcount(Shuffled_Steps);i++)
+		{
+			Shuffled_Steps[i] = UsesCases[i];
+          }
+     }
+	else if(getValue(EDV_ENDU_TYPE)==1)//mode premium uses cases
+	{
+		Shuffled_Steps[0] = 0;// demande de reveil
+		Shuffled_Steps[1] = 2;//authorisation
+		Shuffled_Steps[59] = 3;// de-authorisation
+		Shuffled_Steps[60] = 1;// veille
+		
+		//liste des fonctions à exécuter dans l'ordre en fonction du mode.
+		// a faire évoluer
+		Shuffled_Steps[2] = 4;	Shuffled_Steps[12] = 25;	Shuffled_Steps[22] = 45;
+		Shuffled_Steps[3] = 5;	Shuffled_Steps[13] = 26;	Shuffled_Steps[23] = 46;
+		Shuffled_Steps[4] = 6;	Shuffled_Steps[14] = 27;	Shuffled_Steps[24] = 47;
+		Shuffled_Steps[5] = 7;	Shuffled_Steps[15] = 28;	Shuffled_Steps[25] = 48;
+		Shuffled_Steps[6] = 13;	Shuffled_Steps[16] = 29;	Shuffled_Steps[26] = 49;
+		Shuffled_Steps[7] = 14;	Shuffled_Steps[17] = 30;	Shuffled_Steps[27] = 50;
+		Shuffled_Steps[8] = 15;	Shuffled_Steps[18] = 31;	Shuffled_Steps[28] = 51;
+		Shuffled_Steps[9] = 16;	Shuffled_Steps[19] = 43;	Shuffled_Steps[29] = 52;
+		Shuffled_Steps[10] = 22;	Shuffled_Steps[20] = 44;	Shuffled_Steps[30] = 53;
+		Shuffled_Steps[11] = 20;	Shuffled_Steps[21] = 45;	Shuffled_Steps[31] = 54;
+		
+		
+		Shuffled_Steps[32] = 55;	Shuffled_Steps[42] = 36;	Shuffled_Steps[52] = 19;
+		Shuffled_Steps[33] = 56;	Shuffled_Steps[43] =37;	Shuffled_Steps[53] = 20;
+		Shuffled_Steps[34] = 57;	Shuffled_Steps[44] = 38;	Shuffled_Steps[54] = 9;
+		Shuffled_Steps[35] = 58;	Shuffled_Steps[45] = 39;	Shuffled_Steps[55] = 10;
+		Shuffled_Steps[36] = 59;	Shuffled_Steps[46] = 40;	Shuffled_Steps[56] = 11;
+		Shuffled_Steps[37] = 60;	Shuffled_Steps[47] = 41;	Shuffled_Steps[57] = 12;
+		Shuffled_Steps[38] = 32;	Shuffled_Steps[48] = 21;	Shuffled_Steps[58] = 23;
+		Shuffled_Steps[39] = 33 ;Shuffled_Steps[49] = 52;	
+		Shuffled_Steps[40] = 34;	Shuffled_Steps[50] = 17;	
+		Shuffled_Steps[41] = 35;	Shuffled_Steps[51] = 18;	
+     }
+		
+}
+
+// Call the timers
+void CallTimers()
+{
+	
+	int pas_timer;
+	int64 Baseline_Timer;
+	
+	// Setting the baseline timer to 0
+	Baseline_Timer=0;
+	write("calltimer");
+	// Looping throught all the steps
+	for(pas_timer=0; pas_timer < elcount(Steps); pas_timer++)
+	{
+		if(Active_Steps[Shuffled_Steps[pas_timer]]==1)
+		{
+			
+			
+			//write("calltimer1");
+			Baseline_Timer += Steps_Delays[Shuffled_Steps[pas_timer]];
+			switch(Shuffled_Steps[pas_timer])
+			{
+				case 0:	settimer(Step_0,Baseline_Timer);
+						Baseline_Timer += 100;
+						break;
+					
+				case 1: write("case 1");	
+						settimer(Step_1,Baseline_Timer);
+						break;
+					
+				case 2:	settimer(Step_2,Baseline_Timer);
+						break;
+					
+				case 3:	settimer(Step_3,Baseline_Timer);
+						break;
+					
+				case 4:	settimer(Step_4,Baseline_Timer);
+						break;
+					
+				case 5:	settimer(Step_5,Baseline_Timer);
+						break;
+					
+				case 6:	settimer(Step_6,Baseline_Timer);
+						break;
+					
+				case 7:	settimer(Step_7,Baseline_Timer);
+						break;
+					
+				case 8:	settimer(Step_8,Baseline_Timer);
+						break;
+					
+				case 9:	settimer(Step_9,Baseline_Timer);
+						break;
+					
+				case 10:	settimer(Step_10,Baseline_Timer);
+						break;
+					
+				case 11:	settimer(Step_11,Baseline_Timer);
+						break;
+					
+				case 12:	settimer(Step_12,Baseline_Timer);
+						break;
+					
+				case 13:	settimer(Step_13,Baseline_Timer);
+						break;
+					
+				case 14:	settimer(Step_14,Baseline_Timer);
+						break;
+					
+				case 15:	settimer(Step_15,Baseline_Timer);
+						break;
+					
+				case 16:	settimer(Step_16,Baseline_Timer);
+						break;
+					
+				case 17:	settimer(Step_17,Baseline_Timer);
+						break;
+					
+				case 18:	settimer(Step_18,Baseline_Timer);
+						break;
+					
+				case 19:	settimer(Step_19,Baseline_Timer);
+						break;
+					
+				case 20:	settimer(Step_20,Baseline_Timer);
+						break;
+					
+				case 21:	settimer(Step_21,Baseline_Timer);
+						break;
+					
+				case 22:	settimer(Step_22,Baseline_Timer);
+						break;
+					
+				case 23:	settimer(Step_23,Baseline_Timer);
+						break;
+					
+				case 24:	settimer(Step_24,Baseline_Timer);
+						break;
+					 
+				case 25:	settimer(Step_25,Baseline_Timer);
+						break;
+					
+				case 26:	settimer(Step_26,Baseline_Timer);
+						break;
+					
+				case 27:	settimer(Step_27,Baseline_Timer);
+						break;
+					
+				case 28:	settimer(Step_28,Baseline_Timer);
+						break;
+					
+				case 29:	settimer(Step_29,Baseline_Timer);
+						break;
+					
+				case 30:	settimer(Step_30,Baseline_Timer);
+						break;
+					
+				case 31:	settimer(Step_31,Baseline_Timer);
+						break;
+					
+				case 32:	settimer(Step_32,Baseline_Timer);
+						break;
+					
+				case 33:	settimer(Step_33,Baseline_Timer);
+						break;
+					
+				case 34:	settimer(Step_34,Baseline_Timer);
+						break;
+					
+				case 35:	settimer(Step_35,Baseline_Timer);
+						break;
+					
+				case 36:	settimer(Step_36,Baseline_Timer);
+						break;
+					
+				case 37:	settimer(Step_37,Baseline_Timer);
+						break;
+					
+				case 38:	settimer(Step_38,Baseline_Timer);
+						break;
+					
+				case 39:	settimer(Step_39,Baseline_Timer);
+						break;
+					
+				case 40:	settimer(Step_40,Baseline_Timer);
+						break;
+					
+				case 41:	settimer(Step_41,Baseline_Timer);
+						break;
+					
+				case 42:	settimer(Step_42,Baseline_Timer);
+						break;
+					
+				case 43:	settimer(Step_43,Baseline_Timer);
+						break;
+					
+				case 44:	settimer(Step_44,Baseline_Timer);
+						break;
+					
+				case 45:	settimer(Step_45,Baseline_Timer);
+						break;
+					
+				case 46:	settimer(Step_46,Baseline_Timer);
+						break;
+					
+				case 47:	settimer(Step_47,Baseline_Timer);
+						break;
+					
+				case 48:	settimer(Step_48,Baseline_Timer);
+						break;
+					
+				case 49:	settimer(Step_49,Baseline_Timer);
+						break;
+					
+				case 50:	settimer(Step_50,Baseline_Timer);
+						Baseline_Timer += Steps_Duration[50]*5;
+						break;
+					
+				case 51:	settimer(Step_51,Baseline_Timer);
+						Baseline_Timer += Steps_Duration[51]*5;
+						break;
+					
+				case 52:	settimer(Step_52,Baseline_Timer);
+						break;
+					
+				case 53:	settimer(Step_53,Baseline_Timer);
+						break;
+					
+				case 54:	settimer(Step_54,Baseline_Timer);
+						break;
+					
+				case 55:	settimer(Step_55,Baseline_Timer);
+						break;
+					
+				case 56:	settimer(Step_56,Baseline_Timer);
+						break;
+					
+				case 57:	settimer(Step_57,Baseline_Timer);
+						break;
+					
+				case 58:	settimer(Step_58,Baseline_Timer);
+						break;
+					
+				case 59:	settimer(Step_59,Baseline_Timer);
+						break;
+					
+				case 60:	settimer(Step_60,Baseline_Timer);
+						break;
+					
+				case 61:	settimer(Step_61,Baseline_Timer);
+						break;
+					
+				case 62:	settimer(Step_62,Baseline_Timer);
+						break;
+					
+				case 63:	settimer(Step_63,Baseline_Timer);
+						break;
+					
+				case 64:	settimer(Step_64,Baseline_Timer);
+						break;
+					
+				case 65:	settimer(Step_65,Baseline_Timer);
+						break;
+					
+				case 66:	settimer(Step_66,Baseline_Timer);
+						break;
+					
+				case 67:	settimer(Step_67,Baseline_Timer);
+						break;
+					
+               }
+			Baseline_Timer += Steps_Duration[Shuffled_Steps[pas_timer]];
+			
+          }
+     }
+	Baseline_Duration = Baseline_Timer + getValue(EV_Time2Sleep) + getValue(EV_Time2Wake) + 300;
+}
+
+// Chose the wake up cause randomly
+int GetRandomCauseIndex()
+{
+	
+	int 	Nb_Cause=9,
+		Result_Index,
+		Current_Index;
+	
+	// While the cause picked isn't active, chose a new one randomly
+	do{
+		Result_Index = _round(_floor(random(Nb_Cause)));
+     }while(Active_Causes[Result_Index] == 0);
+	
+	return Result_Index;
+}
+
+// Starting the endurance
+on envVar EDV_START
+{
+	long DateTime[9];
+	int 	Step_index;
+	char Buffer[10],
+		Timestamp[25],
+		Filename[100],
+		Profile_Name[255];
+	write("edv start");
+	if(getValue(this) == 1)
+	{
+		//Reset CPT waking/wake up frames
+		putValue(EDV_CPT_AWAKE, 0);
+		putValue(EDV_CPT_VERSION_FD, 0);
+		putValue(EDV_CPT_VERSION_FP, 0);
+		putValue(EDV_CPT_VERSION_RL, 0);
+		putValue(EDV_CPT_VERSION_RR, 0);
+		
+		//Get and setup the Execution Date
+		getLocalTime(DateTime);
+		snprintf(	Timestamp,elcount(Timestamp),"%d.%d.%d - %d:%d:%d",
+				DateTime[3],DateTime[4]+1,DateTime[5]+1900,
+				DateTime[2],DateTime[1],DateTime[0]);
+		snprintf(	Endurance_Information[0],elcount(Endurance_Information[0]),"%s",Timestamp);
+		First_Cycle = 1;
+		
+		// Create and write the header of the file
+		snprintf(	Filename,elcount(Filename),"Endurance_%d.%d.%d-%d'%d'%d.html",
+				DateTime[3],DateTime[4]+1,DateTime[5]+1900,
+				DateTime[2],DateTime[1],DateTime[0]);
+		snprintf(	Filename_clean,elcount(Filename_clean),"Endurance_%d.%d.%d-%d'%d'%d",
+				DateTime[3],DateTime[4]+1,DateTime[5]+1900,
+				DateTime[2],DateTime[1],DateTime[0]);
+		snprintf(	CSV_Filename,elcount(CSV_Filename),"Endurance_%d.%d.%d-%d'%d'%d.csv",
+				DateTime[3],DateTime[4]+1,DateTime[5]+1900,
+				DateTime[2],DateTime[1],DateTime[0]);
+		FileHandle = Create_File(Filename);
+		Write_Header("Random Endurance", DateTime);
+		
+		// Create the base of the log files
+		snprintf(	Logs_Filename_Base,elcount(Logs_Filename_Base),"Endurance_%d.%d.%d-%d'%d'%d__",
+				DateTime[3],DateTime[4]+1,DateTime[5]+1900,
+				DateTime[2],DateTime[1],DateTime[0]);
+		
+		//Initiate and start the endurance
+		Cycle_Number = 0;
+		CMD_PROFIL_STOP = 0;
+		putValue(Cur_Logs_ON, 1);
+		putValue(EDV_STATE, 1);
+		
+		// Write the parameters	
+		Write_Parameter("Execution Date",Timestamp);
+		
+		GetActiveWakeUpCauses();
+		GetActiveFunctions();
+		GetActiveSteps();
+		SetTimers();
+		if(getValue(EDV_PROFILE) == 1)
+			Cycle_Timer_Used[14] = 1;
+			
+		Write_Fixed_Timers(Cycle_Timer_Used, Cycle_Timer_Information, Current_Cycle_Timers);
+		
+		snprintf(Buffer,elcount(Buffer),"%i",getValue(EDV_CYCLES));
+		Write_Parameter("Number of cycles",Buffer);	
+		
+		
+		
+		//Check if a profile must be send
+		if(getValue(EDV_PROFILE) == 1)
+		{
+			//Read profile file
+			getValue(EDV_PROFILE_NAME, Profile_Name);
+			if(strstr(Profile_Name,".csv") != -1)
+			{
+				ReadProfileFile(Profile_Name);
+				Write_Monitoring(1);
+				settimer(Step_Profile, 100 + Current_Cycle_Timers[14]);	
+               }				
+          }
+		else
+			Write_Monitoring(0);
+		
+		ShuffleSteps();
+		CallTimers();
+		
+		//Set the panel for monitoring
+		setControlVisibility(Current_Panel,"Background",1);
+		setControlVisibility(Current_Panel,"Progress",1);
+		setControlVisibility(Current_Panel,"Lbl_Total",1);
+		setControlVisibility(Current_Panel,"Txt_Total",1);
+		setControlVisibility(Current_Panel,"Lbl_Current",1);
+		setControlVisibility(Current_Panel,"Out_Current",1);
+		setControlVisibility(Current_Panel,"Btn_Start",0);write("go out");
+     }
+	
+		
+}
+	
+// Stopping the endurance
+on envVar EDV_STOP
+{
+	if(getValue(this) == 1)
+		CMD_PROFIL_STOP = 1;
+}
+
+
+
+/* ----------------------------------------------------- */
+/* ----------------------------------------------------- */
+/* ----------------------  STEPS  ---------------------- */
+/* ----------------------------------------------------- */
+/* ----------------------------------------------------- */
+
+//Execution of the profile
+on timer Step_Profile{
+	ExecuteProfile(ProfileLine);
+}
+
+// Waking up the DCU
+on timer Step_0
+{
+	long DateTime_Start[9];
+	int 	End_Cycle,
+		Step_index,
+		Random_Cause,
+		CSV_Index;
+	Random_Cause = GetRandomCauseIndex();
+	End_Cycle = 0;
+	Overpass_Sleep = 0;
+	Logs_Line = 0;
+	Cycle_Number++;
+	getLocalTime(DateTime_Start);
+	write("step0");
+	if(getValue(EDV_ENDU_TYPE)!=2)// sécurité pour le mode de selection ramdom/mainsrteam/premium
+	{
+		putValue(EDV_RNG_CONFIGURATION,getValue(EDV_ENDU_TYPE));
+     }
+	
+	// Set the configuration
+	if(getValue(EDV_RNG_CONFIGURATION) == 0)
+		snprintf(Current_Configuration, elcount(Current_Configuration),"Mainstream");
+	else
+		snprintf(Current_Configuration, elcount(Current_Configuration),"Premium");
+	
+	// Set all steps good
+	for(Step_index=0; Step_index<elcount(Steps); Step_index++)
+	{
+		Steps_State[Step_index] = 0;
+		memcpy(Steps_Error[Step_index], "\0", 1);
+     }
+	
+	// Set the current CSV cycle values to 0
+	for(CSV_Index=0; CSV_Index<30; CSV_Index++)
+		CSV_States[CSV_Index][Cycle_Number-1] = 0;
+	
+	if(CMD_PROFIL_STOP != 1)
+	{
+		if(getValue(EDV_CYCLES) >= Cycle_Number)
+		{
+			// Clear cycle information variable
+			Clear_CycleInformation();
+			
+			First_Cycle=0;
+			
+			// Setting cycle information values
+			snprintf(	Cycle_Information[1],elcount(Cycle_Information[1]),
+					"%i", Cycle_Number);
+			snprintf(	Cycle_Information[2],elcount(Cycle_Information[2]),"%d:%d:%d",
+					DateTime_Start[2],DateTime_Start[1],DateTime_Start[0]);
+			snprintf(	Cycle_Information[0],elcount(Cycle_Information[0]),"OK");
+			snprintf(	Cycle_Information[8],elcount(Cycle_Information[8]),"%f", TimeNowFloat());
+			
+			// Command to wake up the DCU
+			switch(Random_Cause)
+			{
+				// Life Phase
+				case 0:	write("WakeUp : Life Phase");
+						strncpy(Steps[0],"Waking up the DCU By VSM.",27);
+						putValue(EDV_AWAKE_OK_NOK,0);
+						putValue(EV_Life_Phase, 3);
+					break;
+				
+				// CPO FD (Diag)
+				case 1:	write("WakeUp : CPO FD");
+						strncpy(Steps[0],"Waking up the DCU By CPO FD (DIAG)).",37);
+						@sysvar::VTS::INFO_CPO_FD::RelayOrgComponent = 0;
+						settimer(Step_0_1, 1);
+					break;
+				
+				// CPO FD (No diag)
+				case 2:	strncpy(Steps[0],"Waking up the DCU By CPO FD (NO DIAG)).",40);
+					break;
+				
+				// CPO FP
+				case 3:	write("WakeUp : CPO FP");
+						strncpy(Steps[0],"Waking up the DCU By CPO FP (DIAG)).",37);
+						@sysvar::VTS::INFO_CPO_FP::RelayOrgComponent = 0;// fait la demande de simulation (ouvre le relay de connexion avec les composants)
+						settimer(Step_0_3, 1);
+					break;
+					
+					// Push lock/unlock FD
+				case 4:	strncpy(Steps[0],"Waking up the DCU By PUSH LOCKING FD).",40);
+						settimer(Step_0_4, 1);
+					break;
+					
+					// Push lock/unlock FP
+				case 5:	strncpy(Steps[0],"Waking up the DCU By PUSH LOCKING FP).",40); // US Config 
+						settimer(Step_0_5, 1);
+					break;
+					
+					// Key bolt
+				case 6:	strncpy(Steps[0],"Waking up the DCU By Key bolt FD.",35);
+						settimer(Step_0_6, 1);
+					break;
+					
+					// User Action / trap fuel
+				case 7:	strncpy(Steps[0],"Waking up the DCU By User action.",35);
+						settimer(Step_0_7, 1);
+					break;
+				case 8:	write("WakeUp : Life Phase");
+						strncpy(Steps[0],"Waking up the DCU By PUSH UNLOCKING FD).",42);
+						settimer(Step_0_8, 1);
+					break;
+		     }
+			putValue(Cur_Logs_Start, TimeNowNS()/1000000000);
+			Set_Current_Progress(Current_Panel);
+		}
+		else
+			End_Cycle = 1;
+     }
+	else
+		End_Cycle = 1;
+	
+	if(End_Cycle == 1)
+	{
+		putValue(Cur_Logs_ON, 0);
+		
+		//Set the panel for monitoring
+		setControlVisibility(Current_Panel,"Background",0);
+		setControlVisibility(Current_Panel,"Progress",0);
+		setControlVisibility(Current_Panel,"Lbl_Total",0);
+		setControlVisibility(Current_Panel,"Txt_Total",0);
+		setControlVisibility(Current_Panel,"Lbl_Current",0);
+		setControlVisibility(Current_Panel,"Out_Current",0);
+		setControlVisibility(Current_Panel,"Btn_Start",1);
+		
+		putValue(EDV_STATE, 0);
+		Endurance_Stats[0] = Cycle_Number-1;
+		snprintf(	Endurance_Information[1],elcount(Endurance_Information[1]),"%d.%d.%d - %d:%d:%d",
+				DateTime_Start[3],DateTime_Start[4]+1,DateTime_Start[5]+1900,
+				DateTime_Start[2],DateTime_Start[1],DateTime_Start[0]);
+		Write_Stats(Endurance_Stats, Endurance_Information, NOK_List, Current_Configuration, Filename_clean);
+		
+		//Write the profile Chart
+		if(getValue(EDV_PROFILE) == 1)
+			Write_Profile_Chart(ProfileLine);
+		
+		Close_File(FileHandle);
+		
+		Write_CSV(CSV_Filename,CSV_States,Endurance_Stats[0]);
+     }
+}
+/// <Step/Wakeupcause>
+on timer Step_0_1
+{
+	@sysvar::VTS::INFO_CPO_FD::DigitalOutput = !@sysvar::VTS::INFO_CPO_FD::DigitalOutput;
+	sysvar::VTS::INFO_CPO_FD.SetStimulationMode(1);
+}
+/// <Step/Wakeupcause>
+on timer Step_0_3
+{
+	@sysvar::VTS::INFO_CPO_FP::DigitalOutput = !@sysvar::VTS::INFO_CPO_FP::DigitalOutput;
+	sysvar::VTS::INFO_CPO_FP.SetStimulationMode(1); //fait une demande de simulation de current (1)
+}
+/// <Step/Wakeupcause>
+on timer Step_0_4
+{
+		@sysvar::VTS::INFO_LOCKING_PUSH_FD::DigitalOutput = 1;
+		sysvar::VTS::INFO_LOCKING_PUSH_FD.SetStimulationMode(1); //fait une demande de simulation de current (1)
+		strncpy(Steps[0],"Waking up the DCU By PUSH LOCKING FD).",40);
+		settimer(Step_0_4_1,Steps_Duration[62]);
+}
+/// <Step/Wakeupcause>
+on timer Step_0_4_1
+{
+	@sysvar::VTS::INFO_LOCKING_PUSH_FD::DigitalOutput = 0;
+	sysvar::VTS::INFO_LOCKING_PUSH_FD.SetStimulationMode(1);
+}
+/// <Step/Wakeupcause>
+on timer Step_0_8
+{
+	@sysvar::VTS::INFO_UNLOCKING_PUSH_FD::DigitalOutput =1;
+		sysvar::VTS::INFO_UNLOCKING_PUSH_FD.SetStimulationMode(1); //fait une demande de simulation de current (1)
+		strncpy(Steps[0],"Waking up the DCU By PUSH UNLOCKING FD).",42);
+		settimer(Step_0_8_1,Steps_Duration[63]);
+}
+/// <Step/Wakeupcause>
+on timer Step_0_8_1
+{
+	@sysvar::VTS::INFO_UNLOCKING_PUSH_FD::DigitalOutput = 0;
+	sysvar::VTS::INFO_UNLOCKING_PUSH_FD.SetStimulationMode(1);
+}
+/// <Step/Wakeupcause>
+on timer Step_0_5
+{
+	if( (random(2)) == 0)
+	{
+		@sysvar::VTS::INFO_LOCKING_PUSH_FP::DigitalOutput = 1;
+		sysvar::VTS::INFO_LOCKING_PUSH_FP.SetStimulationMode(1); //fait une demande de simulation de current (1)
+		strncpy(Steps[0],"Waking up the DCU By PUSH LOCKING FP).",40);
+		settimer(Step_0_5_1,Steps_Duration[62]);
+	}
+	else
+	{
+		@sysvar::VTS::INFO_UNLOCKING_PUSH_FP::DigitalOutput = 1;
+		sysvar::VTS::INFO_UNLOCKING_PUSH_FP.SetStimulationMode(1); //fait une demande de simulation de current (1)
+		strncpy(Steps[0],"Waking up the DCU By PUSH UNLOCKING FP).",42);
+		settimer(Step_0_5_2,Steps_Duration[63]);
+     }
+}
+
+/// <Step/Wakeupcause>
+on timer Step_0_5_1
+{
+	@sysvar::VTS::INFO_LOCKING_PUSH_FP::DigitalOutput = 0;
+	sysvar::VTS::INFO_LOCKING_PUSH_FP.SetStimulationMode(1);
+}
+/// <Step/Wakeupcause>
+on timer Step_0_5_2
+{
+	@sysvar::VTS::INFO_UNLOCKING_PUSH_FP::DigitalOutput = 0;
+	sysvar::VTS::INFO_UNLOCKING_PUSH_FP.SetStimulationMode(1);
+}
+/// <Step/Wakeupcause>
+on timer Step_0_6
+{
+	@sysvar::VTS::INFO_CAV_FD::DigitalOutput = 1;
+	sysvar::VTS::INFO_CAV_FD.SetStimulationMode(1); //fait une demande de simulation de current (1)
+	settimer(Step_0_6_1,Steps_Duration[65]);
+}
+/// <Step/Wakeupcause>
+on timer Step_0_6_1
+{
+	@sysvar::VTS::INFO_CAV_FD::DigitalOutput = 0;
+	sysvar::VTS::INFO_CAV_FD.SetStimulationMode(1);
+}
+/// <Step/Wakeupcause>
+on timer Step_0_7
+{
+	@sysvar::VTS::INFO_PUSH_FUEL_TRAP::DigitalOutput = 1;
+	sysvar::VTS::INFO_PUSH_FUEL_TRAP.SetStimulationMode(1); //fait une demande de simulation de current (1)
+	settimer(Step_0_7_1,Steps_Duration[66]);
+}
+
+/// <Step/Wakeupcause>
+on timer Step_0_7_1
+{
+	@sysvar::VTS::INFO_PUSH_FUEL_TRAP::DigitalOutput = 0;
+	sysvar::VTS::INFO_PUSH_FUEL_TRAP.SetStimulationMode(1);
+}
+
+// Sleeping the DCU
+on timer Step_1
+{
+	// Write the cycle informations values
+	snprintf(	Cycle_Information[5],elcount(Cycle_Information[5]),"%.2f",
+				@VTS::VPS_PERM_FD_RL::AvgVoltage);
+	snprintf(	Cycle_Information[7],elcount(Cycle_Information[7]),"%.2f",
+				@VTS::VPS_PERM_FD_RL::AvgCurrent);
+	
+	Sleeping_Bug[0] = 0;
+	Sleeping_Bug[1] = 0;
+	
+	// Command to sleep the DCU
+	putValue(EV_Life_Phase, 2); 	
+	Asleep_Duration[0] = timeNowFloat();
+
+	if(getValue(EDV_Wait_Current))
+	{
+		settimer(Step_isSleeping, getValue(EV_Time2Sleep));
+	}
+	else
+	{
+		if(Duration_Next_Cycle<0)
+		{
+			settimer(Step_Next_cycle, (32768 + Duration_Next_Cycle)+32767);
+          }
+		else
+		{
+			settimer(Step_Next_cycle, Duration_Next_Cycle);
+			write("%d",Duration_Next_Cycle);
+          }
+	}
+		
+}
+
+
+// Checking that DCU is sleeping to loop the endurance
+on timer Step_isSleeping
+{
+	long DateTime_End[9];
+	char Profile_Name[255];
+	int Step_Index;
+	if((@VTS::VPS_PERM_FD_RL::AvgCurrent <= 0.01 && @VTS::VPS_PERM_FP_RR::AvgCurrent <= 0.01) || Overpass_Sleep == 1)
+	{
+		Asleep_Duration[1] = timeNowFloat();
+		getLocalTime(DateTime_End);
+		snprintf(	Cycle_Information[9],elcount(Cycle_Information[9]),"%.4f s",(Asleep_Duration[1]-Asleep_Duration[0])/100000);
+		snprintf(	Cycle_Information[3],elcount(Cycle_Information[3]),"%d:%d:%d",
+				DateTime_End[2],DateTime_End[1],DateTime_End[0]);
+		for(Step_Index=0;Step_Index<elcount(Steps_State);Step_Index++)
+		{
+			if(Steps_State[Step_Index]==1)
+				snprintf(Cycle_Information[0],elcount(Cycle_Information[0]),"NOK");
+          }
+		Write_CycleInformation(Cycle_Information);
+		
+		// Check if a profile must be send
+		if(getValue(EDV_PROFILE) == 1)
+		{
+			if(getValue(EDV_CYCLES) >= Cycle_Number +1)
+			{
+				// Read profile file
+				getValue(EDV_PROFILE_NAME, Profile_Name);
+				if(strstr(Profile_Name,".csv") != -1)
+					settimer(Step_Profile, 100 + Current_Cycle_Timers[14]);
+               }
+          }
+		
+		if(CMD_PROFIL_STOP == 1)
+			settimer(Step_0, 1);
+		else
+		{
+			// Starting a new cycle
+			if(getValue(EDV_CYCLES) >= Cycle_Number +1)
+			{
+				SetTimers();
+				ShuffleSteps();
+				CallTimers();
+	          }
+			else
+				settimer(Step_0, 1);
+          }
+     }
+	else
+	{
+		if(@VTS::VPS_PERM_FD_RL::AvgCurrent <= 0.01)
+		{
+			if(@VTS::VPS_PERM_FP_RR::AvgCurrent <= 0.01)
+			{
+				Sleeping_Bug[0] = 1;
+				Sleeping_Bug[1] = 1;
+               }
+			else
+				Sleeping_Bug[0] = 1;
+          }
+		else
+		{
+			if(@VTS::VPS_PERM_FP_RR::AvgCurrent <= 0.01)
+				Sleeping_Bug[1] = 1;
+          }
+		
+		// Looping over this step
+		if(((timeNowFloat()-Asleep_Duration[0])/100000) > 300)
+			Overpass_Sleep = 1;
+		
+		settimer(Step_isSleeping, 1);
+     }
+}
+
+
+// Go to next cycle on fixed timer
+on timer Step_Next_cycle
+{
+	
+	long DateTime_End[9];
+	char Profile_Name[255];
+	int Step_Index;
+	Asleep_Duration[1] = timeNowFloat();
+	getLocalTime(DateTime_End);
+	snprintf(	Cycle_Information[9],elcount(Cycle_Information[9]),"%.4f s",(Asleep_Duration[1]-Asleep_Duration[0])/100000);
+	snprintf(	Cycle_Information[3],elcount(Cycle_Information[3]),"%d:%d:%d",
+			DateTime_End[2],DateTime_End[1],DateTime_End[0]);
+	for(Step_Index=0;Step_Index<elcount(Steps_State);Step_Index++)
+	{
+		if(Steps_State[Step_Index]==1)
+			snprintf(Cycle_Information[0],elcount(Cycle_Information[0]),"NOK");
+     }
+	Write_CycleInformation(Cycle_Information);
+	
+	// Check if a profile must be send
+	if(getValue(EDV_PROFILE) == 1)
+	{
+		if(getValue(EDV_CYCLES) >= Cycle_Number +1)
+		{
+			// Read profile file
+			getValue(EDV_PROFILE_NAME, Profile_Name);
+			if(strstr(Profile_Name,".csv") != -1)
+				settimer(Step_Profile, 100 + Current_Cycle_Timers[14]);
+          }
+     }
+	
+	if(CMD_PROFIL_STOP == 1)
+		settimer(Step_0, 1);
+	else
+	{
+		// Starting a new cycle
+		if(getValue(EDV_CYCLES) >= Cycle_Number +1)
+		{
+			SetTimers();
+			ShuffleSteps();
+			CallTimers();
+          }
+		else
+			settimer(Step_0, 1);
+     }
+}
+
+
+// Authorize RVM and WL 
+on timer Step_2
+{
+	putValue(EV_ETAT_PRINCIP_SEV,1);
+	putValue(EV_FLUSH_AUTHORIZATION, 1);
+	putValue(EV_RVM_AUTHORIZATION, 1);
+	putValue(EV_WL_AUTHORIZATION, 2);
+}
+
+// De-authorize RVM and WL
+on timer Step_3
+{
+	//Reset CAN to initial state
+	CMD_COE(4, 0);
+	putValue(EV_DOOR_LATCH_CMD_FD, 0);
+	putValue(EV_DOOR_LATCH_CMD_FP, 0);
+	putValue(EV_DOOR_LATCH_CMD_RL, 0);
+	putValue(EV_DOOR_LATCH_CMD_RR, 0);
+	putValue(EV_RVM_FOLDING_CMD, 0);
+	
+	//De-authorization
+	putValue(EV_ETAT_PRINCIP_SEV,0);
+	putValue(EV_FLUSH_AUTHORIZATION, 0);
+	putValue(EV_RVM_AUTHORIZATION, 0);
+	putValue(EV_WL_AUTHORIZATION, 0);
+}
+
+/// <Step/COM>
+on timer Step_61 // permet de voir si on a une perte de communication
+{
+	int i=0;
+	
+	if(getValue(EV_Life_Phase) == 1 ) 
+	{
+		for(i=0; i< elCount(losecom); i++)
+		{
+			losecom[i] +=1;
+			if(losecom[i] == 5) //Si perte de com au delà de 500ms
+			{
+				Steps_State[61]=1;
+				switch(i) {
+					case 0:
+						snprintf(Steps_Error[61],24,"Communication lost FD.");
+						break;
+					case 1:
+						snprintf(Steps_Error[61],24,"Communication lost FP.");
+						break;
+					case 2: 
+						if(getValue(EDV_ENDU_TYPE)==1)
+						{
+							snprintf(Steps_Error[61],24,"Communication lost RL.");
+						}
+						break;
+					case 3:
+						if(getValue(EDV_ENDU_TYPE)==1)
+						{
+							snprintf(Steps_Error[61],24,"Communication lost RR.");
+						}
+						break;
+						
+                    }
+     		}
+			else if(i == 3)
+			{
+			setTimer(Step_61,100);
+          	}	
+          }
+     }
+	else
+	{
+		for(i=0; i< elCount(losecom); i++)
+		{
+			losecom[i] =0 ;	
+          }
+     }
+	
+	
+}
+/// <Step/COM>
+on message HS5_STAT_DCU_FD
+{
+	losecom[0] = 0;
+}
+/// <Step/COM>
+on message HS5_STAT_DCU_FP
+{
+	losecom[1] = 0;
+}
+/// <Step/COM>
+on message HS5_STAT_DCU_RL
+{
+	losecom[2] = 0;
+}
+/// <Step/COM>
+on message HS5_STAT_DCU_RR
+{
+	losecom[3] = 0;
+}
+
+/// <Step/Front Latches>
+// Set the front driver latch to 'External unlock'.
+on timer Step_4
+{
+	CMD_LATCH(0,5);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[4],elcount(Steps_Error[4]),"FD Latch outputs for 'External unlock' aren't the expected ones.");
+	Steps_State[4] = 1;
+	settimer(Step_4_1, Steps_Duration[4]);
+	settimer(Check_4, Latch_Check);
+}
+
+/// <Step/Front Latches>
+// Set the front driver latch to 'No request'.
+on timer Step_4_1
+{
+	CMD_LATCH(0,0);
+}
+
+/// <Check/Front Latches>
+on timer Check_4
+{
+	if(	@sysvar::VTS::S_LATCH_EXT_LOCK_FD::CurBit == 0 && 
+		@sysvar::VTS::S_LATCH_COM_FD::CurBit == 1 &&
+		@sysvar::VTS::S_LATCH_INT_LOCK_FD::CurBit == 1)
+	{		
+		Steps_State[4] = 0;
+		snprintf(Steps_Error[4],elcount(Steps_Error[4]),"");
+     }
+	else
+	{
+		if(CHK_Detect_Duration < Latch_Check*2)
+			settimer(Check_4, 1);
+		
+		if(@sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage < Current_Gap)
+		{
+			Steps_State[4] = 1;
+			if(strstr(Steps_Error[4], "Voltage:") == -1)
+				snprintf(Steps_Error[4],elcount(Steps_Error[4]),"%s<br/>Voltage: %.2f V.", Steps_Error[4], @sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage);
+          }
+			
+		CHK_Detect_Duration++;
+     }
+}
+
+/// <Step/Front Latches>
+// Set the front driver latch to 'Internal unlock'.
+on timer Step_5
+{
+	CMD_LATCH(0,6);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[5],elcount(Steps_Error[5]),"FD Latch outputs for 'Internal unlock' aren't the expected ones.");
+	Steps_State[5] = 1;
+	settimer(Step_5_1, Steps_Duration[5]);
+	settimer(Check_5, Latch_Check);
+}
+
+/// <Step/Front Latches>
+// Set the front driver latch to 'No request'.
+on timer Step_5_1
+{
+	CMD_LATCH(0,0);
+}
+
+/// <Check/Front Latches>
+on timer Check_5
+{
+	if(	@sysvar::VTS::S_LATCH_EXT_LOCK_FD::CurBit != 1 || 
+		@sysvar::VTS::S_LATCH_COM_FD::CurBit != 1 ||
+		@sysvar::VTS::S_LATCH_INT_LOCK_FD::CurBit != 0)
+	{				
+		Steps_State[5] = 0;
+		snprintf(Steps_Error[5],elcount(Steps_Error[5]),"");
+     }
+	else
+	{
+		if(CHK_Detect_Duration < Latch_Check*2)
+			settimer(Check_5, 1);
+		
+		if(@sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage < Current_Gap)
+		{
+			Steps_State[5] = 1;
+			if(strstr(Steps_Error[5], "Voltage:") == -1)
+				snprintf(Steps_Error[5],elcount(Steps_Error[5]),"%s<br/>Voltage: %.2f V.", Steps_Error[5], @sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage);
+          }
+		
+		CHK_Detect_Duration++;
+     }
+}
+
+/// <Step/Front Latches>
+// Set the front passenger latch to 'External unlock'.
+on timer Step_6
+{
+	CMD_LATCH(1,5);
+	CHK_Detect_Duration = 0;	
+	snprintf(Steps_Error[5],elcount(Steps_Error[5]),"FP Latch outputs for 'External unlock' aren't the expected ones.");
+	Steps_State[5] = 1;
+	settimer(Step_6_1, Steps_Duration[6]);
+	settimer(Check_6, Latch_Check);
+}
+
+/// <Step/Front Latches>
+// Set the front passenger latch to 'No request'.
+on timer Step_6_1
+{
+	CMD_LATCH(1,0);
+}
+
+/// <Check/Front Latches>
+on timer Check_6
+{
+	if(	@sysvar::VTS::S_LATCH_EXT_LOCK_FP::CurBit != 0 || 
+		@sysvar::VTS::S_LATCH_COM_FP::CurBit != 1 ||
+		@sysvar::VTS::S_LATCH_INT_LOCK_FP::CurBit != 1)
+	{	
+		Steps_State[5] = 0;
+		snprintf(Steps_Error[6],elcount(Steps_Error[6]),"");	
+     }
+	else
+	{
+		if(CHK_Detect_Duration < Latch_Check*2)
+			settimer(Check_6, 1);
+		
+		if(@sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage < Current_Gap)
+		{
+			Steps_State[6] = 1;
+			if(strstr(Steps_Error[5], "Voltage:") == -1)
+				snprintf(Steps_Error[5],elcount(Steps_Error[5]),"%s<br/>Voltage: %.2f V.", Steps_Error[5], @sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage);
+          }
+		
+		CHK_Detect_Duration++;
+     }
+}
+
+/// <Step/Front Latches>
+// Set the front passenger latch to 'Internal unlock'.
+on timer Step_7
+{
+	CMD_LATCH(1,6);
+	CHK_Detect_Duration = 0;	
+	snprintf(Steps_Error[7],elcount(Steps_Error[7]),"FP Latch outputs for 'Internal unlock' aren't the expected ones.");
+	Steps_State[7] = 1;
+	settimer(Step_7_1, Steps_Duration[7]);
+	settimer(Check_7, Latch_Check);
+}
+
+/// <Step/Front Latches>
+// Set the front passenger latch to 'No request'.
+on timer Step_7_1
+{
+	CMD_LATCH(1,0);
+}
+
+/// <Check/Front Latches>
+on timer Check_7
+{
+	if(	@sysvar::VTS::S_LATCH_EXT_LOCK_FP::CurBit != 1 || 
+		@sysvar::VTS::S_LATCH_COM_FP::CurBit != 1 ||
+		@sysvar::VTS::S_LATCH_INT_LOCK_FP::CurBit != 0)
+	{		
+		Steps_State[7] = 0;
+		snprintf(Steps_Error[7],elcount(Steps_Error[7]),"");
+     }
+	else
+	{
+		if(CHK_Detect_Duration < Latch_Check*2)
+			settimer(Check_7, 1);
+		
+		if(@sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage < Current_Gap)
+		{
+			Steps_State[7] = 1;
+			if(strstr(Steps_Error[6], "Voltage:") == -1)
+				snprintf(Steps_Error[7],elcount(Steps_Error[7]),"%s<br/>Voltage: %.2f V.", Steps_Error[7], @sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage);
+          }
+		
+		CHK_Detect_Duration++;
+     }
+}
+
+/// <Step/Front Latches>
+// Set the front driver latch to 'External lock'.
+on timer Step_8
+{
+	CMD_LATCH(0,1);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[8],elcount(Steps_Error[8]),"FD Latch outputs for 'External lock' aren't the expected ones.");
+	Steps_State[8] = 1;
+	settimer(Step_8_1, Steps_Duration[8]);
+	settimer(Check_8, Latch_Check);
+}
+
+/// <Step/Front Latches>
+// Set the front driver latch to 'No request'.
+on timer Step_8_1
+{
+	CMD_LATCH(0,0);
+}
+
+/// <Check/Front Latches>
+on timer Check_8
+{
+	if(	@sysvar::VTS::S_LATCH_EXT_LOCK_FD::CurBit != 1 || 
+		@sysvar::VTS::S_LATCH_COM_FD::CurBit != 0 ||
+		@sysvar::VTS::S_LATCH_INT_LOCK_FD::CurBit != 0)
+	{		
+		Steps_State[8] = 0;
+		snprintf(Steps_Error[8],elcount(Steps_Error[8]),"");
+     }
+	else
+	{
+		if(CHK_Detect_Duration < Latch_Check*2)
+			settimer(Check_8, 1);
+		
+		if(@sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage < Current_Gap)
+		{
+			Steps_State[8] = 1;
+			if(strstr(Steps_Error[7], "Voltage:") == -1)
+				snprintf(Steps_Error[8],elcount(Steps_Error[8]),"%s<br/>Voltage: %.2f V.", Steps_Error[8], @sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage);
+          }
+		
+		CHK_Detect_Duration++;
+     }
+}
+
+/// <Step/Front Latches>
+// Set the front driver latch to 'Internal lock'.
+on timer Step_9
+{
+	CMD_LATCH(0,2);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[9],elcount(Steps_Error[9]),"FD Latch outputs for 'Internal lock' aren't the expected ones.");
+	Steps_State[9] = 1;
+	settimer(Step_9_1, Steps_Duration[9]);
+	settimer(Check_9, Latch_Check);
+}
+
+/// <Step/Front Latches>
+// Set the front driver latch to 'No request'.
+on timer Step_9_1
+{
+	CMD_LATCH(0,0);
+}
+
+/// <Check/Front Latches>
+on timer Check_9
+{
+	if(	@sysvar::VTS::S_LATCH_EXT_LOCK_FD::CurBit != 0 || 
+		@sysvar::VTS::S_LATCH_COM_FD::CurBit != 0 ||
+		@sysvar::VTS::S_LATCH_INT_LOCK_FD::CurBit != 1)
+	{		
+		Steps_State[9] = 0;
+		snprintf(Steps_Error[9],elcount(Steps_Error[9]),"");
+     }
+	else
+	{
+		if(CHK_Detect_Duration < Latch_Check*2)
+			settimer(Check_9, 1);
+		
+		if(@sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage < Current_Gap)
+		{
+			Steps_State[9] = 1;
+			if(strstr(Steps_Error[9], "Voltage:") == -1)
+				snprintf(Steps_Error[9],elcount(Steps_Error[9]),"%s<br/>Voltage: %.2f V.", Steps_Error[9], @sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage);
+          }
+		
+		CHK_Detect_Duration++;
+     }
+}
+
+/// <Step/Front Latches>
+// Set the front passenger latch to 'External lock'.
+on timer Step_10
+{
+	CMD_LATCH(1,1);
+	CHK_Detect_Duration = 0;	
+	snprintf(Steps_Error[10],elcount(Steps_Error[10]),"FP Latch outputs for 'External lock' aren't the expected ones.");
+	Steps_State[10] = 1;
+	settimer(Step_10_1, Steps_Duration[10]);
+	settimer(Check_10, Latch_Check);
+}
+
+/// <Step/Front Latches>
+// Set the front passenger latch to 'No request'.
+on timer Step_10_1
+{
+	CMD_LATCH(1,0);
+}
+
+/// <Check/Front Latches>
+on timer Check_10
+{
+	if(	@sysvar::VTS::S_LATCH_EXT_LOCK_FP::CurBit != 1 || 
+		@sysvar::VTS::S_LATCH_COM_FP::CurBit != 0 ||
+		@sysvar::VTS::S_LATCH_INT_LOCK_FP::CurBit != 0)
+	{		
+		Steps_State[10] = 0;
+		snprintf(Steps_Error[10],elcount(Steps_Error[10]),"");
+     }
+	else
+	{
+		if(CHK_Detect_Duration < Latch_Check*2)
+			settimer(Check_10, 1);
+		
+		if(@sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage < Current_Gap)
+		{
+			Steps_State[10] = 1;
+			if(strstr(Steps_Error[10], "Voltage:") == -1)
+				snprintf(Steps_Error[10],elcount(Steps_Error[10]),"%s<br/>Voltage: %.2f V.", Steps_Error[10], @sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage);
+          }
+		
+		CHK_Detect_Duration++;
+     }
+}
+
+/// <Step/Front Latches>
+// Set the front passenger latch to 'Internal lock'.
+on timer Step_11
+{
+	CMD_LATCH(1,2);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[11],elcount(Steps_Error[11]),"FP Latch outputs for 'Internal lock' aren't the expected ones.");
+	Steps_State[11] = 1;
+	settimer(Step_11_1, Steps_Duration[11]);
+	settimer(Check_11, Latch_Check);
+}
+
+/// <Step/Front Latches>
+// Set the front passenger latch to 'No request'.
+on timer Step_11_1
+{
+	CMD_LATCH(1,0);
+}
+
+/// <Check/Front Latches>
+on timer Check_11
+{
+	if(	@sysvar::VTS::S_LATCH_EXT_LOCK_FP::CurBit != 0 || 
+		@sysvar::VTS::S_LATCH_COM_FP::CurBit != 0 ||
+		@sysvar::VTS::S_LATCH_INT_LOCK_FP::CurBit != 1)
+	{		
+		Steps_State[11] = 0;
+		snprintf(Steps_Error[11],elcount(Steps_Error[11]),"");
+     }
+	else
+	{
+		if(CHK_Detect_Duration < Latch_Check*2)
+			settimer(Check_11, 1);
+		
+		if(@sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage < Current_Gap)
+		{
+			Steps_State[11] = 1;
+			if(strstr(Steps_Error[11], "Voltage:") == -1)
+				snprintf(Steps_Error[11],elcount(Steps_Error[11]),"%s<br/>Voltage: %.2f V.", Steps_Error[11], @sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage);
+          }
+		
+		CHK_Detect_Duration++;
+     }
+}
+
+/// <Step/Rear Latches>
+// Set the rear left latch to 'External unlock'.
+on timer Step_12
+{
+	CMD_LATCH(2,5);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[12],elcount(Steps_Error[12]),"RL Latch outputs for 'External unlock' aren't the expected ones.");
+	Steps_State[12] = 1;
+	settimer(Step_12_1, Steps_Duration[12]);
+	settimer(Check_12, Latch_Check);
+}
+
+/// <Step/Rear Latches>
+// Set the rear left latch to 'No request'.
+on timer Step_12_1
+{
+	CMD_LATCH(2,0);
+}
+
+/// <Check/Rear Latches>
+on timer Check_12
+{
+	if(	@sysvar::VTS::S_LATCH_EXT_LOCK_RL::CurBit != 0 || 
+		@sysvar::VTS::S_LATCH_COM_RL::CurBit != 1 ||
+		@sysvar::VTS::S_LATCH_INT_LOCK_RL::CurBit != 1)
+	{		
+		Steps_State[11] = 0;
+		snprintf(Steps_Error[12],elcount(Steps_Error[12]),"");
+     }
+	else
+	{
+		if(CHK_Detect_Duration < Latch_Check*2)
+			settimer(Check_12, 1);
+		
+		if(@sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage < Current_Gap)
+		{
+			Steps_State[12] = 1;
+			if(strstr(Steps_Error[12], "Voltage:") == -1)
+				snprintf(Steps_Error[12],elcount(Steps_Error[12]),"%s<br/>Voltage: %.2f V.", Steps_Error[12], @sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage);
+          }
+		
+		CHK_Detect_Duration++;
+     }
+}
+
+/// <Step/Rear Latches>
+// Set the rear left latch to 'Internal unlock'.
+on timer Step_13
+{
+	CMD_LATCH(2,6);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[13],elcount(Steps_Error[13]),"RL Latch outputs for 'Internal unlock' aren't the expected ones.");
+	Steps_State[13] = 1;
+	settimer(Step_13_1, Steps_Duration[13]);
+	settimer(Check_13, Latch_Check);
+}
+
+/// <Step/Rear Latches>
+// Set the rear left latch to 'No request'.
+on timer Step_13_1
+{
+	CMD_LATCH(2,0);
+}
+
+/// <Check/Rear Latches>
+on timer Check_13
+{
+	if(	@sysvar::VTS::S_LATCH_EXT_LOCK_RL::CurBit != 1 || 
+		@sysvar::VTS::S_LATCH_COM_RL::CurBit != 1 ||
+		@sysvar::VTS::S_LATCH_INT_LOCK_RL::CurBit != 0)
+	{		
+		Steps_State[12] = 0;
+		snprintf(Steps_Error[13],elcount(Steps_Error[13]),"");
+     }
+	else
+	{
+		if(CHK_Detect_Duration < Latch_Check*2)
+			settimer(Check_13, 1);
+		
+		if(@sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage < Current_Gap)
+		{
+			Steps_State[13] = 1;
+			if(strstr(Steps_Error[13], "Voltage:") == -1)
+				snprintf(Steps_Error[13],elcount(Steps_Error[13]),"%s<br/>Voltage: %.2f V.", Steps_Error[13], @sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage);
+          }
+		
+		CHK_Detect_Duration++;
+     }
+}
+
+/// <Step/Rear Latches>
+// Set the rear right latch to 'External unlock'.
+on timer Step_14
+{
+	CMD_LATCH(3,5);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[14],elcount(Steps_Error[14]),"RR Latch outputs for 'External unlock' aren't the expected ones.");
+	Steps_State[14] = 1;
+	settimer(Step_14_1, Steps_Duration[14]);
+	settimer(Check_14, Latch_Check);
+}
+
+/// <Step/Rear Latches>
+// Set the rear right latch to 'No request'.
+on timer Step_14_1
+{
+	CMD_LATCH(3,0);
+}
+
+/// <Check/Rear Latches>
+on timer Check_14
+{
+	if(	@sysvar::VTS::S_LATCH_EXT_LOCK_RR::CurBit != 0 || 
+		@sysvar::VTS::S_LATCH_COM_RR::CurBit != 1 ||
+		@sysvar::VTS::S_LATCH_INT_LOCK_RR::CurBit != 1)
+	{		
+		Steps_State[14] = 0;
+		snprintf(Steps_Error[14],elcount(Steps_Error[14]),"");
+     }
+	else
+	{
+		if(CHK_Detect_Duration < Latch_Check*2)
+			settimer(Check_14, 1);
+		
+		if(@sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage < Current_Gap)
+		{
+			Steps_State[14] = 1;
+			if(strstr(Steps_Error[14], "Voltage:") == -1)
+				snprintf(Steps_Error[14],elcount(Steps_Error[14]),"%s<br/>Voltage: %.2f V.", Steps_Error[14], @sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage);
+          }
+		
+		CHK_Detect_Duration++;
+     }
+}
+
+/// <Step/Rear Latches>
+// Set the rear right latch to 'Internal unlock'.
+on timer Step_15
+{
+	CMD_LATCH(3,6);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[15],elcount(Steps_Error[15]),"RR Latch outputs for 'Internal unlock' aren't the expected ones.");
+	Steps_State[15] = 1;
+	settimer(Step_15_1, Steps_Duration[15]);
+	settimer(Check_15, Latch_Check);
+}
+
+/// <Step/Rear Latches>
+// Set the rear right latch to 'No request'.
+on timer Step_15_1
+{
+	CMD_LATCH(3,0);
+}
+
+/// <Check/Rear Latches>
+on timer Check_15
+{
+	if(	@sysvar::VTS::S_LATCH_EXT_LOCK_RR::CurBit != 1 || 
+		@sysvar::VTS::S_LATCH_COM_RR::CurBit != 1 ||
+		@sysvar::VTS::S_LATCH_INT_LOCK_RR::CurBit != 0)
+	{		
+		Steps_State[15] = 0;
+		snprintf(Steps_Error[15],elcount(Steps_Error[15]),"");
+     }
+	else
+	{
+		if(CHK_Detect_Duration < Latch_Check*2)
+			settimer(Check_15, 1);
+		
+		if(@sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage < Current_Gap)
+		{
+			Steps_State[15] = 1;
+			if(strstr(Steps_Error[15], "Voltage:") == -1)
+				snprintf(Steps_Error[15],elcount(Steps_Error[15]),"%s<br/>Voltage: %.2f V.", Steps_Error[15], @sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage);
+          }
+		
+		CHK_Detect_Duration++;
+     }
+}
+
+/// <Step/Rear Latches>
+// Set the rear left latch to 'External lock'.
+on timer Step_16
+{
+	CMD_LATCH(2,1);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[16],elcount(Steps_Error[16]),"RL Latch outputs for 'External lock' aren't the expected ones.");
+	Steps_State[16] = 1;
+	settimer(Step_16_1, Steps_Duration[16]);
+	settimer(Check_16, Latch_Check);
+}
+
+/// <Step/Rear Latches>
+// Set the rear left latch to 'No request'.
+on timer Step_16_1
+{
+	CMD_LATCH(2,0);
+}
+
+/// <Check/Rear Latches>
+on timer Check_16
+{
+	if(	@sysvar::VTS::S_LATCH_EXT_LOCK_RL::CurBit != 1 || 
+		@sysvar::VTS::S_LATCH_COM_RL::CurBit != 0 ||
+		@sysvar::VTS::S_LATCH_INT_LOCK_RL::CurBit != 0)
+	{		
+		Steps_State[16] = 0;
+		snprintf(Steps_Error[16],elcount(Steps_Error[16]),"");
+     }
+	else
+	{
+		if(CHK_Detect_Duration < Latch_Check*2)
+			settimer(Check_16, 1);
+		
+		if(@sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage < Current_Gap)
+		{
+			Steps_State[16] = 1;
+			if(strstr(Steps_Error[16], "Voltage:") == -1)
+				snprintf(Steps_Error[16],elcount(Steps_Error[16]),"%s<br/>Voltage: %.2f V.", Steps_Error[16], @sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage);
+          }
+		
+		CHK_Detect_Duration++;
+     }
+}
+
+/// <Step/Rear Latches>
+// Set the rear left latch to 'Internal lock'.
+on timer Step_17
+{
+	CMD_LATCH(2,2);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[17],elcount(Steps_Error[17]),"RL Latch outputs for 'Internal lock' aren't the expected ones.");
+	Steps_State[17] = 1;
+	settimer(Step_17_1, Steps_Duration[17]);
+	settimer(Check_17, Latch_Check);
+}
+
+/// <Step/Rear Latches>
+// Set the rear left latch to 'No request'.
+on timer Step_17_1
+{
+	CMD_LATCH(2,0);
+}
+
+/// <Check/Rear Latches>
+on timer Check_17
+{
+	if(	@sysvar::VTS::S_LATCH_EXT_LOCK_RL::CurBit != 0 || 
+		@sysvar::VTS::S_LATCH_COM_RL::CurBit != 0 ||
+		@sysvar::VTS::S_LATCH_INT_LOCK_RL::CurBit != 1)
+	{		
+		Steps_State[17] = 0;
+		snprintf(Steps_Error[17],elcount(Steps_Error[17]),"");
+     }
+	else
+	{
+		if(CHK_Detect_Duration < Latch_Check*2)
+			settimer(Check_17, 1);
+		
+		if(@sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage < Current_Gap)
+		{
+			Steps_State[17] = 1;
+			if(strstr(Steps_Error[17], "Voltage:") == -1)
+				snprintf(Steps_Error[17],elcount(Steps_Error[17]),"%s<br/>Voltage: %.2f V.", Steps_Error[17], @sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage);
+          }
+		
+		CHK_Detect_Duration++;
+     }
+}
+
+/// <Step/Rear Latches>
+// Set the rear right latch to 'External lock'.
+on timer Step_18
+{
+	CMD_LATCH(3,1);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[18],elcount(Steps_Error[18]),"RR Latch outputs for 'External lock' aren't the expected ones.");
+	Steps_State[18] = 1;
+	settimer(Step_18_1, Steps_Duration[18]);
+	settimer(Check_18, Latch_Check);
+}
+
+/// <Step/Rear Latches>
+// Set the rear right latch to 'No request'.
+on timer Step_18_1
+{
+	CMD_LATCH(3,0);
+}
+
+/// <Check/Rear Latches>
+on timer Check_18
+{
+	if(	@sysvar::VTS::S_LATCH_EXT_LOCK_RR::CurBit != 1 || 
+		@sysvar::VTS::S_LATCH_COM_RR::CurBit != 0 ||
+		@sysvar::VTS::S_LATCH_INT_LOCK_RR::CurBit != 0)
+	{		
+		Steps_State[18] = 0;
+		snprintf(Steps_Error[18],elcount(Steps_Error[18]),"");
+     }
+	else
+	{
+		if(CHK_Detect_Duration < Latch_Check*2)
+			settimer(Check_18, 1);
+		
+		if(@sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage < Current_Gap)
+		{
+			Steps_State[18] = 1;
+			if(strstr(Steps_Error[18], "Voltage:") == -1)
+				snprintf(Steps_Error[18],elcount(Steps_Error[18]),"%s<br/>Voltage: %.2f V.", Steps_Error[18], @sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage);
+          }
+		
+		CHK_Detect_Duration++;
+     }
+}
+
+/// <Step/Rear Latches>
+// Set the rear right latch to 'Internal lock'.
+on timer Step_19
+{
+	CMD_LATCH(3,2);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[19],elcount(Steps_Error[19]),"RR Latch outputs for 'Internal lock' aren't the expected ones.");
+	Steps_State[19] = 1;
+	settimer(Step_19_1, Steps_Duration[19]);
+	settimer(Check_19, Latch_Check);
+}
+
+/// <Step/Rear Latches>
+// Set the rear right latch to 'No request'.
+on timer Step_19_1
+{
+	CMD_LATCH(3,0);
+}
+
+/// <Check/Rear Latches>
+on timer Check_19
+{
+	if(	@sysvar::VTS::S_LATCH_EXT_LOCK_RR::CurBit != 0 || 
+		@sysvar::VTS::S_LATCH_COM_RR::CurBit != 0 ||
+		@sysvar::VTS::S_LATCH_INT_LOCK_RR::CurBit != 1)
+	{		
+		Steps_State[19] = 0;
+		snprintf(Steps_Error[19],elcount(Steps_Error[19]),"");
+     }
+	else
+	{
+		if(CHK_Detect_Duration < Latch_Check*2)
+			settimer(Check_19, 1);
+		
+		if(@sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage < Current_Gap)
+		{
+			Steps_State[19] = 1;
+			if(strstr(Steps_Error[19], "Voltage:") == -1)
+				snprintf(Steps_Error[19],elcount(Steps_Error[19]),"%s<br/>Voltage: %.2f V.", Steps_Error[19], @sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage);
+          }
+		
+		CHK_Detect_Duration++;
+     }
+}
+
+/// <Step/COE>
+// Send command 'Extract' to the COE Flush.
+on timer Step_20
+{
+	CMD_COE(4,1);
+	settimer(Step_20_1, Steps_Duration[20]);
+	settimer(Check_20, COE_Check);
+}
+/// <Step/COE>
+// Send command 'None' to the COE Flush.
+on timer Step_20_1
+{
+	CMD_COE(4,0);
+}
+/// <Check/COE>
+on timer Check_20
+{
+	if(getSignal(HS5_STAT_DCU_FD::FLUSH_POSITION_FD) != 1)
+	{
+		snprintf(Steps_Error[20],elcount(Steps_Error[20]),"The signal value for the command 'Extract' (FLUSH_POSITION_FD) isn't the expected one.");
+		Steps_State[20] = 1;
+		CSV_States[4][Cycle_Number-1] = 1;
+     }
+	
+	if(getSignal(HS5_STAT_DCU_FP::FLUSH_POSITION_FP) != 1)
+	{
+		if(strlen(Steps_Error[20]) != 0)
+			snprintf(Steps_Error[20],elcount(Steps_Error[20]),"%s<br/>",Steps_Error[20]);
+		snprintf(Steps_Error[20],elcount(Steps_Error[20]),"%sThe signal value for the command 'Extract' (FLUSH_POSITION_FP) isn't the expected one.",Steps_Error[20]);
+		Steps_State[20] = 1;
+		CSV_States[5][Cycle_Number-1] = 1;
+     }
+	
+	if(getSignal(HS5_STAT_DCU_RL::FLUSH_POSITION_RL) != 1)
+	{
+		if(strlen(Steps_Error[20]) != 0)
+			snprintf(Steps_Error[20],elcount(Steps_Error[20]),"%s<br/>",Steps_Error[20]);	
+		snprintf(Steps_Error[20],elcount(Steps_Error[20]),"%sThe signal value for the command 'Extract' (FLUSH_POSITION_RL) isn't the expected one.",Steps_Error[20]);
+		Steps_State[20] = 1;
+		CSV_States[6][Cycle_Number-1] = 1;
+     }
+	
+	if(getSignal(HS5_STAT_DCU_RR::FLUSH_POSITION_RR) != 1)
+	{
+		if(strlen(Steps_Error[20]) != 0)
+			snprintf(Steps_Error[20],elcount(Steps_Error[20]),"%s<br/>",Steps_Error[20]);
+		snprintf(Steps_Error[20],elcount(Steps_Error[20]),"%sThe signal value for the command 'Extract' (FLUSH_POSITION_RR) isn't the expected one.",Steps_Error[20]);
+		Steps_State[20] = 1;
+		CSV_States[7][Cycle_Number-1] = 1;
+     }
+	
+	if(@sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage < Current_Gap)
+	{
+		Steps_State[20] = 1;
+		if(strstr(Steps_Error[20], "Voltage:") == -1)
+		{
+			if(strlen(Steps_Error[20]) != 0)
+				snprintf(Steps_Error[20],elcount(Steps_Error[20]),"%s<br/>",Steps_Error[20]);
+			snprintf(Steps_Error[19],elcount(Steps_Error[20]),"%sVoltage: %.2f V.", Steps_Error[20], @sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage);
+          }
+     }
+}
+
+/// <Step/COE>
+// Send command 'Retract' to the COE Flush.
+on timer Step_21
+{
+	CMD_COE(4,2);
+	settimer(Step_21_1, Steps_Duration[21]);
+	settimer(Check_21, COE_Check);
+}
+/// <Step/COE>
+// Send command 'None' to the COE Flush.
+on timer Step_21_1
+{
+	CMD_COE(4,0);
+}
+/// <Check/COE>
+on timer Check_21
+{
+	if(getSignal(HS5_STAT_DCU_FD::FLUSH_POSITION_FD) != 4)
+	{
+		snprintf(Steps_Error[21],elcount(Steps_Error[21]),"The signal value for the command 'Retract' (FLUSH_POSITION_FD) isn't the expected one.");
+		Steps_State[21] = 1;
+		CSV_States[4][Cycle_Number-1] = 1;
+     }
+	
+	if(getSignal(HS5_STAT_DCU_FP::FLUSH_POSITION_FP) != 4)
+	{
+		if(strlen(Steps_Error[21]) != 0)
+			snprintf(Steps_Error[21],elcount(Steps_Error[21]),"%s<br/>",Steps_Error[21]);
+		snprintf(Steps_Error[21],elcount(Steps_Error[21]),"%sThe signal value for the command 'Retract' (FLUSH_POSITION_FP) isn't the expected one.",Steps_Error[21]);
+		Steps_State[21] = 1;
+		CSV_States[5][Cycle_Number-1] = 1;
+     }
+	
+	if(getSignal(HS5_STAT_DCU_RL::FLUSH_POSITION_RL) != 4)
+	{
+		if(strlen(Steps_Error[21]) != 0)
+			snprintf(Steps_Error[21],elcount(Steps_Error[21]),"%s<br/>",Steps_Error[21]);	
+		snprintf(Steps_Error[21],elcount(Steps_Error[21]),"%sThe signal value for the command 'Retract' (FLUSH_POSITION_RL) isn't the expected one.",Steps_Error[21]);
+		Steps_State[21] = 1;
+		CSV_States[6][Cycle_Number-1] = 1;
+     }
+	
+	if(getSignal(HS5_STAT_DCU_RR::FLUSH_POSITION_RR) != 4)
+	{
+		if(strlen(Steps_Error[21]) != 0)
+			snprintf(Steps_Error[21],elcount(Steps_Error[21]),"%s<br/>",Steps_Error[21]);
+		snprintf(Steps_Error[21],elcount(Steps_Error[21]),"%sThe signal value for the command 'Retract' (FLUSH_POSITION_RR) isn't the expected one.",Steps_Error[21]);
+		Steps_State[21] = 1;
+		CSV_States[7][Cycle_Number-1] = 1;
+     }
+	
+	if(@sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage < Current_Gap)
+	{
+		Steps_State[21] = 1;
+		if(strstr(Steps_Error[21], "Voltage:") == -1)
+		{
+			if(strlen(Steps_Error[21]) != 0)
+				snprintf(Steps_Error[21],elcount(Steps_Error[21]),"%s<br/>",Steps_Error[21]);
+			snprintf(Steps_Error[21],elcount(Steps_Error[21]),"%sVoltage: %.2f V.", Steps_Error[21], @sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage);
+		}
+     }
+}
+
+/// <Step/RVM>
+// Unfold the rear view mirrors.
+on timer Step_22
+{
+	putValue(EV_DURATION_FOLD,Steps_Duration[22]);
+	CMD_RVM_FOLD(2);
+	settimer(Check_22, Folding_Check);
+}
+/// <Check/RVM>
+on timer Check_22
+{
+	if(getSignal(HS5_STAT_DCU_FD::POS_RVM_FOLD_FD) != 2)
+	{
+		snprintf(Steps_Error[22],elcount(Steps_Error[22]),"The signal value for the signal POS_RVM_FOLD_FD isn't the expected one.");
+		Steps_State[22] = 1;
+		CSV_States[8][Cycle_Number-1] = 1;
+	}
+	
+	if(getSignal(HS5_STAT_DCU_FP::POS_RVM_FOLD_FP) != 2)
+	{	
+		if(strlen(Steps_Error[22]) != 0)
+			snprintf(Steps_Error[22],elcount(Steps_Error[22]),"%s<br/>",Steps_Error[22]);
+		snprintf(Steps_Error[22],elcount(Steps_Error[22]),"%sThe signal value for the signal POS_RVM_FOLD_FP isn't the expected one.",Steps_Error[22]);
+		Steps_State[22] = 1;
+		CSV_States[9][Cycle_Number-1] = 1;
+	}
+	
+	if(@sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage < Current_Gap)
+	{
+		Steps_State[22] = 1;
+		if(strstr(Steps_Error[22], "Voltage:") == -1)
+		{
+			if(strlen(Steps_Error[22]) != 0)
+				snprintf(Steps_Error[22],elcount(Steps_Error[22]),"%s<br/>",Steps_Error[22]);
+			snprintf(Steps_Error[22],elcount(Steps_Error[22]),"%sVoltage: %.2f V.", Steps_Error[22], @sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage);
+		}
+     }
+}
+
+/// <Step/RVM>
+// Fold the rear view mirrors
+on timer Step_23
+{
+	write("coucou %d",Steps_Duration[23]);
+	putValue(EV_DURATION_FOLD,Steps_Duration[23]);
+	CMD_RVM_FOLD(1);
+	settimer(Check_23, Folding_Check);
+}
+/// <Check/RVM>
+on timer Check_23
+{
+	if(getSignal(HS5_STAT_DCU_FD::POS_RVM_FOLD_FD) != 1)
+	{
+		write("fold pas");
+		snprintf(Steps_Error[23],elcount(Steps_Error[23]),"The signal value for the signal POS_RVM_FOLD_FD isn't the expected one.");
+		Steps_State[23] = 1;
+		CSV_States[8][Cycle_Number-1] = 1;
+	}
+	
+	if(getSignal(HS5_STAT_DCU_FP::POS_RVM_FOLD_FP) != 1)
+	{
+		if(strlen(Steps_Error[23]) != 0)
+			snprintf(Steps_Error[23],elcount(Steps_Error[23]),"%s<br/>",Steps_Error[23]);
+		snprintf(Steps_Error[23],elcount(Steps_Error[23]),"%sThe signal value for the signal POS_RVM_FOLD_FP isn't the expected one.",Steps_Error[23]);
+		Steps_State[23] = 1;
+		CSV_States[9][Cycle_Number-1] = 1;
+	}
+	
+	if(@sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage < Current_Gap)
+	{
+		Steps_State[23] = 1;
+		if(strstr(Steps_Error[23], "Voltage:") == -1)
+		{
+			if(strlen(Steps_Error[23]) != 0)
+				snprintf(Steps_Error[23],elcount(Steps_Error[23]),"%s<br/>",Steps_Error[23]);
+			snprintf(Steps_Error[23],elcount(Steps_Error[23]),"%sVoltage: %.2f V.", Steps_Error[23], @sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage);
+		}
+     }
+}
+
+/// <Step/RVM>
+// Send command 'up' to the front driver RVM.
+on timer Step_24
+{
+	// Attribution of the Buffer_Check_Voltage with the current value of the channel
+	Buffer_Check_Voltage = @sysvar::VTS::INFO_POS_RVM_UD_FD::Cur;
+	
+	if(getValue(EDV_RVM_MANAGEMENT) == 0)
+		CMD_RVM_LIN(1, 1);
+	else
+		CMD_RVM_UP_FIL(0);
+		
+	settimer(Check_24, Steps_Duration[24]);
+	settimer(Step_24_1, Steps_Duration[24]);
+}
+/// <Step/RVM>
+on timer Step_24_1
+{
+	if(getValue(EDV_RVM_MANAGEMENT) == 0)
+		CMD_RVM_LIN(1, 0);
+	else
+		CMD_RVM_UP_FIL(0);
+}
+/// <Check/RVM>
+on timer Check_24
+{
+	if(Buffer_Check_Voltage >= @sysvar::VTS::INFO_POS_RVM_UD_FD::Cur && getSignal(HS5_STAT_DCU_FD::POS_RVM_FOLD_FD) != 3)
+	{
+		snprintf(Steps_Error[24],elcount(Steps_Error[24]),"The VTsystem variable INFO_POS_RVM_UD_FD didn't increased.");
+		Steps_State[24] = 1;
+		CSV_States[8][Cycle_Number-1] = 1;
+		
+		if(@sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage < Current_Gap)
+
+			snprintf(Steps_Error[24],elcount(Steps_Error[24]),"%s<br/>Voltage: %.2f V.", Steps_Error[24], @sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage);
+     }
+}
+
+/// <Step/RVM>
+// Send command 'down' to the front driver RVM.
+on timer Step_25
+{
+	// Attribution of the Buffer_Check_Voltage with the current value of the channel
+	Buffer_Check_Voltage = @sysvar::VTS::INFO_POS_RVM_UD_FD::Cur;
+	
+	if(getValue(EDV_RVM_MANAGEMENT) == 0)
+		CMD_RVM_LIN(1, 2);
+	else
+		CMD_RVM_DOWN_FIL(0);
+		
+	settimer(Check_25, Steps_Duration[25]);
+	settimer(Step_25_1, Steps_Duration[25]);
+}
+/// <Step/RVM>
+on timer Step_25_1
+{
+	if(getValue(EDV_RVM_MANAGEMENT) == 0)
+		CMD_RVM_LIN(1, 0);
+	else
+		CMD_RVM_DOWN_FIL(0);
+}
+/// <Check/RVM>
+on timer Check_25
+{
+	if(Buffer_Check_Voltage <= @sysvar::VTS::INFO_POS_RVM_UD_FD::Cur && getSignal(HS5_STAT_DCU_FD::POS_RVM_FOLD_FD) != 3)
+	{
+		snprintf(Steps_Error[25],elcount(Steps_Error[25]),"The VTsystem variable INFO_POS_RVM_UD_FD didn't decreased.");
+		Steps_State[25] = 1;
+		CSV_States[8][Cycle_Number-1] = 1;
+		
+		if(@sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage < Current_Gap)
+			snprintf(Steps_Error[25],elcount(Steps_Error[24]),"%s<br/>Voltage: %.2f V.", Steps_Error[25], @sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage);
+     }	
+}
+
+/// <Step/RVM>
+// Send command 'right' to the front driver RVM.
+on timer Step_26
+{
+	// Attribution of the Buffer_Check_Voltage with the current value of the channel
+	Buffer_Check_Voltage = @sysvar::VTS::INFO_POS_RVM_RL_FD::Cur;
+	
+	if(getValue(EDV_RVM_MANAGEMENT) == 0)
+		CMD_RVM_LIN(1, 3);
+	else
+		CMD_RVM_RIGHT_FIL(0);
+	
+	settimer(Check_26, Steps_Duration[26]);
+	settimer(Step_26_1, Steps_Duration[26]);
+}
+/// <Step/RVM>
+on timer Step_26_1
+{
+	if(getValue(EDV_RVM_MANAGEMENT) == 0)
+		CMD_RVM_LIN(1, 0);
+	else
+		CMD_RVM_RIGHT_FIL(0);
+}
+/// <Check/RVM>
+on timer Check_26
+{
+	if(Buffer_Check_Voltage >= @sysvar::VTS::INFO_POS_RVM_RL_FD::Cur && getSignal(HS5_STAT_DCU_FD::POS_RVM_FOLD_FD) != 3)
+	{
+		snprintf(Steps_Error[26],elcount(Steps_Error[26]),"The VTsystem variable INFO_POS_RVM_RL_FD didn't increased.");
+		Steps_State[26] = 1;
+		CSV_States[8][Cycle_Number-1] = 1;
+		
+		if(@sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage < Current_Gap)
+			snprintf(Steps_Error[26],elcount(Steps_Error[26]),"%s<br/>Voltage: %.2f V.", Steps_Error[26], @sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage);
+     }	
+}
+
+/// <Step/RVM>
+// Send command 'left' to the front driver RVM.
+on timer Step_27
+{
+	// Attribution of the Buffer_Check_Voltage with the current value of the channel
+	Buffer_Check_Voltage = @sysvar::VTS::INFO_POS_RVM_RL_FD::Cur;
+	
+	if(getValue(EDV_RVM_MANAGEMENT) == 0)
+		CMD_RVM_LIN(1, 4);
+	else
+		CMD_RVM_LEFT_FIL(0);
+	
+	settimer(Check_27, Steps_Duration[27]);
+	settimer(Step_27_1, Steps_Duration[27]);
+}
+/// <Step/RVM>
+on timer Step_27_1
+{
+	if(getValue(EDV_RVM_MANAGEMENT) == 0)
+		CMD_RVM_LIN(1, 0);
+	else
+		CMD_RVM_LEFT_FIL(0);
+}
+/// <Check/RVM>
+on timer Check_27
+{
+	if(Buffer_Check_Voltage <= @sysvar::VTS::INFO_POS_RVM_RL_FD::Cur && getSignal(HS5_STAT_DCU_FD::POS_RVM_FOLD_FD) != 3)
+	{
+		snprintf(Steps_Error[27],elcount(Steps_Error[27]),"The VTsystem variable INFO_POS_RVM_RL_FD didn't decreased.");
+		Steps_State[27] = 1;
+		CSV_States[8][Cycle_Number-1] = 1;
+		
+		if(@sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage < Current_Gap)
+			snprintf(Steps_Error[27],elcount(Steps_Error[27]),"%s<br/>Voltage: %.2f V.", Steps_Error[27], @sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage);
+     }	
+}
+
+/// <Step/RVM>
+// Send command 'up' to the front passenger RVM.
+on timer Step_28
+{
+	// Attribution of the Buffer_Check_Voltage with the current value of the channel
+	Buffer_Check_Voltage = @sysvar::VTS::INFO_POS_RVM_UD_FP::Cur;
+	
+	if(getValue(EDV_RVM_MANAGEMENT) == 0)
+		CMD_RVM_LIN(2, 1);
+	else
+		CMD_RVM_UP_FIL(1);
+	
+	settimer(Check_28, Steps_Duration[28]);
+	settimer(Step_28_1, Steps_Duration[28]);
+}
+/// <Step/RVM>
+on timer Step_28_1
+{
+	if(getValue(EDV_RVM_MANAGEMENT) == 0)
+		CMD_RVM_LIN(2, 0);
+	else
+		CMD_RVM_UP_FIL(1);
+}
+/// <Check/RVM>
+on timer Check_28
+{
+	if(Buffer_Check_Voltage >= @sysvar::VTS::INFO_POS_RVM_UD_FP::Cur  && getSignal(HS5_STAT_DCU_FP::POS_RVM_FOLD_FP) != 3)
+	{
+		snprintf(Steps_Error[28],elcount(Steps_Error[28]),"The VTsystem variable INFO_POS_RVM_UD_FP didn't increased.");
+		Steps_State[28] = 1;
+		CSV_States[9][Cycle_Number-1] = 1;
+		
+		if(@sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage < Current_Gap)
+			snprintf(Steps_Error[28],elcount(Steps_Error[28]),"%s<br/>Voltage: %.2f V.", Steps_Error[28], @sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage);
+     }
+}
+
+/// <Step/RVM>
+// Send command 'down' to the front passenger RVM.
+on timer Step_29
+{
+	// Attribution of the Buffer_Check_Voltage with the current value of the channel
+	Buffer_Check_Voltage = @sysvar::VTS::INFO_POS_RVM_UD_FP::Cur;
+	
+	if(getValue(EDV_RVM_MANAGEMENT) == 0)
+		CMD_RVM_LIN(2, 2);
+	else
+		CMD_RVM_DOWN_FIL(1);
+	
+	settimer(Check_29, Steps_Duration[29]);
+	settimer(Step_29_1, Steps_Duration[29]);
+}
+/// <Step/RVM>
+on timer Step_29_1
+{
+	if(getValue(EDV_RVM_MANAGEMENT) == 0)
+		CMD_RVM_LIN(2, 0);
+	else
+		CMD_RVM_DOWN_FIL(1);
+}
+/// <Check/RVM>
+on timer Check_29
+{
+	if(Buffer_Check_Voltage <= @sysvar::VTS::INFO_POS_RVM_UD_FP::Cur  && getSignal(HS5_STAT_DCU_FP::POS_RVM_FOLD_FP) != 3)
+	{
+		snprintf(Steps_Error[29],elcount(Steps_Error[29]),"The VTsystem variable INFO_POS_RVM_UD_FP didn't decreased.");
+		Steps_State[29] = 1;
+		CSV_States[9][Cycle_Number-1] = 1;
+		
+		if(@sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage < Current_Gap)
+			snprintf(Steps_Error[29],elcount(Steps_Error[28]),"%s<br/>Voltage: %.2f V.", Steps_Error[29], @sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage);
+     }
+}
+
+/// <Step/RVM>
+// Send command 'right' to the front passenger RVM.
+on timer Step_30
+{
+	// Attribution of the Buffer_Check_Voltage with the current value of the channel
+	Buffer_Check_Voltage = @sysvar::VTS::INFO_POS_RVM_RL_FP::Cur;
+	
+	if(getValue(EDV_RVM_MANAGEMENT) == 0)
+		CMD_RVM_LIN(2, 3);
+	else
+		CMD_RVM_RIGHT_FIL(1);
+	
+	settimer(Check_30, Steps_Duration[30]);
+	settimer(Step_30_1, Steps_Duration[30]);
+}
+/// <Step/RVM>
+on timer Step_30_1
+{
+	if(getValue(EDV_RVM_MANAGEMENT) == 0)
+		CMD_RVM_LIN(2, 0);
+	else
+		CMD_RVM_RIGHT_FIL(1);
+}
+/// <Check/RVM>
+on timer Check_30
+{
+	if(Buffer_Check_Voltage >= @sysvar::VTS::INFO_POS_RVM_RL_FP::Cur  && getSignal(HS5_STAT_DCU_FP::POS_RVM_FOLD_FP) != 3)
+	{
+		snprintf(Steps_Error[30],elcount(Steps_Error[30]),"The VTsystem variable INFO_POS_RVM_RL_FP didn't increased.");
+		Steps_State[30] = 1;
+		CSV_States[9][Cycle_Number-1] = 1;
+		
+		if(@sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage < Current_Gap)
+			snprintf(Steps_Error[30],elcount(Steps_Error[30]),"%s<br/>Voltage: %.2f V.", Steps_Error[30], @sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage);
+     }	
+}
+
+/// <Step/RVM>
+// Send command 'left' to the front passenger RVM.
+on timer Step_31
+{
+	// Attribution of the Buffer_Check_Voltage with the current value of the channel
+	Buffer_Check_Voltage = @sysvar::VTS::INFO_POS_RVM_RL_FP::Cur;
+	
+	if(getValue(EDV_RVM_MANAGEMENT) == 0)
+		CMD_RVM_LIN(2, 4);
+	else
+		CMD_RVM_LEFT_FIL(1);
+	
+	settimer(Check_31, Steps_Duration[31]);
+	settimer(Step_31_1, Steps_Duration[31]);
+}
+/// <Step/RVM>
+on timer Step_31_1
+{
+	if(getValue(EDV_RVM_MANAGEMENT) == 0)
+		CMD_RVM_LIN(2, 0);
+	else
+		CMD_RVM_LEFT_FIL(1);
+}
+/// <Check/RVM>
+on timer Check_31
+{
+	if(Buffer_Check_Voltage <= @sysvar::VTS::INFO_POS_RVM_RL_FP::Cur  && getSignal(HS5_STAT_DCU_FP::POS_RVM_FOLD_FP) != 3)
+	{
+		snprintf(Steps_Error[31],elcount(Steps_Error[31]),"The VTsystem variable INFO_POS_RVM_RL_FP didn't decreased.");
+		Steps_State[31] = 1;
+		CSV_States[9][Cycle_Number-1] = 1;
+		
+		if(@sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage < Current_Gap)
+			snprintf(Steps_Error[31],elcount(Steps_Error[31]),"%s<br/>Voltage: %.2f V.", Steps_Error[31], @sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage);
+     }	
+}
+
+/// <Step/Blinker>
+// Set command 'blinker' of the front driver RVM to 'Request'.
+on timer Step_32
+{
+	CMD_RVM_BLINKER(0,1);
+	settimer(Step_32_1,Steps_Duration[32]);
+}
+/// <Step/Blinker>
+on timer Step_32_1
+{
+	CMD_RVM_BLINKER(0,0);
+}
+
+/// <Step/Blinker>
+// Set command 'blinker' of the front passenger RVM to 'Request'.
+on timer Step_33
+{
+	CMD_RVM_BLINKER(1,1);
+	settimer(Step_33_1,Steps_Duration[33]);
+}
+/// <Step/Blinker>
+on timer Step_33_1
+{
+	CMD_RVM_BLINKER(1,0);
+}
+
+/// <Step/BSD>
+// Set command 'blindspot detection' of the front driver RVM to 'Night request'.
+on timer Step_34
+{
+	CMD_RVM_BLINDSPOT(0,1);
+	settimer(Step_34_1,Steps_Duration[34]);
+}
+/// <Step/BSD>
+on timer Step_34_1
+{
+	CMD_RVM_BLINDSPOT(0,0);
+}
+
+/// <Step/BSD>
+// Set command 'blindspot detection' of the front driver RVM to 'Day request'.
+on timer Step_35
+{
+	CMD_RVM_BLINDSPOT(0,2);
+	settimer(Step_35_1,Steps_Duration[35]);
+}
+/// <Step/BSD>
+on timer Step_35_1
+{
+	CMD_RVM_BLINDSPOT(0,0);
+}
+
+/// <Step/BSD>
+// Set command 'blindspot detection' of the front driver RVM to 'Night Blinking request'.
+on timer Step_36
+{
+	CMD_RVM_BLINDSPOT(0,3);
+	settimer(Step_36_1,Steps_Duration[36]);
+}
+/// <Step/BSD>
+on timer Step_36_1
+{
+	CMD_RVM_BLINDSPOT(0,0);
+}
+
+/// <Step/BSD>
+// Set command 'blindspot detection' of the front driver RVM to 'Day Blinking request'.
+on timer Step_37
+{
+	CMD_RVM_BLINDSPOT(0,4);
+	settimer(Step_37_1,Steps_Duration[37]);
+}
+/// <Step/BSD>
+on timer Step_37_1
+{
+	CMD_RVM_BLINDSPOT(0,0);
+}
+
+/// <Step/BSD>
+// Set command 'blindspot detection' of the front passenger RVM to 'Night request'.
+on timer Step_38
+{
+	CMD_RVM_BLINDSPOT(1,1);
+	settimer(Step_38_1,Steps_Duration[38]);
+}
+/// <Step/BSD>
+on timer Step_38_1
+{
+	CMD_RVM_BLINDSPOT(1,0);
+}
+
+/// <Step/BSD>
+// Set command 'blindspot detection' of the front passenger RVM to 'Day request'.
+on timer Step_39
+{
+	CMD_RVM_BLINDSPOT(1,2);
+	settimer(Step_39_1,Steps_Duration[39]);
+}
+/// <Step/BSD>
+on timer Step_39_1
+{
+	CMD_RVM_BLINDSPOT(1,0);
+}
+
+/// <Step/BSD>
+// Set command 'blindspot detection' of the front passenger RVM to 'Night Blinking request'.
+on timer Step_40
+{
+	CMD_RVM_BLINDSPOT(1,3);
+	settimer(Step_40_1,Steps_Duration[40]);
+}
+/// <Step/BSD>
+on timer Step_40_1
+{
+	CMD_RVM_BLINDSPOT(1,0);
+}
+
+/// <Step/BSD>
+// Set command 'blindspot detection' of the front passenger RVM to 'Day Blinking request'.
+on timer Step_41
+{
+	CMD_RVM_BLINDSPOT(1,4);
+	settimer(Step_41_1,Steps_Duration[41]);
+}
+/// <Step/BSD>
+on timer Step_41_1
+{
+	CMD_RVM_BLINDSPOT(1,0);
+}
+
+/// <Step/WL>
+// Send command 'up' to the front driver WL.
+on timer Step_42
+{
+	CMD_WL_UP(0);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[42],elcount(Steps_Error[42]),"PWM duty cycle is null for command 'up' of the front driver WL.");	
+	Steps_State[42] = 1;
+	CSV_States[14][Cycle_Number-1] = 1;
+	settimer(Step_42_1, Steps_Duration[42]);
+	settimer(Check_42, 1);
+}
+/// <Step/WL>
+on timer Step_42_1
+{
+	CMD_WL_UP(0);
+}
+/// <Check/WL>
+on timer Check_42
+{
+	float Position_WL;
+		 Position_WL= getSignal(HS5_STAT_DCU_FD::WL_POSITION_STATUS_FD);
+	
+	if(@sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage < Current_Gap)
+	{
+		Steps_State[41] = 1;
+		if(strstr(Steps_Error[42], "Voltage:") == -1)
+		{
+			if(strlen(Steps_Error[42]) != 0)
+				snprintf(Steps_Error[42],elcount(Steps_Error[42]),"%s<br/>",Steps_Error[42]);
+			snprintf(Steps_Error[42],elcount(Steps_Error[42]),"%sVoltage: %.2f V.", Steps_Error[42], @sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage);
+          }
+     }
+	
+	if(getSignal(HS5_STAT_DCU_FD::WL_CALIB_STATUS_FD) == 0)
+	{
+		if(@sysvar::VTS::S_UP_WL_FD::PWMDC != 0|| (Position_WL == 2))
+		{
+			snprintf(Steps_Error[42],elcount(Steps_Error[42]),"");	
+			Steps_State[42] = 0;
+			CSV_States[14][Cycle_Number-1] = 0;
+	     }
+		else
+		{
+			if(CHK_Detect_Duration < Steps_Duration[42])
+				settimer(Check_42, 1);
+			
+			CHK_Detect_Duration++;
+	     }
+     }
+	else
+		snprintf(Steps_Error[42],elcount(Steps_Error[42]),"Front driver WL is decalibrated.");
+	
+}
+
+/// <Step/WL>
+// Send command 'down' to the front driver WL.
+on timer Step_43
+{
+	CMD_WL_DOWN(0);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[43],elcount(Steps_Error[43]),"PWM duty cycle is null for command 'down' of the front driver WL.");	
+	Steps_State[43] = 1;
+	CSV_States[14][Cycle_Number-1] = 1;
+	settimer(Step_43_1, Steps_Duration[43]);
+	settimer(Check_43, 1);
+}
+/// <Step/WL>
+on timer Step_43_1
+{
+	CMD_WL_DOWN(0);
+}
+/// <Check/WL>
+on timer Check_43
+{
+	
+	float Position_WL;
+		 Position_WL= getSignal(HS5_STAT_DCU_FD::WL_POSITION_STATUS_FD);
+	
+	if(@sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage < Current_Gap)
+	{
+		Steps_State[42] = 1;
+		if(strstr(Steps_Error[43], "Voltage:") == -1)
+		{
+			if(strlen(Steps_Error[43]) != 0)
+				snprintf(Steps_Error[43],elcount(Steps_Error[43]),"%s<br/>",Steps_Error[43]);
+			snprintf(Steps_Error[43],elcount(Steps_Error[43]),"%sVoltage: %.2f V.", Steps_Error[43], @sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage);
+		}
+	}
+	
+	if(getSignal(HS5_STAT_DCU_FD::WL_CALIB_STATUS_FD) == 0)
+	{
+		if(@sysvar::VTS::S_DOWN_WL_FD::PWMDC != 0 || (Position_WL == 1))
+		{
+			snprintf(Steps_Error[43],elcount(Steps_Error[43]),"");	
+			Steps_State[43] = 0;
+			CSV_States[14][Cycle_Number-1] = 0;
+	     }
+		else
+		{
+			if(CHK_Detect_Duration < Steps_Duration[43])
+				settimer(Check_43, 1);
+			
+			CHK_Detect_Duration++;
+	     }
+     }
+	else
+		snprintf(Steps_Error[43],elcount(Steps_Error[43]),"Front driver WL is decalibrated.");
+}
+
+/// <Step/WL>
+// Send command 'up' to the front passenger WL.
+on timer Step_44
+{
+	CMD_WL_UP(1);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[44],elcount(Steps_Error[44]),"PWM duty cycle is null for command 'up' of the front passenger WL.");	
+	Steps_State[44] = 1;
+	CSV_States[15][Cycle_Number-1] = 1;
+	settimer(Step_44_1, Steps_Duration[44]);
+	settimer(Check_44, 1);
+}
+/// <Step/WL>
+on timer Step_44_1
+{
+	CMD_WL_UP(1);
+}
+/// <Check/WL>
+on timer Check_44
+{
+	float Position_WL;
+		 Position_WL= getSignal(HS5_STAT_DCU_FP::WL_POSITION_STATUS_FP);
+	
+	if(@sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage < Current_Gap)
+	{
+		Steps_State[44] = 1;
+		if(strstr(Steps_Error[44], "Voltage:") == -1)
+		{
+			if(strlen(Steps_Error[44]) != 0)
+				snprintf(Steps_Error[44],elcount(Steps_Error[44]),"%s<br/>",Steps_Error[44]);
+			snprintf(Steps_Error[44],elcount(Steps_Error[44]),"%sVoltage: %.2f V.", Steps_Error[44], @sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage); 
+		}
+	}
+	
+	if(getSignal(HS5_STAT_DCU_FP::WL_CALIB_STATUS_FP) == 0)
+	{
+		if(@sysvar::VTS::S_UP_WL_FP::PWMDC != 0 || (Position_WL == 2))
+		{
+			snprintf(Steps_Error[44],elcount(Steps_Error[44]),"");	
+			Steps_State[44] = 0;
+			CSV_States[15][Cycle_Number-1] = 0;
+	     }
+		else
+		{
+			if(CHK_Detect_Duration < Steps_Duration[44])
+				settimer(Check_44, 1);
+			
+			CHK_Detect_Duration++;
+	     }
+     }
+	else
+		snprintf(Steps_Error[44],elcount(Steps_Error[44]),"Front passenger WL is decalibrated.");
+}
+
+/// <Step/WL>
+// Send command 'down' to the front passenger WL.
+on timer Step_45
+{
+	CMD_WL_DOWN(1);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[45],elcount(Steps_Error[45]),"PWM duty cycle is null for command 'down' of the front passenger WL.");	
+	Steps_State[45] = 1;
+	CSV_States[15][Cycle_Number-1] = 1;
+	settimer(Step_45_1, Steps_Duration[45]);
+	settimer(Check_45, 1);
+}
+/// <Step/WL>
+on timer Step_45_1
+{
+	CMD_WL_DOWN(1);
+}
+/// <Check/WL>
+on timer Check_45
+{
+	float Position_WL;
+		 Position_WL= getSignal(HS5_STAT_DCU_FP::WL_POSITION_STATUS_FP);
+	
+	if(@sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage < Current_Gap)
+	{
+		Steps_State[45] = 1;
+		if(strstr(Steps_Error[45], "Voltage:") == -1)
+		{
+			if(strlen(Steps_Error[45]) != 0 )
+				snprintf(Steps_Error[45],elcount(Steps_Error[45]),"%s<br/>",Steps_Error[44]);
+			snprintf(Steps_Error[45],elcount(Steps_Error[45]),"%sVoltage: %.2f V.", Steps_Error[45], @sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage);
+     	}
+	}
+	
+	if(getSignal(HS5_STAT_DCU_FP::WL_CALIB_STATUS_FP) == 0)
+	{
+		if(@sysvar::VTS::S_DOWN_WL_FP::PWMDC != 0 || (Position_WL == 1))
+		{
+			snprintf(Steps_Error[45],elcount(Steps_Error[45]),"");	
+			Steps_State[45] = 0;
+			CSV_States[15][Cycle_Number-1] = 0;
+	     }
+		else
+		{
+			if(CHK_Detect_Duration < Steps_Duration[45])
+				settimer(Check_45, 1);
+			
+			CHK_Detect_Duration++;
+	     }
+     }
+	else
+		snprintf(Steps_Error[45],elcount(Steps_Error[45]),"Front passenger WL is decalibrated.");
+}
+
+/// <Step/WL>
+// Send command 'up' to the rear left WL.
+on timer Step_46
+{
+	CMD_WL_UP(2);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[46],elcount(Steps_Error[46]),"PWM duty cycle is null for command 'up' of the rear left WL.");	
+	Steps_State[46] = 1;
+	CSV_States[16][Cycle_Number-1] = 1;
+	settimer(Step_46_1, Steps_Duration[46]);
+	settimer(Check_46, 1);
+}
+/// <Step/WL>
+on timer Step_46_1
+{
+	CMD_WL_UP(2);
+}
+/// <Check/WL>
+on timer Check_46
+{
+	float Position_WL;
+		 Position_WL= getSignal(HS5_STAT_DCU_RL::WL_POSITION_STATUS_RL);
+	
+	if(@sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage < Current_Gap)
+	{
+		Steps_State[46] = 1;
+		if(strstr(Steps_Error[46], "Voltage:") == -1)
+		{
+			if(strlen(Steps_Error[46]) != 0)
+				snprintf(Steps_Error[46],elcount(Steps_Error[46]),"%s<br/>",Steps_Error[46]);
+			snprintf(Steps_Error[46],elcount(Steps_Error[46]),"%sVoltage: %.2f V.", Steps_Error[46], @sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage);
+     	}
+	}
+	
+	if(getSignal(HS5_STAT_DCU_RL::WL_CALIB_STATUS_RL) == 0)
+	{
+		if(@sysvar::VTS::S_UP_WL_RL::PWMDC != 0 || (Position_WL == 2))
+		{
+			snprintf(Steps_Error[46],elcount(Steps_Error[46]),"");	
+			Steps_State[46] = 0;
+			CSV_States[16][Cycle_Number-1] = 0;
+	     }
+		else
+		{
+			if(CHK_Detect_Duration < Steps_Duration[46])
+				settimer(Check_46, 1);
+			
+			CHK_Detect_Duration++;
+	     }
+     }
+	else
+		snprintf(Steps_Error[46],elcount(Steps_Error[46]),"Rear left WL is decalibrated.");
+}
+
+/// <Step/WL>
+// Send command 'down' to the rear left WL.
+on timer Step_47
+{
+	CMD_WL_DOWN(2);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[47],elcount(Steps_Error[47]),"PWM duty cycle is null for command 'down' of the rear left WL.");	
+	Steps_State[47] = 1;
+	CSV_States[16][Cycle_Number-1] = 1;
+	settimer(Step_47_1, Steps_Duration[47]);
+	settimer(Check_47, 1);
+}
+/// <Step/WL>
+on timer Step_47_1
+{
+	CMD_WL_DOWN(2);
+}
+/// <Check/WL>
+on timer Check_47
+{
+	float Position_WL;
+		 Position_WL= getSignal(HS5_STAT_DCU_RL::WL_POSITION_STATUS_RL);
+	
+	if(@sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage < Current_Gap)
+	{
+		Steps_State[47] = 1;
+		if(strstr(Steps_Error[47], "Voltage:") == -1)
+		{
+			if(strlen(Steps_Error[47]) != 0)
+				snprintf(Steps_Error[47],elcount(Steps_Error[47]),"%s<br/>",Steps_Error[47]);
+			snprintf(Steps_Error[47],elcount(Steps_Error[47]),"%sVoltage: %.2f V.", Steps_Error[47], @sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage);
+		}
+	}
+	
+	if(getSignal(HS5_STAT_DCU_RL::WL_CALIB_STATUS_RL) == 0)
+	{
+		if(@sysvar::VTS::S_DOWN_WL_RL::PWMDC != 0 || (Position_WL == 1))
+		{
+			snprintf(Steps_Error[47],elcount(Steps_Error[47]),"");	
+			Steps_State[47] = 0;
+			CSV_States[16][Cycle_Number-1] = 0;
+	     }
+		else
+		{
+			if(CHK_Detect_Duration < Steps_Duration[47])
+				settimer(Check_47, 1);
+			
+			CHK_Detect_Duration++;
+	     }
+     }
+	else
+		snprintf(Steps_Error[47],elcount(Steps_Error[47]),"Rear left WL is decalibrated.");
+}
+
+/// <Step/WL>
+// Send command 'up' to the rear right WL.
+on timer Step_48
+{
+	CMD_WL_UP(3);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[48],elcount(Steps_Error[48]),"PWM duty cycle is null for command 'up' of the rear right WL.");	
+	Steps_State[48] = 1;
+	CSV_States[17][Cycle_Number-1] = 1;
+	settimer(Step_48_1, Steps_Duration[48]);
+	settimer(Check_48, 1);
+}
+/// <Step/WL>
+on timer Step_48_1
+{
+	CMD_WL_UP(3);
+}
+/// <Check/WL>
+on timer Check_48
+{
+	float Position_WL;
+		 Position_WL= getSignal(HS5_STAT_DCU_RR::WL_POSITION_STATUS_RR);
+	if(@sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage < Current_Gap)
+	{
+		Steps_State[48] = 1;
+		if(strstr(Steps_Error[48], "Voltage:") == -1)
+		{
+			if(strlen(Steps_Error[48]) != 0)
+				snprintf(Steps_Error[48],elcount(Steps_Error[48]),"%s<br/>",Steps_Error[48]);
+			snprintf(Steps_Error[48],elcount(Steps_Error[48]),"%sVoltage: %.2f V.", Steps_Error[48], @sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage);
+		}
+     }
+	
+	if(getSignal(HS5_STAT_DCU_RR::WL_CALIB_STATUS_RR) == 0)
+	{
+		if(@sysvar::VTS::S_UP_WL_RR::PWMDC != 0 || (Position_WL == 2))
+		{
+			snprintf(Steps_Error[48],elcount(Steps_Error[48]),"");	
+			Steps_State[48] = 0;
+			CSV_States[17][Cycle_Number-1] = 0;
+	     }
+		else
+		{
+			if(CHK_Detect_Duration < Steps_Duration[48])
+				settimer(Check_48, 1);
+			
+			CHK_Detect_Duration++;
+	     }
+     }
+	else
+		snprintf(Steps_Error[47],elcount(Steps_Error[47]),"Rear right WL is decalibrated.");
+}
+
+/// <Step/WL>
+// Send command 'down' to the rear right WL.
+on timer Step_49
+{
+	CMD_WL_DOWN(3);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[49],elcount(Steps_Error[49]),"PWM duty cycle is null for command 'down' of the rear right WL.");	
+	Steps_State[49] = 1;
+	CSV_States[17][Cycle_Number-1] = 1;
+	settimer(Step_49_1, Steps_Duration[49]);
+	settimer(Check_49, 1);
+}
+/// <Step/WL>
+on timer Step_49_1
+{
+	CMD_WL_DOWN(3);
+}
+/// <Check/WL>
+on timer Check_49
+{
+	float Position_WL;
+		 Position_WL= getSignal(HS5_STAT_DCU_RR::WL_POSITION_STATUS_RR);
+	
+	if(@sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage < Current_Gap)
+	{
+		Steps_State[49] = 1;
+		if(strstr(Steps_Error[49], "Voltage:") == -1)
+		{
+			if(strlen(Steps_Error[49]) != 0)
+				snprintf(Steps_Error[49],elcount(Steps_Error[49]),"%s<br/>",Steps_Error[49]);
+			snprintf(Steps_Error[49],elcount(Steps_Error[49]),"%sVoltage: %.2f V.", Steps_Error[49], @sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage);
+		}
+     }
+	
+	if(getSignal(HS5_STAT_DCU_RR::WL_CALIB_STATUS_RR) == 0 )
+	{
+		if(@sysvar::VTS::S_DOWN_WL_RR::PWMDC != 0 || (Position_WL == 1))
+		{
+			snprintf(Steps_Error[49],elcount(Steps_Error[49]),"");	
+			Steps_State[49] = 0;
+			CSV_States[17][Cycle_Number-1] = 0;
+	     }
+		else
+		{
+			if(CHK_Detect_Duration < Steps_Duration[49])
+				settimer(Check_49, 1);
+			
+			CHK_Detect_Duration++;
+	     }
+     }
+	else
+		snprintf(Steps_Error[49],elcount(Steps_Error[49]),"Rear right WL is decalibrated.");
+}
+
+/// <Step/Lightings>
+// Increase intensity levels of the lightings (from 0 to 6). (1)
+on timer Step_50
+{
+	putValue(EV_LIGHT_DOOR_POCKET_RQST,1);
+	putValue(EV_LIGHT_FX_THRESHOLD_RQST,1);
+	putValue(EV_LIGHT_INT_DOOR_HAND_RQST,1);
+	putValue(EV_LIGHT_RX_THRESHOLD_RQST,1);
+	settimer(Step_50_1, Steps_Duration[50]);
+	
+}
+/// <Step/Lightings>
+// Increase intensity levels of the lightings (from 0 to 6). (2)
+on timer Step_50_1
+{
+	putValue(EV_LIGHT_DOOR_POCKET_RQST,2);
+	putValue(EV_LIGHT_FX_THRESHOLD_RQST,2);
+	putValue(EV_LIGHT_INT_DOOR_HAND_RQST,2);
+	putValue(EV_LIGHT_RX_THRESHOLD_RQST,2);
+	settimer(Step_50_2, Steps_Duration[50]);
+}
+/// <Step/Lightings>
+// Increase intensity levels of the lightings (from 0 to 6). (3)
+on timer Step_50_2
+{
+	putValue(EV_LIGHT_DOOR_POCKET_RQST,3);
+	putValue(EV_LIGHT_FX_THRESHOLD_RQST,3);
+	putValue(EV_LIGHT_INT_DOOR_HAND_RQST,3);
+	putValue(EV_LIGHT_RX_THRESHOLD_RQST,3);
+	settimer(Step_50_3, Steps_Duration[50]);
+}
+/// <Step/Lightings>
+// Increase intensity levels of the lightings (from 0 to 6). (4)
+on timer Step_50_3
+{
+	putValue(EV_LIGHT_DOOR_POCKET_RQST,4);
+	putValue(EV_LIGHT_FX_THRESHOLD_RQST,4);
+	putValue(EV_LIGHT_INT_DOOR_HAND_RQST,4);
+	putValue(EV_LIGHT_RX_THRESHOLD_RQST,4);
+	settimer(Step_50_4, Steps_Duration[50]);
+}
+/// <Step/Lightings>
+// Increase intensity levels of the lightings (from 0 to 6). (5)
+on timer Step_50_4
+{
+	putValue(EV_LIGHT_DOOR_POCKET_RQST,5);
+	putValue(EV_LIGHT_FX_THRESHOLD_RQST,5);
+	putValue(EV_LIGHT_INT_DOOR_HAND_RQST,5);
+	putValue(EV_LIGHT_RX_THRESHOLD_RQST,5);
+	settimer(Step_50_5, Steps_Duration[50]);
+}
+/// <Step/Lightings>
+// Increase intensity levels of the lightings (from 0 to 6). (6)
+on timer Step_50_5
+{
+	putValue(EV_LIGHT_DOOR_POCKET_RQST,6);
+	putValue(EV_LIGHT_FX_THRESHOLD_RQST,6);
+	putValue(EV_LIGHT_INT_DOOR_HAND_RQST,6);
+	putValue(EV_LIGHT_RX_THRESHOLD_RQST,6);
+	settimer(Step_50_6, Steps_Duration[50]);
+}
+/// <Step/Lightings>
+on timer Step_50_6
+{
+	putValue(EV_LIGHT_DOOR_POCKET_RQST,0);
+	putValue(EV_LIGHT_FX_THRESHOLD_RQST,0);
+	putValue(EV_LIGHT_INT_DOOR_HAND_RQST,0);
+	putValue(EV_LIGHT_RX_THRESHOLD_RQST,0);
+}
+
+/// <Step/Lightings>
+// Decrease intensity levels of the lightings (from 6 to 0). (6)
+on timer Step_51
+{
+	putValue(EV_LIGHT_DOOR_POCKET_RQST,6);
+	putValue(EV_LIGHT_FX_THRESHOLD_RQST,6);
+	putValue(EV_LIGHT_INT_DOOR_HAND_RQST,6);
+	putValue(EV_LIGHT_RX_THRESHOLD_RQST,6);
+	settimer(Step_51_1, Steps_Duration[51]);
+}
+/// <Step/Lightings>
+// Decrease intensity levels of the lightings (from 6 to 0). (5)
+on timer Step_51_1
+{
+	putValue(EV_LIGHT_DOOR_POCKET_RQST,5);
+	putValue(EV_LIGHT_FX_THRESHOLD_RQST,5);
+	putValue(EV_LIGHT_INT_DOOR_HAND_RQST,5);
+	putValue(EV_LIGHT_RX_THRESHOLD_RQST,5);
+	settimer(Step_51_2, Steps_Duration[51]);
+}
+/// <Step/Lightings>
+// Decrease intensity levels of the lightings (from 6 to 0). (4)
+on timer Step_51_2
+{
+	putValue(EV_LIGHT_DOOR_POCKET_RQST,4);
+	putValue(EV_LIGHT_FX_THRESHOLD_RQST,4);
+	putValue(EV_LIGHT_INT_DOOR_HAND_RQST,4);
+	putValue(EV_LIGHT_RX_THRESHOLD_RQST,4);
+	settimer(Step_51_3, Steps_Duration[51]);
+}
+/// <Step/Lightings>
+// Decrease intensity levels of the lightings (from 6 to 0). (3)
+on timer Step_51_3
+{
+	putValue(EV_LIGHT_DOOR_POCKET_RQST,3);
+	putValue(EV_LIGHT_FX_THRESHOLD_RQST,3);
+	putValue(EV_LIGHT_INT_DOOR_HAND_RQST,3);
+	putValue(EV_LIGHT_RX_THRESHOLD_RQST,3);
+	settimer(Step_51_4, Steps_Duration[51]);
+}
+/// <Step/Lightings>
+// Decrease intensity levels of the lightings (from 6 to 0). (2)
+on timer Step_51_4
+{
+	putValue(EV_LIGHT_DOOR_POCKET_RQST,2);
+	putValue(EV_LIGHT_FX_THRESHOLD_RQST,2);
+	putValue(EV_LIGHT_INT_DOOR_HAND_RQST,2);
+	putValue(EV_LIGHT_RX_THRESHOLD_RQST,2);
+	settimer(Step_51_5, Steps_Duration[51]);
+}
+/// <Step/Lightings>
+// Decrease intensity levels of the lightings (from 6 to 0). (1)
+on timer Step_51_5
+{
+	putValue(EV_LIGHT_DOOR_POCKET_RQST,1);
+	putValue(EV_LIGHT_FX_THRESHOLD_RQST,1);
+	putValue(EV_LIGHT_INT_DOOR_HAND_RQST,1);
+	putValue(EV_LIGHT_RX_THRESHOLD_RQST,1);
+	settimer(Step_51_6, Steps_Duration[51]);
+}
+/// <Step/Lightings>
+// Decrease intensity levels of the lightings (from 6 to 0). (0)
+on timer Step_51_6
+{
+	putValue(EV_LIGHT_DOOR_POCKET_RQST,0);
+	putValue(EV_LIGHT_FX_THRESHOLD_RQST,0);
+	putValue(EV_LIGHT_INT_DOOR_HAND_RQST,0);
+	putValue(EV_LIGHT_RX_THRESHOLD_RQST,0);
+}
+
+
+/// <Step/WL>
+// Sequential 'up' of the front driver WL.
+on timer Step_52
+{
+	CMD_WL_SEQ(0,0);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[52],elcount(Steps_Error[52]),"PWM duty cycle is null");	
+	Steps_State[52] = 1;
+	CSV_States[14][Cycle_Number-1] = 1;
+	settimer(Check_52, 1);
+}
+/// <Check/WL>
+on timer Check_52
+{
+	float Position_WL;
+		 Position_WL= getSignal(HS5_STAT_DCU_FD::WL_POSITION_STATUS_FD);
+	
+	if(@sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage < Current_Gap)
+	{
+		Steps_State[52] = 1;
+		if(strstr(Steps_Error[52], "Voltage:") == -1)
+		{
+			if(strlen(Steps_Error[52]) != 0)
+				snprintf(Steps_Error[52],elcount(Steps_Error[52]),"%s<br/>",Steps_Error[52]);
+			snprintf(Steps_Error[52],elcount(Steps_Error[52]),"%sVoltage: %.2f V.", Steps_Error[52], @sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage);
+		}
+     }
+	
+	if(getSignal(HS5_STAT_DCU_FD::WL_CALIB_STATUS_FD) == 0)
+	{
+		if(@sysvar::VTS::S_UP_WL_FD::PWMDC != 0|| (Position_WL == 2))
+		{
+			snprintf(Steps_Error[52],elcount(Steps_Error[52]),"");	
+			Steps_State[52] = 0;
+			CSV_States[14][Cycle_Number-1] = 0;
+	     }
+		else
+		{
+			if(CHK_Detect_Duration < 400)
+				settimer(Check_52, 1);
+			
+			CHK_Detect_Duration++;
+	     }
+     }
+	else
+		snprintf(Steps_Error[52],elcount(Steps_Error[52]),"Front driver WL is decalibrated.");
+	
+	if(getSignal(HS5_STAT_DCU_FD::WL_AUTO_UP_STATE_FD)==0)
+	{
+		Steps_State[52] = 1;
+		strncat(Steps_Error[52]," WL_AUTO is disabled",(elcount(Steps_Error[52])+ elcount(" WL_AUTO is disabled")));
+	}
+}
+
+
+/// <Step/WL>
+// Sequential 'down' of the front driver WL.
+on timer Step_53
+{
+	CMD_WL_SEQ(0,1);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[53],elcount(Steps_Error[53]),"PWM duty cycle is null");	
+	Steps_State[53] = 1;
+	CSV_States[14][Cycle_Number-1] = 1;
+	settimer(Check_53, 1);
+}
+/// <Check/WL>
+on timer Check_53
+{
+	float Position_WL;
+		 Position_WL= getSignal(HS5_STAT_DCU_FD::WL_POSITION_STATUS_FD);
+	
+	if(@sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage < Current_Gap)
+	{
+		Steps_State[53] = 1;
+		if(strstr(Steps_Error[53], "Voltage:") == -1)
+		{
+			if(strlen(Steps_Error[53]) != 0)
+				snprintf(Steps_Error[53],elcount(Steps_Error[53]),"%s<br/>",Steps_Error[53]);
+			snprintf(Steps_Error[53],elcount(Steps_Error[53]),"%sVoltage: %.2f V.", Steps_Error[53], @sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage);
+		}
+     }
+	
+	if(getSignal(HS5_STAT_DCU_FD::WL_CALIB_STATUS_FD) == 0)
+	{
+		if(@sysvar::VTS::S_DOWN_WL_FD::PWMDC != 0 || (Position_WL == 1))
+		{
+			snprintf(Steps_Error[53],elcount(Steps_Error[53]),"");	
+			Steps_State[53] = 0;
+			CSV_States[14][Cycle_Number-1] = 0;
+	     }
+		else
+		{
+			if(CHK_Detect_Duration < 400)
+				settimer(Check_53, 1);
+			
+			CHK_Detect_Duration++;
+	     }
+     }
+	else
+		snprintf(Steps_Error[53],elcount(Steps_Error[53]),"Front driver WL is decalibrated.");
+	
+	if(getSignal(HS5_STAT_DCU_FD::WL_AUTO_DOWN_STATE_FD)==0)
+	{
+		Steps_State[53] = 1;
+		strncat(Steps_Error[53]," WL_AUTO is disabled",(elcount(Steps_Error[53])+ elcount(" WL_AUTO is disabled")));
+	}
+}
+
+/// <Step/WL>
+// Sequential 'up' of the front passenger WL.
+on timer Step_54
+{
+	CMD_WL_SEQ(1,0);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[54],elcount(Steps_Error[54]),"PWM duty cycle is null");	
+	Steps_State[54] = 1;
+	CSV_States[15][Cycle_Number-1] = 1;
+	settimer(Check_54, 1);
+}
+/// <Check/WL>
+on timer Check_54
+{
+	float Position_WL;
+		 Position_WL= getSignal(HS5_STAT_DCU_FP::WL_POSITION_STATUS_FP);
+	if(@sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage < Current_Gap)
+	{
+		Steps_State[54] = 1;
+		if(strstr(Steps_Error[54], "Voltage:") == -1)
+		{
+			if(strlen(Steps_Error[54]) != 0)
+				snprintf(Steps_Error[54],elcount(Steps_Error[54]),"%s<br/>",Steps_Error[54]);
+			snprintf(Steps_Error[54],elcount(Steps_Error[54]),"%sVoltage: %.2f V.", Steps_Error[54], @sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage);
+		}
+     }
+	
+	if(getSignal(HS5_STAT_DCU_FP::WL_CALIB_STATUS_FP) == 0)
+	{
+		if(@sysvar::VTS::S_UP_WL_FP::PWMDC != 0|| (Position_WL == 2))
+		{
+			snprintf(Steps_Error[54],elcount(Steps_Error[54]),"");	
+			Steps_State[54] = 0;
+			CSV_States[15][Cycle_Number-1] = 0;
+	     }
+		else
+		{
+			if(CHK_Detect_Duration < 400)
+				settimer(Check_54, 1);
+			
+			CHK_Detect_Duration++;
+	     }
+     }
+	else
+		snprintf(Steps_Error[54],elcount(Steps_Error[54]),"Front passenger WL is decalibrated.");
+	
+	if(getSignal(HS5_STAT_DCU_FP::WL_AUTO_UP_STATE_FP)==0)
+	{
+		Steps_State[54] = 1;
+		strncat(Steps_Error[54]," WL_AUTO is disabled",(elcount(Steps_Error[54])+ elcount(" WL_AUTO is disabled")));
+	}
+}
+
+/// <Step/WL>
+// Sequential 'down' of the front passenger WL.
+on timer Step_55
+{
+	CMD_WL_SEQ(1,1);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[55],elcount(Steps_Error[55]),"PWM duty cycle is null");	
+	Steps_State[55] = 1;
+	CSV_States[15][Cycle_Number-1] = 1;
+	settimer(Check_55, 1);
+}
+/// <Check/WL>
+on timer Check_55
+{
+	float Position_WL;
+		 Position_WL= getSignal(HS5_STAT_DCU_FP::WL_POSITION_STATUS_FP);
+	
+	if(@sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage < Current_Gap)
+	{
+		Steps_State[55] = 1;
+		if(strstr(Steps_Error[55], "Voltage:") == -1)
+		{
+			if(strlen(Steps_Error[55]) != 0)
+				snprintf(Steps_Error[55],elcount(Steps_Error[55]),"%s<br/>",Steps_Error[54]);
+			snprintf(Steps_Error[55],elcount(Steps_Error[55]),"%sVoltage: %.2f V.", Steps_Error[55], @sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage);
+		}
+     }
+	
+	if(getSignal(HS5_STAT_DCU_FP::WL_CALIB_STATUS_FP) == 0)
+	{
+		if(@sysvar::VTS::S_DOWN_WL_FP::PWMDC != 0 || (Position_WL == 1))
+		{
+			snprintf(Steps_Error[55],elcount(Steps_Error[55]),"");	
+			Steps_State[55] = 0;
+			CSV_States[15][Cycle_Number-1] = 0;
+	     }
+		else
+		{
+			if(CHK_Detect_Duration < 400)
+				settimer(Check_55, 1);
+			
+			CHK_Detect_Duration++;
+	     }
+     }
+	else
+		snprintf(Steps_Error[55],elcount(Steps_Error[55]),"Front passenger WL is decalibrated.");
+	
+	if(getSignal(HS5_STAT_DCU_FP::WL_AUTO_DOWN_STATE_FP)==0)
+	{
+		Steps_State[55] = 1;
+		strncat(Steps_Error[55]," WL_AUTO is disabled",(elcount(Steps_Error[55])+ elcount(" WL_AUTO is disabled")));
+	}
+}
+
+/// <Step/WL>
+// Sequential 'up' of the rear left WL.
+on timer Step_56
+{
+	CMD_WL_SEQ(2,0);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[56],elcount(Steps_Error[56]),"PWM duty cycle is null");	
+	Steps_State[56] = 1;
+	CSV_States[16][Cycle_Number-1] = 1;
+	settimer(Check_56, 1);
+}
+/// <Check/WL>
+on timer Check_56
+{
+	float Position_WL;
+		 Position_WL= getSignal(HS5_STAT_DCU_RL::WL_POSITION_STATUS_RL);
+	
+	if(@sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage < Current_Gap)
+	{
+		Steps_State[56] = 1;
+		if(strstr(Steps_Error[56], "Voltage:") == -1)
+		{
+			if(strlen(Steps_Error[56]) != 0)
+				snprintf(Steps_Error[56],elcount(Steps_Error[56]),"%s<br/>",Steps_Error[56]);
+			snprintf(Steps_Error[56],elcount(Steps_Error[56]),"%sVoltage: %.2f V.", Steps_Error[56], @sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage);
+		}
+     }
+	
+	if(getSignal(HS5_STAT_DCU_RL::WL_CALIB_STATUS_RL) == 0)
+	{
+		if(@sysvar::VTS::S_UP_WL_RL::PWMDC != 0 || (Position_WL == 2))
+		{
+			snprintf(Steps_Error[56],elcount(Steps_Error[56]),"");	
+			Steps_State[56] = 0;
+			CSV_States[16][Cycle_Number-1] = 0;
+	     }
+		else
+		{
+			if(CHK_Detect_Duration < 400)
+				settimer(Check_56, 1);
+			
+			CHK_Detect_Duration++;
+	     }
+     }
+	else
+		snprintf(Steps_Error[56],elcount(Steps_Error[56]),"Rear left WL is decalibrated.");
+	
+	if(getSignal(HS5_STAT_DCU_RL::WL_AUTO_UP_STATE_RL)==0)
+	{
+		Steps_State[56] = 1;
+		strncat(Steps_Error[56]," WL_AUTO is disabled",(elcount(Steps_Error[56])+ elcount(" WL_AUTO is disabled")));
+	}
+}
+
+/// <Step/WL>
+// Sequential 'down' of the rear left WL.
+on timer Step_57
+{
+	CMD_WL_SEQ(2,1);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[57],elcount(Steps_Error[57]),"PWM duty cycle is null");	
+	Steps_State[57] = 1;
+	CSV_States[16][Cycle_Number-1] = 1;
+	settimer(Check_57, 1);
+}
+/// <Check/WL>
+on timer Check_57
+{
+	float Position_WL;
+		 Position_WL= getSignal(HS5_STAT_DCU_RL::WL_POSITION_STATUS_RL);
+	
+	if(@sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage < Current_Gap)
+	{
+		Steps_State[57] = 1;
+		if(strstr(Steps_Error[57], "Voltage:") == -1)
+		{
+			if(strlen(Steps_Error[57]) != 0)
+				snprintf(Steps_Error[57],elcount(Steps_Error[57]),"%s<br/>",Steps_Error[57]);
+			snprintf(Steps_Error[57],elcount(Steps_Error[57]),"%sVoltage: %.2f V.", Steps_Error[57], @sysvar::VTS::VPS_PERM_FD_RL::AvgVoltage);
+		}
+     }
+	
+	if(getSignal(HS5_STAT_DCU_RL::WL_CALIB_STATUS_RL) == 0)
+	{
+		if(@sysvar::VTS::S_DOWN_WL_RL::PWMDC != 0 || (Position_WL == 1))
+		{
+			snprintf(Steps_Error[57],elcount(Steps_Error[57]),"");	
+			Steps_State[57] = 0;
+			CSV_States[16][Cycle_Number-1] = 0;
+	     }
+		else
+		{
+			if(CHK_Detect_Duration < 400)
+				settimer(Check_57, 1);
+			
+			CHK_Detect_Duration++;
+	     }
+     }
+	else
+		snprintf(Steps_Error[57],elcount(Steps_Error[57]),"Rear left WL is decalibrated.");
+	
+	if(getSignal(HS5_STAT_DCU_RL::WL_AUTO_DOWN_STATE_RL)==0)
+	{
+		Steps_State[57] = 1;
+		strncat(Steps_Error[57]," WL_AUTO is disabled",(elcount(Steps_Error[57])+ elcount(" WL_AUTO is disabled")));
+	}
+}
+
+
+
+/// <Step/WL>
+// Sequential 'up' of the rear right WL.
+on timer Step_58
+{
+	CMD_WL_SEQ(3,0);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[58],elcount(Steps_Error[58]),"PWM duty cycle is null");	
+	Steps_State[58] = 1;
+	CSV_States[17][Cycle_Number-1] = 1;
+	settimer(Check_58, 1);
+}
+/// <Check/WL>
+on timer Check_58
+{
+	float Position_WL;
+		 Position_WL= getSignal(HS5_STAT_DCU_RR::WL_POSITION_STATUS_RR);
+	
+	if(@sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage < Current_Gap)
+	{
+		Steps_State[58] = 1;
+		if(strstr(Steps_Error[58], "Voltage:") == -1)
+		{
+			if(strlen(Steps_Error[58]) != 0)
+				snprintf(Steps_Error[58],elcount(Steps_Error[58]),"%s<br/>",Steps_Error[58]);
+			snprintf(Steps_Error[58],elcount(Steps_Error[58]),"%sVoltage: %.2f V.", Steps_Error[58], @sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage);
+		}
+     }
+	
+	if(getSignal(HS5_STAT_DCU_RR::WL_CALIB_STATUS_RR) == 0)
+	{
+		if(@sysvar::VTS::S_UP_WL_RR::PWMDC != 0|| (Position_WL == 2))
+		{
+			snprintf(Steps_Error[58],elcount(Steps_Error[58]),"");	
+			Steps_State[58] = 0;
+			CSV_States[17][Cycle_Number-1] = 0;
+	     }
+		else
+		{
+			if(CHK_Detect_Duration < 400)
+				settimer(Check_58, 1);
+			
+			CHK_Detect_Duration++;
+	     }
+     }
+	else
+		snprintf(Steps_Error[58],elcount(Steps_Error[58]),"Rear right WL is decalibrated.");
+	
+	if(getSignal(HS5_STAT_DCU_RR::WL_AUTO_UP_STATE_RR)==0)
+	{
+		Steps_State[58] = 1;
+		strncat(Steps_Error[58]," WL_AUTO is disabled",(elcount(Steps_Error[58])+ elcount(" WL_AUTO is disabled")));
+	}
+}
+
+/// <Step/WL>
+// Sequential 'down' of the rear right WL.
+on timer Step_59
+{
+	CMD_WL_SEQ(3,1);
+	CHK_Detect_Duration = 0;
+	snprintf(Steps_Error[59],elcount(Steps_Error[59]),"PWM duty cycle is null");	
+	Steps_State[59] = 1;
+	CSV_States[17][Cycle_Number-1] = 1;
+	settimer(Check_59, 1);
+}
+/// <Check/WL>
+on timer Check_59
+{
+	float Position_WL;
+		 Position_WL= getSignal(HS5_STAT_DCU_RR::WL_POSITION_STATUS_RR);
+	
+	if(@sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage < Current_Gap)
+	{
+		Steps_State[59] = 1;
+		if(strstr(Steps_Error[59], "Voltage:") == -1)
+		{
+			if(strlen(Steps_Error[59]) != 0)
+				snprintf(Steps_Error[59],elcount(Steps_Error[59]),"%s<br/>",Steps_Error[59]);
+			snprintf(Steps_Error[59],elcount(Steps_Error[59]),"%sVoltage: %.2f V.", Steps_Error[59], @sysvar::VTS::VPS_PERM_FP_RR::AvgVoltage);
+		}
+     }
+	
+	if(getSignal(HS5_STAT_DCU_RR::WL_CALIB_STATUS_RR) == 0)
+	{
+		if(@sysvar::VTS::S_DOWN_WL_RR::PWMDC != 0|| (Position_WL == 1))
+		{
+			snprintf(Steps_Error[59],elcount(Steps_Error[59]),"");	
+			Steps_State[59] = 0;
+			CSV_States[17][Cycle_Number-1] = 0;
+	     }
+		else
+		{
+			if(CHK_Detect_Duration < 400)
+				settimer(Check_59, 1);
+			
+			CHK_Detect_Duration++;
+	     }
+     }
+	else
+		snprintf(Steps_Error[59],elcount(Steps_Error[59]),"Rear right WL is decalibrated.");
+	
+	if(getSignal(HS5_STAT_DCU_RR::WL_AUTO_DOWN_STATE_RR)==0)
+	{
+		Steps_State[59] = 1;
+		strncat(Steps_Error[59]," WL_AUTO is disabled",(elcount(Steps_Error[59])+ elcount(" WL_AUTO is disabled")));
+	}
+}
+
+on signal (HS5_STAT_DCU_RL::WL_POSITION_STATUS_RL)
+{
+	float Position_WL;
+		 Position_WL= getSignal(HS5_STAT_DCU_RL::WL_POSITION_STATUS_RL);
+	if (Position_WL ==2) write("close");
+		write("%f",Position_WL);
+}
+/// <Step/RVM>
+// Set the IMA to 'Request'
+on timer Step_60
+{
+	// Attribution of the Buffer_Check_Voltage with the current value of the channel
+	Buffer_Check_IMA_FD_UD = @sysvar::VTS::INFO_POS_RVM_UD_FD::Cur;
+	Buffer_Check_IMA_FP_UD = @sysvar::VTS::INFO_POS_RVM_UD_FP::Cur;
+	//Buffer_Check_IMA_FD_RL = @sysvar::VTS::INFO_POS_RVM_RL_FD::Cur;
+	//Buffer_Check_IMA_FP_RL = @sysvar::VTS::INFO_POS_RVM_RL_FP::Cur;
+	
+	putValue(EV_RVM_REV_INDEX_RQST, 1);
+	settimer(Check_60, Steps_Delays[60]);
+	settimer(Step_60_1, Steps_Duration[60]);
+}
+
+/// <Check/RVM>
+on timer Check_60
+{
+	// Check FD Up/Down
+	if(Buffer_Check_IMA_FD_UD == @sysvar::VTS::INFO_POS_RVM_UD_FD::Cur)
+	{
+		snprintf(Steps_Error[60],elcount(Steps_Error[60]),"The VTsystem variable INFO_POS_RVM_UD_FD didn't decreased.");
+		Steps_State[60] = 1;
+		CSV_States[8][Cycle_Number-1] = 1;
+	}
+	
+	// Check FP Up/Down
+	if(Buffer_Check_IMA_FP_UD == @sysvar::VTS::INFO_POS_RVM_UD_FP::Cur)
+	{
+		if(strlen(Steps_Error[59]) != 0)
+			snprintf(Steps_Error[60],elcount(Steps_Error[59]),"%s<br/>",Steps_Error[59]);
+		snprintf(Steps_Error[60],elcount(Steps_Error[59]),"The VTsystem variable INFO_POS_RVM_UD_FP didn't decreased.");
+		Steps_State[60] = 1;
+		CSV_States[8][Cycle_Number-1] = 1;
+	}
+}
+
+
+
+/// <Step/RVM>
+on timer Step_60_1
+{
+	putValue(EV_RVM_REV_INDEX_RQST, 0);
+	settimer(Check_60_1,1000);
+}
+/// <Check/RVM>
+on timer Check_60_1
+{
+	// Check FD Up/Down
+	if(Buffer_Check_IMA_FD_UD != @sysvar::VTS::INFO_POS_RVM_UD_FD::Cur)
+	{
+		snprintf(Steps_Error[60],elcount(Steps_Error[60]),"The VTsystem variable INFO_POS_RVM_UD_FD didn't back to it's position.");
+		Steps_State[60] = 1;
+		CSV_States[8][Cycle_Number-1] = 1;
+	}
+	
+	// Check FP Up/Down
+	if(Buffer_Check_IMA_FP_UD != @sysvar::VTS::INFO_POS_RVM_UD_FP::Cur)
+	{
+		if(strlen(Steps_Error[59]) != 0)
+			snprintf(Steps_Error[60],elcount(Steps_Error[59]),"%s<br/>",Steps_Error[59]);
+		snprintf(Steps_Error[60],elcount(Steps_Error[59]),"The VTsystem variable INFO_POS_RVM_UD_FP didn't back to it's position.");
+		Steps_State[60] = 1;
+		CSV_States[8][Cycle_Number-1] = 1;
+	}
+	
+}
+/// <Adapt>
+void Check_Status()
+{
+	float 	Gap;
+	float 	Interval;
+	double	Duration;
+	
+	long	Unit_Offset;
+	char	Duration_Char[64];
+	write("check status");
+	//Check Asleeping Duration
+	Unit_Offset = strstr(Cycle_Information[9]," ");
+	substr_cpy(Duration_Char, Cycle_Information[9], 0, Unit_Offset, elcount(Duration_Char));
+	Duration = atodbl(Duration_Char);
+	Gap = 4000;
+	Gap = Gap /1000;
+	Interval = Gap/100*20;
+	if((Duration > (Gap + Interval)) || (Duration < (Gap - Interval)))
+	{
+		snprintf(Cycle_Information[0],elcount(Cycle_Information[0]),"NOK");
+		snprintf(Steps_Error[1],elcount(Steps_Error[1]),"Too long to sleep the DCU.");
+		Steps_State[1] = 1;
+		
+		if(Sleeping_Bug[0])
+			CSV_States[23][Cycle_Number-1] = 1;
+		
+		if(Sleeping_Bug[1])
+			CSV_States[23][Cycle_Number-1] = 1;
+     }
+}
+
+on envVar EDV_AWAKE_OK_NOK // permet de récupérer si on a eu un reveil intempestif ou non (0 = OK, 1= NOK)
+{
+	Steps_State[0] = getValue(EDV_AWAKE_OK_NOK);
+	if (Steps_State[0]==1)
+	{
+		snprintf(Steps_Error[0],elcount(Steps_Error[0]),"Reveil par VSM.");
+     }
+}
+
+
+/// <Step/Push>
+on timer Step_62 //Lock
+{
+	@sysvar::VTS::INFO_LOCKING_PUSH_FD::DigitalOutput = 1;
+		sysvar::VTS::INFO_LOCKING_PUSH_FD.SetStimulationMode(1);
+	settimer(Check_62,100);
+	settimer(Step_0_4_1,Steps_Duration[62]);
+}
+/// <Check/Push>
+on timer Check_62
+{
+	if(getSignal(LOCK_PUSH_USER_RQST_FD)==0)
+	{
+		Steps_State[62]=1;
+		snprintf(Steps_Error[62],elcount(Steps_Error[62]),"No closure");
+     }
+}
+
+
+/// <Step/Push>
+on timer Step_63// Unlock
+{
+	@sysvar::VTS::INFO_UNLOCKING_PUSH_FD::DigitalOutput = 1;
+		sysvar::VTS::INFO_UNLOCKING_PUSH_FD.SetStimulationMode(1);
+	settimer(Check_63,100);
+	settimer(Step_0_8_1,Steps_Duration[63]);
+
+}
+/// <Check/Push>
+on timer Check_63
+{
+	if(getSignal(UNLOCK_PUSH_USER_RQST_FD)==0)
+	{
+		Steps_State[63]=1;
+		snprintf(Steps_Error[63],elcount(Steps_Error[63]),"No opening");
+     }
+}
+
+
+/// <Step/Push>
+on timer Step_64//Tail Gate
+{
+	@sysvar::VTS::INFO_PUSH_CM::DigitalOutput = 1;
+		sysvar::VTS::INFO_PUSH_CM.SetStimulationMode(1);
+	settimer(Check_64,100);
+	settimer(Step_64_1,Steps_Duration[64]);
+}
+/// <Step/Push>
+on timer Step_64_1
+{
+	@sysvar::VTS::INFO_PUSH_CM::DigitalOutput = 0;
+	sysvar::VTS::INFO_PUSH_CM.SetStimulationMode(1);
+}
+
+/// <Check/Push>
+on timer Check_64
+{
+	if(getSignal(TAILGATE_PUSH_USER_RQST)==0)
+	{
+		Steps_State[64]=1;
+		snprintf(Steps_Error[64],elcount(Steps_Error[64]),"No opening Tail Gate.");
+     }
+}
+
+
+/// <Step/Push>
+on timer Step_65 //Keyblot
+{
+	
+@sysvar::VTS::INFO_CAV_FD::DigitalOutput =1;
+	sysvar::VTS::INFO_CAV_FD.SetStimulationMode(1);
+	settimer(Check_65,100);
+	settimer(Step_65_1,Steps_Duration[65]);
+
+}
+/// <Step/Push>
+on timer Step_65_1
+{
+	@sysvar::VTS::INFO_CAV_FD::DigitalOutput = 0;
+	sysvar::VTS::INFO_CAV_FD.SetStimulationMode(1);
+}
+
+/// <Check/Push>
+on timer Check_65
+{
+	if(getSignal(DOOR_KEY_RQST_FD)==0)
+	{
+		Steps_State[65]=1;
+		snprintf(Steps_Error[65],elcount(Steps_Error[65]),"No opening with Key Bolt.");
+     }
+}
+
+
+/// <Step/Push>
+on timer Step_66//Fuel Trap
+{
+	@sysvar::VTS::INFO_PUSH_FUEL_TRAP::DigitalOutput = 1;
+	sysvar::VTS::INFO_PUSH_FUEL_TRAP.SetStimulationMode(1);
+	settimer(Check_66,100);
+	settimer(Step_0_7_1,Steps_Duration[66]);
+}
+/// <Check/Push>
+on timer Check_66
+{
+	if(getSignal(FUEL_TRAP_PUSH_USER_RQST)==0)
+	{
+		Steps_State[66]=1;
+		snprintf(Steps_Error[66],elcount(Steps_Error[66]),"No opening the fuel Trap.");
+     }
+}
+
+/// <Step/Push>
+on timer Step_67
+{
+	@sysvar::VTS::INFO_CEV_FD::DigitalOutput = 1;
+	sysvar::VTS::INFO_CEV_FD.SetStimulationMode(2);//TOR-
+	
+	@sysvar::VTS::INFO_CEV_FP::DigitalOutput = 1;
+	sysvar::VTS::INFO_CEV_FP.SetStimulationMode(2);
+	
+	@sysvar::VTS::INFO_CEV_RL::DigitalOutput = 1;
+	sysvar::VTS::INFO_CEV_RL.SetStimulationMode(2);
+	
+	@sysvar::VTS::INFO_CEV_RR::DigitalOutput = 1;
+	sysvar::VTS::INFO_CEV_RR.SetStimulationMode(2);
+	
+	settimer(Check_67,100);
+	settimer(Step_67_1,Steps_Duration[67]);
+}
+/// <Step/Push>
+on timer Step_67_1
+{
+	@sysvar::VTS::INFO_CEV_FD::DigitalOutput = 0;
+	sysvar::VTS::INFO_CEV_FD.SetStimulationMode(2);
+	
+	@sysvar::VTS::INFO_CEV_FP::DigitalOutput = 0;
+	sysvar::VTS::INFO_CEV_FP.SetStimulationMode(2);
+	
+	@sysvar::VTS::INFO_CEV_RL::DigitalOutput = 0;
+	sysvar::VTS::INFO_CEV_RL.SetStimulationMode(2);
+	
+	@sysvar::VTS::INFO_CEV_RR::DigitalOutput = 0;
+	sysvar::VTS::INFO_CEV_RR.SetStimulationMode(2);
+}
+/// <Check/Push>
+on timer Check_67
+{
+	if(getSignal(INT_HANDLE_ACT_STATUS_FD)==0)
+	{
+		Steps_State[67]=1;
+		snprintf(Steps_Error[67],elcount(Steps_Error[67]),"No signal for the DOW FD.");
+     }
+	if(getSignal(INT_HANDLE_ACT_STATUS_FP)==0)
+	{
+		Steps_State[67]=1;
+		snprintf(Steps_Error[67],elcount(Steps_Error[67]),"No signal for the DOW FD.");
+     }
+	if(getSignal(INT_HANDLE_ACT_STATUS_RL)==0)
+	{
+		Steps_State[67]=1;
+		snprintf(Steps_Error[67],elcount(Steps_Error[67]),"No signal for the DOW FD.");
+     }
+	if(getSignal(INT_HANDLE_ACT_STATUS_RR)==0)
+	{
+		Steps_State[67]=1;
+		snprintf(Steps_Error[67],elcount(Steps_Error[67]),"No signal for the DOW FD.");
+     }
+}
+
+/// <Adapt>
+void Write_CycleInformation(char Informations[][])
+{
+	char Content[65535];
+	char Comparisons[3][65535];
+	double 	Expected_Duration,
+			Duration,
+			Interval;
+	
+	float Expected_Asleep_Duration;
+	int Step_index;
+	int Real_Step_index;
+	int Variables_Timings;
+	write("cycle info");
+	
+	//Expected Duration Calculation
+	Duration = (timeNowFloat() - atodbl(Cycle_Information[8]))/100000;
+
+	if(getValue(EDV_Wait_Current))
+		Expected_Asleep_Duration = 4000;
+	else
+		Expected_Asleep_Duration = Duration_Next_Cycle;
+	
+	Expected_Asleep_Duration = Expected_Asleep_Duration/1000;
+	Expected_Duration = (Baseline_Duration+2000)/1000;
+	
+	//Check and count status
+	if(getValue(EDV_Wait_Current))
+		Check_Status();
+	Count_Cycles_Status();
+	
+	//Steps Table
+		//Write cycle information header
+		Write_Cycle_Information_Header(Informations[0], Informations[1], 1);
+			
+	
+		//Loop through steps
+		Real_Step_index=0;
+		for(Step_index=0; Step_index<elcount(Steps); Step_index++)
+		{
+			if(Active_Steps[Shuffled_Steps[Step_index]] == 1)
+			{				
+				memcpy(Content, "\0", 1);
+				snprintf(Content,elcount(Content),"Step %i",Real_Step_index);
+				Write_StepsTable_Random(Content, Steps_State[Shuffled_Steps[Step_index]], Steps[Shuffled_Steps[Step_index]], Steps_Error[Shuffled_Steps[Step_index]]);
+				Real_Step_index++;
+               }
+          }
+		memcpy(Content, "\0", 1);
+		snprintf(	Content,elcount(Content), ""
+					"\n\t\t\t\t</table>");
+		filePutString (Content, elcount(Content),FileHandle);
+		
+	//Close Steps NOK table and start comparison table
+	if(strstr(Informations[0], "NOK") != -1)
+	{
+		Write_Logs(Informations[1]);
+     }
+	Write_Cycle_Information_ComparisonTable_Header();
+	
+	//Comparison Table
+		/* --------------  Cycle Durations  -------------- */
+		//Set values in strings
+		memcpy(Comparisons[0], "\0", 1);	
+		snprintf(Comparisons[0],elcount(Comparisons[0]),"%.4f s",Expected_Duration);
+		memcpy(Comparisons[1], "\0", 1);
+		snprintf(Comparisons[1],elcount(Comparisons[1]),"%.4f s",Duration);
+		//Check duration value in the expected interval +- 10%
+		Interval = Expected_Duration/100*10;
+		memcpy(Comparisons[2], "\0", 1);
+		if((Duration <= (Expected_Duration + Interval)) && (Duration >= (Expected_Duration - Interval)))
+			snprintf(Comparisons[2],elcount(Comparisons[2]),"green");
+		else
+			snprintf(Comparisons[2],elcount(Comparisons[2]),"red");
+		//Write comparison line between expected and effective values
+		Write_CycleInformation_Comparison_Line("Cycle duration",Comparisons[0],Comparisons[1],Comparisons[2]);
+		
+		/* --------------  Asleep Durations  -------------- */
+		//Set values in strings
+		memcpy(Comparisons[0], "\0", 1);
+		memcpy(Comparisons[1], "\0", 1);
+		snprintf(Comparisons[0],elcount(Comparisons[0]),"%.4f s",Expected_Asleep_Duration);
+		substr_cpy(Comparisons[1], Informations[9], 0, strstr(Informations[9], ".") + 5, elcount(Comparisons[1]));
+		//Check duration value in the expected interval +- 20%
+		Interval = Expected_Asleep_Duration/100*20;
+		memcpy(Comparisons[2], "\0", 1);
+		if((atodbl(Comparisons[1]) <= (Expected_Asleep_Duration + Interval)) && (atodbl(Comparisons[1]) >= (Expected_Asleep_Duration - Interval)))
+			snprintf(Comparisons[2],elcount(Comparisons[2]),"green");
+		else
+			snprintf(Comparisons[2],elcount(Comparisons[2]),"red");
+		//Write comparison line between expected and effective values
+		Write_CycleInformation_Comparison_Line("Asleep duration",Comparisons[0],Informations[9],Comparisons[2]);
+		
+		
+	//Close comparison table and start global table
+	memcpy(Content, "\0", 1);
+	snprintf(	Content,elcount(Content), ""
+					"\n\t\t\t\t</table>"
+					"\n\t\t\t\t<table class='Global'>");
+	filePutString (Content, elcount(Content),FileHandle);
+	
+		
+	//Global Table		
+		//Expected asleep duration
+		Write_CycleInformation_Global_Line("Beginning Hour",Informations[2]);
+		
+		//Effective asleep duration
+		memcpy(Content, "\0", 1);
+		Write_CycleInformation_Global_Line("Ending Hour",Informations[3]);
+	
+		
+	// Variables timings table
+	Variables_Timings = 0;
+	
+	Variables_Timings += Count_Timings(Cycle_Timer_Used, Cycle_Timer_Information,"Duration");
+	Variables_Timings += Count_Timings(Cycle_Timer_Used, Cycle_Timer_Information,"Delay");
+	
+		
+	if(Variables_Timings > 0)
+	{
+		Write_Timings_Header();
+		Write_Timings_Durations(Cycle_Timer_Used, Cycle_Timer_Information,Current_Cycle_Timers);
+		Write_Timings_Delays(Cycle_Timer_Used, Cycle_Timer_Information,Current_Cycle_Timers);
+     }	
+	
+	// Write Trace link and close cycle information
+	memcpy(Content, "\0", 1);
+	if(strstr(Informations[0], "NOK") != -1)
+		snprintf(	Content,elcount(Content),""
+						"\n\t\t\t\t</table>"
+					"\n\t\t\t</div>"
+					"\n\t\t\t<a href=\"Traces/%sCycle-%s.asc\">"
+						"\n\t\t\t\t<svg width='45' height='45' viewBox='-51 0 506 506.01457'>"
+							"\n\t\t\t\t\t<path fill='#C8C8C8' d='m400.375 114.207031v379.480469c0 5.519531-4.460938 10-10 10h-376.359375c-5.539063 0-10-4.480469-10-10v-478c0-5.519531 4.460937-10 10-10h279.378906c2.679688 0 5.261719 1.0625 7.140625 2.980469l96.980469 98.519531c1.839844 1.878906 2.859375 4.402344 2.859375 7.019531zm0 0'/>"
+							"\n\t\t\t\t\t<path fill='#FFF' d='m400.375 114.207031v379.480469c0 5.519531-4.460938 10-10 10h-345.941406c-5.519532 0-10-4.480469-10-10v-478c0-5.519531 4.480468-10 10-10h248.960937c2.679688 0 5.261719 1.0625 7.140625 2.980469l96.980469 98.519531c1.839844 1.878906 2.859375 4.402344 2.859375 7.019531zm0 0'/>"
+							"\n\t\t\t\t\t<path fill='#FFF' d='m4.007812 178.136719h396.375v245.773437h-396.375zm0 0'/>"
+							"\n\t\t\t\t\t<path fill='#C8C8C8' d='m4.015625 178.148438h30.417969v245.761718h-30.417969zm0 0'/>"
+							"\n\t\t\t\t\t<g fill='#000'>"
+								"\n\t\t\t\t\t\t<path d='m84.589844 253.140625h-21.894532v117.605469h60.429688v-19.210938h-38.535156zm0 0'/>"
+								"\n\t\t\t\t\t\t<path d='m191.777344 251.875c-33.65625 0-59.039063 25.789062-59.039063 59.988281s25.382813 59.984375 59.039063 59.984375 59.039062-25.785156 59.039062-59.984375-25.382812-59.988281-59.039062-59.988281zm0 99.976562c-22.03125 0-36.828125-16.070312-36.828125-39.988281s14.796875-39.988281 36.828125-39.988281 36.828125 16.070312 36.828125 39.988281-14.796875 39.988281-36.828125 39.988281zm0 0'/>"
+								"\n\t\t\t\t\t\t<path d='m317.949219 303.839844v19.207031h43.320312c-7.820312 40.769531-71.179687 38.089844-71.179687-11.183594 0-44.054687 52.136718-52.953125 67.921875-19.296875h25.097656c-25.660156-66.140625-115.230469-46.445312-115.230469 19.296875 0 34.105469 25.382813 59.828125 59.039063 59.828125 30.644531 0 54.933593-22.160156 57.757812-52.691406l.015625-15.160156zm0 0'/>"
+								"\n\t\t\t\t\t\t<path d='m33 329.902344c-9.207031 0-16.417969 7.210937-16.417969 16.417968 0 9.203126 7.210938 16.414063 16.417969 16.414063 8.867188 0 16.078125-7.363281 16.078125-16.414063 0-9.054687-7.210937-16.417968-16.078125-16.417968zm0 0'/>"
+								"\n\t\t\t\t\t\t<path d='m400.359375 102.722656c-104.640625-106.316406-98.855469-102.707031-106.957031-102.707031h-279.394532c-7.71875 0-13.9999995 6.277344-13.9999995 14v478c0 7.71875 6.2812495 14 13.9999995 14h376.375c7.71875 0 14-6.28125 14-14 0-16.128906 0-362.933594 0-379.472656 0-3.695313-1.425781-7.183594-4.023437-9.820313zm-3.976563 389.292969c0 3.308594-2.691406 6-6 6h-376.375c-3.308593 0-6-2.691406-6-6v-65.769531h388.375zm0-73.773437h-388.375v-237.769532h388.375zm0-245.769532h-388.375v-158.457031c0-3.308594 2.691407-6 6-6 298.28125 0 281.046876-.875 283.671876 1.789063l96.980468 98.53125c1.109375 1.128906 1.722656 2.625 1.722656 4.207031zm0 0'/>"
+								"\n\t\t\t\t\t\t<path d='m370.15625 135.347656h-335.921875c-2.210937 0-4 1.792969-4 4 0 2.207032 1.789063 4 4 4h335.921875c2.210938 0 4-1.792968 4-4 0-2.207031-1.789062-4-4-4zm0 0'/>"
+								"\n\t\t\t\t\t\t<path d='m34.234375 106.222656h308.960937c2.207032 0 4-1.789062 4-4 0-2.207031-1.792968-4-4-4h-308.960937c-2.210937 0-4 1.792969-4 4 0 2.210938 1.789063 4 4 4zm0 0'/>"
+								"\n\t\t\t\t\t\t<path d='m62.695312 374.746094h60.429688c2.207031 0 4-1.792969 4-4v-19.210938c0-2.207031-1.792969-4-4-4h-34.535156v-94.394531c0-2.207031-1.792969-4-4-4h-21.894532c-2.207031 0-4 1.792969-4 4v117.605469c0 2.207031 1.792969 4 4 4zm4-117.605469h13.894532v94.394531c0 2.210938 1.792968 4 4 4h34.539062v11.210938h-52.433594zm0 0'/>"
+								"\n\t\t\t\t\t\t<path d='m232.605469 311.863281c0-58.972656-81.65625-59-81.65625 0 0 58.972657 81.65625 59 81.65625 0zm-40.828125-35.988281c19.945312 0 32.828125 14.125 32.828125 35.988281 0 21.859375-12.882813 35.988281-32.828125 35.988281-19.945313 0-32.828125-14.128906-32.828125-35.988281 0-21.863281 12.882812-35.988281 32.828125-35.988281zm0 0'/>"
+								"\n\t\t\t\t\t\t<path d='m191.777344 375.847656c35.9375 0 63.039062-27.507812 63.039062-63.984375 0-36.480469-27.101562-63.988281-63.039062-63.988281s-63.039063 27.507812-63.039063 63.988281c0 36.476563 27.101563 63.984375 63.039063 63.984375zm0-119.96875c31.375 0 55.039062 24.066406 55.039062 55.984375s-23.664062 55.988281-55.039062 55.988281-55.039063-24.070312-55.039063-55.988281c0-31.914062 23.664063-55.984375 55.039063-55.984375zm0 0'/>"
+								"\n\t\t\t\t\t\t<path d='m326.917969 375.691406c38.984375 0 61.761719-32.839844 61.761719-56.6875l.015624-15.164062c.003907-2.210938-1.789062-4.003906-4-4.003906h-66.746093c-2.210938 0-4 1.792968-4 4v19.207031c0 2.210937 1.789062 4 4 4h38.140625c-5.28125 15.488281-20.085938 21.417969-32.667969 20.222656-37.96875-3.609375-39.394531-62.496094-4.019531-70.382813 12.09375-2.691406 27.601562 1.632813 34.988281 17.378907 1.453125 3.097656 2.246094 2.300781 28.71875 2.300781 2.8125 0 4.742187-2.832031 3.730469-5.445312-14.875-38.339844-47.824219-46.769532-71.515625-42.328126-74.515625 13.953126-65.824219 126.902344 11.59375 126.902344zm-10.121094-119.035156c22.46875-4.207031 47.445313 5.234375 60.230469 31.910156h-16.550782c-9.660156-17.878906-28.21875-22.75-42.816406-19.488281-43.984375 9.800781-42.070312 81.679687 5.003906 86.15625 17.808594 1.695313 38.144532-8.558594 42.535157-31.433594.222656-1.171875-.085938-2.382812-.847657-3.300781-1.652343-2-.136718-1.453125-42.40625-1.453125v-11.207031h58.742188l-.011719 10.972656c-2.707031 28.335938-25.289062 48.878906-53.757812 48.878906-67.613281 0-75.15625-98.863281-10.121094-111.035156zm0 0'/>"
+								"\n\t\t\t\t\t\t<path d='m33 366.734375c11.074219 0 20.078125-9.15625 20.078125-20.414063 0-11.257812-9.003906-20.417968-20.078125-20.417968-11.449219 0-20.417969 8.96875-20.417969 20.417968 0 11.445313 8.972657 20.414063 20.417969 20.414063zm0-32.832031c6.660156 0 12.078125 5.570312 12.078125 12.417968 0 6.84375-5.417969 12.414063-12.078125 12.414063-6.960938 0-12.417969-5.453125-12.417969-12.414063 0-6.964843 5.457031-12.417968 12.417969-12.417968zm0 0'/>"
+							"\n\t\t\t\t\t</g>"
+						"\n\t\t\t\t</svg>"
+					"\n\t\t\t</a>"
+				"\n\t\t</div>", Logs_Filename_Base, Informations[1]);
+	else
+		snprintf(	Content,elcount(Content), ""
+						"\n\t\t\t\t</table>"
+					"\n\t\t\t</div>"
+				"\n\t\t</div>");
+	
+	filePutString (Content, elcount(Content),FileHandle);
+}

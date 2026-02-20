@@ -1,0 +1,167 @@
+/*@!Encoding:1252*/
+includes
+{ 
+  #include "Utils.cin"
+  #include "FaultInjectionUnit.cin"
+}
+
+variables
+{
+  char fctName[STRN_LEN] = "FIUcontrol";
+
+  char TE_MeasurementStop[32] = "TE_MeasStop";
+  char TE_SetFIU[32]         = "TE_SetFiu";
+  char TE_TestExecute[32]     = "TE_Execute";
+  
+  int FIUrunning = 1;
+  const long TMeas_ms = 260; // wait time before VT measurement
+}
+
+on preStop
+{
+  write("%9.3f on prestop", timenow_s());
+  FIUrunning = 0;
+  testSupplyTextEvent(TE_MeasurementStop);
+  deferStop(1000);
+}
+
+/////////////
+// when switching the panel tab
+// select which FIU channel to be used
+on sysvar sysvar::HIL::FIU::ChannelID
+{
+  char pn[2][8] = {"CAN.png", "FR.png"};
+  enum FIU_Channel _chID;
+  
+  _chID = (enum FIU_Channel) @this;
+
+  // copy all parameter for the selected FIU channel to the user variables
+  // so that they are also shown correctly in the panel
+  @sysvar::HIL::FIU::busShorts = FIUconfig[_chID].busShorts;
+  @sysvar::HIL::FIU::busInterrupts = FIUconfig[_chID].busInterrupts;
+  @sysvar::HIL::FIU::busTerm = FIUconfig[_chID].busTermination;
+
+  SetPictureBoxImage("FIU", "FiuPic", pn[(0 == FIUconfig[_chID].schematicID) ? 0 : 1]);
+}
+
+// operations 
+ 
+on sysvar HIL::FIU::Execute
+{
+  char _TE_SetFIUx[32];
+  enum FIU_Channel _chID;
+  
+  if(0 == @this) // execute only when button is pressed
+    return;
+  
+  _chID = (enum FIU_Channel) @sysvar::HIL::FIU::ChannelID;
+
+  FIUconfig[_chID].busInterrupts  = (enum FIU_BusInterrupts) @sysvar::HIL::FIU::busInterrupts;
+  FIUconfig[_chID].busShorts      = (enum FIU_BusShorts) @sysvar::HIL::FIU::busShorts;
+  FIUconfig[_chID].busTermination = (enum FIU_Termination) @sysvar::HIL::FIU::busTerm;
+
+  // create a string like ""TE_SetFiuX" where X is the channel ID
+  snprintf(_TE_SetFIUx, elCount(_TE_SetFIUx), "%s%d" , TE_SetFIU, (long) _chID);
+  // create text event
+  testSupplyTextEvent(_TE_SetFIUx);
+}
+
+void MainTest ()
+{
+  long ret, ev;
+  long i;
+  double vSet;
+
+  testWaitForTimeout(500);
+  write("%9.3f %s", timenow_s(), fctName);
+  
+  FIU_InitVT();
+  FIU_SetAllIdle();
+  
+  testWaitForTimeout(100);
+
+  while(FIUrunning) 
+  {
+    enum FIU_BusInterrupts  busIntr;
+    enum FIU_BusShorts      busShorts;
+    enum FIU_Termination    busTerm;
+    enum FIU_Channel        busChannel;    
+    long we; // wait events
+    long i;
+    
+    // operation and test procedures
+    long we_MeasStop;
+    long we_FIU[enum FIU_Channel];
+    long we_TestExe;       
+
+    // register operation and test proc
+    
+    if (0 >= (ret=testJoinTextEvent(TE_MeasurementStop))) {
+      HandleError_Stop("testJoinTextEvent", ret);
+      return;
+    }
+    we_MeasStop = ret;   
+    
+    for(i = 1; i < FIU_NR; i++) {
+      char _TE_SetFIUx[32];
+  
+      // create a string like ""TE_SetFiuX" where X is the channel ID
+      snprintf(_TE_SetFIUx, elCount(_TE_SetFIUx), "%s%d" , TE_SetFIU, (long) i);
+      if (0 >= (ret=testJoinTextEvent(_TE_SetFIUx))) {
+        HandleError_Stop("testJoinTextEvent", ret);
+        return;
+      }
+      we_FIU[(enum FIU_Channel) i] = ret;
+    }
+ 
+    // test
+    // 
+    if (0 >= (ret=testJoinTextEvent(TE_TestExecute))) {
+      HandleError_Stop("testJoinTextEvent", ret);
+      return;
+    }
+    we_TestExe = ret;    
+    
+    // finally wait 
+      
+    if (0 >= (we=testWaitForAnyJoinedEvent(0))) {
+      HandleError_Report("testWaitForAnyJoinedEvent", ret);
+      continue;
+    }
+    
+    // run the requested action
+    
+    if (we==we_MeasStop) {
+      break; // ends test module
+    }
+    
+    for(i = 1; i < FIU_NR; i++) {
+      if (we == we_FIU[(enum FIU_Channel) i]) {
+        FIU_Set((enum FIU_Channel) i);               
+      }
+    }
+    // repeat
+  } // until FIUrunning == 0
+  
+  write("%9.3f %s finished", timeNow_s(), fctName);
+  
+  testStepPass();
+  
+  completeStop();
+  return; 
+}
+
+/// <General>
+void HandleError_Stop(char str[], long err)
+{
+  write("%9.3f error: %s. Stopping measurement", timenow_s(), err); 
+  testStepFail();
+  stop();
+}
+  
+/// <General>
+void HandleError_Report(char str[], long err)
+{
+  write("%9.3f error: %s. Error ignored", timenow_s(), err); 
+}
+

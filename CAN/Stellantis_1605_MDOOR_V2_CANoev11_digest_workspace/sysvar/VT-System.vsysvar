@@ -1,0 +1,1104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<systemvariables version="4">
+  <namespace name="" comment="" interface="">
+    <namespace name="HIL" comment="" interface="">
+      <namespace name="ECU" comment="" interface="">
+        <namespace name="E_Init_DCU" comment="" interface="">
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="GND" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="1" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+        </namespace>
+        <namespace name="FD" comment="" interface="">
+          <namespace name="CMD_Folding_Unfolding" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="CMD_INHIB_RWL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="CMD_LEFT_RIGHT_FL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="CMD_LEFT_RIGHT_FR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="CMD_PDPC_WL_DOWN_FL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="CMD_PDPC_WL_DOWN_FR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="CMD_PDPC_WL_DOWN_RL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="CMD_PDPC_WL_DOWN_RR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="CMD_PDPC_WL_UP_FL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="CMD_PDPC_WL_UP_FR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="CMD_PDPC_WL_UP_RL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="CMD_PDPC_WL_UP_RR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="CMD_PDPP_WL_DOWN_RL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="CMD_PDPP_WL_UP_RL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="CMD_UP_DOWN_FL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="CMD_UP_DOWN_FR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INFO_CAV_FD" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INFO_CEV_FD" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INFO_CPO_FD" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INFO_LOCKING_PUSH_FD" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INFO_POS_RVM_RL_FD" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INFO_POS_RVM_UD_FD" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INFO_PUSH_CM" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INFO_PUSH_FUEL_TRAP" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INFO_UNLOCKING_PUSH_FD" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INTERIOR_HANDLE_ACTIVATION_INFO_FD" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_DOOR_THRESHOLD_LIGHTING_FD" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_DOWN_UP_WL_FD" comment="" interface="">
+            <namespace name="DOWN" comment="" interface="">
+              <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+              <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            </namespace>
+            <namespace name="UP" comment="" interface="">
+              <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+              <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            </namespace>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="A" name="Current" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+          </namespace>
+          <namespace name="S_EMPTY_DOOR_POCKET_LIGHTING_FD" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_INT_DOOR_HANDLE_LIGHTING_FD" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_LATCH" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageCOM" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageEXT" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageINT" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+          </namespace>
+          <namespace name="S_LED_CHILD_SECU_STATUS" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_LED_LOCKING_STATUS_FD" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_MOTOR_xyTRACT_FD" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageExtract" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageRetract" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+          </namespace>
+          <namespace name="S_PS_PDPP_RL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_RHEOST_LED_DOOR_FD" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_RVM" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageCOM" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageFOLD" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageRL" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageUD" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+          </namespace>
+          <namespace name="S_RVM_BLINKER_FD" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_RVM_BSD_FD" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_RVM_EXT_LIGHT_FD" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="SENSOR_POSITION_FD" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="A" name="Current" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Enable" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="INFO_TEMP_EXT_FD" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="5" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="PS_HE_COE_FLUSH_FD" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="S_PS_PDPC" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="S_RVM_DEFROST_FD" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="S_RVM_EC_FD" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="S_RVM_PS_POT_FD" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+        </namespace>
+        <namespace name="FP" comment="" interface="">
+          <namespace name="CMD_PDPP_WL_DOWN_FP" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="CMD_PDPP_WL_DOWN_RR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="CMD_PDPP_WL_UP_FP" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="CMD_PDPP_WL_UP_RR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INFO_CAV_FP" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INFO_CEV_FP" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INFO_CPO_FP" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INFO_LOCKING_PUSH_FP" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INFO_POS_RVM_RL_FP" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INFO_POS_RVM_UD_FP" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INFO_UNLOCKING_PUSH_FP" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INTERIOR_HANDLE_ACTIVATION_INFO_FP" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_DOOR_THRESHOLD_LIGHTING_FP" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_DOWN_UP_WL_FP" comment="" interface="">
+            <namespace name="DOWN" comment="" interface="">
+              <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+              <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            </namespace>
+            <namespace name="UP" comment="" interface="">
+              <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+              <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            </namespace>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="A" name="Current" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+          </namespace>
+          <namespace name="S_EMPTY_DOOR_POCKET_LIGHTING_FP" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_INT_DOOR_HANDLE_LIGHTING_FP" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_LATCH" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageCOM" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageEXT" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageINT" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+          </namespace>
+          <namespace name="S_LED_LOCKING_STATUS_FP" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_MOTOR_xyTRACT_FP" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageExtract" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageRetract" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+          </namespace>
+          <namespace name="S_PS_LED_PDPP_FP" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_PS_PDPP_RR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_RHEOST_LED_DOOR_FP" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_RVM" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageCOM" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageFOLD" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageRL" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageUD" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+          </namespace>
+          <namespace name="S_RVM_BLINKER_FP" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_RVM_BSD_FP" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_RVM_EXT_LIGHT_FP" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="SENSOR_POSITION_FP" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="A" name="Current" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Enable" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="INFO_TEMP_EXT_FP" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="5" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="PS_HE_COE_FLUSH_FP" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="S_PS_PDPP_FP" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="S_RVM_DEFROST_FP" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="S_RVM_EC_FP" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="S_RVM_PS_POT_FP" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+        </namespace>
+        <namespace name="INFO_CRASH" comment="" interface="">
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Enable" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="SC" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+            <valuetable name="Custom" definesMinMax="true">
+              <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+              <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC2GND" displayString="SC2GND" />
+              <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC2UBATT" displayString="SC2UBATT" />
+            </valuetable>
+          </variable>
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageHigh" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="12" minValue="0" maxValue="28" />
+        </namespace>
+        <namespace name="RL" comment="" interface="">
+          <namespace name="CMD_PDPP_WL_DOWN_RL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="CMD_PDPP_WL_UP_RL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INFO_CEV_RL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INFO_CPO_RL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INFO_LOCKING_PUSH_RL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INFO_UNLOCKING_PUSH_RL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INTERIOR_HANDLE_ACTIVATION_INFO_RL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_DOOR_THRESHOLD_LIGHTING_RL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_DOWN_UP_WL_RL" comment="" interface="">
+            <namespace name="DOWN" comment="" interface="">
+              <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+              <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            </namespace>
+            <namespace name="UP" comment="" interface="">
+              <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+              <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            </namespace>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="A" name="Current" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+          </namespace>
+          <namespace name="S_EMPTY_DOOR_POCKET_LIGHTING_RL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_INT_DOOR_HANDLE_LIGHTING_RL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_LATCH" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageCOM" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageEXT" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageINT" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+          </namespace>
+          <namespace name="S_LED_LOCKING_STATUS_RL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_MOTOR_xyTRACT_RL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageExtract" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageRetract" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+          </namespace>
+          <namespace name="S_PS_LED_PDPP_RL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_PS_PDPP_RL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_RHEOST_LED_DOOR_RL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="SENSOR_POSITION_RL" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="A" name="Current" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Enable" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="PS_HE_COE_FLUSH_RL" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+        </namespace>
+        <namespace name="RR" comment="" interface="">
+          <namespace name="CMD_PDPP_WL_DOWN_RR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="CMD_PDPP_WL_UP_RR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INFO_CEV_RR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INFO_CPO_RR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INFO_LOCKING_PUSH_RR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INFO_UNLOCKING_PUSH_RR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="INTERIOR_HANDLE_ACTIVATION_INFO_RR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_DOOR_THRESHOLD_LIGHTING_RR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_DOWN_UP_WL_RR" comment="" interface="">
+            <namespace name="DOWN" comment="" interface="">
+              <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+              <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            </namespace>
+            <namespace name="UP" comment="" interface="">
+              <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+              <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            </namespace>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="A" name="Current" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+          </namespace>
+          <namespace name="S_EMPTY_DOOR_POCKET_LIGHTING_RR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_INT_DOOR_HANDLE_LIGHTING_RR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_LATCH" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageCOM" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageEXT" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageINT" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+          </namespace>
+          <namespace name="S_LED_LOCKING_STATUS_RR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_MOTOR_xyTRACT_RR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageExtract" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="VoltageRetract" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" />
+          </namespace>
+          <namespace name="S_PS_LED_PDPP_RR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_PS_PDPP_RR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="S_RHEOST_LED_DOOR_RR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="DutyCycle" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="100" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="Hz" name="Frequency" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <namespace name="SENSOR_POSITION_RR" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableLoad" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EnableStimulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ShortCircuit" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+              <valuetable name="SC" definesMinMax="true">
+                <valuetableentry value="0" lowerBound="0" upperBound="0" description="NONE" displayString="NONE" />
+                <valuetableentry value="1" lowerBound="1" upperBound="1" description="SC_UBATT" displayString="SC_UBATT" />
+                <valuetableentry value="2" lowerBound="2" upperBound="2" description="SC_GND" displayString="SC_GND" />
+              </valuetable>
+            </variable>
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="State" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          </namespace>
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="A" name="Current" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Enable" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="PS_HE_COE_FLUSH_RR" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+        </namespace>
+      </namespace>
+      <namespace name="UBatt" comment="" interface="">
+        <namespace name="External" comment="" interface="">
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="A" name="Current" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Enable" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="A" name="RefCurrent" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="RefVoltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+        </namespace>
+        <namespace name="Internal" comment="" interface="">
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="A" name="Current" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Enable" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="A" name="RefCurrent" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="RefVoltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+        </namespace>
+      </namespace>
+      <namespace name="WARN" comment="" interface="">
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="GREEN" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="WHITE" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="YELLOW" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+      </namespace>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="MainstreamPremium" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="1" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+      <variable anlyzLocal="2" readOnly="true" valueSequence="false" unit="" name="Version" comment="" bitcount="0" isSigned="true" encoding="65001" type="string" startValue="V0 - 2024/05/03" />
+    </namespace>
+  </namespace>
+</systemvariables>

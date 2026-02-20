@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<systemvariables version="4">
+  <namespace name="" comment="" interface="">
+    <namespace name="LANdevice" comment="" interface="">
+      <namespace name="PS_Tdkl" comment="" interface="">
+        <namespace name="Params" comment="" interface="">
+          <namespace name="Tcp" comment="" interface="">
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="IpAddress" comment="" bitcount="0" isSigned="true" encoding="65001" type="string" startValue="192.168.100.10" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="IpPort" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="8003" />
+            <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="IpPortSim" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="10" />
+          </namespace>
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Measure" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="1" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="MeasureRate" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="333" minValue="1" minValuePhys="1" maxValue="10000" maxValuePhys="10000" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Name" comment="" bitcount="0" isSigned="true" encoding="65001" type="string" startValue="PS_TDK_L" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="StopOnError" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="1" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="TimeoutRetries" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="3" minValue="0" minValuePhys="0" maxValue="100" maxValuePhys="100" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="ms" name="TimeoutRx" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="1000" minValue="0" minValuePhys="0" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Trace" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+        </namespace>
+        <namespace name="States" comment="" interface="">
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Connected" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Running" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+        </namespace>
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="A" name="Current" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="CurrentOnDemand" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Enable" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Ident" comment="" bitcount="0" isSigned="true" encoding="65001" type="string" startValue="???" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Identify" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="LockState" comment="" bitcount="0" isSigned="true" encoding="65001" type="string" startValue="???" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="A" name="MaxCurrent" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="85" minValue="0" maxValue="85" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="MaxVoltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="20" minValue="0" maxValue="20" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="A" name="RefCurrent" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="RefVoltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Versions" comment="" bitcount="0" isSigned="true" encoding="65001" type="string" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="V" name="Voltage" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="VoltageOnDemand" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" />
+      </namespace>
+    </namespace>
+  </namespace>
+</systemvariables>

@@ -1,0 +1,67 @@
+/*@!Encoding:1252*/
+
+on sysvar sysvar::LIN_DCD::sysvar_Dr_Lk_Sw
+{
+	setSignal(Dr_Lk_Sw_LIN_DCU_D, @this);
+}
+	
+	
+on sysvar sysvar::LIN_DCD::sysvar_DrMirrSelSw_psd
+{
+	setSignal(Left_MirrSelSw_psd_LIN_DCU_D, @this);
+}
+
+on sysvar sysvar::LIN_DCD::sysvar_MirrAdjSw_Dn_psd
+{
+	setSignal(MirrAdjSw_Dn_Psd_LIN_DCU_D, @this);
+}
+
+on sysvar sysvar::LIN_DCD::sysvar_MirrAdjSw_Lt_psd
+{
+	setSignal(MirrAdjSw_Lt_Psd_LIN_DCU_D, @this);
+}
+
+on sysvar sysvar::LIN_DCD::sysvar_MirrAdjSw_Rt_psd
+{
+	setSignal(MirrAdjSw_Rt_Psd_LIN_DCU_D, @this);
+}
+
+on sysvar sysvar::LIN_DCD::sysvar_MirrAdjSw_Up_psd
+{
+	setSignal(MirrAdjSw_Up_Psd_LIN_DCU_D, @this);
+}
+
+on sysvar sysvar::LIN_DCD::sysvar_MirrFldSw_psd
+{
+	setSignal(MirrFldSw_Psd_LIN_DCU_D, @this);
+}
+
+on sysvar sysvar::LIN_DCD::sysvar_Psg_MirrSelSw_psd
+{
+	setSignal(Right_MirrSelSw_psd_LIN_DCU_D, @this);
+}
+
+on sysvar sysvar::LIN_DCD::sysvar_PW_Adj_D 
+{
+	setSignal(PW_Adj_FL_LIN_DCU_D, @this);
+}
+
+on sysvar sysvar::LIN_DCD::sysvar_PW_Adj_P
+{
+	setSignal(PW_Adj_FR_LIN_DCU_D, @this);
+}
+
+on sysvar sysvar::LIN_DCD::sysvar_PW_Adj_RL
+{
+	setSignal(PW_Adj_RL_LIN_DCU_D, @this);
+}
+
+on sysvar sysvar::LIN_DCD::sysvar_PW_Adj_RR
+{
+	setSignal(PW_Adj_RR_LIN_DCU_D, @this);
+}
+
+on sysvar sysvar::LIN_DCD::sysvar_WIN_LkOut_SW_RQ
+{
+	setSignal(WIN_LkOut_SW_RQ_LIN_DCU_D, @this);
+}

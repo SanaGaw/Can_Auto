@@ -1,0 +1,592 @@
+/*@!Encoding:1252*/
+
+/**************************************************************************************************
+ * File: SVC_22.can
+ * Description: This CAPL file contains test cases for various UDS services, including Service 0x22
+ *              (Read Data by Identifier), Service 0x2E (Write Data by Identifier), Service 0x19
+ *              (Read DTC Information), and Service 0x3E (Tester Present). It includes both positive
+ *              and negative test scenarios for these services.
+ * Date: July 3, 2025
+ * Version: 1.0
+ **************************************************************************************************/
+
+includes
+{
+  #include "UDS_Library.cin" // Include the UDS utility library for diagnostic functions.
+}
+
+variables {
+  
+  char hexString[709] = "30303030303030373736363132333435363738393012121220000000048001000000000000000000000000000000000000000000000000000000000000800100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000400502000000000000000000000000000000000000100000110000000000000000000000000000000003000000600000000000005150402018000001000001000000000000000000000008000000000000010001000000040001000105000001C1B35140685D55F00130000100020100000100000000000000016C0B11A0000000000000000000000000030000C3000000";
+  byte expectedResponse[3] = {0x6E, 0x20, 0x23};  // Expected positive response
+  //diagRequest diagReq;  // Diagnostic request handle
+  
+  const long USER_DTC_TO_CHECK = 0x951E2A; // Change this value to the DTC you want to check
+ 
+ // byte globalByteArray[1000];
+  char commentBuffer[256];  // Buffer for building comment strings
+  // Expected responses for Service 0x19 (ReadDTCInformation)
+  byte expectedPositiveResponse_ReadDTCCount[6] = {0x59, 0x01, 0x7F, 0x00, 0x00, 0x26}; // Expected positive response for Read DTC Count (Service 0x19, sub-function 0x01).
+  byte expectedPositiveResponse_ReadDTCList[3] = {0x59, 0x02, 0x7F}; // Expected positive response for Read DTC List (Service 0x19, sub-function 0x02).
+
+  // Expected response for Service 0x3E (TesterPresent)
+  byte expectedPositiveResponse_TesterPresent[2] = {0x7E, 0x00}; // Expected positive response for Tester Present (Service 0x3E, sub-function 0x00).
+  
+  // General variables for UDS diagnostic requests and responses
+  diagRequest DDM_DCU_D_00D0_00000000_001.* req; // Diagnostic request handle for sending UDS messages.
+  int result;             // Stores the result of test operations (1 for pass, 0 for fail, -1 for no response).
+  char logBuffer[300];    // Buffer for logging messages to the CAPL test report.
+
+  // Variables for CaptureAndValidateResponse (local to this file, but related to the library function)
+  int responseSize;       // Size of the ECU response in bytes.
+  int i;                  // Generic loop counter.
+  int nrc;                // Negative Response Code received from the ECU.
+  char responseHex[256];  // Hexadecimal string for logging responses.
+
+  // Expected responses for Service 0x22 (Read Data by Identifier) and 0x2E (Write Data by Identifier)
+  byte expectedPositiveResponse_ECUSerialNumber[13] = {0x62, 0xF1, 0x8C, 0x39, 0x39, 0x39, 0x39, 0x39, 0x39, 0x39, 0x39, 0x39, 0x39}; // Expected positive response for reading ECU Serial Number (DID F1 8C).
+  byte expectedPositiveResponse_ActiveSession[4] = {0x62, 0xF1, 0x86, 0x03}; // Expected positive response for reading Active Diagnostic Session (DID F1 86).
+  byte expectedPositiveResponse_DaylightState[3] = {0x7F, 0x2E, 0x7F}; // Example ECU response for writing Daylight State (Service 0x2E, DID D4 90) - This looks like a negative response example, should be reviewed.
+  byte expectedPositiveResponse_DayLighting[19] = {0x62, 0xD4, 0x62, 0x02, 0x13, 0x26, 0x39, 0x4D, 0x60, 0x73, 0x86, 0x9A, 0xAD, 0xC0, 0xD3, 0xE7, 0xFA, 0xFF, 0xFF}; // Expected positive response for reading LED Color Setting (DID D4 62).
+
+  // Expected negative responses
+  byte expectedNegativeResponse_UnsupportedDID[3] = {0x7F, 0x22, 0x31}; // NRC 0x31: RequestOutOfRange for Service 0x22.
+  byte expectedNegativeResponse_WriteError[3] = {0x7F, 0x2E, 0x7F}; // NRC 0x7F: General Reject for Service 0x2E write error.
+  byte expectedNegativeResponse_ReadDTCError[3] = {0x7F, 0x19, 0x12}; // NRC 0x12: SubFunctionNotSupported for Service 0x19.
+
+  // Request data arrays for various UDS services and DIDs
+  byte requestData_ECUSerialNumber[3] = {0x22, 0xF1, 0x8C}; // Request to Read ECU Serial Number (Service 0x22, DID F1 8C).
+  byte requestData_ActiveSession[3] = {0x22, 0xF1, 0x86}; // Request to Read Active Session (Service 0x22, DID F1 86).
+  byte requestData_DaylightState[4] = {0x2E, 0xD4, 0x90, 0x00}; // Request to Write Daylight State (Service 0x2E, DID D4 90, Data 0x00).
+  byte requestData_DayLighting[19] = {0x22, 0xD4, 0x62, 0x02, 0x13, 0x26, 0x39, 0x4D, 0x60, 0x73, 0x86, 0x9A, 0xAD, 0xC0, 0xD3, 0xE7, 0xFA, 0xFF, 0xFF}; // Request to Read LED Color (Service 0x22, DID D4 62).
+  byte requestData_ReadDTCCount[3] = {0x19, 0x01, 0x00}; // Request to Read DTC Count (Service 0x19, sub-function 0x01).
+  byte requestData_ReadDTCList[3] = {0x19, 0x02, 0xFF}; // Request to Read DTC List (Service 0x19, sub-function 0x02).
+  byte requestData_TesterPresent[2] = {0x3E, 0x00}; // Request for Tester Present (Service 0x3E, sub-function 0x00).
+
+  // Expected responses for Service 0x10 (Diagnostic Session Control)
+  byte expect10[2] = {0x50, 0x01}; // Expected positive response for Default Session (Service 0x10, sub-function 0x01).
+  byte expect10_03[2] = {0x50, 0x03}; // Expected positive response for Extended Session (Service 0x10, sub-function 0x03).
+  char receivedDTCsHex[512];
+}
+
+/**************************************************************************************************
+ * Helper Function: EnterExtendedSession
+ * Description: Sends a UDS request to transition the ECU into the Extended Diagnostic Session.
+ *              This is a prerequisite for many UDS services.
+ * Expected Behavior: The ECU should respond with a positive response for Extended Session (0x50 0x03).
+ **************************************************************************************************/
+void EnterExtendedSession()
+{
+  byte sessionRequest[2] = {0x10, 0x03}; // Diagnostic Session Control request for Extended Session.
+  diagResize(req, 0); // Clear any previous diagnostic request data.
+  SendDiagnosticRequest(req, sessionRequest, 0, 0); // Send the request.
+  // Capture and validate the response. A timeout of 1000 ms is used.
+  result = CaptureAndValidateResponse(req, 1000, expect10_03, elcount(expect10_03));
+  if (result != 1) {
+    TestCaseComment("Failed to enter Extended Session"); // Log failure if the session change was unsuccessful.
+  }
+}
+
+/**************************************************************************************************
+ * Test Case: SVC22_ReadECUSerialNumber
+ * Description: Tests the positive scenario for reading the ECU Serial Number using UDS Service 0x22
+ *              (Read Data by Identifier) with DID F1 8C.
+ * Prerequisites: ECU must be in Extended Diagnostic Session.
+ * Expected Behavior: The ECU should respond with the correct ECU serial number data.
+ **************************************************************************************************/
+
+Testcase SVC22_ReadECUSerialNumber()
+{
+  //@bt_reveil = 1; // Wake up the bus simulation.
+  testWaitForTimeout(500); // Wait for 500 ms for bus stability.
+
+  EnterExtendedSession(); // Ensure the ECU is in the Extended Session.
+
+  SendDiagnosticRequest(req, requestData_ECUSerialNumber, 0, 0); // Send the request to read ECU Serial Number.
+  // Capture and validate the response against the expected positive response.
+  result = CaptureAndValidateResponse(req, 1000, expectedPositiveResponse_ECUSerialNumber, elcount(expectedPositiveResponse_ECUSerialNumber));
+
+  // Evaluate the test result and log it.
+  switch (result) {
+    case 1:  
+      testStepPass("SVC22_ReadECUSerialNumber", "ECU responded correctly with ECU serial number data.");
+      break;
+    case 0:  
+      testStepFail("SVC22_ReadECUSerialNumber", "ECU sent negative response or data mismatch.");
+      break;
+    case -1: 
+      testStepFail("SVC22_ReadECUSerialNumber", "No response from ECU (timeout).");
+      break;
+  }
+}
+
+/**************************************************************************************************
+ * Test Case: SVC22_ReadActiveSession
+ * Description: Tests the positive scenario for reading the Active Diagnostic Session using UDS
+ *              Service 0x22 (Read Data by Identifier) with DID F1 86.
+ * Prerequisites: ECU must be in Extended Diagnostic Session.
+ * Expected Behavior: The ECU should respond with the correct active session data.
+ **************************************************************************************************/
+Testcase SVC22_ReadActiveSession()
+{
+  //@bt_reveil = 1; // Wake up the bus simulation.
+  testWaitForTimeout(500); // Wait for 500 ms for bus stability.
+
+  EnterExtendedSession(); // Ensure the ECU is in the Extended Session.
+
+  SendDiagnosticRequest(req, requestData_ActiveSession, 0, 0); // Send the request to read Active Session.
+  // Capture and validate the response against the expected positive response.
+  result = CaptureAndValidateResponse(req, 1000, expectedPositiveResponse_ActiveSession, elcount(expectedPositiveResponse_ActiveSession));
+
+  // Evaluate the test result and log it.
+  switch (result) {
+    case 1:  
+      testStepPass("SVC22_ReadActiveSession", "ECU responded correctly with active session data.");
+      break;
+    case 0:  
+      testStepFail("SVC22_ReadActiveSession", "ECU sent negative response or data mismatch.");
+      break;
+    case -1: 
+      testStepFail("SVC22_ReadActiveSession", "No response from ECU (timeout).");
+      break;
+  }
+}
+
+/**************************************************************************************************
+ * Test Case: SVC2E_WriteDayLightingState
+ * Description: Tests a negative scenario for writing the Daylight State using UDS Service 0x2E
+ *              (Write Data by Identifier) with DID D4 90. This test expects a negative response.
+ * Prerequisites: ECU must be in Extended Diagnostic Session.
+ * Expected Behavior: The ECU should respond with a negative response (e.g., 0x7F 0x2E 0x7F).
+ **************************************************************************************************/
+Testcase SVC2E_WriteDayLightingState()
+{
+  //@bt_reveil = 1; // Wake up the bus simulation.
+  testWaitForTimeout(500); // Wait for 500 ms for bus stability.
+
+  EnterExtendedSession(); // Ensure the ECU is in the Extended Session.
+
+  SendDiagnosticRequest(req, requestData_DaylightState, 0, 0); // Send the request to write Daylight State.
+  // Capture and validate the response against the expected negative response.
+  result = CaptureAndValidateResponse(req, 1000, expectedNegativeResponse_WriteError, elcount(expectedNegativeResponse_WriteError));
+
+  // Evaluate the test result and log it.
+  switch (result) {
+    case 1:  
+      testStepPass("SVC2E_WriteDayLightingState", "ECU accepted Day Lighting State write."); // This indicates the expected negative response was received.
+      break;
+    case 0:  
+      testStepFail("SVC2E_WriteDayLightingState", "ECU rejected write or sent incorrect response."); // This indicates an unexpected response.
+      break;
+    case -1: 
+      testStepFail("SVC2E_WriteDayLightingState", "No response from ECU (timeout).");
+      break;
+  }
+}
+
+/**************************************************************************************************
+ * Test Case: SVC22_ReadLEDColorSetting
+ * Description: Tests the positive scenario for reading the LED Color Setting using UDS Service 0x22
+ *              (Read Data by Identifier) with DID D4 62.
+ * Prerequisites: ECU must be in Extended Diagnostic Session.
+ * Expected Behavior: The ECU should respond with the correct LED color data.
+ **************************************************************************************************/
+Testcase SVC22_ReadLEDColorSetting()
+{
+  //@bt_reveil = 1; // Wake up the bus simulation.
+  testWaitForTimeout(500); // Wait for 500 ms for bus stability.
+
+  EnterExtendedSession(); // Ensure the ECU is in the Extended Session.
+
+  SendDiagnosticRequest(req, requestData_DayLighting, 0, 0); // Send the request to read LED Color Setting.
+  // Capture and validate the response against the expected positive response.
+  result = CaptureAndValidateResponse(req, 1000, expectedPositiveResponse_DayLighting, elcount(expectedPositiveResponse_DayLighting));
+
+  // Evaluate the test result and log it.
+  switch (result) {
+    case 1:  
+      testStepPass("SVC22_ReadLEDColorSetting", "ECU responded correctly with LED color data.");
+      break;
+    case 0:  
+      testStepFail("SVC22_ReadLEDColorSetting", "ECU sent negative response or data mismatch.");
+      break;
+    case -1: 
+      testStepFail("SVC22_ReadLEDColorSetting", "No response from ECU (timeout).");
+      break;
+  }
+}
+
+/**************************************************************************************************
+ * Test Case: SVC19_ReadDTCCount
+ * Description: Tests the positive scenario for reading the Diagnostic Trouble Code (DTC) count
+ *              using UDS Service 0x19 (Read DTC Information) with sub-function 0x01.
+ * Prerequisites: ECU must be in Extended Diagnostic Session.
+ * Expected Behavior: The ECU should respond with the correct DTC count.
+ **************************************************************************************************/
+Testcase SVC19_ReadDTCCount()
+{
+  //@bt_reveil = 1; // Wake up the bus simulation.
+  testWaitForTimeout(500); // Wait for 500 ms for bus stability.
+
+  EnterExtendedSession(); // Ensure the ECU is in the Extended Session.
+
+  SendDiagnosticRequest(req, requestData_ReadDTCCount, 0, 0); // Send the request to read DTC Count.
+  // Capture and validate the response against the expected positive response.
+  result = CaptureAndValidateResponse(req, 1000, expectedPositiveResponse_ReadDTCCount, elcount(expectedPositiveResponse_ReadDTCCount));
+
+  // Evaluate the test result and log it.
+  switch (result) {
+    case 1:  
+      testStepPass("SVC19_ReadDTCCount", "ECU responded correctly with DTC count.");
+      break;
+    case 0:  
+      testStepFail("SVC19_ReadDTCCount", "ECU sent negative response or data mismatch.");
+      break;
+    case -1: 
+      testStepFail("SVC19_ReadDTCCount", "No response from ECU (timeout).");
+      break;
+  }
+}
+
+/**************************************************************************************************
+ * Test Case: SVC19_ReadDTCList
+ * Description: Tests the positive scenario for reading the Diagnostic Trouble Code (DTC) list
+ *              using UDS Service 0x19 (Read DTC Information) with sub-function 0x02.
+ * Prerequisites: ECU must be in Extended Diagnostic Session.
+ * Expected Behavior: The ECU should respond with the correct DTC list.
+ **************************************************************************************************/
+Testcase SVC19_ReadDTCList()
+{
+  //@bt_reveil = 1; // Wake up the bus simulation.
+  testWaitForTimeout(500); // Wait for 500 ms for bus stability.
+
+  EnterExtendedSession(); // Ensure the ECU is in the Extended Session.
+
+  SendDiagnosticRequest(req, requestData_ReadDTCList, 0, 0); // Send the request to read DTC List.
+  // Capture and validate the response against the expected positive response.
+  result = CaptureAndValidateResponse(req, 1000, expectedPositiveResponse_ReadDTCList, elcount(expectedPositiveResponse_ReadDTCList));
+
+  // Evaluate the test result and log it.
+  switch (result) {
+    case 1:  
+      testStepPass("SVC19_ReadDTCList", "ECU responded correctly with DTC list.");
+      break;
+    case 0:  
+      testStepFail("SVC19_ReadDTCList", "ECU sent negative response or data mismatch.");
+      break;
+    case -1: 
+      testStepFail("SVC19_ReadDTCList", "No response from ECU (timeout).");
+      break;
+  }
+}
+
+/**************************************************************************************************
+ * Test Case: SVC3E_TesterPresent
+ * Description: Tests the positive scenario for the Tester Present service (UDS Service 0x3E).
+ *              This servic e is used to keep the diagnostic session active.
+ * Expected Behavior: The ECU should respond with a positive response (0x7E 0x00).
+ **************************************************************************************************/
+Testcase SVC3E_TesterPresent()
+{
+  //@bt_reveil = 1; // Wake up the bus simulation.
+  testWaitForTimeout(500); // Wait for 500 ms for bus stability.
+
+  SendDiagnosticRequest(req, requestData_TesterPresent, 0, 0); // Send the Tester Present request.
+  // Capture and validate the response against the expected positive response.
+  result = CaptureAndValidateResponse(req, 1000, expectedPositiveResponse_TesterPresent, elcount(expectedPositiveResponse_TesterPresent));
+
+  // Evaluate the test result and log it.
+  switch (result) {
+    case 1:  
+      testStepPass("SVC3E_TesterPresent", "ECU responded correctly to Tester Present.");
+      break;
+    case 0:  
+      testStepFail("SVC3E_TesterPresent", "ECU sent negative response or data mismatch.");
+      break;
+    case -1: 
+      testStepFail("SVC3E_TesterPresent", "No response from ECU (timeout).");
+      break;
+  }
+}
+
+/**************************************************************************************************
+ * Test Case: SVC19_CheckSpecificDTCs
+ * Description: Reads the DTC list and checks for the presence and status of a user-defined DTC.
+ * Prerequisites: ECU must be in Extended Diagnostic Session.
+ * Expected Behavior: The ECU should respond with the DTC list, and the function should log the status of the specified DTC.
+ **************************************************************************************************/
+Testcase SVC19_CheckSpecificDTCs()
+{
+   byte dtcList[256]; // Assuming max 256 bytes for DTC list, adjust if needed.
+  char receivedDTCsHex[512];
+  int dtcListLen;
+  
+  //@bt_reveil = 1; // Wake up the bus simulation.
+  testWaitForTimeout(500); // Wait for 500 ms for bus stability.
+
+  EnterExtendedSession(); // Ensure the ECU is in the Extended Session.
+
+  SendDiagnosticRequest(req, requestData_ReadDTCList, 0, 0); // Send the request to read DTC List.
+  // Capture the response. We don\\'t validate against a fixed expected response here, as the DTC list can vary.
+  // Instead, we\\'ll process the received data.
+  if (testWaitForDiagResponse(req, 1000) == 0) {
+    testStepFail("SVC19_CheckSpecificDTCs", "No response from ECU (timeout) when reading DTC list.");
+    return;
+  }
+
+  responseSize = diagGetRespPrimitiveSize(req); // Get the size of the primitive response.
+  // Check for positive response (0x59 0x02)
+  if (responseSize < 2 || diagGetRespPrimitiveByte(req, 0) != 0x59 || diagGetRespPrimitiveByte(req, 1) != 0x02) {
+    testStepFail("SVC19_CheckSpecificDTCs", "Did not receive expected positive response for Read DTC List (0x59 0x02).");
+    return;
+  }
+
+  // Extract the DTC list from the response (starting from index 2).
+
+  dtcListLen = responseSize - 2;
+  
+  if (dtcListLen < 0) dtcListLen = 0; // Ensure non-negative length
+
+  for (i = 0; i < dtcListLen; i++) {
+    dtcList[i] = diagGetRespPrimitiveByte(req, i + 2);
+  }
+
+  // Log the received DTC list for debugging/reporting
+  
+  FormatBytesToHex(dtcList, dtcListLen, receivedDTCsHex, elcount(receivedDTCsHex));
+  //snprintf(logBuffer, elcount(logBuffer), "Received DTC List (%d bytes): %s", dtcListLen, receivedDTCsHex);
+  TestCaseComment(logBuffer);
+
+  // Check for the specific DTC provided by the user
+  if (CheckAndLogDTCStatus(USER_DTC_TO_CHECK, dtcList, dtcListLen)) {
+    testStepPass("SVC19_CheckSpecificDTCs", "DTC found and status logged.");
+  } else {
+    testStepFail("SVC19_CheckSpecificDTCs", "DTC not found or an error occurred.");
+  }
+}
+
+/**************************************************************************************************
+ * Test Case: SVC19_CheckPredefinedDTCs
+ * Description: Reads the DTC list and checks for the presence and status of predefined DTCs (951E2A, DF0387).
+ * Prerequisites: ECU must be in Extended Diagnostic Session.
+ * Expected Behavior: The ECU should respond with the DTC list, and the function should log the status of specified DTCs.
+ **************************************************************************************************/
+Testcase SVC19_CheckPredefinedDTCs()
+{
+  char receivedDTCsHex[512];
+  byte dtcList[256];
+  int dtcListLen;
+  
+  //@bt_reveil = 1; // Wake up the bus simulation.
+  testWaitForTimeout(500); // Wait for 500 ms for bus stability.
+
+  EnterExtendedSession(); // Ensure the ECU is in the Extended Session.
+
+  SendDiagnosticRequest(req, requestData_ReadDTCList, 0, 0); // Send the request to read DTC List.
+  if (testWaitForDiagResponse(req, 1000) == 0) {
+    testStepFail("SVC19_CheckPredefinedDTCs", "No response from ECU (timeout) when reading DTC list.");
+    return;
+  }
+
+  responseSize = diagGetRespPrimitiveSize(req);
+  if (responseSize < 2 || diagGetRespPrimitiveByte(req, 0) != 0x59 || diagGetRespPrimitiveByte(req, 1) != 0x02) {
+    testStepFail("SVC19_CheckPredefinedDTCs", "Did not receive expected positive response for Read DTC List (0x59 0x02).");
+    return;
+  }
+ 
+    dtcListLen = responseSize - 2;
+  if (dtcListLen < 0) dtcListLen = 0;
+
+  for (i = 0; i < dtcListLen; i++) {
+    dtcList[i] = diagGetRespPrimitiveByte(req, i + 2);
+  }
+
+  
+  FormatBytesToHex(dtcList, dtcListLen, receivedDTCsHex, elcount(receivedDTCsHex));
+  snprintf(logBuffer, elcount(logBuffer), "Received DTC List (%d bytes): %s", dtcListLen, receivedDTCsHex);
+  TestCaseComment(logBuuffer);
+
+  // Check for specific DTCs
+  if (CheckAndLogDTCStatus(0x951E2A, dtcList, dtcListLen)) {
+    testStepPass("SVC19_CheckPredefinedDTCs", "DTC 951E2A found and status logged.");
+  } else {
+    testStepFail("SVC19_CheckPredefinedDTCs", "DTC 951E2A not found or an error occurred.");
+  }
+
+  if (CheckAndLogDTCStatus(0xDF0387, dtcList, dtcListLen)) {
+    testStepPass("SVC19_CheckPredefinedDTCs", "DTC DF0387 found and status logged.");
+  } else {
+    testStepFail("SVC19_CheckPredefinedDTCs", "DTC DF0387 not found or an error occurred.");
+  }
+}
+/**************************************************************************************************
+ * Test Case: SVC22_CheckSpecificDID
+ * Description: Demonstrates reading a specific DID and comparing its value to an expected data array.
+ * Parameters:
+ *   didCode: The DID code to read (e.g., 0xF18C for ECU Serial Number).
+ *   expectedValue[]: The expected data for the given DID.
+ *   expectedValueLen: The length of the expected data array.
+ * Expected Behavior: The ECU should respond with the DID data, and the function should log the comparison result.
+ **************************************************************************************************/
+Testcase SVC22_CheckSpecificDID(byte didCode[], byte expectedValue[], int expectedValueLen)
+{
+  int checkResult;
+  
+  //@bt_reveil = 1; // Wake up the bus simulation.
+  testWaitForTimeout(500); // Wait for 500 ms for bus stability.
+
+  EnterExtendedSession(); // Ensure the ECU is in the Extended Session.
+
+  checkResult = ReadAndCompareDID(req,didCode, expectedValue, expectedValueLen);
+
+  switch (checkResult) {
+    case 1:
+      testStepPass("SVC22_CheckSpecificDID", "DID data matched expected value.");
+      break;
+    case 0:
+      testStepFail("SVC22_CheckSpecificDID", "DID data did not match expected value or an error occurred.");
+      break;
+    case -1:
+      testStepFail("SVC22_CheckSpecificDID", "No response from ECU (timeout) when reading DID.");
+      break;
+  }
+}
+
+testcase HexStringConversion_Test() 
+{
+  // Variable declarations (must be at top)
+  char inputString[100] = "30405065";
+  int byteIndexToCheck = 3;
+  byte expectedValue = 0x65;
+  int result;
+  int i;
+  byte actualValue;
+  char fullTableBuffer[5000] = "Full conversion result: ";
+  char byteBuffer[10];
+  int position;
+  
+  // Test logic
+  result = HexStringToByteArray(inputString);
+  
+  // Handle conversion errors
+  if (result < 0) 
+  {
+    switch(result) {
+      case -1: TestStepFail("Conversion failed: Odd number of characters"); break;
+      case -2: TestStepFail("Conversion failed: Invalid high nibble"); break;
+      case -3: TestStepFail("Conversion failed: Invalid low nibble"); break;
+      default: TestStepFail("Unknown conversion error");
+    }
+    return;
+  }
+  
+  // Verification
+  actualValue = GetConvertedByte(byteIndexToCheck);
+  if (actualValue == expectedValue) 
+  {
+    snprintf(commentBuffer, elCount(commentBuffer), 
+             "Byte %d is correct: 0x%02X", 
+             byteIndexToCheck, expectedValue);
+    TestStepPass(commentBuffer);
+  } 
+  else 
+  {
+    snprintf(commentBuffer, elCount(commentBuffer), 
+             "Byte %d incorrect. Expected 0x%02X, got 0x%02X",
+             byteIndexToCheck, expectedValue, actualValue);
+    TestStepFail(commentBuffer);
+  }
+  
+  // Build full table output
+  position = strlen(fullTableBuffer);
+  
+  for (i = 0; i < result; i++) 
+  {
+    // Format current byte
+    snprintf(byteBuffer, elCount(byteBuffer), "0x%02X ", GetConvertedByte(i));
+    
+    // Append to full table buffer
+    strncat(fullTableBuffer, byteBuffer, elCount(fullTableBuffer) - position - 1);
+    
+    // Update position
+    position = strlen(fullTableBuffer);
+    
+    // Check buffer capacity
+    if (position >= elCount(fullTableBuffer) - 1) 
+    {
+      break;
+    }
+  }
+  
+  // Output the full table in one line
+  TestCaseComment(fullTableBuffer);
+}
+/*@!Encoding:1252*/
+/*includes
+{
+  #include "UDS_Library.cin"  // Include the provided UDS library
+}
+
+variables {
+
+}
+*/
+testcase Calibration_Test()
+{
+  int dataLen;
+  byte requestBytes[260];  // 3-byte header + 354-byte data
+  int conversionResult;
+  int sendResult;
+  int validationResult;
+  int i;
+  
+  // 1. Verify hex string length
+  dataLen = strlen(hexString);
+  if (dataLen % 2 != 0) {
+    TestCaseComment("Error: Hex string has odd length");
+    return;
+  }
+  dataLen = dataLen / 2;  // Actual byte length (354 bytes)
+  
+  // 2. Convert hex string to byte array
+  conversionResult = HexStringToByteArray(hexString);
+  if (conversionResult == -1) {
+    TestCaseComment("Hex conversion failed");
+    return;
+  }
+  
+  // 3. Build UDS request: [0x2E, 0x20, 0x23] + data
+  requestBytes[0] = 0x2E;  // WriteDataByIdentifier SID
+  requestBytes[1] = 0x20;  // DID High Byte
+  requestBytes[2] = 0x23;  // DID Low Byte
+  
+  // Copy converted data (globalByteArray contains the converted bytes)
+  for( i = 0; i < dataLen; i++) {
+    requestBytes[3 + i] = GetConvertedByte(i);
+  }
+  
+  // 4. Send diagnostic request
+  EnterExtendedSession();
+  sendResult = SendDiagnosticRequest(req, requestBytes, 0, 0);
+  if (!sendResult) {
+    TestCaseComment("Failed to send diagnostic request");
+    return;
+  }
+  
+  // 5. Validate response
+  validationResult = CaptureAndValidateResponse(req, 1000, expectedResponse, elcount(expectedResponse));
+  
+  // 6. Determine test result
+  if (validationResult == 1) {
+    TestCaseComment("TEST PASS: Received expected positive response");
+    TestStepPass("Steering angle calibration successful");
+  } 
+  else if (validationResult == 0) {
+    TestCaseComment("TEST FAIL: Response mismatch");
+    TestStepFail("Unexpected response received");
+  }
+  else if (validationResult == -1) {
+    TestCaseComment("TEST FAIL: Timeout waiting for response");
+    TestStepFail("No response from ECU");
+  }
+}

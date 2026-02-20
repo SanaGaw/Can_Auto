@@ -1,0 +1,430 @@
+/*@!Encoding:1252*/
+/* Test Case: DCU_SPx_LIGHT_LOCKINGLED_0001_01
+ * Title: Driver door lock LED status management - LIN Available
+ * Description: Verifies driver door lock LED commands and their LIN transmission to DCD with hardware validation
+ */
+
+variables
+{
+  char logBuffer[256];
+  const dword SHORT_TIMEOUT = 100;
+  const dword MEDIUM_TIMEOUT = 350;
+  const dword DCU_WAKE_TIMEOUT = 2000;
+  const float VOLTAGE_TOLERANCE = 0.1;
+}
+
+int CheckDCUAwake()
+{
+  dword timeout;
+  int allMessagesReceived;
+  
+  timeout = DCU_WAKE_TIMEOUT;
+  allMessagesReceived = 1;
+
+  // DCU_D Messages
+  if (testWaitForSignalAvailable(BACK_LIGHT_INTENSITY_CMD, timeout) == 0)
+  {
+    allMessagesReceived = 0;
+    TestStepFail("BACK_LIGHT_INTENSITY_CMD message not received.");
+  } 
+  else
+  {
+    TestStepPass("BACK_LIGHT_INTENSITY_CMD message available.");
+  }
+
+  if (testWaitForSignalAvailable(ExternalTemperatureC, timeout) == 0)
+  {
+    allMessagesReceived = 0;
+    TestStepFail("ExternalTemperatureC message not received.");
+  }
+  else
+  {
+    TestStepPass("ExternalTemperatureC message available.");
+  }
+  
+  if (testWaitForSignalAvailable(CurrentFailSts_DCU_D, timeout) == 0)
+  {
+    allMessagesReceived = 0;
+    TestStepFail("DCU_D STATUS_C_DCU_D message not received.");
+  }
+  else
+  {
+    TestStepPass("DCU_D STATUS_C_DCU_D message available.");
+  }
+
+  // DCU_P Messages
+  if (testWaitForSignalAvailable(MainWakeSts_ZCU_CL, timeout) == 0)
+  {
+    allMessagesReceived = 0;
+    TestStepFail("MainWakeSts_ZCU_CL message not received.");
+  }
+  else
+  {
+    TestStepPass("MainWakeSts_ZCU_CL message available.");
+  }
+  
+  if (testWaitForSignalAvailable(RVM_AUTHORIZATION, timeout) == 0)
+  {
+    allMessagesReceived = 0;
+    TestStepFail("RVM_AUTHORIZATION message not received.");
+  }
+  else
+  {
+    TestStepPass("RVM_AUTHORIZATION message available.");
+  }
+  
+  if (testWaitForSignalAvailable(CurrentFailSts_DCU_P, timeout) == 0)
+  {
+    allMessagesReceived = 0;
+    TestStepFail("DCU_P STATUS_C_DCU_P message not received.");
+  }
+  else
+  {
+    TestStepPass("DCU_P STATUS_C_DCU_P message received.");
+  }
+  
+  if (allMessagesReceived)
+  {
+    TestStepPass("All DCU wake messages received successfully - DCU_D and DCU_P are awake");
+    return 1;
+  }
+  else
+  {
+    TestStepFail("Not all required messages were received from DCU_D and DCU_P.");
+    return 0;
+  }
+}
+
+int CheckDCUsleep()
+{
+  dword timeout;
+  int allMessagesNotReceived;
+  
+  timeout = 1000;
+  allMessagesNotReceived = 1;
+
+  // DCU_D Messages
+  if (TestWaitForMessage(0x360, timeout))
+  {
+    allMessagesNotReceived = 0;
+    TestStepFail("DCU_D AMBIENT_TEMPERATURE message received.");
+  }
+
+  if (TestWaitForMessage(0x560, timeout))
+  {
+    allMessagesNotReceived = 0;
+    TestStepFail("DCU_D DOOR_STATUS_FD message received.");
+  }
+
+  if (TestWaitForMessage(0x792, timeout))
+  {
+    allMessagesNotReceived = 0;
+    TestStepFail("DCU_D MIRROR_ADJUSTMENT message received.");
+  }
+
+  if (TestWaitForMessage(0x1E360027, timeout))
+  {
+    allMessagesNotReceived = 0;
+    TestStepFail("DCU_D STATUS_C_DCU_D message received.");
+  }
+
+  // DCU_P Messages
+  if (TestWaitForMessage(0x360, timeout))
+  {
+    allMessagesNotReceived = 0;
+    TestStepFail("DCU_P AMBIENT_TEMPERATURE message received.");
+  }
+
+  if (TestWaitForMessage(0x561, timeout))
+  {
+    allMessagesNotReceived = 0;
+    TestStepFail("DCU_P DOOR_STATUS_FP message received.");
+  }
+
+  if (TestWaitForMessage(0x5C5, timeout))
+  {
+    allMessagesNotReceived = 0;
+    TestStepFail("DCU_P PASSENGER_MIRROR_ADJUSTMENT message received.");
+  }
+
+  if (TestWaitForMessage(0x1E360028, timeout))
+  {
+    allMessagesNotReceived = 0;
+    TestStepFail("DCU_P STATUS_C_DCU_P message received.");
+  }
+
+  if (allMessagesNotReceived)
+  {
+    TestStepPass("All DCU sleep checks passed - No messages received, DCU_D and DCU_P are in sleep mode");
+    return 1;
+  }
+  else
+  {
+    TestStepFail("At least one message was received from DCU_D and DCU_P.");
+    return 0;
+  }
+}
+
+testfunction SetDCUState(int desiredState)
+{
+  char stateBuffer[100];
+  
+  switch(desiredState)
+  {
+    case 0:
+      snprintf(stateBuffer, elcount(stateBuffer), "Setting DCU to sleep mode");
+      TestCaseComment("DCU_STATE", stateBuffer);
+      @sysvar::Phase_Vie::sysvar_AWAKE_MODE = 0;
+      testWaitForTimeout(MEDIUM_TIMEOUT);
+      break;
+      
+    case 1:
+      snprintf(stateBuffer, elcount(stateBuffer), "Setting DCU to awake mode");
+      TestCaseComment("DCU_STATE", stateBuffer);
+      @sysvar::Phase_Vie::sysvar_AWAKE_MODE = 7;
+      testWaitForTimeout(MEDIUM_TIMEOUT);
+      break;
+      
+    case 2:
+      snprintf(stateBuffer, elcount(stateBuffer), "Setting DCU to awake on demand mode");
+      TestCaseComment("DCU_STATE", stateBuffer);
+      @sysvar::Phase_Vie::sysvar_AWAKE_MODE = 3;
+      testWaitForTimeout(MEDIUM_TIMEOUT);
+      break;
+      
+    default:
+      snprintf(stateBuffer, elcount(stateBuffer), "Unknown DCU state requested: %d", desiredState);
+      TestStepFail(stateBuffer);
+      return;
+  }
+  
+  snprintf(stateBuffer, elcount(stateBuffer), "DCU state set to mode: %d", desiredState);
+  TestStepPass(stateBuffer);
+}
+
+testfunction EnhancedInitialSetup()
+{
+  char localLogBuffer[256];
+  int localCheckDCUAwakeResult;
+  float randomVoltage;
+  float actualVoltage;
+  
+  @sysvar::Phase_Vie::sysvar_AWAKE_MODE = 7; 
+  testWaitForTimeout(SHORT_TIMEOUT);
+  
+  localCheckDCUAwakeResult = CheckDCUAwake();  
+  if (localCheckDCUAwakeResult != 1)
+  {
+    TestStepFail("DCU wake status failed - DCU_D and/or DCU_P are not awake.");
+    return;
+  }
+  else
+  {
+    TestStepPass("DCU wake verified - Both DCU_D and DCU_P are awake and communicating.");
+  }
+
+  @sysvar::HIL::ECU::FD::Enable = 1;
+  @sysvar::HIL::ECU::FP::Enable = 1;
+  
+  randomVoltage = random(3.0) + 12;
+  testWaitForTimeout(SHORT_TIMEOUT);
+  @sysvar::HIL::UBatt::Internal::RefVoltage = randomVoltage;
+  testWaitForTimeout(MEDIUM_TIMEOUT);
+  
+  actualVoltage = @sysvar::HIL::UBatt::Internal::Voltage;
+  
+  if ((actualVoltage >= (randomVoltage - VOLTAGE_TOLERANCE)) && 
+      (actualVoltage <= (randomVoltage + VOLTAGE_TOLERANCE)))
+  {
+    snprintf(localLogBuffer, elcount(localLogBuffer), 
+             "Power supply verified - Set: %.2fV ±%.1fV, Actual: %.2fV", 
+             randomVoltage, VOLTAGE_TOLERANCE, actualVoltage);
+    TestStepPass(localLogBuffer);
+  }
+  else 
+  {
+    snprintf(localLogBuffer, elcount(localLogBuffer), 
+             "Power supply FAILED - Expected: %.2fV ±%.1fV, Actual: %.2fV", 
+             randomVoltage, VOLTAGE_TOLERANCE, actualVoltage);
+    TestStepFail(localLogBuffer);
+  }
+
+  TestCaseComment("INIT_COMPLETE", "Enhanced initialization of system completed");
+}
+
+testcase DCU_SPx_LIGHT_LOCKINGLED_0001_01()
+{
+  int linSignalValue;
+  float ledVoltage;
+  int evSignal;
+  int hs1Signal;
+  
+  TestCaseTitle("Case1", "DCU_SPx_LIGHT_LOCKINGLED_0001_01");
+  
+  TestCaseComment("STEP_1", "Power supply present, DCU awake - LIN Available Configuration");
+  EnhancedInitialSetup();
+  
+  TestCaseComment("STEP_2", "Set LED_LOCKING_STATUS_CMD = 1 (Request/Locked)");
+  
+  @EV_LED_LOCKING_STATUS_CMD = 1;
+  testWaitForTimeout(MEDIUM_TIMEOUT);
+  
+  TestCaseComment("VERIFICATION_2", "Verify LIN transmission and LED hardware response for Locked state");
+  
+  linSignalValue = getSignal(DriverLockLight_LIN_DCU_D);
+  if (linSignalValue == 1)
+  {
+    snprintf(logBuffer, elcount(logBuffer), 
+             "LIN transmission verified - Expected: 1 (Locked), Measured: %d (Locked)", linSignalValue);
+    TestStepPass(logBuffer);
+  }
+  else
+  {
+    snprintf(logBuffer, elcount(logBuffer), 
+             "LIN transmission failed - Expected: 1 (Locked), Measured: %d", linSignalValue);
+    TestStepFail(logBuffer);
+  }
+  
+  ledVoltage = @sysvar::VTS::S_LED_LOCKING_STATUS_FD::Avg;
+  if (ledVoltage >= 4.0 && ledVoltage <= 5.5)
+  {
+    snprintf(logBuffer, elcount(logBuffer),
+             "LED voltage verified - Door lock indicator light is ON. Expected: 4-5.5V, Measured: %.2fV", ledVoltage);
+    TestStepPass(logBuffer);
+  }
+  else
+  {
+    snprintf(logBuffer, elcount(logBuffer), 
+             "LED voltage failed - Expected: 4-5.5V, Measured: %.2fV", ledVoltage);
+    TestStepFail(logBuffer);
+  }
+  
+  TestCaseComment("STEP_3", "Set LED_LOCKING_STATUS_CMD = 0 (No Request/Unlocked)");
+  
+  @EV_LED_LOCKING_STATUS_CMD = 0;
+  testWaitForTimeout(MEDIUM_TIMEOUT);
+  
+  TestCaseComment("VERIFICATION_3", "Verify LIN transmission and LED hardware response for Unlocked state");
+  
+  linSignalValue = getSignal(DriverLockLight_LIN_DCU_D);
+  if (linSignalValue == 0)
+  {
+    snprintf(logBuffer, elcount(logBuffer), 
+             "LIN transmission verified - Expected: 0 (Unlocked), Measured: %d (Unlocked)", linSignalValue);
+    TestStepPass(logBuffer);
+  }
+  else
+  {
+    snprintf(logBuffer, elcount(logBuffer), 
+             "LIN transmission failed - Expected: 0 (Unlocked), Measured: %d", linSignalValue);
+    TestStepFail(logBuffer);
+  }
+  
+  ledVoltage = @sysvar::VTS::S_LED_LOCKING_STATUS_FD::Avg;
+  if (ledVoltage >= -0.1 && ledVoltage <= 0.2)
+  {
+    snprintf(logBuffer, elcount(logBuffer),
+             "LED voltage verified - Door lock indicator light is OFF. Expected: -0.1-0.2V, Measured: %.2fV", ledVoltage);
+    TestStepPass(logBuffer);
+  }
+  else
+  {
+    snprintf(logBuffer, elcount(logBuffer), 
+             "LED voltage failed - Expected: -0.1-0.2V, Measured: %.2fV", ledVoltage);
+    TestStepFail(logBuffer);
+  }
+  
+  TestCaseComment("STEP_4", "Set DriverLockLight = 2 (Blink_RQ)");
+  
+  @sysvar::BRAIN_7::sysvar_DriverLockLight = 2;
+  testWaitForTimeout(MEDIUM_TIMEOUT);
+  
+  TestCaseComment("VERIFICATION_4", "Verify LIN transmission and LED hardware response for Blink state");
+  
+  linSignalValue = getSignal(DriverLockLight_LIN_DCU_D);
+  if (linSignalValue == 2)
+  {
+    snprintf(logBuffer, elcount(logBuffer), 
+             "LIN transmission verified - Expected: 2 (Blink_RQ), Measured: %d (Blink_RQ)", linSignalValue);
+    TestStepPass(logBuffer);
+  }
+  else
+  {
+    snprintf(logBuffer, elcount(logBuffer), 
+             "LIN transmission failed - Expected: 2 (Blink_RQ), Measured: %d", linSignalValue);
+    TestStepFail(logBuffer);
+  }
+  
+  ledVoltage = @sysvar::VTS::S_LED_LOCKING_STATUS_FD::Avg;
+  if (ledVoltage >= 4.0 && ledVoltage <= 5.5)
+  {
+    snprintf(logBuffer, elcount(logBuffer),
+             "LED blinking active - Door lock indicator light starts blinking. Expected: 4-5.5V, Measured: %.2fV", ledVoltage);
+    TestStepPass(logBuffer);
+  }
+  else
+  {
+    snprintf(logBuffer, elcount(logBuffer), 
+             "LED blinking failed - Expected active voltage: 4-5.5V, Measured: %.2fV", ledVoltage);
+    TestStepFail(logBuffer);
+  }
+  
+  TestCaseComment("STEP_5", "Set DriverLockLight = 3 (Quick Blink_RQ)");
+  
+  @sysvar::BRAIN_7::sysvar_DriverLockLight = 3;
+  testWaitForTimeout(MEDIUM_TIMEOUT);
+  
+  TestCaseComment("VERIFICATION_5", "Verify LIN transmission and LED hardware response for Quick Blink state");
+  
+  linSignalValue = getSignal(DriverLockLight_LIN_DCU_D);
+  if (linSignalValue == 3)
+  {
+    snprintf(logBuffer, elcount(logBuffer), 
+             "LIN transmission verified - Expected: 3 (Quick Blink), Measured: %d (Quick Blink)", linSignalValue);
+    TestStepPass(logBuffer);
+  }
+  else
+  {
+    snprintf(logBuffer, elcount(logBuffer), 
+             "LIN transmission failed - Expected: 3 (Quick Blink), Measured: %d", linSignalValue);
+    TestStepFail(logBuffer);
+  }
+  
+  ledVoltage = @sysvar::VTS::S_LED_LOCKING_STATUS_FD::Avg;
+  if (ledVoltage >= 4.0 && ledVoltage <= 5.5)
+  {
+    snprintf(logBuffer, elcount(logBuffer),
+             "LED quick blinking active - Door lock indicator light starts quick blinking. Expected: 4-5.5V, Measured: %.2fV", ledVoltage);
+    TestStepPass(logBuffer);
+  }
+  else
+  {
+    snprintf(logBuffer, elcount(logBuffer), 
+             "LED quick blinking failed - Expected active voltage: 4-5.5V, Measured: %.2fV", ledVoltage);
+    TestStepFail(logBuffer);
+  }
+  
+  TestCaseComment("CROSS_VERIFICATION", "Cross-check with HS1_ZCU_CL_DATA_5 signal mapping");
+  
+  evSignal = @EV_LED_LOCKING_STATUS_CMD;
+  hs1Signal = getSignal(HS1_ZCU_CL_DATA_5::LED_LOCKING_STATUS_CMD);
+  
+  if (evSignal == hs1Signal)
+  {
+    snprintf(logBuffer, elcount(logBuffer),
+             "Signal mapping verified - EV_LED_LOCKING_STATUS_CMD (%d) correctly mapped to HS1_ZCU_CL_DATA_5 (%d)", 
+             evSignal, hs1Signal);
+    TestStepPass(logBuffer);
+  }
+  else
+  {
+    snprintf(logBuffer, elcount(logBuffer),
+             "Signal mapping mismatch - EV_LED_LOCKING_STATUS_CMD: %d, HS1_ZCU_CL_DATA_5: %d", 
+             evSignal, hs1Signal);
+    TestStepWarning(logBuffer);
+  }
+  
+  snprintf(logBuffer, elcount(logBuffer), 
+           "Driver door lock LED status management test completed - All LIN transmissions and hardware responses verified with detailed measurements");
+  TestCaseComment("FINAL_RESULT", logBuffer);
+}

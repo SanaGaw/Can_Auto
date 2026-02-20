@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<systemvariables version="4">
+  <namespace name="" comment="" interface="">
+    <namespace name="LIN_DCD" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Dr_InteriorLockUnlock" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0">
+        <valuetable name="Lk_Sw" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="NO_RQ" displayString="NO_RQ" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="LK_RQ" displayString="LK_RQ" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="UNLK_RQ" displayString="UNLK_RQ" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="SNA" displayString="SNA" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_DrMirrSelSw_psd" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_MirrAdjSw_Dn_psd" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_MirrAdjSw_Lt_psd" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_MirrAdjSw_Rt_psd" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_MirrAdjSw_Up_psd" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_MirrFldSw_psd" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Psg_MirrSelSw_psd" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_PW_Adj_D" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_PW_Adj_P" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_PW_Adj_RL" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_PW_Adj_RR" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_ResponseErrorDCD" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_SwRed_PW_DR_Sw_failure" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_WIN_LkOut_SW_RQ" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+    </namespace>
+  </namespace>
+</systemvariables>

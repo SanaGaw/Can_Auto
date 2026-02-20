@@ -1,0 +1,2793 @@
+/*@!Encoding:1252*/
+includes
+{
+	#include "Misc\Usual_Function.cin"
+  #include "Misc\VIN_Mngmt_Module.cin"
+  #include "Misc\CRC_lib.cin"
+  #include "Misc\ECU_Wakeup_Module.cin"
+	#include "Misc\Decode_Defect.cin"
+	#include "Misc\Read_Profile.cin"	
+}
+
+variables
+{
+	/* -------------------------- */
+	/* --  Transmitted Frames  -- */
+	/* -------------------------- */
+	
+	/*message 0x2D6 M_BRAIN_1;			// P 50
+	message 0x240 M_BRAIN_2;		  // P+E  100
+	message 0x592 M_BRAIN_3;			// P+E 1000
+	message 0x383 M_BRAIN_4;			// P+E  250
+	message 0x354 M_BRAIN_7;			// P+E  250
+	message 0x242 M_BRAIN_8;			// P+E  100
+	message 0x243 M_BRAIN_9;			// P+E  100
+ 	message 0x385 M_DOOR_CONTROLS;// P+E  200
+	message 0x386 M_DOOR_CONTROLS_2;//P+E  200
+  message 0x48F M_ELATCH1;//P+E  500
+  message 0x5D3 M_ELATCH2;//P+E  500
+  message 0x5D4 M_ELATCH3;//P+E  500
+  message 0x5D5 M_ELATCH4;//P+E  500
+	message 0x78 M_HS_ACK_EVT_DEF;			// E
+	message 0x384 M_IGNITION;		// P+E  250
+	message 0x1EF M_IGNITION_2;	// P 20
+	message 0x5A0 M_POSTURAL_COMFORT_REQ_HS;	// P+E  1000
+	message 0x77 M_TELEMATIC_HS_1;		// TBD
+  message 0x416 M_VIN;		//P 100*/
+  //message 0x246 M_HS_COMMANDS_HPC_MAIN; //P+E 100
+  message 0x1E34000Ax M_HS1_WAKE_C_ZCU_CL; //COC = P+E 200
+  message 0x1E38800Ax M_HS1_SUPERVISION_ZCU_CL; //COC = P+E 200
+  /*message 0xCA M_PT_SYSTEM_1; // for LSMx COC P10
+  message 0xCB M_BRAKE_1; // for LSMx COC 10*/
+  message 0x407 M_HS1_ZCU_CL_DATA_10; // P+E 100
+  message 0x5DA M_HS1_ZCU_CL_DATA_14; // P+E 200
+  message 0x5BA M_HS1_ZCU_CL_DATA_19; // P250
+  message 0x40D M_HS1_ZCU_CL_GLOBAL_DATA_3; // P100
+  message 0x41E M_HS1_ZCU_CL_GLOBAL_DATA_5; // P+E 100
+  message 0x40E M_HS1_ZCU_F_GLOBAL_DATA_4; // P+E 100
+  message 0x50A M_HS1_ZCU_CL_DATA_5; // P+E 200
+  message 0x5B9 M_HS1_ZCU_CL_DATA_21; // P200
+  message 0x423 M_HS1_RTCU_DATA_6; // E
+  message 0x7C7 M_HS1_HPC_DATA_10; // P+E 1000
+  message 0x497 M_HS1_HPC_DATA_13; // P+E 100
+  message 0x5B7 M_HS1_HPC_DATA_5; // P+E 200
+  message 0x5C7 M_HS1_HPC_DATA_8; // P+E 200
+  message 0x5D7 M_HS1_HPC_DATA_9; // P+E 200
+  message 0x079 M_HS1_ACK_EVT_DEF; //E
+  message 0x1E114000x M_HS1_CFG_DATA_CODE_REQUEST; //Ec
+  message 0x416 M_VIN; //HS1_ZCU_CL_DATA_34 P100
+	
+	
+	/* -------------------------- */
+	/* --------  Timers  -------- */
+	/* -------------------------- */
+	
+	msTimer 	P10,
+      P20,
+      P50,
+      P100,
+			P200,
+      P250,
+			P500,
+			P1000,
+			//Asleep,
+			//Awake,
+      wake_ZCU,
+      CS00011,
+			//Cmd_VSM,
+			//WakeUp_Frame,
+			Autonomous_Blinker_ON,
+			Autonomous_Blinker_OFF,
+			Autonomous_Blinker_Freq_Calc,
+			Radio_Am_Wheel,
+			Flush_No_Request,
+			Fold_No_Request,
+			Latch_No_Request,
+			all_frames,
+			Check_Reveil,
+			/*DOW_FP,
+			DOW_FD,
+			DOW_RR,
+			DOW_RL,*/
+			exclusion;
+	
+	// Frequencies
+	int Freq_P10 = 10,	
+    Freq_P20 = 20,
+    Freq_P30 = 30,
+    Freq_P50 = 50,
+		Freq_P100 = 100,
+		Freq_P200 = 200,
+    Freq_P250 = 250,
+		Freq_P500 = 500,
+		Freq_P1000 = 1000,
+		Freq_Cmd_VSM = 100,
+		Freq_Autonomous_ON,
+		Freq_Autonomous_OFF,
+		exclusion_flag;
+	
+	/* ------------------------- */
+	/* ----  Miscellaneous  ---- */
+	/* ------------------------- */
+	
+	
+	// Variables
+	int cpt_reveil;
+	
+	int		Current_Autonomous_State = 0,
+			Autonomous_Blinker_Current_Output = 0,
+			Flush_Positions,
+			Latches_Positions;
+	
+	
+	long 	Radio_Am_Wheel_Step,
+			Radio_Am_Wheel_Since_Stop;
+	
+	float 	Autonomous_Blinker_Timer_1,
+			Autonomous_Blinker_Timer_2,
+			Autonomous_Blinker_Timer_Mem;
+  
+  struct CRC_Data M_50A_CRC_Data = {1, 7, 0 ,1 , {0x00, 0xF8}, 0x00, 0x00};
+  struct CRC_Data M_5DA_CRC_Data = {1, 7, 0 ,1 , {0x00, 0xF9}, 0x00, 0x00};
+  struct CRC_Data M_4E3_CRC_Data = {1, 7, 0 ,1 , {0x00, 0xF6}, 0x00, 0x00};
+  struct CRC_Data M_4E4_CRC_Data = {1, 7, 0 ,1 , {0x00, 0xF7}, 0x00, 0x00};
+  
+  int init_CPT_FD = 0, init_CPT_FP = 0;
+}
+
+on timer all_frames
+{		
+  send_all_frames();
+ 
+	@EV_STOP_ALL_FRAMES = 0;
+}
+
+on sysvar_change CONFIG_DATA_CODE::sysvar_send_CFG_DATA_CODE_RQST{
+  byte buff[6];
+  long copiedbyte;
+  sysGetVariableData(sysvar::CONFIG_DATA_CODE::sysvar_CONFIG_DATA_CODE, buff, copiedbyte);
+  M_HS1_CFG_DATA_CODE_REQUEST.Digit_11 = (buff[0]&0xF0)>>4;
+  M_HS1_CFG_DATA_CODE_REQUEST.Digit_10 = buff[0]&0x0F;
+  M_HS1_CFG_DATA_CODE_REQUEST.Digit_09 = (buff[1]&0xF0)>>4;
+  M_HS1_CFG_DATA_CODE_REQUEST.Digit_08 = buff[1]&0x0F;
+  M_HS1_CFG_DATA_CODE_REQUEST.Digit_07 = (buff[2]&0xF0)>>4;
+  M_HS1_CFG_DATA_CODE_REQUEST.Digit_06 = buff[2]&0x0F;
+  M_HS1_CFG_DATA_CODE_REQUEST.Digit_05 = (buff[3]&0xF0)>>4;
+  M_HS1_CFG_DATA_CODE_REQUEST.Digit_04 = buff[3]&0x0F;
+  M_HS1_CFG_DATA_CODE_REQUEST.Digit_03 = (buff[4]&0xF0)>>4;
+  M_HS1_CFG_DATA_CODE_REQUEST.Digit_02 = buff[4]&0x0F;
+  M_HS1_CFG_DATA_CODE_REQUEST.Digit_01 = (buff[5]&0xF0)>>4;
+  output(M_HS1_CFG_DATA_CODE_REQUEST);
+}
+
+on envVar EV_STOP_ALL_FRAMES
+{	
+	//write("       chemin VSM1");//debug
+	if (@this == 1)
+	{
+    stop_all_frames() ;
+		setTimer(all_frames, @EV_TIMING_STOP);
+     }	
+	
+}	
+	
+// Set up initial values for each REP_UCE
+on start
+{
+	//write("       chemin VSM2");//debug
+	putValue(EV_REP_UCE_FD, "0x5C");
+	putValue(EV_REP_UCE_FP, "0x5D");
+	putValue(EV_REP_UCE_RL, "0x5E");
+	putValue(EV_REP_UCE_RR, "0x5F");
+  M_HS1_ZCU_CL_DATA_19.ExternalTemperatureC=210;
+	//M_BRAIN_4.ExternalTemperatureC = 210; //(X/2)-85
+	//M_HS5_CMD_DCU.LIGHT_EXTERNAL_LAT_RQST = 3;
+	//M_HS5_COMMANDES_VSM.NUM_MEM_C = 1;
+	//M_IGNITION.PowerModeSts = 0;
+  //M_IGNITION.CmdIgnSts = 0;
+	M_HS1_ZCU_CL_GLOBAL_DATA_3.VEHICLE_MODE_CONFIGURATION= 4;
+  M_HS1_ZCU_CL_DATA_5.RVM_FOLD_UNFOLD_CMD = 2;
+	exclusion_flag = 0;
+  
+  @sysvar::VTS::MainstreamPremium::DigitalOutput = @HIL::MainstreamPremium;
+}
+	
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  On Timer  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
+on timer wake_ZCU
+{
+  output(M_HS1_WAKE_C_ZCU_CL); 
+  settimer(wake_ZCU,Freq_P200);
+}
+
+// OK BRAIN
+on timer P10
+{
+	//write("       chemin VSM3");//debug
+	//output(M_BRAKE_1);
+  //output(M_PT_SYSTEM_1);
+	settimer(P10, Freq_P10); 
+}
+
+// OK BRAIN
+on timer P20
+{
+	//write("       chemin VSM3");//debug
+	//output(M_IGNITION_2);
+	settimer(P20, Freq_P20); 
+}
+
+// OK BRAIN
+on timer P50
+{
+	//write("       chemin VSM3");//debug
+	//output(M_BRAIN_1);
+	settimer(P50, Freq_P50); 
+}
+
+// OK BRAIN
+on timer P100
+{
+	//write("       chemin VSM3");//debug
+	//output(M_BRAIN_2);
+  //output(M_BRAIN_8);
+  //output(M_BRAIN_9);
+  //output(M_HS_COMMANDS_HPC_MAIN);
+  //output(M_VIN);
+  UpdateClock();
+  if (0 == @sysvar::Frame_MGNT::sysvar_Loss_ZCU_CL_DATA_10){
+    output(M_HS1_ZCU_CL_DATA_10);
+  }
+  if (0 == @sysvar::Frame_MGNT::sysvar_Loss_ZCU_CL_GLOBAL_DATA_3){
+    output(M_HS1_ZCU_CL_GLOBAL_DATA_3);
+  }
+  if (0 == @sysvar::Frame_MGNT::sysvar_Loss_ZCU_CL_GLOBAL_DATA_5){
+    output(M_HS1_ZCU_CL_GLOBAL_DATA_5);
+  }
+  if (0 == @sysvar::Frame_MGNT::sysvar_Loss_ZCU_F_GLOBAL_DATA_4){
+    output(M_HS1_ZCU_F_GLOBAL_DATA_4);
+  }
+  if (0 == @sysvar::Frame_MGNT::sysvar_Loss_HPC_DATA_13){
+    output(M_HS1_HPC_DATA_13);
+  }
+  if (0 == @sysvar::Frame_MGNT::sysvar_Loss_SUPERVISION_ZCU_CL){
+    output(M_HS1_SUPERVISION_ZCU_CL);
+  }
+  if (0 == @sysvar::Frame_MGNT::sysvar_Loss_RTCU_DATA_6){
+    output(M_HS1_RTCU_DATA_6);
+  }
+	settimer(P100, Freq_P100); 
+}
+
+// OK BRAIN
+on timer P200
+{
+	//write("       chemin VSM4");//debug
+	//output(M_DOOR_CONTROLS);
+  //output(M_DOOR_CONTROLS_2);
+  Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+  if (0 == @sysvar::Frame_MGNT::sysvar_Loss_ZCU_CL_DATA_5){
+    output(M_HS1_ZCU_CL_DATA_5);
+  }
+  Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_5DA_Lock", "Nb_CRC_5DA_Lock", 1, "Check_CRC_5DA", M_5DA_CRC_Data, M_HS1_ZCU_CL_DATA_14);
+  if (0 == @sysvar::Frame_MGNT::sysvar_Loss_ZCU_CL_DATA_14){
+    output(M_HS1_ZCU_CL_DATA_14);
+  }
+  if (0 == @sysvar::Frame_MGNT::sysvar_Loss_ZCU_CL_DATA_21){
+    output(M_HS1_ZCU_CL_DATA_21);
+  }
+  if (0 == @sysvar::Frame_MGNT::sysvar_Loss_HPC_DATA_5){
+    output(M_HS1_HPC_DATA_5);
+  }
+  if (0 == @sysvar::Frame_MGNT::sysvar_Loss_HPC_DATA_8){
+    output(M_HS1_HPC_DATA_8);
+  }
+  if (0 == @sysvar::Frame_MGNT::sysvar_Loss_HPC_DATA_9){
+    output(M_HS1_HPC_DATA_9);
+  }
+	settimer(P200, Freq_P200); 
+}
+
+// OK BRAIN
+on timer P250
+{
+	//write("       chemin VSM4");//debug
+	/*output(M_BRAIN_4);
+  output(M_BRAIN_7);
+  output(M_IGNITION);*/
+  
+  if (0 == @sysvar::Frame_MGNT::sysvar_Loss_ZCU_CL_DATA_19){
+    output(M_HS1_ZCU_CL_DATA_19);
+  }
+  	settimer(P250, Freq_P250); 
+}
+
+on timer CS00011
+{
+  //output(M_IGNITION);
+	settimer(CS00011, Freq_P250);  
+}
+
+// OK BRAIN
+on timer P500
+{
+	//write("       chemin VSM5");//debug
+	//output(M_ELATCH1);
+	settimer(P500, Freq_P500); 
+}
+
+on timer P1000
+{
+	//write("       chemin VSM6");//debug
+	//output(M_BRAIN_3);
+
+  if (0 == @sysvar::Frame_MGNT::sysvar_Loss_HPC_DATA_10){
+    output(M_HS1_HPC_DATA_10);
+  }
+	/*output(M_POSTURAL_COMFORT_REQ_HS);
+  output(M_ELATCH2);
+  output(M_ELATCH3);
+  output(M_ELATCH4);*/
+	settimer(P1000, Freq_P1000); 
+}
+
+/*on timer Cmd_VSM
+{
+	//write("       chemin VSM7");//debug
+	output(M_HS5_COMMANDES_VSM);
+	settimer(Cmd_VSM, Freq_Cmd_VSM); 
+}*/
+
+/*on timer Asleep
+{
+	//write("       chemin VSM8");//debug
+	//canceltimer(Cmd_VSM);
+	canceltimer(Autonomous_Blinker_ON);
+	canceltimer(Autonomous_Blinker_OFF);
+     putvalue(EV_Life_Phase, 0);
+}*/
+
+/*on timer Awake
+//{
+//	write("       chemin VSM9");//debug
+	/*if (cpt_reveil<3)
+	{
+		cpt_reveil++;
+		settimer(Awake, (getvalue(EV_Time2Wake)));
+//write("%d",getValue(EV_Time2Wake));/*
+     }
+	
+	else if (cpt_reveil == 3)
+	{
+		cpt_reveil = 0;
+		putvalue(EV_Life_Phase, 1);
+		//output(M_HS5_COMMANDES_VSM);
+		 
+	}
+	//putvalue(EV_Life_Phase, 1);
+	*/
+/*	cpt_reveil = 0;
+		putvalue(EV_Life_Phase, 1);
+		output(M_HS5_COMMANDES_VSM);
+}*/
+
+// Management of the WakeUp Frame sended
+/*on timer WakeUp_Frame
+{
+	//write("       chemin VSM10");//debug
+	putValue(EV_Life_Phase, 3);
+}*/
+
+
+// Management to change RADIO_AM_BAND_FREQUENCY throught the range defined
+on timer Radio_Am_Wheel
+{
+	
+	int Is_Stopped;
+	//write("       chemin VSM11");//debug
+	// Change the value only in life phase: normal
+	if(getValue(EV_Life_Phase) == 1)
+	{
+		if(getValue(EV_RADIO_AM_STOP_ON))
+		{
+			// Increment value since last stop
+			Radio_Am_Wheel_Since_Stop += Freq_P100;
+			
+			if(getValue(EV_RADIO_AM_STOP_RANDOM_ON))
+			{
+				if(Radio_Am_Wheel_Since_Stop > getValue(EV_RADIO_AM_STOP_DURATION))
+				{
+					if(random(1000) < 5)
+					{
+						Radio_Am_Wheel_Since_Stop = 0;
+						Is_Stopped = 1;
+	                    }
+					else
+						Is_Stopped = 0;
+				}
+               }
+			else
+			{
+				// Check if a stop is needed
+				if(Radio_Am_Wheel_Since_Stop > (getValue(EV_RADIO_AM_STOP_DELAY) + getValue(EV_RADIO_AM_STOP_DURATION)))
+					Radio_Am_Wheel_Since_Stop = 0;
+				else if(	(Radio_Am_Wheel_Since_Stop >= getValue(EV_RADIO_AM_STOP_DELAY)) && 
+						(Radio_Am_Wheel_Since_Stop <= (getValue(EV_RADIO_AM_STOP_DELAY) + getValue(EV_RADIO_AM_STOP_DURATION))))
+					Is_Stopped = 1;
+				else
+					Is_Stopped = 0;
+               }
+          }
+		
+		//Check if this is a stop
+		if(Is_Stopped == 0)
+		{
+			// Return to the minimal value
+			if((getValue(EV_RADIO_AM_BAND_FREQUENCY) + Radio_Am_Wheel_Step) > getValue(EV_RADIO_AM_MAX))
+				putValue(EV_RADIO_AM_BAND_FREQUENCY, getValue(EV_RADIO_AM_MIN));
+			// Keep increasing
+			else
+				putValue(EV_RADIO_AM_BAND_FREQUENCY, (getValue(EV_RADIO_AM_BAND_FREQUENCY) + Radio_Am_Wheel_Step));
+	     }
+     }
+	// Looping if the control still ON
+	if(getValue(EV_RADIO_AM_ON))
+		settimer(Radio_Am_Wheel, Freq_P100); 
+}
+
+
+// Put No request for COE Flush commands
+on timer Flush_No_Request
+{
+	//write("       chemin VSM12");//debug
+	switch(Flush_Positions)
+	{
+		case 0: 	putValue(EV_FLUSH_POSITION_RQST_XX, 0);
+				break;
+			
+		case 1: 	putValue(EV_FLUSH_POSITION_RQST_FD, 0);
+				break;
+			
+		case 2: 	putValue(EV_FLUSH_POSITION_RQST_FP, 0);
+				break;
+			
+		case 3: 	putValue(EV_FLUSH_POSITION_RQST_RL, 0);
+				break;
+			
+		case 4: 	putValue(EV_FLUSH_POSITION_RQST_RR, 0);
+				break;
+			
+		default: 	break;
+     }
+}
+
+// Put No request for Latches commands
+on timer Latch_No_Request
+{
+	//write("       chemin VSM13");//debug
+	switch(Latches_Positions)
+	{
+		case 0: 	putValue(EV_DOOR_LATCH_CMD_XX, 0);
+				break;
+			
+		case 1: 	putValue(EV_DOOR_LATCH_CMD_FD, 0);
+				break;
+			
+		case 2: 	putValue(EV_DOOR_LATCH_CMD_FP, 0);
+				break;
+			
+		case 3: 	putValue(EV_DOOR_LATCH_CMD_RL, 0);
+				break;
+			
+		case 4: 	putValue(EV_DOOR_LATCH_CMD_RR, 0);
+				break;
+			
+		default: 	break;
+     }
+}
+
+// Put No request for RVM Folding command
+on timer Fold_No_Request
+{
+	//write("       chemin VSM14");//debug
+	//putValue(EV_RVM_FOLDING_CMD, 0);
+	@sysvar::ZCU_CL_DATA_5::sysvar_RVM_FOLD_UNFOLD_CMD = 0;
+}
+
+// Flag for exclusion time linked to CHECKSUM
+on timer exclusion
+{
+	//write("       chemin VSM15");//debug
+	 exclusion_flag = 0;
+}
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  envVar  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
+/* EnvVar for life phase */
+/*on envVar EV_Life_Phase
+{
+	write("       chemin VSM16");//debug
+	// Set EnvVar Value into Message
+	M_HS5_COMMANDES_VSM.PHASE_VIE=getValue(EV_Life_Phase);
+
+	switch(getvalue(this))
+	{
+		case 0 :
+			canceltimer(Cmd_VSM);
+			output(M_HS5_COMMANDES_VSM);
+			break;
+		case 1 :
+			settimer(P100, Freq_P100);
+			settimer(P200, Freq_P200);
+			settimer(P500, Freq_P500);
+			settimer(P1000, Freq_P1000);
+			//settimer(Cmd_VSM, Freq_Cmd_VSM);
+			putValue(EDV_CPT_AWAKE, getValue(EDV_CPT_AWAKE) + 1);
+			break;
+		case 2 :
+			canceltimer(P100);
+			canceltimer(P200);
+			canceltimer(P500);
+			canceltimer(P1000);
+			if (getvalue(EV_Time2Sleep)==65535)
+			{
+				putvalue(EV_Life_Phase, 2);
+			}
+			else
+			{
+				settimer(Asleep, getvalue(EV_Time2Sleep));
+               }
+			
+			break;
+		case 3 :
+			cpt_reveil=0;
+
+			if (getvalue(EV_Time2Wake)==65535)
+			{
+				settimer(Cmd_VSM, Freq_Cmd_VSM);
+			}
+			else
+			{
+			
+			//output(M_HS5_COMMANDES_VSM);
+				settimer(Cmd_VSM, Freq_Cmd_VSM);		
+				settimer(Awake, getvalue(EV_Time2Wake));
+			}	
+			break;
+		case 4 :
+			canceltimer(P100);
+			canceltimer(P200);
+			canceltimer(P500);
+			canceltimer(P1000);
+			break;
+			break;
+     }*/
+	
+	
+	
+	
+	/*
+	// Veille
+	if (getvalue(this) == 0) 
+	{
+		//canceltimer(P100);
+		//canceltimer(P200);
+		//canceltimer(P500);
+		//canceltimer(P1000);
+		canceltimer(Cmd_VSM);
+		output(M_HS5_COMMANDES_VSM);
+		
+	}
+	// Normal
+	else if (getvalue(this) == 1)
+	{
+		
+	}
+	// Mise en veille
+	else if (getvalue(this) == 2)
+	{
+		canceltimer(P100);
+			canceltimer(P200);
+			canceltimer(P500);
+			canceltimer(P1000);
+		
+		
+			if (getvalue(EV_Time2Sleep)==65535)
+			{
+				putvalue(EV_Life_Phase, 2);
+			}
+			else
+			{
+				settimer(Asleep, getvalue(EV_Time2Sleep));
+               }
+	}
+	// Réveil
+	else if (getvalue(this) == 3)
+	{
+		cpt_reveil=0;
+		if (getvalue(EV_Time2Wake)==65535)
+			settimer(Cmd_VSM, Freq_Cmd_VSM);
+		else
+		{
+			
+			//output(M_HS5_COMMANDES_VSM);
+			settimer(Cmd_VSM, Freq_Cmd_VSM);		
+			settimer(Awake, getvalue(EV_Time2Wake));
+
+		}			
+
+	}
+	// COM OFF
+	else if (getvalue(this) == 4)
+	{          
+		canceltimer(P100);
+		canceltimer(P200);
+		canceltimer(P500);
+		canceltimer(P1000);
+	}*/
+//}
+
+/* Rotation of the Radio_AM_Band_Frequency value */
+on envVar EV_RADIO_AM_ON
+{
+	//write("       chemin VSM17");//debug
+	if(getValue(this))
+	{
+		if((getValue(EV_RADIO_AM_MAX)-getValue(EV_RADIO_AM_MIN)) >= 40)
+			Radio_Am_Wheel_Step = _round((getValue(EV_RADIO_AM_MAX)-getValue(EV_RADIO_AM_MIN))/20);
+		else
+			Radio_Am_Wheel_Step = 1;
+		
+		// Start the loop
+		settimer(Radio_Am_Wheel, 1);
+     }
+}
+
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~  HS5_DONNEES_VSM_LENTES  ~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+	/// <IGNITION>
+	/*on sysvar_change IGNITION::sysvar_CmdIgnSts
+	{
+		//write("       chemin VSM18");//debug
+		M_HS1_ZCU_CL_GLOBAL_DATA_3.VEHICLE_IGNITION_STATUS = @this;
+    switch (@this) {
+      case 0 : //Init
+        @CS00011::Superstate = 0;
+        break;
+      case 1 : //IGN_LK
+        @CS00011::Superstate = 0;
+        break;
+      case 2 : //ACC
+        @CS00011::Superstate = 1;
+        break;
+      case 3 : //RUN
+        @CS00011::Superstate = 1;
+        break;
+      case 4 : //START
+        @CS00011::Superstate = 1;
+        break;
+      case 5 : //Reserved
+        @CS00011::Superstate = 0;
+        break;
+      case 6 : //Reserved
+        @CS00011::Superstate = 0;
+        break;
+      case 7 : //Unavailable
+        @CS00011::Superstate = 0;
+        break;
+      default :
+        break;
+    }
+		output(M_HS1_ZCU_CL_GLOBAL_DATA_3);		
+	}*/
+  
+  /// <CS00011>
+  /*on sysvar_change CS00011::Superstate{
+    switch (@this){
+      case 0 : //AWAKE on DEMAND
+        break;
+      case 1: //CONTINUOUSLY AWAKE
+        putValue(EDV_CPT_AWAKE, getValue(EDV_CPT_AWAKE) + 1);
+        setTimer(CS00011,Freq_P250);
+        setTimer(P20,Freq_P20);
+        setTimer(P50,Freq_P50);
+        setTimer(P100,Freq_P100);
+        setTimer(P200,Freq_P200);
+        setTimer(P250,Freq_P250);
+        setTimer(P500,Freq_P500);
+        setTimer(P1000,Freq_P1000);
+        break;
+      default :
+        break;
+      
+    }
+  }*/
+	
+  //OK BRAIN
+	/// <HS5_DONNEES_VSM_LENTES>
+	/*on envVar EV_ETAT_CLIGNOTANTS
+	{
+		//write("       chemin VSM19");//debug
+		M_HS5_DONNEES_VSM_LENTES.ETAT_CLIGNOTANTS=getValue(this);
+		output(M_HS5_DONNEES_VSM_LENTES);
+	}*/
+	
+  //OK BRAIN
+	/// <HS5_DONNEES_VSM_LENTES>
+	/*on envVar EV_MDE_CFG
+	{
+		//write("       chemin VSM20");//debug
+		M_HS5_DONNEES_VSM_LENTES.MDE_CFG=getValue(this);
+		output(M_HS5_DONNEES_VSM_LENTES);
+	}*/
+  
+  /// <HS1_ZCU_CL_DATA_19>
+  on sysvar_change IGNITION::sysvar_PowerModeSts{
+    M_HS1_ZCU_CL_DATA_19.POWER_MODE_STATUS = @this;
+    //output(M_HS1_ZCU_CL_DATA_19);
+  }
+	
+  //OK BRAIN
+	/// <HS1_ZCU_CL_DATA_19>
+	// Comment this bloc to allow temperature from the DCU
+	on envVar EV_T_EXT
+	{
+		//write("       chemin VSM21");//debug
+		M_HS1_ZCU_CL_DATA_19.ExternalTemperatureC=(getValue(this)+85) * 2;
+		//output(M_HS1_ZCU_CL_DATA_19);
+	}
+	
+  
+	/// <HS1_ZCU_F_GLOBAL_DATA_4>
+on envVar EV_KM
+	{
+		//write("       chemin VSM22");//debug
+		M_HS1_ZCU_F_GLOBAL_DATA_4.TOTAL_ODOMETER=getValue(this);
+		output(M_HS1_ZCU_F_GLOBAL_DATA_4);
+	}
+	
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~  HS5_DONNEES_VSM_LENTES_2  ~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+ 
+	/// <HS1_ZCU_CL_DATA_5>
+	on envVar EV_ETAT_CPO_COND
+	{
+		//write("       chemin VSM23");//debug
+		M_HS1_ZCU_CL_DATA_5.DRIVER_DOOR_OPEN_STATUS =getValue(this);
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+		output(M_HS1_ZCU_CL_DATA_5);
+	}
+  // OK BRAIN
+	/// <HS1_ZCU_CL_DATA_5>
+	on envVar EV_ETAT_CPO_PASS
+	{
+		//write("       chemin VSM24");//debug
+		M_HS1_ZCU_CL_DATA_5.PASSENGER_DOOR_OPEN_STATUS=getValue(this);
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+		output(M_HS1_ZCU_CL_DATA_5);
+	}
+  // OK BRAIN
+	/// <HS1_ZCU_CL_DATA_5>
+	on envVar EV_ETAT_CPO_ARG
+	{
+		//write("       chemin VSM25");//debug
+		M_HS1_ZCU_CL_DATA_5.REAR_LEFT_DOOR_OPEN_STATUS=getValue(this);
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+		output(M_HS1_ZCU_CL_DATA_5);
+	}
+  // OK BRAIN
+	/// <HS1_ZCU_CL_DATA_5>
+	on envVar EV_ETAT_CPO_ARD
+	{
+		//write("       chemin VSM26");//debug
+		M_HS1_ZCU_CL_DATA_5.REAR_RIGHT_DOOR_OPEN_STATUS=getValue(this);
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+		output(M_HS1_ZCU_CL_DATA_5);
+	}	
+
+	/// <HS1_ZCU_CL_GLOBAL_DATA_3>
+	on sysvar_change GLOBAL_DATA_3::sysvar_VEHICLE_MODE_CONFIGURATION
+	{
+		//write("       chemin VSM27");//debug
+		M_HS1_ZCU_CL_GLOBAL_DATA_3.VEHICLE_MODE_CONFIGURATION=@this;
+		//output(M_HS1_ZCU_CL_GLOBAL_DATA_3);
+	}
+	
+	
+	
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */	
+/* ~~~~~~  HS5_COMMANDES_VSM  ~~~~~ */	
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+  
+  //OK_BRAIN
+	/// <HS5_COMMANDES_VSM>
+	/*on envVar EV_SECU_ETAT_SEV
+	{
+		//write("       chemin VSM27");//debug
+		M_HS5_COMMANDES_VSM.SECU_ETAT_SEV=getValue(this);
+		output(M_HS5_COMMANDES_VSM);
+	}*/
+  // OK BRAIN
+	/*/// <HS5_COMMANDES_VSM>
+	on envVar EV_MODE_ECO
+	{
+		//write("       chemin VSM28");//debug
+		M_HS5_COMMANDES_VSM.MODE_ECO=getValue(this);
+		output(M_HS5_COMMANDES_VSM);
+	}
+	*/
+  // OK BRAIN
+	/// <HS5_COMMANDES_VSM>
+	/*on envVar EV_NUM_MEM_C
+	{
+		//write("       chemin VSM29");//debug
+		M_HS5_COMMANDES_VSM.NUM_MEM_C=getValue(this);
+		output(M_HS5_COMMANDES_VSM);
+	}*/
+  //OK BRAIN
+	/// <HS5_COMMANDES_VSM>
+	/*on envVar EV_MISE_MEM_C
+	{
+		//write("       chemin VSM30");//debug
+		M_HS5_COMMANDES_VSM.MISE_MEM_C=getValue(this);
+		output(M_HS5_COMMANDES_VSM);
+	}*/
+  //OK BRAIN
+	/// <HS5_COMMANDES_VSM>
+	/*on envVar EV_RAPP_MEM_C
+	{
+		//write("       chemin VSM31");//debug
+		//M_HS5_COMMANDES_VSM.RAPP_MEM_C=getValue(this);
+		//output(M_HS5_COMMANDES_VSM);
+	}*/
+	
+	
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~  M_BRAIN_8  ~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+	//OK BRAIN
+	/// <HS1_RTCU_DATA_6>
+	on envVar EV_RADIO_AM_BAND_FREQUENCY
+	{
+		//write("       chemin VSM32");//debug
+		M_HS1_RTCU_DATA_6.RADIO_AM_FREQUENCY=getValue(this)-144;
+		output(M_HS1_RTCU_DATA_6);
+	}
+	
+	
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~  M_DOOR_CONTROLS_2  ~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+  //OK BRAIN
+	/// <DOOR_CONTROLS_2>
+	on envVar EV_FLUSH_DELAYED_RETRACT
+	{
+		//write("       chemin VSM33");//debug
+		/*M_DOOR_CONTROLS_2.FLUSH_DELAYED_RETRACT=getValue(this);
+    output(M_DOOR_CONTROLS_2);*/
+		//OutputWithCHK(); // Send M_HS5_CMD_DCU
+	}
+	//OK BRAIN
+	/// <HS5_CMD_DCU>
+	/*on envVar EV_PREPA_AR_EN_COURS
+	{
+		//write("       chemin VSM34");//debug
+		//M_HS5_CMD_DCU.PREPA_AR_EN_COURS=getValue(this);
+		//OutputWithCHK(); // Send M_HS5_CMD_DCU
+	}*/
+	
+  //OK BRAIN
+	/// <HS5_CMD_DCU>
+	/*on envVar EV_LIGHT_DOOR_POCKET_RQST
+	{
+		//write("       chemin VSM35");//debug
+		//M_HS5_CMD_DCU.LIGHT_DOOR_POCKET_RQST = getValue(this);
+		//OutputWithCHK(); // Send M_HS5_CMD_DCU
+	}*/
+  
+  //OK BRAIN
+  /// <BRAIN_8>
+  on sysvar_change BRAIN_8::sysvar_AmbMapPocket
+  {
+    //M_BRAIN_8.AmbMapPocket = 2*@this;
+    //output(M_BRAIN_8);
+  }
+  
+  //OK BRAIN
+	/// <HS5_CMD_DCU>
+	/*on envVar EV_LIGHT_EXTERNAL_LAT_RQST
+	{
+		//write("       chemin VSM36");//debug
+		M_HS5_CMD_DCU.LIGHT_EXTERNAL_LAT_RQST = getValue(this);
+		OutputWithCHK(); // Send M_HS5_CMD_DCU
+	}*/
+  //OK BRAIN
+  /// <HS1_ZCU_CL_DATA_14>
+  on sysvar_change BRAIN_9::sysvar_Aprch_Imp
+  {
+    M_HS1_ZCU_CL_DATA_14.RVM_PUDDLE_LAMPS_CMD = 2*@this;
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_5DA_Lock", "Nb_CRC_5DA_Lock", 1, "Check_CRC_5DA", M_5DA_CRC_Data, M_HS1_ZCU_CL_DATA_14);
+    output(M_HS1_ZCU_CL_DATA_14);
+  }
+
+  /*on sysvar_change IGNITION_2::sysvar_OperationalModeSts{
+    M_IGNITION_2.OperationalModeSts = @this;
+    //output(M_IGNITION_2);
+  }*/
+  
+	/*/// <HS5_CMD_DCU>
+	on envVar EV_LIGHT_FX_THRESHOLD_RQST
+	{
+		//write("       chemin VSM37");//debug
+		M_HS5_CMD_DCU.LIGHT_FX_THRESHOLD_RQST = getValue(this);
+		OutputWithCHK(); // Send M_HS5_CMD_DCU
+	}*/
+
+  //OK BRAIN
+	/*/// <HS5_CMD_DCU>
+	on envVar EV_LIGHT_INT_DOOR_HAND_RQST
+	{
+		//write("       chemin VSM38");//debug
+		M_HS5_CMD_DCU.LIGHT_INT_DOOR_HAND_RQST = getValue(this);
+		OutputWithCHK(); // Send M_HS5_CMD_DCU
+	}*/
+  //OK BRAIN
+	/*/// <HS5_CMD_DCU>
+	on envVar EV_LIGHT_RX_THRESHOLD_RQST
+	{
+		//write("       chemin VSM39");//debug
+		M_HS5_CMD_DCU.LIGHT_RX_THRESHOLD_RQST = getValue(this);
+		OutputWithCHK(); // Send M_HS5_CMD_DCU
+	}*/
+  //OK BRAIN
+  
+  /// <HS1_HPC_DATA_5>
+  on sysvar_change sysvar::LIGHT::sysvar_DRIVER_DOOR_LIGHT_1
+  {
+    M_HS1_HPC_DATA_5.DRIVER_DOOR_LIGHT_1_CMD = 10*@this;
+    output(M_HS1_HPC_DATA_5);
+  }
+  
+    /// <HS1_HPC_DATA_5>
+  on sysvar_change sysvar::LIGHT::sysvar_DRIVER_DOOR_LIGHT_2
+  {
+    M_HS1_HPC_DATA_5.DRIVER_DOOR_LIGHT_2_CMD = 10*@this;
+    output(M_HS1_HPC_DATA_5);
+  }
+  
+    /// <HS1_HPC_DATA_5>
+  on sysvar_change sysvar::LIGHT::sysvar_REAR_LEFT_DOOR_LIGHT_3
+  {
+    M_HS1_HPC_DATA_5.REAR_LEFT_DOOR_LIGHT_3_CMD = 10*@this;
+    output(M_HS1_HPC_DATA_5);
+  }
+  
+  /// <HS1_HPC_DATA_5>
+  on sysvar_change sysvar::LIGHT::sysvar_REAR_RIGHT_DOOR_LIGHT_2
+  {
+    M_HS1_HPC_DATA_5.REAR_RIGHT_DOOR_LIGHT_2_CMD = 10*@this;
+    output(M_HS1_HPC_DATA_5);
+  }
+  
+ /// <HS1_HPC_DATA_8>
+  on sysvar_change sysvar::LIGHT::sysvar_FR_PSN_DOOR_LIGHT_1
+  {
+    M_HS1_HPC_DATA_8.FR_PSN_DOOR_LIGHT_1_CMD = 10*@this;
+    output(M_HS1_HPC_DATA_8);
+  } 
+  
+  /// <HS1_HPC_DATA_8>
+  on sysvar_change sysvar::LIGHT::sysvar_FR_PSN_DOOR_LIGHT_2
+  {
+    M_HS1_HPC_DATA_8.FR_PSN_DOOR_LIGHT_2_CMD = 10*@this;
+    output(M_HS1_HPC_DATA_8);
+  } 
+  
+   /// <HS1_HPC_DATA_8>
+  on sysvar_change sysvar::LIGHT::sysvar_FR_PSN_DOOR_LIGHT_3
+  {
+    M_HS1_HPC_DATA_8.FR_PSN_DOOR_LIGHT_3_CMD = 10*@this;
+    output(M_HS1_HPC_DATA_8);
+  } 
+  
+   /// <HS1_HPC_DATA_8>
+  on sysvar_change sysvar::LIGHT::sysvar_DRIVER_DOOR_LIGHT_3
+  {
+    M_HS1_HPC_DATA_8.DRIVER_DOOR_LIGHT_3_CMD = 10*@this;
+    output(M_HS1_HPC_DATA_8);
+  } 
+  
+   /// <HS1_HPC_DATA_9>
+  on sysvar_change sysvar::LIGHT::sysvar_REAR_RIGHT_DOOR_LIGHT_1
+  {
+    M_HS1_HPC_DATA_9.REAR_RIGHT_DOOR_LIGHT_1_CMD = 10*@this;
+    output(M_HS1_HPC_DATA_9);
+  } 
+  
+    /// <HS1_HPC_DATA_9>
+  on sysvar_change sysvar::LIGHT::sysvar_REAR_RIGHT_DOOR_LIGHT_3
+  {
+    M_HS1_HPC_DATA_9.REAR_RIGHT_DOOR_LIGHT_3_CMD = 10*@this;
+    output(M_HS1_HPC_DATA_9);
+  } 
+  
+     /// <HS1_HPC_DATA_9>
+  on sysvar_change sysvar::LIGHT::sysvar_REAR_LEFT_DOOR_LIGHT_2
+  {
+    M_HS1_HPC_DATA_9.REAR_LEFT_DOOR_LIGHT_2_CMD = 10*@this;
+    output(M_HS1_HPC_DATA_9);
+  } 
+  
+      /// <HS1_HPC_DATA_9>
+  on sysvar_change sysvar::LIGHT::sysvar_REAR_LEFT_DOOR_LIGHT_1
+  {
+    M_HS1_HPC_DATA_9.REAR_LEFT_DOOR_LIGHT_1_CMD = 10*@this;
+    output(M_HS1_HPC_DATA_9);
+  } 
+  
+   /// <HS1_HPC_DATA_10>
+  on sysvar_change sysvar::GLOBAL_DATA_3::sysvar_USER_DATE_VALIDITY
+  {
+    M_HS1_HPC_DATA_10.USER_DATE_VALIDITY = @this;
+    output(M_HS1_HPC_DATA_10);
+  } 
+  
+   /// <HS1_HPC_DATA_10>
+  on sysvar_change sysvar::GLOBAL_DATA_3::sysvar_USER_TIME_VALIDITY
+  {
+    M_HS1_HPC_DATA_10.USER_TIME_VALIDITY = @this;
+    output(M_HS1_HPC_DATA_10);
+  } 
+
+  on sysvar_change sysvar::LIGHT::sysvar_xx_DOOR_LIGHT_1
+  {
+    @sysvar::LIGHT::sysvar_DRIVER_DOOR_LIGHT_1 = @this;
+    @sysvar::LIGHT::sysvar_FR_PSN_DOOR_LIGHT_1 = @this;
+    @sysvar::LIGHT::sysvar_REAR_LEFT_DOOR_LIGHT_1 = @this;
+    @sysvar::LIGHT::sysvar_REAR_RIGHT_DOOR_LIGHT_1 = @this;
+  } 
+  
+  on sysvar_change sysvar::LIGHT::sysvar_xx_DOOR_LIGHT_2
+  {
+    @sysvar::LIGHT::sysvar_DRIVER_DOOR_LIGHT_2 = @this;
+    @sysvar::LIGHT::sysvar_FR_PSN_DOOR_LIGHT_2 = @this;
+    @sysvar::LIGHT::sysvar_REAR_LEFT_DOOR_LIGHT_2 = @this;
+    @sysvar::LIGHT::sysvar_REAR_RIGHT_DOOR_LIGHT_2 = @this;
+  } 
+  
+  on sysvar_change sysvar::LIGHT::sysvar_xx_DOOR_LIGHT_3
+  {
+    @sysvar::LIGHT::sysvar_DRIVER_DOOR_LIGHT_3 = @this;
+    @sysvar::LIGHT::sysvar_FR_PSN_DOOR_LIGHT_3 = @this;
+    @sysvar::LIGHT::sysvar_REAR_LEFT_DOOR_LIGHT_3 = @this;
+    @sysvar::LIGHT::sysvar_REAR_RIGHT_DOOR_LIGHT_3 = @this;
+  } 
+  
+  /// <HS1_HPC_DATA_13>
+  on sysvar_change sysvar::HPC_DATA_13::sysvar_DCD_BACK_LIGHT_INTENSITY_CMD
+  {
+    M_HS1_HPC_DATA_13.DCD_BACK_LIGHT_INTENSITY_CMD = 2*@this;
+    output(M_HS1_HPC_DATA_13);
+  }
+
+  /// <HS1_HPC_DATA_13>
+  on sysvar_change sysvar::HPC_DATA_13::sysvar_DCP_BACK_LIGHT_INTENSITY_CMD
+  {
+   M_HS1_HPC_DATA_13.DCP_BACK_LIGHT_INTENSITY_CMD = 2*@this;
+    output(M_HS1_HPC_DATA_13);
+  }
+  
+    /// <HS1_HPC_DATA_13>
+  on sysvar_change sysvar::HPC_DATA_13::sysvar_DCRL_BACK_LIGHT_INTENSITY_CMD
+  {
+    M_HS1_HPC_DATA_13.DCRL_BACK_LIGHT_INTENSITY_CMD = 2*@this;
+    output(M_HS1_HPC_DATA_13);
+  }
+
+  /// <HS1_HPC_DATA_13>
+  on sysvar_change sysvar::HPC_DATA_13::sysvar_DCRR_BACK_LIGHT_INTENSITY_CMD
+  {
+   M_HS1_HPC_DATA_13.DCRR_BACK_LIGHT_INTENSITY_CMD = 2*@this;
+    output(M_HS1_HPC_DATA_13);
+  }
+  
+   /// <HS1_HPC_DATA_13>
+  on sysvar_change sysvar::HPC_DATA_13::sysvar_DCx_BACK_LIGHT_INTENSITY_CMD
+  {
+     M_HS1_HPC_DATA_13.DCD_BACK_LIGHT_INTENSITY_CMD = 2*@this;
+     M_HS1_HPC_DATA_13.DCP_BACK_LIGHT_INTENSITY_CMD = 2*@this;
+     M_HS1_HPC_DATA_13.DCRL_BACK_LIGHT_INTENSITY_CMD = 2*@this;
+     M_HS1_HPC_DATA_13.DCRR_BACK_LIGHT_INTENSITY_CMD = 2*@this; 
+     output(M_HS1_HPC_DATA_13);
+  } 
+  
+/// <HS1_HPC_DATA_13>
+  on sysvar_change sysvar::HPC_DATA_13::sysvar_BACKLIGHT_TRANSITION_TIME_CMD
+  {
+   M_HS1_HPC_DATA_13.BACKLIGHT_TRANSITION_TIME_CMD.phys = @this.phys;
+    output(M_HS1_HPC_DATA_13);
+  }  
+  
+  
+	/// <DOOR_CONTROLS_2>
+	on envVar EV_FLUSH_AUTHORIZATION
+	{
+		//write("       chemin VSM40");//debug
+		/*M_DOOR_CONTROLS_2.FLUSH_AUTORIZATION = getValue(this);
+		output(M_DOOR_CONTROLS_2);		*/
+	}
+	
+	/// <HS1_ZCU_CL_DATA_5>
+	on envVar EV_LED_LOCKING_STATUS_CMD
+	{
+		//write("       chemin VSM41");//debug
+		M_HS1_ZCU_CL_DATA_5.LED_LOCKING_STATUS_CMD=getValue(this);
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+    output(M_HS1_ZCU_CL_DATA_5);
+		//OutputWithCHK(); // Send M_HS5_CMD_DCU
+	}
+  
+  /// <BRAIN_7>
+  /*on sysvar_change BRAIN_7::sysvar_DriverLockLight
+  {
+   M_BRAIN_7.DriverLockLight = @this;
+    output(M_BRAIN_7);
+  }  */
+  
+  /// <BRAIN_7>
+  /*on sysvar_change BRAIN_7::sysvar_PsngrLockLight
+  {
+   M_BRAIN_7.PsngrLockLight = @this;
+    output(M_BRAIN_7);
+  }  */
+  
+  /// <BRAIN_7>
+  /*on sysvar_change BRAIN_7::sysvar_RLLockLight
+  {
+   M_BRAIN_7.RLLockLight = @this;
+    output(M_BRAIN_7);
+  }  */
+  
+  /// <BRAIN_7>
+  /*on sysvar_change BRAIN_7::sysvar_RRLockLight
+  {
+   M_BRAIN_7.RRLockLight = @this;
+   output(M_BRAIN_7);
+  }    */
+  
+  on sysvar_change ZCU_CL_DATA_5::sysvar_RL_WL_WINDOW_LIFTER_DEMAND{
+    M_HS1_ZCU_CL_DATA_14.RL_WINDOW_LIFTER_DEMAND=@this;
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_5DA_Lock", "Nb_CRC_5DA_Lock", 1, "Check_CRC_5DA", M_5DA_CRC_Data, M_HS1_ZCU_CL_DATA_14);
+    output(M_HS1_ZCU_CL_DATA_14);
+  }
+  
+  on sysvar_change ZCU_CL_DATA_5::sysvar_RR_WL_WINDOW_LIFTER_DEMAND{
+    M_HS1_ZCU_CL_DATA_14.RR_WINDOW_LIFTER_DEMAND=@this;
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_5DA_Lock", "Nb_CRC_5DA_Lock", 1, "Check_CRC_5DA", M_5DA_CRC_Data, M_HS1_ZCU_CL_DATA_14);
+    output(M_HS1_ZCU_CL_DATA_14);
+  }
+  
+  /*on sysvar_change RVM_Function::sysvar_RVM_MOV_DMD_DRIV {
+    M_HS1_ZCU_CL_DATA_5.RVM_MOV_DMD_DRIV=@this;
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+		output(M_HS1_ZCU_CL_DATA_5);
+  }
+  
+  on sysvar_change RVM_Function::sysvar_RVM_MOV_DMD_PASS {
+    M_HS1_ZCU_CL_DATA_5.RVM_MOV_DMD_PASS=@this;
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+		output(M_HS1_ZCU_CL_DATA_5);
+  }*/
+  
+	/// <HS1_ZCU_CL_DATA_5>
+	on envVar EV_LED_CHILDSECU_STATUS_CMD
+	{
+		//write("       chemin VSM42");//debug42
+		M_HS1_ZCU_CL_DATA_5.CHILD_LOCK_LED =getValue(this);
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+		output(M_HS1_ZCU_CL_DATA_5);
+	}
+	
+	/// <HS1_ZCU_CL_DATA_5>
+	on envVar EV_CRASH_UNLOCKING_AUTHOR
+	{
+		//write("       chemin VSM43");//debug
+		M_HS1_ZCU_CL_DATA_5.CRASH_UNLOCKING_AUTHOR=getValue(this);
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+    output(M_HS1_ZCU_CL_DATA_5);
+		//OutputWithCHK(); // Send M_HS5_CMD_DCU
+	}
+  
+	/// <HS1_ZCU_CL_DATA_5>
+	on envVar EV_CRASH_UNLOCK_REQUEST
+	{
+		//write("       chemin VSM44");//debug
+		M_HS1_ZCU_CL_DATA_5.CRASH_UNLOCK_REQUEST=getValue(this);
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+    output(M_HS1_ZCU_CL_DATA_5);
+		//OutputWithCHK(); // Send M_HS5_CMD_DCU
+	}
+	
+	/// <HS1_ZCU_CL_DATA_5/DOOR_LATCH_CMD>
+	/* Management of the group control signals DOOR_LATCH_CMD_XX */
+	on envVar EV_DOOR_LATCH_CMD_XX
+	{
+		//write("       chemin VSM45");//debug
+		// Set EnvVar Value into Message
+		M_HS1_ZCU_CL_DATA_5.DOOR_LATCH_CMD_FD=getValue(this);
+		M_HS1_ZCU_CL_DATA_5.DOOR_LATCH_CMD_FP=getValue(this);
+		M_HS1_ZCU_CL_DATA_5.DOOR_LATCH_CMD_RL=getValue(this);
+		M_HS1_ZCU_CL_DATA_5.DOOR_LATCH_CMD_RR=getValue(this);
+		
+		// Send the message
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+    output(M_HS1_ZCU_CL_DATA_5);
+		//OutputWithCHK(); // Send M_HS5_CMD_DCU
+		
+		Latches_Positions = 0;
+		if(getValue(EV_DURATION_LATCH) != 0 && getValue(EDV_START) == 0)
+			settimer(Latch_No_Request,getValue(EV_DURATION_LATCH));
+	}
+
+  /// <HS1_ZCU_CL_DATA_5/DOOR_LATCH_CMD>
+	on envVar EV_DOOR_LATCH_CMD_FD
+	{
+		//write("       chemin VSM46");//debug
+
+		M_HS1_ZCU_CL_DATA_5.DOOR_LATCH_CMD_FD=getValue(this);
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+    output(M_HS1_ZCU_CL_DATA_5);
+		//OutputWithCHK(); // Send M_HS5_CMD_DCU
+		
+		Latches_Positions = 1;
+		if(getValue(EV_DURATION_LATCH) != 0 && getValue(EDV_START) == 0)
+			settimer(Latch_No_Request,getValue(EV_DURATION_LATCH));
+     
+	}
+
+	/// <HS1_ZCU_CL_DATA_5/DOOR_LATCH_CMD>
+	on envVar EV_DOOR_LATCH_CMD_FP
+	{
+		//write("       chemin VSM47");//debug
+		M_HS1_ZCU_CL_DATA_5.DOOR_LATCH_CMD_FP=getValue(this);
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+    output(M_HS1_ZCU_CL_DATA_5);
+		//OutputWithCHK(); // Send M_HS5_CMD_DCU
+		
+		Latches_Positions = 2;
+		if(getValue(EV_DURATION_LATCH) != 0 && getValue(EDV_START) == 0)
+			settimer(Latch_No_Request,getValue(EV_DURATION_LATCH));
+	}
+
+	/// <HS1_ZCU_CL_DATA_5/DOOR_LATCH_CMD>
+	on envVar EV_DOOR_LATCH_CMD_RL
+	{
+		//write("       chemin VSM48");//debug
+		M_HS1_ZCU_CL_DATA_5.DOOR_LATCH_CMD_RL=getValue(this);
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+		output(M_HS1_ZCU_CL_DATA_5);
+    //OutputWithCHK(); // Send M_HS5_CMD_DCU
+		
+		Latches_Positions = 3;
+		if(getValue(EV_DURATION_LATCH) != 0 && getValue(EDV_START) == 0)
+			settimer(Latch_No_Request,getValue(EV_DURATION_LATCH));
+	}
+
+	/// <HS1_ZCU_CL_DATA_5/DOOR_LATCH_CMD>
+	on envVar EV_DOOR_LATCH_CMD_RR
+	{
+		//write("       chemin VSM49");//debug
+		M_HS1_ZCU_CL_DATA_5.DOOR_LATCH_CMD_RR=getValue(this);
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+		output(M_HS1_ZCU_CL_DATA_5);
+    //OutputWithCHK(); // Send M_HS5_CMD_DCU
+		
+		Latches_Positions = 4;
+		if(getValue(EV_DURATION_LATCH) != 0 && getValue(EDV_START) == 0)
+			settimer(Latch_No_Request,getValue(EV_DURATION_LATCH));
+	}
+
+	/// <DOOR_CONTROLS_2>
+	/* Management of the group control signals FLUSH_POSITION_RQST_XX */
+	/*on envVar EV_FLUSH_POSITION_RQST_XX
+	{
+		//write("       chemin VSM50");//debug
+		// Set EnvVar Value into Message
+		M_DOOR_CONTROLS_2.FLUSH_POSITION_RQST_FD=getValue(this);
+		M_DOOR_CONTROLS_2.FLUSH_POSITION_RQST_FP=getValue(this);
+		M_DOOR_CONTROLS_2.FLUSH_POSITION_RQST_RL=getValue(this);
+		M_DOOR_CONTROLS_2.FLUSH_POSITION_RQST_RR=getValue(this);
+		
+		// Send the message
+		output(M_DOOR_CONTROLS_2);
+		
+		// Settings to reset to no request
+		Flush_Positions = 0;
+		if(getValue(EV_DURATION_COE) != 0 && getValue(EDV_START) == 0)
+			settimer(Flush_No_Request,getValue(EV_DURATION_COE));
+	}*/
+	
+  //OK BRAIN
+	/*/// <HS5_CMD_DCU/DOOR_LATCH_CMD>
+	on envVar EV_DOW_FD
+	{
+		if(getValue(this)==1)
+		{
+			@sysvar::VTS::INFO_CEV_FD::DigitalOutput = 1;
+			sysvar::VTS::INFO_CEV_FD.SetStimulationMode(2);//TOR-
+			settimer(DOW_FD,getValue(EV_DURATION_DOW_FD));
+          }
+     }*/
+  
+  //OK BRAIN
+	/*/// <HS5_CMD_DCU/DOOR_LATCH_CMD>
+	on timer DOW_FD
+	{
+		@sysvar::VTS::INFO_CEV_FD::DigitalOutput = 0;
+		sysvar::VTS::INFO_CEV_FD.SetStimulationMode(2);
+		putValue(EV_DOW_FD,0);
+	
+
+     }*/
+	//OK BRAIN
+	/*/// <HS5_CMD_DCU/DOOR_LATCH_CMD>
+	on envVar EV_DOW_FP
+	{
+		if(getValue(this)==1)
+		{
+			@sysvar::VTS::INFO_CEV_FP::DigitalOutput = 1;
+			sysvar::VTS::INFO_CEV_FP.SetStimulationMode(2);
+			settimer(DOW_FP,getValue(EV_DURATION_DOW_FP));
+          }
+	}*/
+  //OK BRAIN
+	/*/// <HS5_CMD_DCU/DOOR_LATCH_CMD>
+	on timer DOW_FP
+	{
+		@sysvar::VTS::INFO_CEV_FP::DigitalOutput = 0;
+		sysvar::VTS::INFO_CEV_FP.SetStimulationMode(2);
+		putValue(EV_DOW_FP,0);
+	
+     }*/
+  
+  //OK BRAIN
+	/*/// <HS5_CMD_DCU/DOOR_LATCH_CMD>
+	on envVar EV_DOW_RR
+	{
+		if(getValue(this)==1)
+		{
+			@sysvar::VTS::INFO_CEV_RR::DigitalOutput = 1;
+			sysvar::VTS::INFO_CEV_RR.SetStimulationMode(2);
+			settimer(DOW_RR,getValue(EV_DURATION_DOW_RR));
+          }
+     }*/
+  
+  //OK BRAIN
+
+	/*on timer DOW_RR
+	{
+		@sysvar::VTS::INFO_CEV_RR::DigitalOutput = 0;
+		sysvar::VTS::INFO_CEV_RR.SetStimulationMode(2);
+		putValue(EV_DOW_RR,0);
+     }*/
+	
+  //OK BRAIN
+	
+	/*on envVar EV_DOW_RL
+	{
+		if(getValue(this)==1)
+		{
+			@sysvar::VTS::INFO_CEV_RL::DigitalOutput = 1;
+			sysvar::VTS::INFO_CEV_RL.SetStimulationMode(2);
+			settimer(DOW_RL,getValue(EV_DURATION_DOW_RL));
+          }
+     }*/
+  
+  //OK BRAIN
+	/*/// <HS5_CMD_DCU/DOOR_LATCH_CMD>
+	on timer DOW_RL
+	{
+		@sysvar::VTS::INFO_CEV_RL::DigitalOutput = 0;
+		sysvar::VTS::INFO_CEV_RL.SetStimulationMode(2);
+		putValue(EV_DOW_RL	,0);
+     }*/
+  
+	/// <DOOR_CONTROLS_2>
+	/*on envVar EV_FLUSH_POSITION_RQST_FD
+	{
+		//write("       chemin VSM51");//debug
+		M_DOOR_CONTROLS_2.FLUSH_POSITION_RQST_FD=getValue(this);
+		output(M_DOOR_CONTROLS_2);
+		
+		// Settings to reset to no request
+		Flush_Positions = 1;
+		if(getValue(EV_DURATION_COE) != 0 && getValue(EDV_START) == 0)
+			settimer(Flush_No_Request,getValue(EV_DURATION_COE));
+	}
+  
+  //OK BRAIN
+	/// <DOOR_CONTROLS_2>
+	on envVar EV_FLUSH_POSITION_RQST_FP
+	{
+		//write("       chemin VSM52");//debug
+		M_DOOR_CONTROLS_2.FLUSH_POSITION_RQST_FP=getValue(this);
+		output(M_DOOR_CONTROLS_2);
+		
+		// Settings to reset to no request
+		Flush_Positions = 2;
+		if(getValue(EV_DURATION_COE) != 0 && getValue(EDV_START) == 0)
+			settimer(Flush_No_Request,getValue(EV_DURATION_COE));
+	}
+
+  //OK BRAIN
+	/// <DOOR_CONTROLS_2>
+	on envVar EV_FLUSH_POSITION_RQST_RL
+	{
+		//write("       chemin VSM53");//debug
+		M_DOOR_CONTROLS_2.FLUSH_POSITION_RQST_RL=getValue(this);
+		output(M_DOOR_CONTROLS_2);
+		
+		// Settings to reset to no request
+		Flush_Positions = 3;
+		if(getValue(EV_DURATION_COE) != 0 && getValue(EDV_START) == 0)
+			settimer(Flush_No_Request,getValue(EV_DURATION_COE));
+	}
+
+  //OK BRAIN
+	/// <DOOR_CONTROLS_2>
+	on envVar EV_FLUSH_POSITION_RQST_RR
+	{
+		//write("       chemin VSM54");//debug
+		M_DOOR_CONTROLS_2.FLUSH_POSITION_RQST_RR=getValue(this);
+		output(M_DOOR_CONTROLS_2);
+		
+		// Settings to reset to no request
+		Flush_Positions = 4;
+		if(getValue(EV_DURATION_COE) != 0 && getValue(EDV_START) == 0)
+			settimer(Flush_No_Request,getValue(EV_DURATION_COE));
+	}*/
+	
+	
+	
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~  M_HS5_CMD_DCU_2  ~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+  
+  //OK BRAIN
+	/// <HS1_ZCU_CL_DATA_21>
+	on envVar EV_RVM_AUTHORIZATION
+	{
+		//write("       chemin VSM55");//debug
+		M_HS1_ZCU_CL_DATA_21.RVM_AUTHORIZATION = getValue(this);
+		//output(M_DOOR_CONTROLS);
+	}
+	
+  //OK BRAIN
+	/// <HS1_ZCU_CL_DATA_5>
+	on envVar EV_RVM_BLINKER_CMD_FL
+	{
+		//write("       chemin VSM56");//debug
+		// Only when custom autonomous mode is not running
+		//if(getValue(EV_AUTONOMOUS_RUNNING)==0)
+		//{
+			M_HS1_ZCU_CL_DATA_5.TURN_LEFT_CMD= getValue(this);
+      Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+			output(M_HS1_ZCU_CL_DATA_5);
+
+			// Setting the value of ETAT_CLIGNOTANTS
+			/*if(getValue(this)==0)
+			{
+				if(getValue(EV_RVM_BLINKER_CMD_FR)==0)
+					putValue(EV_ETAT_CLIGNOTANTS, 0);
+				else
+					putValue(EV_ETAT_CLIGNOTANTS, 1);
+               }
+			else
+			{
+				if(getValue(EV_RVM_BLINKER_CMD_FR)==0)
+					putValue(EV_ETAT_CLIGNOTANTS, 2);
+				else
+					putValue(EV_ETAT_CLIGNOTANTS, 3);
+               }*/
+      //}
+     }
+	
+  // OK BRAIN 
+	/// <HS1_ZCU_CL_DATA_5>
+	on envVar EV_RVM_BLINKER_CMD_FR
+	{
+		//write("       chemin VSM57");//debug
+		// Only when custom autonomous mode is not running
+		//if(getValue(EV_AUTONOMOUS_RUNNING)==0)
+		//{
+			M_HS1_ZCU_CL_DATA_5.TURN_RIGHT_CMD= getValue(this);
+      Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+			output(M_HS1_ZCU_CL_DATA_5);
+			
+			// Setting the value of ETAT_CLIGNOTANTS
+			/*if(getValue(EV_RVM_BLINKER_CMD_FL)==0)
+			{
+				if(getValue(this)==0)
+					putValue(EV_ETAT_CLIGNOTANTS, 0);
+				else
+					putValue(EV_ETAT_CLIGNOTANTS, 1);
+               }
+			else
+			{
+				if(getValue(this)==0)
+					putValue(EV_ETAT_CLIGNOTANTS, 2);
+				else
+					putValue(EV_ETAT_CLIGNOTANTS, 3);
+               }*/
+          //}	
+     }
+	
+	/// <HS1_ZCU_CL_DATA_10>
+	on envVar EV_RVM_BSD_CMD_FD
+	{
+		//write("       chemin VSM58");//debug
+		M_HS1_ZCU_CL_DATA_10.HMI_LED_SIDEMIRROR_LEFT = getValue(this);
+		output(M_HS1_ZCU_CL_DATA_10);
+	}
+	
+	/// <HS1_ZCU_CL_DATA_10>
+	on envVar EV_RVM_BSD_CMD_FP
+	{
+		//write("       chemin VSM59");//debug
+		M_HS1_ZCU_CL_DATA_10.HMI_LED_SIDEMIRROR_RIGHT = getValue(this);
+		output(M_HS1_ZCU_CL_DATA_10);
+	}
+
+	/// <HS1_ZCU_CL_DATA_5>
+	/*on envVar EV_RVM_FOLDING_CMD
+	{
+		//write("       chemin VSM60");//debug
+		M_HS1_ZCU_CL_DATA_5.RVM_FOLD_UNFOLD_CMD = getValue(this);
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+		output(M_HS1_ZCU_CL_DATA_5);
+		if(getValue(EV_DURATION_FOLD) != 0 && getValue(EDV_START) == 0)
+			settimer(Fold_No_Request,getValue(EV_DURATION_FOLD));
+	}*/
+  
+  /// <HS1_ZCU_CL_DATA_5>
+  on sysvar sysvar::ZCU_CL_DATA_5::sysvar_RVM_FOLD_UNFOLD_CMD 
+	{
+		//write("       chemin VSM60");//debug
+		M_HS1_ZCU_CL_DATA_5.RVM_FOLD_UNFOLD_CMD = @this;
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+		output(M_HS1_ZCU_CL_DATA_5);
+		if(getValue(EV_DURATION_FOLD) != 0 && getValue(EDV_START) == 0)
+			settimer(Fold_No_Request,getValue(EV_DURATION_FOLD));
+	}
+  
+
+	/// <HS1_ZCU_CL_DATA_5>
+	on envVar EV_WL_AUTHORIZATION
+	{
+		//write("       chemin VSM61");//debug
+		M_HS1_ZCU_CL_DATA_5.WL_AUTHORIZATION = getValue(this);
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+		output(M_HS1_ZCU_CL_DATA_5);
+	}
+	
+	/// <HS1_ZCU_CL_DATA_5>
+	on envVar EV_RVM_DEFROST_CMD
+	{
+		//write("       chemin VSM62");//debug
+		M_HS1_ZCU_CL_DATA_5.R_VIEW_MIR_DEF_CMD =getValue(this);
+		output(M_HS1_ZCU_CL_DATA_5);
+	}
+  
+	/// <HS1_ZCU_CL_DATA_14>
+	on envVar EV_RVM_EC_CMD
+	{
+		//write("       chemin VSM63");//debug
+		M_HS1_ZCU_CL_DATA_14.OEC_RVM_CMD =getValue(this);
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_5DA_Lock", "Nb_CRC_5DA_Lock", 1, "Check_CRC_5DA", M_5DA_CRC_Data, M_HS1_ZCU_CL_DATA_14);
+		output(M_HS1_ZCU_CL_DATA_14);
+	}
+    
+//OK BRAIN 
+	/// <HS5_CMD_DCU_2>
+	/*on envVar EV_RVM_REV_INDEX_RQST
+	{
+		//write("       chemin VSM64");//debug
+		M_HS5_CMD_DCU_2.RVM_REV_INDEX_RQST=getValue(this);
+		output(M_HS5_CMD_DCU_2);
+	}*/
+  
+  /// <HS1_ZCU_CL_DATA_10>
+  on sysvar_change POSTURAL_COMFORT_REQ_HS::sysvar_DriverMirrorHorizontalJumpVal{
+    M_HS1_ZCU_CL_DATA_10.DRIVER_MIRROR_HORIZONTAL_JUMPVAL = @this;
+    output(M_HS1_ZCU_CL_DATA_10);
+  }
+  
+  /// <HS1_ZCU_CL_DATA_10>
+  on sysvar_change POSTURAL_COMFORT_REQ_HS::sysvar_DriverMirrorHorizontalMovReq{
+    M_HS1_ZCU_CL_DATA_10.DRIVER_MIRROR_HORIZONTAL_MOVREQ = @this;
+    output(M_HS1_ZCU_CL_DATA_10);
+  }
+  
+  /// <HS1_ZCU_CL_DATA_10>
+  on sysvar_change POSTURAL_COMFORT_REQ_HS::sysvar_DriverMirrorVerticalJumpVal{
+    M_HS1_ZCU_CL_DATA_10.DRIVER_MIRROR_VERTICAL_JUMPVAL = @this;
+    output(M_HS1_ZCU_CL_DATA_10);
+  }
+  
+  /// <HS1_ZCU_CL_DATA_10>
+  on sysvar_change POSTURAL_COMFORT_REQ_HS::sysvar_DriverMirrorVerticalMovReq{
+    M_HS1_ZCU_CL_DATA_10.DRIVER_MIRROR_VERTICAL_MOVREQ = @this;
+    output(M_HS1_ZCU_CL_DATA_10);
+  }
+  
+  /// <HS1_ZCU_CL_DATA_10>
+  on sysvar_change POSTURAL_COMFORT_REQ_HS::sysvar_PassengerMirrorHorizontalJumpVal{
+    M_HS1_ZCU_CL_DATA_10.PASSENGERMIRRORHORIZONTALJUMPVAL= @this;
+    output(M_HS1_ZCU_CL_DATA_10);
+  }
+  
+  //OK BRAIN 
+  /// <HS1_ZCU_CL_DATA_10>
+  on sysvar_change POSTURAL_COMFORT_REQ_HS::sysvar_PassengerMirrorHorizontalMovReq{
+    M_HS1_ZCU_CL_DATA_10.PASSENGERMIRRORHORIZONTALMOVREQ = @this;
+    output(M_HS1_ZCU_CL_DATA_10);
+  }
+  
+  //OK BRAIN 
+  /// <HS1_ZCU_CL_DATA_10>
+  on sysvar_change POSTURAL_COMFORT_REQ_HS::sysvar_PassengerMirrorVerticalJumpVal{
+    M_HS1_ZCU_CL_DATA_10.PASSENGER_MIRRORVERTICAL_JUMPVAL = @this;
+    output(M_HS1_ZCU_CL_DATA_10);
+  }
+  
+  //OK BRAIN 
+  /// <BRAIN_8>
+  on sysvar_change POSTURAL_COMFORT_REQ_HS::sysvar_PassengerMirrorVerticalMovReq{
+    M_HS1_ZCU_CL_DATA_10.PASSENGER_MIRRORVERTICAL_MOVREQ = @this;
+    output(M_HS1_ZCU_CL_DATA_10);
+  }
+  
+  //OK BRAIN 
+	/// <HS5_CMD_DCU_2>
+	/*on envVar EV_WARNING_MODE
+	{
+		//write("       chemin VSM65");//debug
+		M_HS5_CMD_DCU_2.WARNING_MODE=getValue(this);
+		output(M_HS5_CMD_DCU_2);
+	}*/
+	
+  // OK BRAIN 
+	/// <HS1_ZCU_CL_DATA_5>
+	/* Management of the group control signals WL_CMD_CENTRAL_XX */
+	on envVar EV_WL_CMD_CENTRAL_XX
+	{
+		//write("       chemin VSM67");//debug
+		// Set EnvVar Value into Message
+		M_HS1_ZCU_CL_DATA_5.WL_CENTRAL_CMD_FD=getValue(this);
+		M_HS1_ZCU_CL_DATA_5.WL_CENTRAL_CMD_FP=getValue(this);
+		M_HS1_ZCU_CL_DATA_5.WL_CENTRAL_CMD_RL=getValue(this);
+		M_HS1_ZCU_CL_DATA_5.WL_CENTRAL_CMD_RR=getValue(this);
+		
+		// Send the message
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+		output(M_HS1_ZCU_CL_DATA_5);
+	}
+
+  // OK BRAIN 
+	/// <HS1_ZCU_CL_DATA_5>
+	on envVar EV_WL_CMD_CENTRAL_FD
+	{
+		//write("       chemin VSM67");//debug
+		M_HS1_ZCU_CL_DATA_5.WL_CENTRAL_CMD_FD=getValue(this);
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+		output(M_HS1_ZCU_CL_DATA_5);
+	}
+
+  // OK BRAIN 
+	/// <HS1_ZCU_CL_DATA_5>
+	on envVar EV_WL_CMD_CENTRAL_FP
+	{
+		//write("       chemin VSM68");//debug
+		M_HS1_ZCU_CL_DATA_5.WL_CENTRAL_CMD_FP=getValue(this);
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+		output(M_HS1_ZCU_CL_DATA_5);
+	}
+
+  // OK BRAIN 
+	/// <HS1_ZCU_CL_DATA_5>
+	on envVar EV_WL_CMD_CENTRAL_RL
+	{
+		//write("       chemin VSM69");//debug
+		M_HS1_ZCU_CL_DATA_5.WL_CENTRAL_CMD_RL=getValue(this);
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+		output(M_HS1_ZCU_CL_DATA_5);
+	}
+
+  // OK BRAIN 
+	/// <HS1_ZCU_CL_DATA_5>
+	on envVar EV_WL_CMD_CENTRAL_RR
+	{
+		//write("       chemin VSM70");//debug
+		M_HS1_ZCU_CL_DATA_5.WL_CENTRAL_CMD_RR=getValue(this);
+    Cpt_Process_and_CRC("Checksum_CRC", "Nb_Cpt_Process_50A_Lock", "Nb_CRC_50A_Lock", 1, "Check_CRC_50A", M_50A_CRC_Data, M_HS1_ZCU_CL_DATA_5);
+		output(M_HS1_ZCU_CL_DATA_5);
+	}
+
+
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  Secured Signals  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
+/// <SECURED_SIGNALS>
+// Button BAD_ALL on Secured signals	
+on envVar EV_SECURED_BAD_ALL
+{
+	//write("       chemin VSM71");//debug
+	// Unactivated
+	if(getValue(this) == 0)
+	{
+		putValue(EV_SECURED_BAD_CPT, 0);
+		putValue(EV_SECURED_BAD_CHK, 0);
+		enableControl("Secured Signals","SI_BAD_CHK_4B_02C",1);
+		enableControl("Secured Signals","SI_BAD_CPT_4B_02C",1);
+     }
+	// Activated
+	else
+	{
+		putValue(EV_SECURED_BAD_CPT, 1);
+		putValue(EV_SECURED_BAD_CHK, 1);
+		enableControl("Secured Signals","SI_BAD_CHK_4B_02C",0);
+		enableControl("Secured Signals","SI_BAD_CPT_4B_02C",0);
+     }
+}
+
+
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  Messages  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
+// Messages which switch the DCU ON
+/*on message WAKE_C_DCU_D, WAKE_C_DCU_P,WAKE_C_DCU_RL, WAKE_C_DCU_RR
+{
+	//write("       chemin VSM72");//debug
+	if(getValue(EV_WakeUp_Frame_Activated) == 1){
+		//settimer(WakeUp_Frame, getValue(EV_WakeUp_Frame_Delay));
+	}
+	setTimer(Check_Reveil,1000);*/
+	
+	
+	/*switch(this.id){
+		case 888: putValue(EDV_REVEIL_FD, getValue(EDV_REVEIL_FD) + 1);
+			
+				break;
+		case 889: putValue(EDV_REVEIL_FP, getValue(EDV_REVEIL_FP) + 1);
+				break;
+		case 890: putValue(EDV_REVEIL_RL, getValue(EDV_REVEIL_RL) + 1);
+				break;
+		case 891: putValue(EDV_REVEIL_RR, getValue(EDV_REVEIL_RR) + 1);
+				break;
+     }*/
+//}
+
+/*on signal DOOR_OPENING_STATE_FD
+{
+	putValue(EDV_WAKEUP_CAUSE,1);
+	write("ouverture");
+}*/
+
+/*on signal DCU_FD::LOCK_UNLOCK_PUSH_CHGT
+{
+	if(getSignal(DCU_FD::LOCK_UNLOCK_PUSH_CHGT)==1)
+	{
+		putValue(EDV_WAKEUP_CAUSE,2);
+	}
+}
+on signal DCU_FD::FLUSH_POSITION_CHGT
+{
+	if(getSignal(DCU_FD::FLUSH_POSITION_CHGT)==1)
+	{
+		putValue(EDV_WAKEUP_CAUSE,3);
+	}
+}
+on signal DCU_FD::KEY_BOLT_CHGT	
+{
+	if(getSignal(DCU_FD::KEY_BOLT_CHGT)==1)
+	{
+		putValue(EDV_WAKEUP_CAUSE,4);
+	}
+}
+on signal USER_ACTION
+{
+	if(getSignal(USER_ACTION)==1)
+	{
+		putValue(EDV_WAKEUP_CAUSE,5);
+	}
+}
+
+on signal DCU_FP::LOCK_UNLOCK_PUSH_CHGT
+{
+	if(getSignal(DCU_FP::LOCK_UNLOCK_PUSH_CHGT)==1)
+	{
+		putValue(EDV_WAKEUP_CAUSE,6);
+	}
+}*/
+
+on timer Check_Reveil
+{
+	/*if( (getSignal(HS5_REVEIL_DCU_FD::FLUSH_POSITION_CHGT) == 1) ||(getSignal(HS5_REVEIL_DCU_FD::KEY_BOLT_CHGT) == 1)
+		||(getSignal(HS5_REVEIL_DCU_FD::LOCK_UNLOCK_PUSH_CHGT) == 1)||(getSignal(HS5_REVEIL_DCU_FD::OPEN_DOOR_CHGT) == 1)
+		||(getSignal(HS5_REVEIL_DCU_FD::USER_ACTION) == 1)||(getSignal(HS5_REVEIL_DCU_FP::LOCK_UNLOCK_PUSH_CHGT) == 1))
+	{*/
+		write("demande de reveil");
+		switch(getValue(EDV_WAKEUP_CAUSE))
+		{
+			case 0: //reveil intempestif de VSM
+				putValue(EDV_AWAKE_OK_NOK,1); // permet de savoir si c'est bien ce que l'on a demandé pour le reveil (info pour le rapport)
+				write("reveil VSM");
+				break;
+			case 1 :// demande de réveil par CPO
+				putValue(EDV_WAKEUP_CAUSE,0); // reset pour les nouvelles conditions réveillante
+				putValue(EDV_AWAKE_OK_NOK,0); // permet de savoir si c'est bien ce que l'on a demandé pour le reveil (info pour le rapport)
+	
+				break;
+			case 2:// demande de réveil PUSH LOCK/ UNLOCK
+				putValue(EDV_WAKEUP_CAUSE,0); // reset pour les nouvelles conditions réveillante
+				putValue(EDV_AWAKE_OK_NOK,0); // permet de savoir si c'est bien ce que l'on a demandé pour le reveil (info pour le rapport)
+	
+				break;
+			case 3 :// demande de réveil par Flush change pos. Action impossible avec les cartes VTS à ma date du 02/2022
+				putValue(EDV_WAKEUP_CAUSE,0); // reset pour les nouvelles conditions réveillante
+				putValue(EDV_AWAKE_OK_NOK,1); // permet de savoir si c'est bien ce que l'on a demandé pour le reveil (info pour le rapport)
+	
+				break;
+			case 4:// demande de réveil par Key blot
+				putValue(EDV_WAKEUP_CAUSE,0); // reset pour les nouvelles conditions réveillante
+				putValue(EDV_AWAKE_OK_NOK,0); // permet de savoir si c'est bien ce que l'on a demandé pour le reveil (info pour le rapport)
+	
+				break;
+			case 5: // demande de réveil par USER change
+				putValue(EDV_WAKEUP_CAUSE,0); // reset pour les nouvelles conditions réveillante
+				putValue(EDV_AWAKE_OK_NOK,0); // permet de savoir si c'est bien ce que l'on a demandé pour le reveil (info pour le rapport)
+				break;
+				
+			case 6:// demande de réveil PUSH LOCK/ UNLOCK
+				putValue(EDV_WAKEUP_CAUSE,0); // reset pour les nouvelles conditions réveillante
+				putValue(EDV_AWAKE_OK_NOK,0); // permet de savoir si c'est bien ce que l'on a demandé pour le reveil (info pour le rapport)
+	
+				break;
+		}
+		
+    // }
+}
+// Messages Version Counter
+/*on message HS5_VERSION_DCU_FD 
+{
+	//write("       chemin VSM73");//debug
+	putValue(EDV_CPT_VERSION_FD, getValue(EDV_CPT_VERSION_FD) + 1);			
+}
+on message HS5_VERSION_DCU_FP		 
+{
+putValue(EDV_CPT_VERSION_FP, getValue(EDV_CPT_VERSION_FP) + 1);
+}
+on message HS5_VERSION_DCU_RL
+{
+	//write("       chemin VSM73");//debug
+ putValue(EDV_CPT_VERSION_RL, getValue(EDV_CPT_VERSION_RL) + 1);
+			write("RL : %d", getValue(EDV_CPT_VERSION_RL));
+}
+
+on message  HS5_VERSION_DCU_RR
+{
+	//write("       chemin VSM73");//debug
+	putValue(EDV_CPT_VERSION_RR, getValue(EDV_CPT_VERSION_RR) + 1);
+}*/
+		
+
+on message HS1_DCU_D_DATA_1{
+  if(Check_ID_CRC8_SAE_1850(this, M_4E3_CRC_Data)!= this.E2E_CRC_DCU_D_DATA_1){
+    @Checksum_CRC::Check_CRC_4E3 = 1;
+  }
+  
+  @Checksum_CRC::Check_Counter_4E3 = Alive_counter(@Checksum_CRC::Check_Counter_4E3);
+  
+  if (@Checksum_CRC::Check_Counter_4E3 != this.E2E_ALIVE_DCU_D_DATA_1 & init_CPT_FD == 1){
+    @Checksum_CRC::Check_CRC_4E3 = 1;
+  }
+  
+  if(init_CPT_FD == 0){
+    @Checksum_CRC::Check_Counter_4E3 = this.E2E_ALIVE_DCU_D_DATA_1;
+    init_CPT_FD = 1;
+  } 
+}
+
+on message HS1_DCU_P_DATA_1{
+  if(Check_ID_CRC8_SAE_1850(this, M_4E4_CRC_Data)!= this.E2E_CRC_DCU_P_DATA_1){
+    @Checksum_CRC::Check_CRC_4E4 = 1;
+  }
+  
+  @Checksum_CRC::Check_Counter_4E4 = Alive_counter(@Checksum_CRC::Check_Counter_4E4);
+  
+  if (@Checksum_CRC::Check_Counter_4E4 != this.E2E_ALIVE_DCU_P_DATA_1 & init_CPT_FP == 1){
+    @Checksum_CRC::Check_CRC_4E4 = 1;
+  }
+  
+  if(init_CPT_FP == 0){
+    @Checksum_CRC::Check_Counter_4E4 = this.E2E_ALIVE_DCU_P_DATA_1;
+    init_CPT_FP = 1;
+  } 
+}
+
+on message 	HS1_FLT_EVT_DCU_D, HS1_FLT_EVT_DCU_P,	HS1_FLT_EVT_DCU_RL, HS1_FLT_EVT_DCU_RR
+{
+	// Setting variables
+	char 	ConcernedMessage[17],
+			Pan_Value[32],
+			CurByte[3];
+	int 		IndexByte,
+			isACK;
+	dword	Converted_REP_UCE;
+	//write("       chemin VSM96");//debug
+	// Cleaning variables	
+	isACK = 0;
+	memcpy(ConcernedMessage, "\0", 1);
+	memcpy(Pan_Value, "\0", 1);
+				
+	// Setting the Message in a string
+	for(IndexByte=0; IndexByte<8; IndexByte++)
+	{
+		memcpy(CurByte, "\0", 1);
+		snprintf(CurByte, elcount(CurByte), "%X", this.Byte(IndexByte));
+		if(strlen(CurByte) == 2)
+			snprintf(ConcernedMessage,elcount(ConcernedMessage), "%s%s", ConcernedMessage,CurByte);
+		else if(strlen(CurByte) == 1)
+			snprintf(ConcernedMessage,elcount(ConcernedMessage), "%s0%s", ConcernedMessage,CurByte);
+		else if(strlen(CurByte) == 0)
+			snprintf(ConcernedMessage,elcount(ConcernedMessage), "%s00", ConcernedMessage);
+  }
+	
+	// Checking if the ack must be done
+	if(this.NM_Frames == this.NUM_Frame)
+		isACK = 1;
+	else
+		isACK = 0;
+	
+	// Decode the frame by position (FD, FP, RL, RR)
+	switch(this.id)
+	{
+		// DCU FD
+		case 1020:	Decode_Frame(ConcernedMessage, 0);
+					if(isACK && getValue(EV_AUTHORIZATION_REP_UCE_FD)==1)
+					{
+						getValue(EV_REP_UCE_FD, Pan_Value);
+						strtoul(Pan_Value, Converted_REP_UCE);
+						M_HS1_ACK_EVT_DEF.ECU_Code_ACK = Converted_REP_UCE;
+            M_HS1_ACK_EVT_DEF.Rep_UCE = @DEH::sysvar_Rep_UCE;
+						output(M_HS1_ACK_EVT_DEF);
+          }
+					break;
+		// DCU FP
+		case 1021:	Decode_Frame(ConcernedMessage, 1);
+					if(isACK && getValue(EV_AUTHORIZATION_REP_UCE_FP)==1)
+					{
+						getValue(EV_REP_UCE_FP, Pan_Value);
+						strtoul(Pan_Value, Converted_REP_UCE);
+						M_HS1_ACK_EVT_DEF.ECU_Code_ACK = Converted_REP_UCE;
+            M_HS1_ACK_EVT_DEF.Rep_UCE = @DEH::sysvar_Rep_UCE;
+						output(M_HS1_ACK_EVT_DEF);
+                         }
+					break;
+		// DCU RL
+		case 1022:	Decode_Frame(ConcernedMessage, 2);
+					if(isACK && getValue(EV_AUTHORIZATION_REP_UCE_RL)==1)
+					{
+						getValue(EV_REP_UCE_RL, Pan_Value);
+						strtoul(Pan_Value, Converted_REP_UCE);
+						M_HS1_ACK_EVT_DEF.ECU_Code_ACK = Converted_REP_UCE;
+            M_HS1_ACK_EVT_DEF.Rep_UCE = @DEH::sysvar_Rep_UCE;
+						output(M_HS1_ACK_EVT_DEF);
+                         }
+					break;
+		// DCU RR
+		case 1023:	Decode_Frame(ConcernedMessage, 3);
+					if(isACK && getValue(EV_AUTHORIZATION_REP_UCE_RR)==1)
+					{
+						getValue(EV_REP_UCE_RR, Pan_Value);
+						strtoul(Pan_Value, Converted_REP_UCE);
+						M_HS1_ACK_EVT_DEF.ECU_Code_ACK = Converted_REP_UCE;
+            M_HS1_ACK_EVT_DEF.Rep_UCE = @DEH::sysvar_Rep_UCE;
+						output(M_HS1_ACK_EVT_DEF);
+                         }
+					break;
+     }
+}
+
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  Signals  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+	/// <HS5_DONNEES_VSM_LENTES>
+	/*on envVar EV_PARC_USINE
+	{
+		//write("       chemin VSM74");//debug
+		M_HS5_DONNEES_VSM_LENTES.PARC_USINE = getValue(this);
+		output(M_HS5_DONNEES_VSM_LENTES);
+	}*/
+	
+	/// <HS5_DONNEES_VSM_LENTES>
+	// Uncomment this bloc to allow temperature from the DCU
+	/*
+	on signal_update EXT_AMBIENTE_TEMP_FP
+	{
+		M_HS5_DONNEES_VSM_LENTES.T_EXT = (this+40) * 2;
+		output(M_HS5_DONNEES_VSM_LENTES);
+     }*/
+		
+
+
+	/// <HS_COMMANDS_HPC_MAIN>
+	/*on envVar EV_DEM_EFFAC_DEF
+	{
+		//write("       chemin VSM75");//debug
+		//M_HS_COMMANDS_HPC_MAIN.Req_Delete_Def = getValue(this);
+		output(M_HS_COMMANDS_HPC_MAIN);
+	}*/
+	
+  // à compléter
+	/// <HS1_ZCU_F_GLOBAL_DATA_4>
+	on envVar EV_DIAG_MUX_ON
+	{
+		//write("       chemin VSM76");//debug
+		M_HS1_ZCU_F_GLOBAL_DATA_4.DIAGMUX = getValue(this);
+		output(M_HS1_ZCU_F_GLOBAL_DATA_4);
+	}
+  
+	/// <HS1_ZCU_F_GLOBAL_DATA_4>  
+  on sysvar_change GLOBAL_DATA_4::sysvar_PROPULSION_SYSTEM_ACTIVE
+	{
+		//write("       chemin VSM76");//debug
+		M_HS1_ZCU_F_GLOBAL_DATA_4.PROPULSION_SYSTEM_ACTIVE = @this;
+		output(M_HS1_ZCU_F_GLOBAL_DATA_4);
+	}
+	
+  //OK BRAIN
+	/// <HS1_ZCU_CL_GLOBAL_DATA_3>
+	on envVar EV_ETAT_JN
+	{
+		//write("       chemin VSM77");//debug
+		M_HS1_ZCU_CL_GLOBAL_DATA_3.DAY_LIGHT_MODE_CMD= getValue(this);
+		//output(M_HS1_ZCU_CL_DATA_19);
+	}
+	
+  // à compléter
+	/// <HS5_COMMANDES_VSM>
+	on envVar EV_INTERD_MEMO_DEF
+	{
+		//write("       chemin VSM78");//debug
+		//M_HS5_COMMANDES_VSM.INTERD_MEMO_DEF = getValue(this);
+		//output(M_HS5_COMMANDES_VSM);
+	}
+	
+  //OK BRAIN
+	/// <HS1_ZCU_CL_GLOBAL_DATA_3>
+	on envVar EV_LUMINOSITE
+	{
+		//write("       chemin VSM79");//debug
+		M_HS1_ZCU_CL_GLOBAL_DATA_3.BACK_LIGHT_INTENSITY_CMD = 2*getValue(this);
+		//output(M_HS1_ZCU_CL_DATA_19);
+	}
+	
+  //OK BRAIN
+	/// <HS1_ZCU_CL_DATA_21>
+	on envVar EV_APERTURE_VEHICLE_SPEED
+	{
+		//write("       chemin VSM80");//debug
+		M_HS1_ZCU_CL_DATA_21.APERTURE_VEHICLE_SPEED = getValue(this);
+		//output(M_DOOR_CONTROLS);
+	}
+	
+	
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  Sysvar  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+////OK BRAIN
+// Checking that the DCU is awake with the AvgCurrent value 
+// Old Bench
+/*on sysvar VTS::VPS_PERM_FD_RL::AvgCurrent
+{
+	//write("       chemin VSM81");//debug
+	if(@VTS::VPS_PERM_FD_RL::AvgCurrent <= 0.01 && @VTS::VPS_PERM_FP_RR::AvgCurrent <= 0.01)
+		putValue(EV_State_VSM,0);
+	else
+		putValue(EV_State_VSM,1);
+}
+
+////OK BRAIN
+// Writing the AvgCurrent value on the logs
+on sysvar VTS::VPS_PERM_FP_RR::AvgCurrent
+{
+	char buffer[512];
+	//write("       chemin VSM82");//debug
+	
+	// Logs management
+	if(getValue(Cur_Logs_ON) == 1)
+	{
+		// Writing
+		snprintf(buffer,elcount(buffer),"%.6f AvgCurrent_FD_RL := %.4f \n%.6f AvgCurrent_FP_RR := %.4f", 
+			((TimeNowNS()/1000000000)+5-getValue(Cur_Logs_Start)), @VTS::VPS_PERM_FD_RL::AvgCurrent,
+			((TimeNowNS()/1000000000)+5-getValue(Cur_Logs_Start)), @this);
+		
+		putValue(Cur_Logs, buffer);
+     }
+}*/
+  
+on sysvar VTS::PS_PERM_FD::AvgCurrent 
+{
+    if(@Phase_Vie::sysvar_AWAKE_MODE==2 && @VTS::PS_PERM_FD::AvgCurrent >= 0.0001){//Sleep
+		  @Panel::State_DCU::sysvar_State_DCU_FD=1;
+	  }else if((@Phase_Vie::sysvar_AWAKE_MODE==1||@Phase_Vie::sysvar_AWAKE_MODE==6 ||@Phase_Vie::sysvar_AWAKE_MODE==7 )&& @VTS::PS_PERM_FD::AvgCurrent >= 0.07){
+      @Panel::State_DCU::sysvar_State_DCU_FD=1;
+    }else{
+      @Panel::State_DCU::sysvar_State_DCU_FD=0;
+    }
+}
+
+on sysvar VTS::PS_PERM_FP::AvgCurrent 
+{
+  if(@Phase_Vie::sysvar_AWAKE_MODE==2 && @VTS::PS_PERM_FP::AvgCurrent >= 0.00009){//Sleep
+		  @Panel::State_DCU::sysvar_State_DCU_FP=1;
+	  }else if((@Phase_Vie::sysvar_AWAKE_MODE==1||@Phase_Vie::sysvar_AWAKE_MODE==6 ||@Phase_Vie::sysvar_AWAKE_MODE==7 )&& @VTS::PS_PERM_FP::AvgCurrent >= 0.06){
+      @Panel::State_DCU::sysvar_State_DCU_FP=1;
+    }else{
+      @Panel::State_DCU::sysvar_State_DCU_FP=0;
+    }
+}
+
+on sysvar VTS::PS_PERM_RL::AvgCurrent 
+{
+	if(@Phase_Vie::sysvar_AWAKE_MODE==2 && @VTS::PS_PERM_RL::AvgCurrent >= 0.00008){//Sleep
+		  @Panel::State_DCU::sysvar_State_DCU_RL=1;
+	  }else if((@Phase_Vie::sysvar_AWAKE_MODE==1||@Phase_Vie::sysvar_AWAKE_MODE==6 ||@Phase_Vie::sysvar_AWAKE_MODE==7 )&& @VTS::PS_PERM_RL::AvgCurrent >= 0.065){
+      @Panel::State_DCU::sysvar_State_DCU_RL=1;
+    }else{
+      @Panel::State_DCU::sysvar_State_DCU_RL=0;
+    }
+}
+
+
+////OK BRAIN
+// Writing the AvgCurrent value on the logs
+on sysvar VTS::PS_PERM_RR::AvgCurrent 
+{
+	char buffer[512];
+  
+  
+ 	if(@Phase_Vie::sysvar_AWAKE_MODE==2 && @VTS::PS_PERM_RR::AvgCurrent >= 0.0001){//Sleep
+		  @Panel::State_DCU::sysvar_State_DCU_RR=1;
+	  }else if((@Phase_Vie::sysvar_AWAKE_MODE==1||@Phase_Vie::sysvar_AWAKE_MODE==6 ||@Phase_Vie::sysvar_AWAKE_MODE==7 )&& @VTS::PS_PERM_RR::AvgCurrent >= 0.07){
+      @Panel::State_DCU::sysvar_State_DCU_RR=1;
+    }else{
+      @Panel::State_DCU::sysvar_State_DCU_RR=0;
+    }
+	
+	// Logs management
+	if(getValue(Cur_Logs_ON) == 1)
+	{
+		// Writing
+		snprintf(buffer,elcount(buffer),"%.6f AvgCurrent_FD_RL := %.4f \n%.6f AvgCurrent_FP_RR := %.4f", 
+			((TimeNowNS()/1000000000)+5-getValue(Cur_Logs_Start)), @VTS::PS_PERM_RL::AvgCurrent,
+			((TimeNowNS()/1000000000)+5-getValue(Cur_Logs_Start)), @this);
+		
+		putValue(Cur_Logs, buffer);
+     }
+}
+
+//Bench V1
+/*on sysvar_update VTS::VPS_PERM_FD_RL::Active{
+  if(@this == 0){
+    init_CPT_FD = 0;
+  }
+}
+
+on sysvar_update VTS::VPS_PERM_FP_RR::Active{
+  if(@this == 0){
+    init_CPT_FP = 0;
+  }
+}*/
+
+
+//Bench V2
+on sysvar_update HIL::ECU::FD::Enable{
+  if(@this == 0){
+    init_CPT_FD = 0;
+  }
+}
+
+on sysvar_update HIL::ECU::FP::Enable{
+  if(@this == 0){
+
+  }
+}
+
+on sysvar_update HIL::ECU::RL::Enable{
+  if(@this == 0){
+
+  }
+}
+
+on sysvar_update HIL::ECU::RR::Enable{
+  if(@this == 0){
+
+  }
+}
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~  Autonomous Blinker  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
+//OK BRAIN
+on envVar EV_AUTONOMOUS_START
+{
+	//write("       chemin VSM83");//debug
+	if(getValue(this)==1)
+	{
+		// Current State of the Autonomous Blinker 
+		if(getValue(EV_AUTONOMOUS_RUNNING)==0)
+			putValue(EV_AUTONOMOUS_RUNNING, 1);
+		else
+			putValue(EV_AUTONOMOUS_RUNNING, 0);
+		
+		// If the Autonomous Blinker should start
+		if(getValue(EV_AUTONOMOUS_RUNNING)==1)
+		{			
+			// Start the blinking with the light ON
+			if(getValue(EV_AUTONOMOUS_STARTER)==0)
+				settimer(Autonomous_Blinker_ON, 1);
+			// Start the blinking with the light OFF
+			else
+				settimer(Autonomous_Blinker_OFF, 1);
+			
+			// Start the check timer
+			settimer(Autonomous_Blinker_Freq_Calc, 1);
+          }
+		else
+		{
+			canceltimer(Autonomous_Blinker_Freq_Calc);
+			canceltimer(Autonomous_Blinker_ON);
+			canceltimer(Autonomous_Blinker_OFF);
+          }
+     }
+}
+
+//OK BRAIN
+void Display_Estimated_Autonomous()
+{
+	float 	T_1,
+			T_2,
+			Estimated_Freq,
+			Estimated_Duration,
+			Estimated_DC;
+	
+	//write("       chemin VSM84");//debug
+	// Calculate the values
+	T_1 = getValue(EV_AUTONOMOUS_T_ON);
+	T_2 = getValue(EV_AUTONOMOUS_T_OFF);
+	Estimated_Duration = ( T_1 + T_2 )/1000;
+	Estimated_Freq = 1/Estimated_Duration;
+	Estimated_DC = (T_1/(T_1 + T_2))*100;
+	
+	// Write the values onto the panel
+	putValueToControl("Fonction RVM", "TXT_AUTONOMOUS_FREQ",Estimated_Freq);
+	putValueToControl("Fonction RVM", "TXT_AUTONOMOUS_DC",Estimated_DC);
+}
+
+//OK BRAIN
+on envVar EV_AUTONOMOUS_T_ON
+{
+	//write("       chemin VSM85");//debug
+	Display_Estimated_Autonomous();
+}
+
+//OK BRAIN
+on envVar EV_AUTONOMOUS_T_OFF
+{
+	//write("       chemin VSM86");//debug
+	Display_Estimated_Autonomous();
+}
+
+//OK BRAIN
+on timer Autonomous_Blinker_ON
+{
+	//write("       chemin VSM87");//debug
+	// Setting the value to the wanted value
+	switch(getValue(EV_AUTONOMOUS_STATE))
+	{
+		case 0:	putValue(EV_RVM_BLINKER_CMD_FL, 0);
+				putValue(EV_RVM_BLINKER_CMD_FR, 0);
+        //M_DOOR_CONTROLS.TurnLeftCmd= 0;
+				//M_DOOR_CONTROLS.TurnRightCmd = 0;
+				break;
+			
+		case 1:   putValue(EV_RVM_BLINKER_CMD_FL, 0);
+				putValue(EV_RVM_BLINKER_CMD_FR, 1);
+				//M_DOOR_CONTROLS.TurnLeftCmd = 0;
+				//M_DOOR_CONTROLS.TurnRightCmd = 1;
+				break;
+			
+		case 2:	putValue(EV_RVM_BLINKER_CMD_FL, 1);
+				putValue(EV_RVM_BLINKER_CMD_FR, 0);
+				//M_DOOR_CONTROLS.TurnLeftCmd = 1;
+				//M_DOOR_CONTROLS.TurnRightCmd = 0;
+				break;
+			
+		case 3:	putValue(EV_RVM_BLINKER_CMD_FL, 1);
+				putValue(EV_RVM_BLINKER_CMD_FR, 1);
+				//M_DOOR_CONTROLS.TurnLeftCmd = 1;
+				//M_DOOR_CONTROLS.TurnRightCmd = 1;
+				break;
+     }
+	//output(M_DOOR_CONTROLS);
+	
+	// Looping throughout timer OFF
+	settimer(Autonomous_Blinker_OFF, getValue(EV_AUTONOMOUS_T_ON));
+}
+
+//OK BRAIN
+on timer Autonomous_Blinker_OFF
+{
+	//write("       chemin VSM88");//debug
+	// Setting the value to the wanted value
+	putValue(EV_RVM_BLINKER_CMD_FL, 0);
+	putValue(EV_RVM_BLINKER_CMD_FR, 0);
+	//M_DOOR_CONTROLS.TurnLeftCmd= 0;
+	//M_DOOR_CONTROLS.TurnRightCmd = 0;
+	//output(M_DOOR_CONTROLS);
+	
+	// Looping throughout timer ON
+	settimer(Autonomous_Blinker_ON, getValue(EV_AUTONOMOUS_T_OFF));
+}
+
+//OK BRAIN
+on timer Autonomous_Blinker_Freq_Calc
+{
+	int Mem_Output;
+	float 	Timer_Diff,
+			Current_Frequency,
+			Current_DC;
+	
+	//write("       chemin VSM89");//debug
+	// Setting buffers
+	Mem_Output = Autonomous_Blinker_Current_Output;
+	Autonomous_Blinker_Timer_Mem = Autonomous_Blinker_Timer_1 - Autonomous_Blinker_Timer_2;
+	
+	// Checking the current state of the output
+	if(@VTS::S_RVM_BLINKER_FD::Avg>2|| @VTS::S_RVM_BLINKER_FP::Avg>2)
+		Autonomous_Blinker_Current_Output = 1;
+	else
+		Autonomous_Blinker_Current_Output = 0;
+	
+	// If there is an ouput difference, calculate the frequency
+	if(Mem_Output != Autonomous_Blinker_Current_Output){
+		Autonomous_Blinker_Timer_2 = Autonomous_Blinker_Timer_1;
+		Autonomous_Blinker_Timer_1 = timeNowFloat()/100;
+		Timer_Diff = Autonomous_Blinker_Timer_1 - Autonomous_Blinker_Timer_2;
+		Current_Frequency = 1/((Timer_Diff+Autonomous_Blinker_Timer_Mem)/1000);
+		
+		// Specific calculation of the Duty Cycle
+		if(Autonomous_Blinker_Current_Output==1)
+			Current_DC = ((Autonomous_Blinker_Timer_Mem)/(Timer_Diff+Autonomous_Blinker_Timer_Mem))*100;
+		else
+			Current_DC = ((Autonomous_Blinker_Timer_1-Autonomous_Blinker_Timer_2)/(Timer_Diff+Autonomous_Blinker_Timer_Mem))*100;
+		
+		// Write values onto the panel
+		putValueToControl("Fonction RVM", "TXT_AUTONOMOUS_FREQ_CALC",Current_Frequency);
+		putValueToControl("Fonction RVM", "TXT_AUTONOMOUS_DC_CALC",Current_DC);		
+     }
+	
+	//Looping this Timer
+	settimer(Autonomous_Blinker_Freq_Calc, 1);
+}
+
+
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  Securisation  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+//OK BRAIN
+/*void OutputWithCHK()
+{
+	
+	message 0x2A Buffer_Calculation;
+	int  Nibble[16],
+		Octet[8],
+		pasOctet,
+		pasNibble,
+		NibbleSumm;
+	
+	//write("       chemin VSM90");//debug
+	if (exclusion_flag == 0)
+	{
+	// Bad CPT
+	if(getValue(EV_SECURED_BAD_CPT))
+	{
+		if(M_HS5_CMD_DCU.CPT_PROCESS_4B_02A-3 < 0)
+			M_HS5_CMD_DCU.CPT_PROCESS_4B_02A= 15;
+		else
+			M_HS5_CMD_DCU.CPT_PROCESS_4B_02A = M_HS5_CMD_DCU.CPT_PROCESS_4B_02A-3;
+     }
+	// Good CPT
+	else
+	{
+		if(M_HS5_CMD_DCU.CPT_PROCESS_4B_02A + 1 > 15)
+			M_HS5_CMD_DCU.CPT_PROCESS_4B_02A = 0;
+		else
+			M_HS5_CMD_DCU.CPT_PROCESS_4B_02A=M_HS5_CMD_DCU.CPT_PROCESS_4B_02A+1;
+     }
+	
+	// Assign Values to calculate checksum with in the buffer Message 
+	Buffer_Calculation = M_HS5_CMD_DCU;
+	Buffer_Calculation.CHKSUM_TRAME_4B_02A = 0;
+	
+	// Assign nibbles values to the Array Nibble
+	NibbleSumm=0;
+	for(pasOctet=0; pasOctet<Buffer_Calculation.dlc; pasOctet++)
+	{
+		pasNibble = 2*pasOctet;
+		Octet[pasOctet] = Buffer_Calculation.byte(pasOctet);
+		// First Nibble
+		Nibble[pasNibble] = Octet[pasOctet]/16;
+		// Second Nibble
+		Nibble[pasNibble+1] = Octet[pasOctet]&0x0F;
+		
+		// Nibbles Addition
+		NibbleSumm = (NibbleSumm + Nibble[pasNibble] + Nibble[pasNibble+1]);
+     }
+	
+	// Not inhibited
+	if(getValue(EV_SECURED_INHIBIT))
+	{
+		// Change NibbleSumm value if a bad Checksum is wanted
+		if(getValue(EV_SECURED_BAD_CHK))
+			NibbleSumm = NibbleSumm+10;
+		
+		// Calculate Checksum with the modulo and the CHKini (F complement)
+		M_HS5_CMD_DCU.CHKSUM_TRAME_4B_02A = 15 - ((NibbleSumm + getValue(EV_SECURED_CHKINI))%16);
+     }
+	
+	// Send the message M_HS5_CMD_DCU
+	output(M_HS5_CMD_DCU);
+	exclusion_flag = 1;
+	setTimer (exclusion, Freq_P30);
+	}
+}*/
+
+//OK BRAIN
+on key 'k'
+{
+	//write("       chemin VSM91");//debug
+	/*if(M_HS5_CMD_DCU.CPT_PROCESS_4B_02A + 1 > 15)
+		M_HS5_CMD_DCU.CPT_PROCESS_4B_02A = 0;
+	else
+		M_HS5_CMD_DCU.CPT_PROCESS_4B_02A++;
+		
+	M_HS5_CMD_DCU.CHKSUM_TRAME_4B_02A = 3;
+	output(M_HS5_CMD_DCU);*/
+}
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  Profile  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
+//OK BRAIN
+on envVar EV_PROFILE_KEY
+{
+	char Profile_Path[1028],
+		Profile_Picture[1028],
+		String_Search[1028],
+		String_Result[1028];
+	long PosSlash;
+	
+	//write("       chemin VSM92");//debug
+	// Set up the profile name
+	memcpy(Profile_Path, "\0", 1);
+	getvalue(this, Profile_Path);
+	
+	// If this is a csv file
+	if(strstr(Profile_Path,".csv") != -1)
+	{
+		memcpy(String_Result, Profile_Path, elcount(Profile_Path));
+		
+		// Loop throught the path to get the filename 
+		do
+		{
+			memcpy(String_Search, String_Result, elcount(String_Result));
+			PosSlash = strstr(String_Search,"\\");
+			substr_cpy_off(String_Result, 0, String_Search, PosSlash+1, -1, elcount(String_Result));
+	     }
+		while(PosSlash != -1);	
+		
+		// Set up the picture filepath
+		memcpy(Profile_Path, "C:\\Users\\Vector\\Desktop\\Profile\\Graphes\\", 41);
+		memcpy(Profile_Picture, "\0", 1);
+		substr_cpy(Profile_Picture, String_Result, 0, strlen(String_Result)-4, elcount(Profile_Picture));
+		Concatenate(Profile_Picture, ".JPG");
+		Concatenate(Profile_Path, Profile_Picture);
+		
+		// Set the file to the picture box
+		SetPictureBoxImage("Power Supply | Load profile","Profile_Preview", Profile_Path);
+
+		// Interface management
+		memcpy(Profile_Path, "\0", 1);
+		getvalue(this, Profile_Path);
+		ReadProfileFile(Profile_Path);
+     }		
+}
+
+//OK BRAIN
+on envVar EV_RUN_PROFILE
+{
+	char Profile_Path[1028];
+	//write("       chemin VSM93");//debug
+	if(getValue(this) == 1)
+	{
+		getvalue(EV_PROFILE_KEY, Profile_Path);
+		ReadProfileFile(Profile_Path);
+		ExecuteProfile(ProfileLine);
+		setControlVisibility("Home","txt_STATE_RUN_PROFILE",1);
+     }
+}
+
+
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  Logging  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
+//OK BRAIN
+on message *
+{
+	int Data_Index;
+	char buffer[255],
+		ByteConverted[3];
+	//write("       chemin VSM94");//debug
+	// Logs management
+	if(getValue(Cur_Logs_ON) == 1)
+	{
+		// Time, Channel, ID
+		snprintf(buffer,elcount(buffer),"%.6f %i %X", ((TimeNowNS()/1000000000)+5-getValue(Cur_Logs_Start)), this.msgChannel, this.id);
+
+		// Dir
+		if(this.dir == Rx)
+			snprintf(buffer,elcount(buffer),"%s Rx", buffer);
+		else if(this.dir == Tx)
+			snprintf(buffer,elcount(buffer),"%s Tx", buffer);
+		else
+			snprintf(buffer,elcount(buffer),"%s TXREQUEST", buffer);
+		
+		// DLC
+		snprintf(buffer,elcount(buffer),"%s d %i", buffer, this.dlc);
+		
+		// Data
+		for(Data_Index=0; Data_Index<this.dlc;Data_Index++)
+		{
+			snprintf(ByteConverted,elcount(ByteConverted),"%X",this.byte(Data_Index));
+			if(strlen(ByteConverted) == 1)
+				snprintf(buffer,elcount(buffer),"%s 0%X",buffer, this.byte(Data_Index));
+			else
+				snprintf(buffer,elcount(buffer),"%s %X",buffer, this.byte(Data_Index));
+	     }
+		
+		//Write
+		putValue(Cur_Logs, buffer);
+     }
+}
+
+
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~  HORLOGE MANAGEMENT  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
+//BRAIN OK 
+void UpdateClock()
+{
+	long ComputerClock[9];
+	long ManualClock[6];
+	//write("       chemin VSM95");//debug
+	// Get computer's time
+	getLocalTime(ComputerClock);
+	
+	// Taking the clock of the computer
+	if(getValue(EV_MANUAL_CLOCK) == 0)
+	{
+		ComputerClock[5] = ComputerClock[5] + 1900;
+		ComputerClock[4] = ComputerClock[4] + 1;
+     }
+	// Manually switch the clock
+	else
+	{
+		// Get panel's values
+		ManualClock[0] = getValue(EV_ANNEE_HORLOGE);
+		ManualClock[1] = getValue(EV_MOIS_HORLOGE);
+		ManualClock[2] = getValue(EV_JOUR_HORLOGE);
+		ManualClock[3] = getValue(EV_HEURE_HORLOGE);
+		ManualClock[4] = getValue(EV_MINUTE_HORLOGE);
+		
+		// Incrementing computer's seconds
+		ManualClock[5] = ComputerClock[0] + 1;
+		
+		// Management of maximum values
+		if(ManualClock[5] == 60)
+		{
+			ManualClock[4] += 1;
+			if(ManualClock[4] == 60)
+			{
+				ManualClock[4] = 0;
+				ManualClock[3] += 1;
+				if(ManualClock[3] == 24)
+				{
+					ManualClock[3] = 0;
+					ManualClock[2] += 1; 
+					if(ManualClock[2] == 32)
+					{
+						ManualClock[2] = 1;
+						ManualClock[1] += 1;
+						if(ManualClock[1] == 13)
+						{
+							ManualClock[1] = 1;
+							ManualClock[0] += 1;
+	                         }
+	                    }
+	               }
+	          }
+		}
+		
+		// Set ComputerClock with the defined values 
+		ComputerClock[5] = ManualClock[0];
+		ComputerClock[4] = ManualClock[1];
+		ComputerClock[3] = ManualClock[2];
+		ComputerClock[2] = ManualClock[3];
+		ComputerClock[1] = ManualClock[4];
+     }
+	
+	// Put clock values to the signals
+	M_HS1_ZCU_CL_GLOBAL_DATA_3.TRUSTED_TIME_YEAR = ComputerClock[5];
+	M_HS1_ZCU_CL_GLOBAL_DATA_5.TRUSTED_TIME_MONTH = ComputerClock[4];
+	M_HS1_ZCU_CL_GLOBAL_DATA_5.TRUSTED_TIME_DAY = ComputerClock[3];
+	M_HS1_ZCU_CL_GLOBAL_DATA_5.TRUSTED_TIME_HOUR = ComputerClock[2];
+	M_HS1_ZCU_CL_GLOBAL_DATA_3.TRUSTED_TIME_MINUTE = ComputerClock[1];
+  M_HS1_ZCU_CL_GLOBAL_DATA_3.TRUSTED_TIME_SECOND = ComputerClock[0];
+	
+  M_HS1_HPC_DATA_10.USER_TIME_YEAR = ComputerClock[5];
+	M_HS1_HPC_DATA_10.USER_TIME_MONTH = ComputerClock[4];
+	M_HS1_HPC_DATA_10.USER_TIME_DAY = ComputerClock[3];
+	M_HS1_HPC_DATA_10.USER_TIME_HOUR = ComputerClock[2];
+	M_HS1_HPC_DATA_10.USER_TIME_MINUTE = ComputerClock[1];
+  M_HS1_HPC_DATA_10.USER_TIME_SECOND = ComputerClock[0];
+  
+	// Update IHM
+	putValue(EV_ANNEE_HORLOGE, ComputerClock[5]);
+	putValue(EV_MOIS_HORLOGE, ComputerClock[4]);
+	putValue(EV_JOUR_HORLOGE, ComputerClock[3]);
+	putValue(EV_HEURE_HORLOGE, ComputerClock[2]);
+	putValue(EV_MINUTE_HORLOGE, ComputerClock[1]);
+  @GLOBAL_DATA_3::sysvar_TRUSTED_TIME_SECOND = ComputerClock[0];
+}
+
+
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  JDD  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
+/*on message HS_FLT_EVT_DCU_D, HS_FLT_EVT_DCU_P, HS_FLT_EVT_DCU_RL, HS_FLT_EVT_DCU_RR	
+{
+	// Setting variables
+	char 	ConcernedMessage[17],
+			Pan_Value[32],
+			CurByte[3];
+	int 		IndexByte,
+			isACK;
+	dword	Converted_REP_UCE;
+	//write("       chemin VSM96");//debug
+	// Cleaning variables	
+	isACK = 0;
+	memcpy(ConcernedMessage, "\0", 1);
+	memcpy(Pan_Value, "\0", 1);
+				
+	// Setting the Message in a string
+	for(IndexByte=0; IndexByte<8; IndexByte++)
+	{
+		memcpy(CurByte, "\0", 1);
+		snprintf(CurByte, elcount(CurByte), "%X", this.Byte(IndexByte));
+		if(strlen(CurByte) == 2)
+			snprintf(ConcernedMessage,elcount(ConcernedMessage), "%s%s", ConcernedMessage,CurByte);
+		else if(strlen(CurByte) == 1)
+			snprintf(ConcernedMessage,elcount(ConcernedMessage), "%s0%s", ConcernedMessage,CurByte);
+		else if(strlen(CurByte) == 0)
+			snprintf(ConcernedMessage,elcount(ConcernedMessage), "%s00", ConcernedMessage);
+     }
+	
+	// Checking if the ack must be done
+	if(this.NM_Frames == this.NUM_Frame)
+		isACK = 1;
+	else
+		isACK = 0;
+	
+	// Decode the frame by position (FD, FP, RL, RR)
+	switch(this.id)
+	{
+		// DCU FD
+		case 1020:	Decode_Frame(ConcernedMessage, 0);
+					if(isACK && getValue(EV_AUTHORIZATION_REP_UCE_FD)==1)
+					{
+						getValue(EV_REP_UCE_FD, Pan_Value);
+						strtoul(Pan_Value, Converted_REP_UCE);
+						M_HS_ACK_EVT_DEF.Rep_UCE = Converted_REP_UCE;
+						output(M_HS_ACK_EVT_DEF);
+                         }
+					break;
+		// DCU FP
+		case 1021:	Decode_Frame(ConcernedMessage, 1);
+					if(isACK && getValue(EV_AUTHORIZATION_REP_UCE_FP)==1)
+					{
+						getValue(EV_REP_UCE_FP, Pan_Value);
+						strtoul(Pan_Value, Converted_REP_UCE);
+						M_HS_ACK_EVT_DEF.Rep_UCE = Converted_REP_UCE;
+						output(M_HS_ACK_EVT_DEF);
+                         }
+					break;
+		// DCU RL
+		case 1022:	Decode_Frame(ConcernedMessage, 2);
+					if(isACK && getValue(EV_AUTHORIZATION_REP_UCE_RL)==1)
+					{
+						getValue(EV_REP_UCE_RL, Pan_Value);
+						strtoul(Pan_Value, Converted_REP_UCE);
+						M_HS_ACK_EVT_DEF.Rep_UCE = Converted_REP_UCE;
+						output(M_HS_ACK_EVT_DEF);
+                         }
+					break;
+		// DCU RR
+		case 1023:	Decode_Frame(ConcernedMessage, 3);
+					if(isACK && getValue(EV_AUTHORIZATION_REP_UCE_RR)==1)
+					{
+						getValue(EV_REP_UCE_RR, Pan_Value);
+						strtoul(Pan_Value, Converted_REP_UCE);
+						M_HS_ACK_EVT_DEF.Rep_UCE = Converted_REP_UCE;
+						output(M_HS_ACK_EVT_DEF);
+                         }
+					break;
+     }
+}*/

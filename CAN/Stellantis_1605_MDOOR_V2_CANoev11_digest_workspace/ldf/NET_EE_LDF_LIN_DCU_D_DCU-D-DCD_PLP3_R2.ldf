@@ -1,0 +1,439 @@
+/*************************************************************************************/
+//
+// Description: LIN Description file created using NEWTON Global Standard Network 
+// Created:     7 Dec 2023 10:32:12
+// Author:      FIATAUTO\A011263
+//
+/*************************************************************************************/
+
+LIN_description_file;
+LIN_protocol_version = "2.1";
+LIN_language_version = "2.1";
+LIN_speed = 19.2 kbps;
+Channel_name = "LIN_DCU_D";
+
+Nodes {
+  Master: DCU_D, 5 ms, 0 ms ;
+  Slaves: DCD, MECHA_ADJUST_COMMAND_RVM_HUD ;
+}
+
+Signals {
+  ACC_DLY_ACT: 1, 0, DCU_D, DCD ;
+  BackLtCntlMd: 2, 0, DCU_D, DCD ;
+  DAY_LGT_MD_DCD: 1, 0, DCU_D, DCD ;
+  Dr_Lk_Sw: 2, 0, DCD, DCU_D ;
+  Dr_MirrSelSw_psd: 1, 0, DCD, DCU_D ;
+  DriverLockLight: 2, 0, DCU_D, DCD ;
+  DrvInteriorLockUnlock: 2, 0, DCD, DCU_D ;
+  FrntSpotterLamp_LED_Rq: 2, 0, DCU_D, DCD ;
+  FrntUtilityLmpSw_Psd: 1, 0, DCD, DCU_D ;
+  Frt_Utl_Btn_Stk: 1, 0, DCD, DCU_D ;
+  Int_Fault: 1, 0, DCD, DCU_D ;
+  Mirr_LED_Lt_Rq: 2, 0, DCU_D, DCD ;
+  Mirr_LED_Rt_Rq: 2, 0, DCU_D, DCD ;
+  MirrAdjSw_Dn_Psd: 1, 0, DCD, DCU_D ;
+  MirrAdjSw_Lt_Psd: 1, 0, DCD, DCU_D ;
+  MirrAdjSw_Rt_Psd: 1, 0, DCD, DCU_D ;
+  MirrAdjSw_Up_Psd: 1, 0, DCD, DCU_D ;
+  MirrCkt_IOD_Detd: 1, 0, DCD, DCU_D ;
+  MirrFldSw_Psd: 1, 0, DCD, DCU_D ;
+  PANEL_INTS_DCD: 8, 255, DCU_D, DCD ;
+  Psg_MirrSelSw_psd: 1, 0, DCD, DCU_D ;
+  PW_Adj_D: 3, 0, DCD, DCU_D ;
+  PW_Adj_P: 3, 0, DCD, DCU_D ;
+  PW_Adj_RL: 3, 0, DCD, DCU_D ;
+  PW_Adj_RR: 3, 0, DCD, DCU_D ;
+  ResponseErrorDCD: 1, 0, DCD, DCU_D ;
+  Rr_Spt_Btn_Stk: 1, 0, DCD, DCU_D ;
+  RrSpotterLamp_LED_Rq: 2, 0, DCU_D, DCD ;
+  RrSpotterLmpSw_Psd: 1, 0, DCD, DCU_D ;
+  SupVolt_OutOfRng: 1, 0, DCU_D, DCD ;
+  SwRed_PW_DR_Sw: 2, 0, DCD, DCU_D ;
+  WakeDCD: 1, 0, DCD, DCU_D ;
+  WakeUPCounterDCD: 4, 0, DCD, DCU_D ;
+  WakeupSTAT_DSM: 2, 0, DCD, DCU_D ;
+  WIN_LkOut_SW_Response: 1, 0, DCU_D, DCD ;
+  WIN_LkOut_SW_RQ: 1, 0, DCD, DCU_D ;
+  CDE_PV_LIN: 8, 0, DCU_D ;
+  LUMINOSITE: 4, 0, DCU_D, MECHA_ADJUST_COMMAND_RVM_HUD ;
+  SECU_ETAT_SEV: 4, 0, DCU_D, MECHA_ADJUST_COMMAND_RVM_HUD ;
+  ETAT_JN: 1, 0, DCU_D, MECHA_ADJUST_COMMAND_RVM_HUD ;
+  STATUS_RVM_COMMAND: 1, 0, MECHA_ADJUST_COMMAND_RVM_HUD, DCU_D ;
+  SELEC_RVM_CMD_LIN: 3, 0, MECHA_ADJUST_COMMAND_RVM_HUD, DCU_D ;
+  RVM_CMD_FD_LIN: 3, 0, MECHA_ADJUST_COMMAND_RVM_HUD, DCU_D ;
+  HW_STATUS: 1, 0, MECHA_ADJUST_COMMAND_RVM_HUD, DCU_D ;
+  FOLDING_RQST: 1, 0, MECHA_ADJUST_COMMAND_RVM_HUD, DCU_D ;
+  RESP_ERROR_MECHA_ADJUST_COMMAND_RVM_HUD: 1, 0, MECHA_ADJUST_COMMAND_RVM_HUD, DCU_D ;
+  CDE_REG_MAN_VTH_HAUTEUR: 2, 0, MECHA_ADJUST_COMMAND_RVM_HUD, DCU_D ;
+  LIN_COMMAND_REFERENCE: 24, {0, 0, 0}, MECHA_ADJUST_COMMAND_RVM_HUD, DCU_D ;
+  P_Lk_Sw: 2, 0, DCD, DCU_D ;
+  RL_Lk_Sw: 2, 0, DCD, DCU_D ;
+  RR_Lk_Sw: 2, 0, DCD, DCU_D ;
+}
+
+Diagnostic_signals {
+  MasterReqB0: 8, 0 ;
+  MasterReqB1: 8, 0 ;
+  MasterReqB2: 8, 0 ;
+  MasterReqB3: 8, 0 ;
+  MasterReqB4: 8, 0 ;
+  MasterReqB5: 8, 0 ;
+  MasterReqB6: 8, 0 ;
+  MasterReqB7: 8, 0 ;
+  SlaveRespB0: 8, 0 ;
+  SlaveRespB1: 8, 0 ;
+  SlaveRespB2: 8, 0 ;
+  SlaveRespB3: 8, 0 ;
+  SlaveRespB4: 8, 0 ;
+  SlaveRespB5: 8, 0 ;
+  SlaveRespB6: 8, 0 ;
+  SlaveRespB7: 8, 0 ;
+}
+
+
+
+Frames {
+  DOOR_D_REQUEST: 4, DCD, 8 {
+    PW_Adj_D, 0 ;
+    PW_Adj_P, 3 ;
+    WakeupSTAT_DSM, 6 ;
+    PW_Adj_RL, 8 ;
+    PW_Adj_RR, 11 ;
+    Dr_MirrSelSw_psd, 14 ;
+    Psg_MirrSelSw_psd, 15 ;
+    MirrAdjSw_Up_Psd, 16 ;
+    MirrAdjSw_Dn_Psd, 17 ;
+    MirrAdjSw_Lt_Psd, 18 ;
+    MirrAdjSw_Rt_Psd, 19 ;
+    MirrFldSw_Psd, 20 ;
+    WIN_LkOut_SW_RQ, 21 ;
+    Dr_Lk_Sw, 22 ;
+    ResponseErrorDCD, 24 ;
+    SwRed_PW_DR_Sw, 25 ;
+    MirrCkt_IOD_Detd, 27 ;
+    FrntUtilityLmpSw_Psd, 28 ;
+    Frt_Utl_Btn_Stk, 29 ;
+    Int_Fault, 30 ;
+    RrSpotterLmpSw_Psd, 31 ;
+    Rr_Spt_Btn_Stk, 32 ;
+    DrvInteriorLockUnlock, 35 ;
+    P_Lk_Sw, 37 ;
+    RL_Lk_Sw, 39 ;
+    RR_Lk_Sw, 41 ;
+  }
+  DOOR_D_STATUS: 0, DCU_D, 4 {
+    Mirr_LED_Lt_Rq, 0 ;
+    Mirr_LED_Rt_Rq, 2 ;
+    SupVolt_OutOfRng, 4 ;
+    BackLtCntlMd, 8 ;
+    ACC_DLY_ACT, 10 ;
+    DAY_LGT_MD_DCD, 11 ;
+    DriverLockLight, 12 ;
+    WIN_LkOut_SW_Response, 14 ;
+    PANEL_INTS_DCD, 16 ;
+    FrntSpotterLamp_LED_Rq, 24 ;
+    RrSpotterLamp_LED_Rq, 26 ;
+  }
+  WAKEUP_DCD: 5, DCD, 2 {
+    WakeDCD, 0 ;
+    WakeUPCounterDCD, 8 ;
+  }
+  CDE_MECHA_ADJUST_COMMAND_RVM_HUD: 2, DCU_D, 8 {
+    LUMINOSITE, 0 ;
+    SECU_ETAT_SEV, 4 ;
+    ETAT_JN, 8 ;
+  }
+  ETAT_MECHA_ADJUST_COMMAND_RVM_HUD: 1, MECHA_ADJUST_COMMAND_RVM_HUD, 8 {
+    STATUS_RVM_COMMAND, 8 ;
+    SELEC_RVM_CMD_LIN, 9 ;
+    RVM_CMD_FD_LIN, 12 ;
+    HW_STATUS, 15 ;
+    FOLDING_RQST, 16 ;
+    RESP_ERROR_MECHA_ADJUST_COMMAND_RVM_HUD, 17 ;
+    CDE_REG_MAN_VTH_HAUTEUR, 18 ;
+    LIN_COMMAND_REFERENCE, 32 ;
+  }
+}
+
+
+
+Diagnostic_frames {
+  MasterReq: 0x3c {
+    MasterReqB0, 0 ;
+    MasterReqB1, 8 ;
+    MasterReqB2, 16 ;
+    MasterReqB3, 24 ;
+    MasterReqB4, 32 ;
+    MasterReqB5, 40 ;
+    MasterReqB6, 48 ;
+    MasterReqB7, 56 ;
+  }
+  SlaveResp: 0x3d {
+    SlaveRespB0, 0 ;
+    SlaveRespB1, 8 ;
+    SlaveRespB2, 16 ;
+    SlaveRespB3, 24 ;
+    SlaveRespB4, 32 ;
+    SlaveRespB5, 40 ;
+    SlaveRespB6, 48 ;
+    SlaveRespB7, 56 ;
+  }
+}
+
+Node_attributes {
+  DCD{
+    LIN_protocol = "2.1" ;
+    configured_NAD = 0x1A ;
+    initial_NAD = 0x1A ;
+    product_id = 0x0, 0x0, 0 ;
+    response_error = ResponseErrorDCD ;
+    P2_min = 50 ms ;
+    ST_min = 0 ms ;
+    N_As_timeout = 1000 ms ;
+    N_Cr_timeout = 1000 ms ;
+    configurable_frames {
+      DOOR_D_REQUEST ;
+      WAKEUP_DCD ;
+      DOOR_D_STATUS ;
+    }
+  }
+  MECHA_ADJUST_COMMAND_RVM_HUD{
+    LIN_protocol = "2.1" ;
+    configured_NAD = 0x1 ;
+    initial_NAD = 0x1 ;
+    product_id = 0x1, 0x1, 1 ;
+    response_error = RESP_ERROR_MECHA_ADJUST_COMMAND_RVM_HUD ;
+    P2_min = 50 ms ;
+    ST_min = 0 ms ;
+    N_As_timeout = 1000 ms ;
+    N_Cr_timeout = 1000 ms ;
+    configurable_frames {
+      CDE_MECHA_ADJUST_COMMAND_RVM_HUD ;
+      ETAT_MECHA_ADJUST_COMMAND_RVM_HUD ;
+    }
+  }
+}
+
+Schedule_tables {
+ DCU_D_Table1 {
+    DOOR_D_REQUEST delay 10 ms ;
+    DOOR_D_STATUS delay 40 ms ;
+    WAKEUP_DCD delay 10 ms ;
+  }
+ DCU_D_Table2 {
+    CDE_MECHA_ADJUST_COMMAND_RVM_HUD delay 10 ms ;
+    ETAT_MECHA_ADJUST_COMMAND_RVM_HUD delay 10 ms ;
+  }
+}
+
+
+Signal_encoding_types {
+  BakLtCntlMd {
+    logical_value, 0, "IGN_STAT_CNTL" ;
+    logical_value, 1, "TURN_OFF" ;
+    logical_value, 2, "TURN_ON" ;
+  }
+  CDE_PV_LIN_Encoding {
+    logical_value, 0, "sleep" ;
+    logical_value, 1, "wakeup" ;
+    logical_value, 2, "invalid" ;
+  }
+  CDE_REG_MAN_VTH_HAUTEUR_Encoding {
+    logical_value, 0, "NO_COMMAND" ;
+    logical_value, 1, "RISE_COMMAND" ;
+    logical_value, 2, "LOWER_COMMAND" ;
+    logical_value, 3, "NOT_USED" ;
+  }
+  Counter4Bits_SigType {
+    physical_value, 0, 15, 1, 0, "-" ;
+  }
+  DAY_LGT_MD_CRVMM_SigType {
+    logical_value, 0, "Night" ;
+    logical_value, 1, "Day" ;
+  }
+  Dr_Lk_Sw {
+    logical_value, 0, "NO_RQ" ;
+    logical_value, 1, "LK_RQ" ;
+    logical_value, 2, "UNLK_RQ" ;
+    logical_value, 3, "SNA" ;
+  }
+  ETAT_JN_Encoding {
+    logical_value, 0, "Etat Jour" ;
+    logical_value, 1, "Etat Nuit" ;
+  }
+  FALSE_TRUE {
+    logical_value, 0, "FALSE" ;
+    logical_value, 1, "TRUE" ;
+  }
+  FOLDING_RQST_Encoding {
+    logical_value, 0, "NO request" ;
+    logical_value, 1, "request" ;
+  }
+  HW_STATUS_Encoding {
+    logical_value, 0, "Available" ;
+    logical_value, 1, "HW issue" ;
+  }
+  InteriorLockUnlock_SigType {
+    physical_value, 0, 3, 1, 0, "-" ;
+    logical_value, 0, "Not_Request" ;
+    logical_value, 1, "Lock_Request" ;
+    logical_value, 2, "Unlock_request" ;
+    logical_value, 3, "SNA" ;
+  }
+  LIN_COMMAND_REFERENCE_Encoding {
+    bcd_value ;
+  }
+  LUMINOSITE_Encoding {
+    physical_value, 0, 15, 1, 0 ;
+  }
+  LockLight {
+    logical_value, 0, "Unlocked" ;
+    logical_value, 1, "Locked" ;
+    logical_value, 2, "Blink_RQ" ;
+    logical_value, 3, "Unused" ;
+  }
+  MIRR_LED_RQ {
+    logical_value, 0, "OFF" ;
+    logical_value, 1, "ON" ;
+    logical_value, 2, "BLINK" ;
+    logical_value, 3, "SNA" ;
+  }
+  NotPressed_Pressed_01 {
+    logical_value, 0, "Not_Pressed" ;
+    logical_value, 1, "Pressed" ;
+  }
+  PANEL_INTS {
+    physical_value, 0, 200, 0.5, 0, "%" ;
+    logical_value, 255, "SNA" ;
+  }
+  P_Lk_Sw_Encoding {
+    logical_value, 0, "NO_RQ" ;
+    logical_value, 1, "LK_RQ" ;
+    logical_value, 2, "UNLK_RQ" ;
+    logical_value, 3, "SNA" ;
+  }
+  Pw_Adj {
+    logical_value, 0, "NPSD" ;
+    logical_value, 1, "MANOPN" ;
+    logical_value, 2, "MANCLS" ;
+    logical_value, 5, "AUTOOPN" ;
+    logical_value, 6, "AUTOCLS" ;
+    logical_value, 7, "IMPL" ;
+  }
+  RESP_ERROR_MECHA_ADJUST_COMMAND_RVM_HUD_Encoding {
+    logical_value, 0, "Aucune erreur detectee" ;
+    logical_value, 1, "Aucune erreur detectee" ;
+  }
+  RL_Lk_Sw_Encoding {
+    logical_value, 0, "NO_RQ" ;
+    logical_value, 1, "LK_RQ" ;
+    logical_value, 2, "UNLK_RQ" ;
+    logical_value, 3, "SNA" ;
+  }
+  RR_Lk_Sw_Encoding {
+    logical_value, 0, "NO_RQ" ;
+    logical_value, 1, "LK_RQ" ;
+    logical_value, 2, "UNLK_RQ" ;
+    logical_value, 3, "SNA" ;
+  }
+  RVM_CMD_FD_LIN_Encoding {
+    logical_value, 0, "no action" ;
+    logical_value, 1, "UP" ;
+    logical_value, 2, "Down" ;
+    logical_value, 3, "Right" ;
+    logical_value, 4, "Left" ;
+  }
+  ResponseError_Sig_Type {
+    logical_value, 0, "Node_Is_Operating_Correctly" ;
+    logical_value, 1, "Node_Has_Intermittent_Problems" ;
+  }
+  SECU_ETAT_SEV_Encoding {
+    logical_value, 0, "Information Etat principal SEV invalide" ;
+    logical_value, 1, "Information Etat principal SEV invalide" ;
+    logical_value, 2, "Information Etat principal SEV invalide" ;
+    logical_value, 3, "Information Etat principal SEV invalide" ;
+    logical_value, 4, "Information Etat principal SEV invalide" ;
+    logical_value, 5, "Information Etat principal SEV invalide" ;
+    logical_value, 6, "Information Etat principal SEV invalide" ;
+    logical_value, 7, "Information Etat principal SEV invalide" ;
+    logical_value, 8, "Information Etat principal SEV invalide" ;
+    logical_value, 9, "Information Etat principal SEV invalide" ;
+    logical_value, 10, "Information Etat principal SEV invalide" ;
+    logical_value, 11, "Information Etat principal SEV invalide" ;
+    logical_value, 12, "Information Etat principal SEV invalide" ;
+    logical_value, 13, "Information Etat principal SEV invalide" ;
+    logical_value, 14, "Information Etat principal SEV invalide" ;
+    logical_value, 15, "Information Etat principal SEV invalide" ;
+  }
+  SELEC_RVM_CMD_LIN_Encoding {
+    logical_value, 0, "None" ;
+    logical_value, 1, "Left" ;
+    logical_value, 2, "Right" ;
+    logical_value, 3, "HUD" ;
+    logical_value, 4, "Folding" ;
+    logical_value, 5, "reserved" ;
+  }
+  STATUS_RVM_COMMAND_Encoding {
+    logical_value, 0, "RVM command available" ;
+    logical_value, 1, "RVM command blocked" ;
+  }
+  STUCK_BUTTON {
+    logical_value, 0, "NOT_STUCK" ;
+    logical_value, 1, "STUCK" ;
+  }
+  SwRed_PW_Dr_Sw {
+    logical_value, 0, "NDEF1" ;
+    logical_value, 1, "NOT_PSD" ;
+    logical_value, 2, "PSD" ;
+    logical_value, 3, "SNA" ;
+  }
+  Wake_SigType {
+    logical_value, 0, "WakeNotRequested" ;
+    logical_value, 1, "WakeRequested" ;
+  }
+  WakeupStat {
+    logical_value, 0, "NO_WUP" ;
+    logical_value, 1, "ACTIVE_WUP" ;
+    logical_value, 2, "NDEF" ;
+    logical_value, 3, "SNA" ;
+  }
+  c01_not_faulted_fault {
+    logical_value, 0, "NOT_FAULTED" ;
+    logical_value, 1, "FAULTED" ;
+  }
+}
+
+Signal_representation {
+  BakLtCntlMd: BackLtCntlMd ;
+  CDE_PV_LIN_Encoding: CDE_PV_LIN ;
+  CDE_REG_MAN_VTH_HAUTEUR_Encoding: CDE_REG_MAN_VTH_HAUTEUR ;
+  Counter4Bits_SigType: WakeUPCounterDCD ;
+  DAY_LGT_MD_CRVMM_SigType: DAY_LGT_MD_DCD ;
+  Dr_Lk_Sw: Dr_Lk_Sw ;
+  ETAT_JN_Encoding: ETAT_JN ;
+  FALSE_TRUE: WIN_LkOut_SW_Response, WIN_LkOut_SW_RQ ;
+  FOLDING_RQST_Encoding: FOLDING_RQST ;
+  HW_STATUS_Encoding: HW_STATUS ;
+  InteriorLockUnlock_SigType: DrvInteriorLockUnlock ;
+  LIN_COMMAND_REFERENCE_Encoding: LIN_COMMAND_REFERENCE ;
+  LUMINOSITE_Encoding: LUMINOSITE ;
+  LockLight: DriverLockLight ;
+  MIRR_LED_RQ: FrntSpotterLamp_LED_Rq, Mirr_LED_Lt_Rq, Mirr_LED_Rt_Rq, RrSpotterLamp_LED_Rq ;
+  NotPressed_Pressed_01: FrntUtilityLmpSw_Psd, RrSpotterLmpSw_Psd ;
+  PANEL_INTS: PANEL_INTS_DCD ;
+  P_Lk_Sw_Encoding: P_Lk_Sw ;
+  Pw_Adj: PW_Adj_D, PW_Adj_P, PW_Adj_RL, PW_Adj_RR ;
+  RESP_ERROR_MECHA_ADJUST_COMMAND_RVM_HUD_Encoding: RESP_ERROR_MECHA_ADJUST_COMMAND_RVM_HUD ;
+  RL_Lk_Sw_Encoding: RL_Lk_Sw ;
+  RR_Lk_Sw_Encoding: RR_Lk_Sw ;
+  RVM_CMD_FD_LIN_Encoding: RVM_CMD_FD_LIN ;
+  ResponseError_Sig_Type: ResponseErrorDCD ;
+  SECU_ETAT_SEV_Encoding: SECU_ETAT_SEV ;
+  SELEC_RVM_CMD_LIN_Encoding: SELEC_RVM_CMD_LIN ;
+  STATUS_RVM_COMMAND_Encoding: STATUS_RVM_COMMAND ;
+  STUCK_BUTTON: Frt_Utl_Btn_Stk, Rr_Spt_Btn_Stk ;
+  SwRed_PW_Dr_Sw: SwRed_PW_DR_Sw ;
+  Wake_SigType: WakeDCD ;
+  WakeupStat: WakeupSTAT_DSM ;
+  c01_not_faulted_fault: Int_Fault ;
+}

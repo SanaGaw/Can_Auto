@@ -1,0 +1,71 @@
+/*@!Encoding:1252*/
+
+
+////////////////////////
+//Modification of "VTS_AOUT.cin": added E_Init_DCU system variable management.
+
+includes
+{  
+  #include "OSI_Utils.cin"
+  #include "VTS_AI.cin"
+  #include "VTS_AI_DIFF.cin"
+  #include "VTS_AOUT.cin"
+  #include "VTS_DI.cin"
+  #include "VTS_DO.cin"
+  #include "VTS_H-BRIDGEs.cin"
+  #include "VTS_MP.cin"
+  #include "VTS_INFO_CRASH.cin"
+  #include "VTS_PERM.cin"
+  #include "VTS_UBATT.cin"
+  #include "VTS_WARN.cin"
+}
+
+variables
+{
+  char fctName[kVarNameLength] = "VTSystem";
+}
+
+on preStart
+{
+  char versionString[64];
+  
+  sysGetVariableString(sysvar::HIL::Version, versionString, elCount(versionString));
+  write("%9.3f %s started. Version %s", Uti_TimeNow_s(), fctName, versionString);
+  
+  initVTS();
+}
+
+on preStop
+{
+  write("%9.3f %s on prestop.", Uti_TimeNow_s(), fctName);
+}
+
+void initVTS(void)
+{
+  initVTS_AI();
+  initVTS_AI_DIFF();
+  initVTS_AOUT();
+  initVTS_DI();
+  initVTS_DO();
+  initVTS_H_BRIDGEs();
+  initVTS_MP();
+  initVTS_PERM();
+  initVTS_UBATT();
+  initVTS_WARN();
+}
+
+// Helper 
+//
+
+/// <General>
+void HandleError_Stop(char str[], long err)
+{
+  write("%9.3f error: %s. return value: %d. Stopping measurement", Uti_Timenow_s(), str, err); 
+  stop();
+}
+  
+/// <General>
+void HandleError_Report(char str[], long err)
+{
+  write("%9.3f error: %s. return value: %d. Error ignored", Uti_Timenow_s(), str, err); 
+}

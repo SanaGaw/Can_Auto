@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<systemvariables version="4">
+  <namespace name="" comment="" interface="">
+    <namespace name="LANdevice" comment="" interface="">
+      <namespace name="General" comment="" interface="">
+        <namespace name="Scpi" comment="" interface="">
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Command" comment="" bitcount="0" isSigned="true" encoding="65001" type="string" />
+          <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Device" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="41" />
+        </namespace>
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="DebugPrints" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="DeviceNameLengthForTrace" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="7" minValue="1" minValuePhys="1" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="GetLastError" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="1" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Measure" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="1" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="OperationCompleteQuery" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="QueueLevel" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="100" maxValuePhys="100" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="QueueLevelMax" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="100" maxValuePhys="100" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ResponseTime" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ResponseTimeMax" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ResponseTimeMin" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="1000" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Simulation" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Trace" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="1" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+      </namespace>
+    </namespace>
+  </namespace>
+</systemvariables>

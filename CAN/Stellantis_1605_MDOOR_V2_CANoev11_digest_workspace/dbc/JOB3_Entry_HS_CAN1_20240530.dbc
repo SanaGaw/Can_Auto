@@ -1,0 +1,2420 @@
+VERSION ""
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: ZCU_CL DCU_D DCU_P DCU_RL DCU_RR FLU_xx
+
+
+BO_ 2651930624 HS1_CFG_DATA_CODE_REQUEST: 6 ZCU_CL
+ SG_ Digit_01 : 47|4@0+ (1,0) [0|15] ""  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+ SG_ Digit_02 : 35|4@0+ (1,0) [0|15] ""  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+ SG_ Digit_03 : 39|4@0+ (1,0) [0|15] ""  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+ SG_ Digit_04 : 27|4@0+ (1,0) [0|15] ""  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+ SG_ Digit_05 : 31|4@0+ (1,0) [0|15] ""  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+ SG_ Digit_06 : 19|4@0+ (1,0) [0|15] ""  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+ SG_ Digit_07 : 23|4@0+ (1,0) [0|15] ""  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+ SG_ Digit_08 : 11|4@0+ (1,0) [0|15] ""  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+ SG_ Digit_09 : 15|4@0+ (1,0) [0|15] ""  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+ SG_ Digit_10 : 3|4@0+ (1,0) [0|15] ""  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+ SG_ Digit_11 : 7|4@0+ (1,0) [0|15] ""  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+
+BO_ 2651930663 HS1_CFG_DATA_CODE_RSP_DCU_D: 6 DCU_D
+ SG_ Digit_02_DCU_D : 35|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_01_DCU_D : 47|4@0+ (1,0) [0|15] ""  ZCU_CL
+ SG_ Digit_03_DCU_D : 39|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_04_DCU_D : 27|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_05_DCU_D : 31|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_06_DCU_D : 19|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_07_DCU_D : 23|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_08_DCU_D : 11|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_09_DCU_D : 15|4@0+ (1,0) [0|15] ""  ZCU_CL
+ SG_ Digit_10_DCU_D : 3|4@0+ (1,0) [0|15] ""  ZCU_CL
+ SG_ Digit_11_DCU_D : 7|4@0+ (1,0) [0|15] ""  ZCU_CL
+
+BO_ 2651930664 HS1_CFG_DATA_CODE_RSP_DCU_P: 6 DCU_P
+ SG_ Digit_02_DCU_P : 35|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_01_DCU_P : 47|4@0+ (1,0) [0|15] ""  ZCU_CL
+ SG_ Digit_03_DCU_P : 39|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_04_DCU_P : 27|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_05_DCU_P : 31|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_06_DCU_P : 19|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_07_DCU_P : 23|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_08_DCU_P : 11|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_09_DCU_P : 15|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_10_DCU_P : 3|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_11_DCU_P : 7|4@0+ (1,0) [0|15] "-"  ZCU_CL
+
+BO_ 2651930665 HS1_CFG_DATA_CODE_RSP_DCU_RL: 6 DCU_RL
+ SG_ Digit_01_DCU_RL : 47|4@0+ (1,0) [0|15] ""  ZCU_CL
+ SG_ Digit_02_DCU_RL : 35|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_03_DCU_RL : 39|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_04_DCU_RL : 27|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_05_DCU_RL : 31|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_06_DCU_RL : 19|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_07_DCU_RL : 23|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_09_DCU_RL : 15|4@0+ (1,0) [0|15] ""  ZCU_CL
+ SG_ Digit_10_DCU_RL : 3|4@0+ (1,0) [0|15] ""  ZCU_CL
+ SG_ Digit_11_DCU_RL : 7|4@0+ (1,0) [0|15] ""  ZCU_CL
+ SG_ Digit_08_DCU_RL : 11|4@0+ (1,0) [0|15] ""  ZCU_CL
+
+BO_ 2651930666 HS1_CFG_DATA_CODE_RSP_DCU_RR: 6 DCU_RR
+ SG_ Digit_01_DCU_RR : 47|4@0+ (1,0) [0|15] ""  ZCU_CL
+ SG_ Digit_02_DCU_RR : 35|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_03_DCU_RR : 39|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_04_DCU_RR : 27|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_05_DCU_RR : 31|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_06_DCU_RR : 19|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_07_DCU_RR : 23|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_08_DCU_RR : 11|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_09_DCU_RR : 15|4@0+ (1,0) [0|15] ""  ZCU_CL
+ SG_ Digit_10_DCU_RR : 3|4@0+ (1,0) [0|15] ""  ZCU_CL
+ SG_ Digit_11_DCU_RR : 7|4@0+ (1,0) [0|15] ""  ZCU_CL
+
+BO_ 2651930754 HS1_CFG_DATA_CODE_RSP_FLU_XX: 6 FLU_xx
+ SG_ Digit_06_FLU_XX : 19|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_02_FLU_XX : 35|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_01_FLU_XX : 47|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_03_FLU_XX : 39|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_04_FLU_XX : 27|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_05_FLU_XX : 31|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_07_FLU_XX : 23|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_08_FLU_XX : 11|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_09_FLU_XX : 15|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_10_FLU_XX : 3|4@0+ (1,0) [0|15] "-"  ZCU_CL
+ SG_ Digit_11_FLU_XX : 7|4@0+ (1,0) [0|15] "-"  ZCU_CL
+
+BO_ 1251 HS1_DCU_D_DATA_1: 8 DCU_D
+ SG_ FREE_4 : 15|4@0+ (1,0) [0|0] ""  DCU_P,DCU_RL,DCU_RR,ZCU_CL
+ SG_ WL_CALIB_STS_FD : 33|1@0+ (1,0) [0|0] ""  DCU_P,DCU_RL,DCU_RR,ZCU_CL
+ SG_ WL_POSITION_STATUS_FD : 47|2@0+ (1,0) [0|0] ""  DCU_P,DCU_RL,DCU_RR,ZCU_CL
+ SG_ WL_MVMNT_FD : 45|2@0+ (1,0) [0|0] ""  DCU_P,DCU_RL,DCU_RR,ZCU_CL
+ SG_ CHILD_SECURITY_RQST : 32|1@0+ (1,0) [0|0] ""  DCU_P,DCU_RL,DCU_RR,ZCU_CL
+ SG_ DOOR_OPENING_STATE_FD : 43|2@0+ (1,0) [0|0] ""  DCU_P,DCU_RL,DCU_RR,ZCU_CL
+ SG_ LOCK_PUSH_USER_RQST_FD : 55|2@0+ (1,0) [0|0] ""  DCU_P,DCU_RL,DCU_RR,ZCU_CL
+ SG_ UN_LOCK_PUSH_USER_RQST_FD : 53|2@0+ (1,0) [0|0] ""  DCU_P,DCU_RL,DCU_RR,ZCU_CL
+ SG_ DOOR_KEY_RQST_FD : 51|2@0+ (1,0) [0|0] ""  DCU_P,DCU_RL,DCU_RR,ZCU_CL
+ SG_ INT_HANDLE_ACT_STATUS_FD : 49|2@0+ (1,0) [0|0] ""  DCU_P,DCU_RL,DCU_RR,ZCU_CL
+ SG_ DOOR_LOCKING_STATE_FD : 23|2@0+ (1,0) [0|0] ""  DCU_P,DCU_RL,DCU_RR,ZCU_CL
+ SG_ WL_USER_DISTANT_CMD_FP : 21|3@0+ (1,0) [0|0] ""  DCU_P,DCU_RL,DCU_RR,ZCU_CL
+ SG_ WL_USER_DISTANT_CMD_RL : 18|3@0+ (1,0) [0|0] ""  DCU_P,DCU_RL,DCU_RR,ZCU_CL
+ SG_ WL_USER_DISTANT_CMD_RR : 31|3@0+ (1,0) [0|0] ""  DCU_P,DCU_RL,DCU_RR,ZCU_CL
+ SG_ WL_POSITION_STEP_FD : 28|11@0+ (1,-1023) [-1023|1023] ""  DCU_P,DCU_RL,DCU_RR,ZCU_CL
+ SG_ D_EXT_MIR_ADJ_FAIL_STS : 63|1@0+ (1,0) [0|0] ""  DCU_P,DCU_RL,DCU_RR,ZCU_CL
+ SG_ RVM_FOLD_MIRR_SELEC : 41|2@0+ (1,0) [0|0] ""  DCU_P,DCU_RL,DCU_RR,ZCU_CL
+ SG_ E2E_CRC_DCU_D_DATA_1 : 7|8@0+ (1,0) [0|0] "-"  DCU_P,DCU_RL,DCU_RR,ZCU_CL
+ SG_ E2E_ALIVE_DCU_D_DATA_1 : 11|4@0+ (1,0) [0|15] "-"  DCU_P,DCU_RL,DCU_RR,ZCU_CL
+
+BO_ 1319 HS1_DCU_D_DATA_2: 8 DCU_D
+ SG_ D_EXT_MIR_VERT_MOV_STS : 27|2@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ D_EXT_MIR_HOR_MOV_STS : 25|2@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ EXT_TEMP_RAW_DEG_C : 23|12@0+ (0.1,-85) [-85|324.4] "Degree C"  ZCU_CL
+ SG_ EXT_TEMP_FAILURE : 46|1@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ EXT_TEMP_RAW_VOL : 39|9@0+ (0.01,0) [0|5.1] "V"  ZCU_CL
+
+BO_ 1252 HS1_DCU_P_DATA_1: 8 DCU_P
+ SG_ FREE_4 : 15|4@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ WL_CALIB_STS_FP : 43|1@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ WL_POSITION_STATUS_FP : 21|2@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ WL_MVMNT_FP : 19|2@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ DOOR_OPENING_STATE_FP : 17|2@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ LOCK_PUSH_USER_RQST_FP : 31|2@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ UN_LOCK_PUSH_USER_RQST_FP : 29|2@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ DOOR_KEY_RQST_FP : 27|2@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ INT_HANDLE_ACT_STATUS_FP : 25|2@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ DOOR_LOCKING_STATE_FP : 23|2@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ WL_POSITION_STEP_FP : 38|11@0+ (1,-1023) [-1023|1023] ""  ZCU_CL
+ SG_ ROW_EXT_MIR_ADJ_FAIL_STS : 39|1@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ E2E_CRC_DCU_P_DATA_1 : 7|8@0+ (1,0) [0|0] "-"  ZCU_CL
+ SG_ E2E_ALIVE_DCU_P_DATA_1 : 11|4@0+ (1,0) [0|15] "-"  ZCU_CL
+
+BO_ 1320 HS1_DCU_P_DATA_2: 8 DCU_P
+ SG_ EXT_TEMP_RAW_DEG_C : 23|12@0+ (0.1,-85) [-85|324.4] "Degree C"  ZCU_CL
+ SG_ EXT_TEMP_FAILURE : 27|1@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ EXT_TEMP_RAW_VOL : 26|9@0+ (0.01,0) [0|5.1] "V"  ZCU_CL
+
+BO_ 1253 HS1_DCU_RL_DATA_1: 8 DCU_RL
+ SG_ WL_CALIB_STS_RL : 23|1@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ WL_POSITION_STATUS_RL : 27|2@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ WL_MVMNT_RL : 25|2@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ DOOR_CHILD_LATCH_STATE_RL : 39|1@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ DOOR_OPENING_STATE_RL : 38|2@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ INT_HANDLE_ACT_STATUS_RL : 36|2@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ DOOR_LOCKING_STATE_RL : 34|2@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ WL_POSITION_STEP_RL : 22|11@0+ (1,-1023) [-1023|1023] ""  ZCU_CL
+
+BO_ 1254 HS1_DCU_RR_DATA_1: 8 DCU_RR
+ SG_ WL_CALIB_STS_RR : 23|1@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ WL_POSITION_STATUS_RR : 27|2@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ WL_MVMNT_RR : 25|2@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ DOOR_CHILD_LATCH_STATE_RR : 39|1@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ DOOR_OPENING_STATE_RR : 38|2@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ INT_HANDLE_ACT_STATUS_RR : 36|2@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ DOOR_LOCKING_STATE_RR : 34|2@0+ (1,0) [0|0] ""  ZCU_CL
+ SG_ WL_POSITION_STEP_RR : 22|11@0+ (1,-1023) [-1023|1023] ""  ZCU_CL
+
+BO_ 2564554481 HS1_DIAG_REQUEST_FUNCTIONAL: 8 ZCU_CL
+ SG_ N_PDU : 7|64@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+
+BO_ 2564431601 HS1_DIAG_REQUEST_HS_DCU_D: 8 ZCU_CL
+ SG_ N_PDU : 7|64@0+ (1,0) [0|0] ""  DCU_D
+
+BO_ 2564434417 HS1_DIAG_REQUEST_HS_DCU_P: 8 ZCU_CL
+ SG_ N_PDU : 7|64@0+ (1,0) [0|0] ""  DCU_P
+
+BO_ 2564434673 HS1_DIAG_REQUEST_HS_DCU_RL: 8 ZCU_CL
+ SG_ N_PDU : 7|64@0+ (1,0) [0|0] ""  DCU_RL
+
+BO_ 2564434929 HS1_DIAG_REQUEST_HS_DCU_RR: 8 ZCU_CL
+ SG_ N_PDU : 7|64@0+ (1,0) [0|0] ""  DCU_RR
+
+BO_ 2564481265 HS1_DIAG_REQUEST_HS_FLU_XX: 8 ZCU_CL
+ SG_ N_PDU : 7|64@0+ (1,0) [0|0] ""  FLU_xx
+
+BO_ 2564485406 HS1_DIAG_RESPONSE_HS_DCU_D: 8 DCU_D
+ SG_ N_PDU : 7|64@0+ (1,0) [0|0] ""  ZCU_CL
+
+BO_ 2564485417 HS1_DIAG_RESPONSE_HS_DCU_P: 8 DCU_P
+ SG_ N_PDU : 7|64@0+ (1,0) [0|0] ""  ZCU_CL
+
+BO_ 2564485418 HS1_DIAG_RESPONSE_HS_DCU_RL: 8 DCU_RL
+ SG_ N_PDU : 7|64@0+ (1,0) [0|0] ""  ZCU_CL
+
+BO_ 2564485419 HS1_DIAG_RESPONSE_HS_DCU_RR: 8 DCU_RR
+ SG_ N_PDU : 7|64@0+ (1,0) [0|0] ""  ZCU_CL
+
+BO_ 2564485600 HS1_DIAG_RESPONSE_HS_FLU_XX: 8 FLU_xx
+ SG_ N_PDU : 7|64@0+ (1,0) [0|0] ""  ZCU_CL
+
+BO_ 2654339111 HS1_STATUS_C_DCU_D: 1 DCU_D
+ SG_ DES_DCU_D : 4|2@0+ (1,0) [0|2] ""  ZCU_CL
+ SG_ EOL_DCU_D : 2|1@0+ (1,0) [0|1] ""  ZCU_CL
+ SG_ CurrentFailSts_DCU_D : 1|1@0+ (1,0) [0|1] ""  ZCU_CL
+ SG_ GenericFailSts_DCU_D : 0|1@0+ (1,0) [0|1] ""  ZCU_CL
+
+BO_ 2654339112 HS1_STATUS_C_DCU_P: 1 DCU_P
+ SG_ DES_DCU_P : 4|2@0+ (1,0) [0|2] ""  ZCU_CL
+ SG_ EOL_DCU_P : 2|1@0+ (1,0) [0|1] ""  ZCU_CL
+ SG_ CurrentFailSts_DCU_P : 1|1@0+ (1,0) [0|1] ""  ZCU_CL
+ SG_ GenericFailSts_DCU_P : 0|1@0+ (1,0) [0|1] ""  ZCU_CL
+
+BO_ 2654339113 HS1_STATUS_C_DCU_RL: 1 DCU_RL
+ SG_ DES_DCU_RL : 4|2@0+ (1,0) [0|2] ""  ZCU_CL
+ SG_ EOL_DCU_RL : 2|1@0+ (1,0) [0|1] ""  ZCU_CL
+ SG_ CurrentFailSts_DCU_RL : 1|1@0+ (1,0) [0|1] ""  ZCU_CL
+ SG_ GenericFailSts_DCU_RL : 0|1@0+ (1,0) [0|1] ""  ZCU_CL
+
+BO_ 2654339114 HS1_STATUS_C_DCU_RR: 1 DCU_RR
+ SG_ DES_DCU_RR : 4|2@0+ (1,0) [0|2] ""  ZCU_CL
+ SG_ EOL_DCU_RR : 2|1@0+ (1,0) [0|1] ""  ZCU_CL
+ SG_ CurrentFailSts_DCU_RR : 1|1@0+ (1,0) [0|1] ""  ZCU_CL
+ SG_ GenericFailSts_DCU_RR : 0|1@0+ (1,0) [0|1] ""  ZCU_CL
+
+BO_ 2654339202 HS1_STATUS_C_FLU_XX: 1 FLU_xx
+ SG_ DES_FLU_XX : 4|2@0+ (1,0) [0|2] ""  ZCU_CL
+ SG_ EOL_FLU_XX : 2|1@0+ (1,0) [0|1] ""  ZCU_CL
+ SG_ CurrentFailSts_FLU_XX : 1|1@0+ (1,0) [0|1] ""  ZCU_CL
+ SG_ GenericFailSts_FLU_XX : 0|1@0+ (1,0) [0|1] ""  ZCU_CL
+
+BO_ 2654502951 HS1_SUPERVISION_DCU_D: 1 DCU_D
+ SG_ FREE_1 : 4|1@0+ (1,0) [0|0] "-"  ZCU_CL
+ SG_ LOST_COM : 5|1@0+ (1,0) [0|0] "-"  ZCU_CL
+ SG_ NM_STATE : 3|1@0+ (1,0) [0|0] "-"  ZCU_CL
+ SG_ RESERVED_1 : 6|1@0+ (1,0) [0|0] "-"  ZCU_CL
+
+BO_ 2654502952 HS1_SUPERVISION_DCU_P: 1 DCU_P
+ SG_ FREE_1 : 4|1@0+ (1,0) [0|0] "-"  ZCU_CL
+ SG_ LOST_COM : 5|1@0+ (1,0) [0|0] "-"  ZCU_CL
+ SG_ NM_STATE : 3|1@0+ (1,0) [0|0] "-"  ZCU_CL
+ SG_ RESERVED_1 : 6|1@0+ (1,0) [0|0] "-"  ZCU_CL
+
+BO_ 2654502953 HS1_SUPERVISION_DCU_RL: 1 DCU_RL
+ SG_ FREE_1 : 4|1@0+ (1,0) [0|0] "-"  ZCU_CL
+ SG_ LOST_COM : 5|1@0+ (1,0) [0|0] "-"  ZCU_CL
+ SG_ NM_STATE : 3|1@0+ (1,0) [0|0] "-"  ZCU_CL
+ SG_ RESERVED_1 : 6|1@0+ (1,0) [0|0] "-"  ZCU_CL
+
+BO_ 2654502954 HS1_SUPERVISION_DCU_RR: 1 DCU_RR
+ SG_ FREE_1 : 4|1@0+ (1,0) [0|0] "-"  ZCU_CL
+ SG_ LOST_COM : 5|1@0+ (1,0) [0|0] "-"  ZCU_CL
+ SG_ NM_STATE : 3|1@0+ (1,0) [0|0] "-"  ZCU_CL
+ SG_ RESERVED_1 : 6|1@0+ (1,0) [0|0] "-"  ZCU_CL
+
+BO_ 2654503042 HS1_SUPERVISION_FLU_XX: 1 FLU_xx
+ SG_ FREE_1 : 4|1@0+ (1,0) [0|0] "-"  ZCU_CL
+ SG_ LOST_COM : 5|1@0+ (1,0) [0|0] "-"  ZCU_CL
+ SG_ NM_STATE : 3|1@0+ (1,0) [0|0] "-"  ZCU_CL
+ SG_ RESERVED_1 : 6|1@0+ (1,0) [0|0] "-"  ZCU_CL
+
+BO_ 2654502922 HS1_SUPERVISION_ZCU_CL: 1 ZCU_CL
+ SG_ FREE_1 : 4|1@0+ (1,0) [0|0] "-"  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+ SG_ LOST_COM : 5|1@0+ (1,0) [0|0] "-"  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+ SG_ NM_STATE : 3|1@0+ (1,0) [0|0] "-"  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+ SG_ RESERVED_1 : 6|1@0+ (1,0) [0|0] "-"  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+
+BO_ 39 HS1_VERS_DCU_D: 8 DCU_D
+ SG_ FREE_8 : 31|8@0+ (1,0) [0|0] "-" Vector__XXX
+ SG_ VERSION_SYSTEME : 7|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ VERSION_APPLI : 39|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ VERSION_SOFT : 47|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ EDITION_SOFT : 55|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ EDITION_CALIB : 63|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ SUPPLIER_CODE_ZA : 15|16@0+ (1,0) [0|65535] "-" Vector__XXX
+
+BO_ 40 HS1_VERS_DCU_P: 8 DCU_P
+ SG_ FREE_8 : 31|8@0+ (1,0) [0|0] "-" Vector__XXX
+ SG_ VERSION_SYSTEME : 7|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ VERSION_APPLI : 39|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ VERSION_SOFT : 47|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ EDITION_SOFT : 55|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ EDITION_CALIB : 63|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ SUPPLIER_CODE_ZA : 15|16@0+ (1,0) [0|65535] "-" Vector__XXX
+
+BO_ 41 HS1_VERS_DCU_RL: 8 DCU_RL
+ SG_ FREE_8 : 31|8@0+ (1,0) [0|0] "-" Vector__XXX
+ SG_ VERSION_SYSTEME : 7|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ VERSION_APPLI : 39|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ VERSION_SOFT : 47|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ EDITION_SOFT : 55|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ EDITION_CALIB : 63|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ SUPPLIER_CODE_ZA : 15|16@0+ (1,0) [0|65535] "-" Vector__XXX
+
+BO_ 42 HS1_VERS_DCU_RR: 8 DCU_RR
+ SG_ FREE_8 : 31|8@0+ (1,0) [0|0] "-" Vector__XXX
+ SG_ VERSION_SYSTEME : 7|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ VERSION_APPLI : 39|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ VERSION_SOFT : 47|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ EDITION_SOFT : 55|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ EDITION_CALIB : 63|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ SUPPLIER_CODE_ZA : 15|16@0+ (1,0) [0|65535] "-" Vector__XXX
+
+BO_ 130 HS1_VERS_FLU_XX: 8 FLU_xx
+ SG_ FREE_8 : 31|8@0+ (1,0) [0|0] "-" Vector__XXX
+ SG_ VERSION_SYSTEME : 7|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ VERSION_APPLI : 39|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ VERSION_SOFT : 47|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ EDITION_SOFT : 55|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ EDITION_CALIB : 63|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ SUPPLIER_CODE_ZA : 15|16@0+ (1,0) [0|65535] "-" Vector__XXX
+
+BO_ 10 HS1_VERS_ZCU_CL: 8 ZCU_CL
+ SG_ FREE_8 : 31|8@0+ (1,0) [0|0] "-" Vector__XXX
+ SG_ VERSION_SYSTEME : 7|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ VERSION_APPLI : 39|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ VERSION_SOFT : 47|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ EDITION_SOFT : 55|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ EDITION_CALIB : 63|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ SUPPLIER_CODE_ZA : 15|16@0+ (1,0) [0|65535] "-" Vector__XXX
+
+BO_ 2654208039 HS1_WAKE_C_DCU_D: 4 DCU_D
+ SG_ WakeRsn_DCU_D : 6|7@0+ (1,0) [0|127] ""  ZCU_CL
+ SG_ WakeCntr_DCU_D : 15|8@0+ (1,0) [0|255] ""  ZCU_CL
+ SG_ WakeUpNodeAddress : 23|8@0+ (1,0) [0|255] ""  ZCU_CL
+ SG_ WakeReq_DCU_D : 7|1@0+ (1,0) [0|1] ""  ZCU_CL
+
+BO_ 2654208040 HS1_WAKE_C_DCU_P: 4 DCU_P
+ SG_ WakeRsn_DCU_P : 6|7@0+ (1,0) [0|127] ""  ZCU_CL
+ SG_ WakeCntr_DCU_P : 15|8@0+ (1,0) [0|255] ""  ZCU_CL
+ SG_ WakeUpNodeAddress : 23|8@0+ (1,0) [0|255] ""  ZCU_CL
+ SG_ WakeReq_DCU_P : 7|1@0+ (1,0) [0|1] ""  ZCU_CL
+
+BO_ 2654208041 HS1_WAKE_C_DCU_RL: 4 DCU_RL
+ SG_ WakeRsn_DCU_RL : 6|7@0+ (1,0) [0|127] ""  ZCU_CL
+ SG_ WakeCntr_DCU_RL : 15|8@0+ (1,0) [0|255] ""  ZCU_CL
+ SG_ WakeUpNodeAddress : 23|8@0+ (1,0) [0|255] ""  ZCU_CL
+ SG_ WakeReq_DCU_RL : 7|1@0+ (1,0) [0|1] ""  ZCU_CL
+
+BO_ 2654208042 HS1_WAKE_C_DCU_RR: 4 DCU_RR
+ SG_ WakeRsn_DCU_RR : 6|7@0+ (1,0) [0|127] ""  ZCU_CL
+ SG_ WakeCntr_DCU_RR : 15|8@0+ (1,0) [0|255] ""  ZCU_CL
+ SG_ WakeUpNodeAddress : 23|8@0+ (1,0) [0|255] ""  ZCU_CL
+ SG_ WakeReq_DCU_RR : 7|1@0+ (1,0) [0|1] ""  ZCU_CL
+
+BO_ 2654208010 HS1_WAKE_C_ZCU_CL: 8 ZCU_CL
+ SG_ Node0 : 40|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node1 : 41|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node2 : 42|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node3 : 43|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node4 : 44|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node5 : 45|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node6 : 46|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node7 : 47|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node8 : 32|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node9 : 33|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node10 : 34|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node11 : 35|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node12 : 36|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node13 : 37|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node14 : 38|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node15 : 39|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node16 : 24|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node17 : 25|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node18 : 26|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node19 : 27|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node20 : 28|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node21 : 29|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node22 : 30|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node23 : 31|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node24 : 16|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node25 : 17|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node26 : 18|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node27 : 19|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node28 : 20|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node29 : 21|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node30 : 22|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ Node31 : 23|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ MainWakeSts_ZCU_CL : 7|1@0+ (1,0) [0|1] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ WakeRsn_ZCU_CL : 6|7@0+ (1,0) [0|127] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ WakeCntr_ZCU_CL : 15|8@0+ (1,0) [0|255] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+
+BO_ 1031 HS1_ZCU_CL_DATA_10: 8 ZCU_CL
+ SG_ HMI_LED_SIDEMIRROR_LEFT : 23|3@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+ SG_ HMI_LED_SIDEMIRROR_RIGHT : 20|3@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+ SG_ PASSENGERMIRRORHORIZONTALJUMPVAL : 31|7@0+ (1,0) [0|127] "%"  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+ SG_ PASSENGER_MIRRORVERTICAL_JUMPVAL : 38|7@0+ (1,0) [0|127] "%"  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+ SG_ PASSENGER_MIRRORVERTICAL_MOVREQ : 17|2@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+ SG_ PASSENGERMIRRORHORIZONTALMOVREQ : 24|2@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+ SG_ DRIVER_MIRROR_VERTICAL_JUMPVAL : 47|7@0+ (1,0) [0|127] "%"  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+ SG_ DRIVER_MIRROR_VERTICAL_MOVREQ : 40|2@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+ SG_ DRIVER_MIRROR_HORIZONTAL_JUMPVAL : 54|7@0+ (1,0) [0|127] "%"  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+ SG_ DRIVER_MIRROR_HORIZONTAL_MOVREQ : 63|2@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR,FLU_xx
+
+BO_ 1498 HS1_ZCU_CL_DATA_14: 8 ZCU_CL
+ SG_ FREE_4 : 15|4@0+ (1,0) [0|0] ""  DCU_D,DCU_P
+ SG_ RL_WINDOW_LIFTER_DEMAND : 18|3@0+ (1,0) [0|0] ""  DCU_D,DCU_P
+ SG_ RR_WINDOW_LIFTER_DEMAND : 31|3@0+ (1,0) [0|0] ""  DCU_D,DCU_P
+ SG_ OEC_RVM_CMD : 23|5@0+ (1,0) [0|31] ""  DCU_D,DCU_P
+ SG_ E2E_CRC_ZCU_CL_DATA_14 : 7|8@0+ (1,0) [0|0] "-"  DCU_D,DCU_P
+ SG_ E2E_ALIVE_ZCU_CL_DATA_14 : 11|4@0+ (1,0) [0|15] "-"  DCU_D,DCU_P
+
+BO_ 1466 HS1_ZCU_CL_DATA_19: 8 ZCU_CL
+ SG_ DAY_LIGHT_MODE_CMD : 31|1@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ PANEL_INTENSITY_CMD : 23|8@0+ (1,0) [0|255] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ POWER_MODE_STATUS : 30|1@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+
+BO_ 1290 HS1_ZCU_CL_DATA_5: 8 ZCU_CL
+ SG_ FREE_4 : 15|4@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ DRIVER_DOOR_OPEN_STATUS : 40|1@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ CRASH_UNLOCK_REQUEST : 32|1@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ CRASH_UNLOCKING_AUTHOR : 47|2@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ WL_AUTHORIZATION : 45|2@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ LED_LOCKING_STATUS_CMD : 23|2@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ CHILD_LOCK_LED : 57|2@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ WL_CENTRAL_CMD_FD : 43|3@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ WL_CENTRAL_CMD_FP : 21|3@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ WL_CENTRAL_CMD_RR : 18|3@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ WL_CENTRAL_CMD_RL : 31|3@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ DOOR_LATCH_CMD_FD : 28|3@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ DOOR_LATCH_CMD_FP : 25|3@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ DOOR_LATCH_CMD_RL : 38|3@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ DOOR_LATCH_CMD_RR : 35|3@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ PASSENGER_DOOR_OPEN_STATUS : 55|1@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ REAR_LEFT_DOOR_OPEN_STATUS : 54|1@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ REAR_RIGHT_DOOR_OPEN_STATUS : 53|1@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ TURN_LEFT_CMD : 59|1@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ TURN_RIGHT_CMD : 58|1@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ RVM_FOLD_UNFOLD_CMD : 52|2@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ R_VIEW_MIR_DEF_CMD : 60|1@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ RVM_MOV_DMD_PASS : 50|3@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ RVM_MOV_DMD_DRIV : 63|3@0+ (1,0) [0|0] ""  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ E2E_CRC_ZCU_CL_DATA_5 : 7|8@0+ (1,0) [0|0] "-"  DCU_D,DCU_P,DCU_RL,DCU_RR
+ SG_ E2E_ALIVE_ZCU_CL_DATA_5 : 11|4@0+ (1,0) [0|15] "-"  DCU_D,DCU_P,DCU_RL,DCU_RR
+
+
+
+CM_ "Standard_JOB3_Entry";
+CM_ SG_ 1251 WL_CALIB_STS_FD "Calibration window lifter state";
+CM_ SG_ 1251 WL_POSITION_STATUS_FD "Window lifter position status";
+CM_ SG_ 1251 WL_MVMNT_FD "Window lifter movement direction";
+CM_ SG_ 1251 CHILD_SECURITY_RQST "Child security window command";
+CM_ SG_ 1251 DOOR_OPENING_STATE_FD "Opening state of the front driver door";
+CM_ SG_ 1251 LOCK_PUSH_USER_RQST_FD "Locking command request driver ";
+CM_ SG_ 1251 UN_LOCK_PUSH_USER_RQST_FD "Unlocking command request driver";
+CM_ SG_ 1251 DOOR_KEY_RQST_FD "Key Request from the front driver door latch";
+CM_ SG_ 1251 INT_HANDLE_ACT_STATUS_FD "Interior door handle status";
+CM_ SG_ 1251 DOOR_LOCKING_STATE_FD "External locking state of the Front Driver door latch";
+CM_ SG_ 1251 WL_USER_DISTANT_CMD_FP "WL FP distant command from driver swith panel";
+CM_ SG_ 1251 WL_USER_DISTANT_CMD_RL "WL RL distant command from driver swith panel";
+CM_ SG_ 1251 WL_USER_DISTANT_CMD_RR "WL RR distant command from driver swith panel";
+CM_ SG_ 1251 WL_POSITION_STEP_FD "Window lifter position";
+CM_ SG_ 1251 E2E_CRC_DCU_D_DATA_1 "Description : 
+DATA_ID = 0x00F6
+From byte 1 to byte 32 / DATA_ID = 0x00F6
+";
+CM_ SG_ 1251 E2E_ALIVE_DCU_D_DATA_1 " E2E Process Counter for HS1_DCU_D_DATA_1 frame";
+CM_ SG_ 1319 D_EXT_MIR_VERT_MOV_STS "Vertical mirror current status";
+CM_ SG_ 1319 D_EXT_MIR_HOR_MOV_STS "Horizontal mirror current status";
+CM_ SG_ 1319 EXT_TEMP_RAW_DEG_C "The raw exterior air temperature in degree Celsius";
+CM_ SG_ 1319 EXT_TEMP_FAILURE "Failure feedback send from DCU";
+CM_ SG_ 1319 EXT_TEMP_RAW_VOL "External temperature equivalent in voltage";
+CM_ SG_ 1252 WL_CALIB_STS_FP "Calibration window lifter state";
+CM_ SG_ 1252 WL_POSITION_STATUS_FP "Window lifter position status";
+CM_ SG_ 1252 WL_MVMNT_FP "Window lifter movement direction";
+CM_ SG_ 1252 DOOR_OPENING_STATE_FP " Opening state of the front passenger door";
+CM_ SG_ 1252 LOCK_PUSH_USER_RQST_FP "Locking command request front passenger";
+CM_ SG_ 1252 UN_LOCK_PUSH_USER_RQST_FP "Unlocking command request front passenger ";
+CM_ SG_ 1252 DOOR_KEY_RQST_FP "Key Request from the front passenger door latch ";
+CM_ SG_ 1252 INT_HANDLE_ACT_STATUS_FP "Interior door handle status";
+CM_ SG_ 1252 DOOR_LOCKING_STATE_FP "External locking state of the Front passenger door latch";
+CM_ SG_ 1252 WL_POSITION_STEP_FP "Window lifter position";
+CM_ SG_ 1252 ROW_EXT_MIR_ADJ_FAIL_STS "Front passenger's mirror failure status";
+CM_ SG_ 1252 E2E_CRC_DCU_P_DATA_1 "Description : 
+DATA_ID = 0x00F7
+From byte 1 to byte 32 / DATA_ID = 0x00F7
+";
+CM_ SG_ 1252 E2E_ALIVE_DCU_P_DATA_1 " E2E Process Counter for HS1_DCU_P_DATA_1 frame";
+CM_ SG_ 1320 EXT_TEMP_RAW_DEG_C "The raw exterior air temperature in degree Celsius";
+CM_ SG_ 1320 EXT_TEMP_FAILURE "Failure feedback send from DCU";
+CM_ SG_ 1320 EXT_TEMP_RAW_VOL "External temperature equivalent in voltage";
+CM_ SG_ 1253 WL_CALIB_STS_RL "Calibration window lifter state";
+CM_ SG_ 1253 WL_POSITION_STATUS_RL "Window lifter position status";
+CM_ SG_ 1253 WL_MVMNT_RL "Window lifter movement direction";
+CM_ SG_ 1253 DOOR_CHILD_LATCH_STATE_RL "Internal Lock state of the rear left door latch ";
+CM_ SG_ 1253 DOOR_OPENING_STATE_RL " Opening state of the rear left door";
+CM_ SG_ 1253 INT_HANDLE_ACT_STATUS_RL "Interior door handle status";
+CM_ SG_ 1253 DOOR_LOCKING_STATE_RL "External locking state of the rear left door latch";
+CM_ SG_ 1253 WL_POSITION_STEP_RL "Window lifter position";
+CM_ SG_ 1254 WL_CALIB_STS_RR "Calibration window lifter state";
+CM_ SG_ 1254 WL_POSITION_STATUS_RR "Window lifter position status";
+CM_ SG_ 1254 WL_MVMNT_RR "Window lifter movement direction";
+CM_ SG_ 1254 DOOR_CHILD_LATCH_STATE_RR "Internal Lock state of the rear left door latch ";
+CM_ SG_ 1254 DOOR_OPENING_STATE_RR " Opening state of the rear right door";
+CM_ SG_ 1254 INT_HANDLE_ACT_STATUS_RR "Interior door handle status";
+CM_ SG_ 1254 DOOR_LOCKING_STATE_RR "External locking state of the rear right door latch";
+CM_ SG_ 1254 WL_POSITION_STEP_RR "Window lifter position";
+CM_ SG_ 2564554481 N_PDU "This signal is used for diagnostic purposes";
+CM_ SG_ 2564431601 N_PDU "This signal is used for diagnostic purposes";
+CM_ SG_ 2564434417 N_PDU "This signal is used for diagnostic purposes";
+CM_ SG_ 2564434673 N_PDU "This signal is used for diagnostic purposes";
+CM_ SG_ 2564434929 N_PDU "This signal is used for diagnostic purposes";
+CM_ SG_ 2564481265 N_PDU "This signal is used for diagnostic purposes";
+CM_ SG_ 2564485406 N_PDU "This signal is used for diagnostic purposes";
+CM_ SG_ 2564485417 N_PDU "This signal is used for diagnostic purposes";
+CM_ SG_ 2564485418 N_PDU "This signal is used for diagnostic purposes";
+CM_ SG_ 2564485419 N_PDU "This signal is used for diagnostic purposes";
+CM_ SG_ 2564485600 N_PDU "This signal is used for diagnostic purposes";
+CM_ SG_ 2654502951 LOST_COM "COM loss fault
+";
+CM_ SG_ 2654502951 NM_STATE "Status of the supervision task
+";
+CM_ SG_ 2654502952 LOST_COM "COM loss fault
+";
+CM_ SG_ 2654502952 NM_STATE "Status of the supervision task
+";
+CM_ SG_ 2654502953 LOST_COM "COM loss fault
+";
+CM_ SG_ 2654502953 NM_STATE "Status of the supervision task
+";
+CM_ SG_ 2654502954 LOST_COM "COM loss fault
+";
+CM_ SG_ 2654502954 NM_STATE "Status of the supervision task
+";
+CM_ SG_ 2654503042 LOST_COM "COM loss fault
+";
+CM_ SG_ 2654503042 NM_STATE "Status of the supervision task
+";
+CM_ SG_ 2654502922 LOST_COM "COM loss fault
+";
+CM_ SG_ 2654502922 NM_STATE "Status of the supervision task
+";
+CM_ SG_ 39 VERSION_SYSTEME "Identifies the type of the calculator.
+ The value is FFh for the new Stellantis identification zone
+(Cf. 02016_18_00219)
+";
+CM_ SG_ 39 VERSION_APPLI " Define a type of application ; It is linked to a specific hardware version for a given system.The value is FFh for the new Stellantis identification zone
+(Cf. 02016_18_00219)
+";
+CM_ SG_ 39 VERSION_SOFT "Define the software version.The value is FFh for the new Stellantis identification zone (Cf. 02016_18_00219).
+";
+CM_ SG_ 39 EDITION_SOFT " MSByte of Software edition (part of ZI)";
+CM_ SG_ 39 EDITION_CALIB "Define tuning evolutions.
+The value is FFh for the new Stellantis identification zone
+(Cf. 02016_18_00219)
+";
+CM_ SG_ 39 SUPPLIER_CODE_ZA "Supplier code (part of ZA)";
+CM_ SG_ 40 VERSION_SYSTEME "Identifies the type of the calculator.
+ The value is FFh for the new Stellantis identification zone
+(Cf. 02016_18_00219)
+";
+CM_ SG_ 40 VERSION_APPLI " Define a type of application ; It is linked to a specific hardware version for a given system.The value is FFh for the new Stellantis identification zone
+(Cf. 02016_18_00219)
+";
+CM_ SG_ 40 VERSION_SOFT "Define the software version.The value is FFh for the new Stellantis identification zone (Cf. 02016_18_00219).
+";
+CM_ SG_ 40 EDITION_SOFT " MSByte of Software edition (part of ZI)";
+CM_ SG_ 40 EDITION_CALIB "Define tuning evolutions.
+The value is FFh for the new Stellantis identification zone
+(Cf. 02016_18_00219)
+";
+CM_ SG_ 40 SUPPLIER_CODE_ZA "Supplier code (part of ZA)";
+CM_ SG_ 41 VERSION_SYSTEME "Identifies the type of the calculator.
+ The value is FFh for the new Stellantis identification zone
+(Cf. 02016_18_00219)
+";
+CM_ SG_ 41 VERSION_APPLI " Define a type of application ; It is linked to a specific hardware version for a given system.The value is FFh for the new Stellantis identification zone
+(Cf. 02016_18_00219)
+";
+CM_ SG_ 41 VERSION_SOFT "Define the software version.The value is FFh for the new Stellantis identification zone (Cf. 02016_18_00219).
+";
+CM_ SG_ 41 EDITION_SOFT " MSByte of Software edition (part of ZI)";
+CM_ SG_ 41 EDITION_CALIB "Define tuning evolutions.
+The value is FFh for the new Stellantis identification zone
+(Cf. 02016_18_00219)
+";
+CM_ SG_ 41 SUPPLIER_CODE_ZA "Supplier code (part of ZA)";
+CM_ SG_ 42 VERSION_SYSTEME "Identifies the type of the calculator.
+ The value is FFh for the new Stellantis identification zone
+(Cf. 02016_18_00219)
+";
+CM_ SG_ 42 VERSION_APPLI " Define a type of application ; It is linked to a specific hardware version for a given system.The value is FFh for the new Stellantis identification zone
+(Cf. 02016_18_00219)
+";
+CM_ SG_ 42 VERSION_SOFT "Define the software version.The value is FFh for the new Stellantis identification zone (Cf. 02016_18_00219).
+";
+CM_ SG_ 42 EDITION_SOFT " MSByte of Software edition (part of ZI)";
+CM_ SG_ 42 EDITION_CALIB "Define tuning evolutions.
+The value is FFh for the new Stellantis identification zone
+(Cf. 02016_18_00219)
+";
+CM_ SG_ 42 SUPPLIER_CODE_ZA "Supplier code (part of ZA)";
+CM_ SG_ 130 VERSION_SYSTEME "Identifies the type of the calculator.
+ The value is FFh for the new Stellantis identification zone
+(Cf. 02016_18_00219)
+";
+CM_ SG_ 130 VERSION_APPLI " Define a type of application ; It is linked to a specific hardware version for a given system.The value is FFh for the new Stellantis identification zone
+(Cf. 02016_18_00219)
+";
+CM_ SG_ 130 VERSION_SOFT "Define the software version.The value is FFh for the new Stellantis identification zone (Cf. 02016_18_00219).
+";
+CM_ SG_ 130 EDITION_SOFT " MSByte of Software edition (part of ZI)";
+CM_ SG_ 130 EDITION_CALIB "Define tuning evolutions.
+The value is FFh for the new Stellantis identification zone
+(Cf. 02016_18_00219)
+";
+CM_ SG_ 130 SUPPLIER_CODE_ZA "Supplier code (part of ZA)";
+CM_ SG_ 10 VERSION_SYSTEME "Identifies the type of the calculator.
+ The value is FFh for the new Stellantis identification zone
+(Cf. 02016_18_00219)
+";
+CM_ SG_ 10 VERSION_APPLI " Define a type of application ; It is linked to a specific hardware version for a given system.The value is FFh for the new Stellantis identification zone
+(Cf. 02016_18_00219)
+";
+CM_ SG_ 10 VERSION_SOFT "Define the software version.The value is FFh for the new Stellantis identification zone (Cf. 02016_18_00219).
+";
+CM_ SG_ 10 EDITION_SOFT " MSByte of Software edition (part of ZI)";
+CM_ SG_ 10 EDITION_CALIB "Define tuning evolutions.
+The value is FFh for the new Stellantis identification zone
+(Cf. 02016_18_00219)
+";
+CM_ SG_ 10 SUPPLIER_CODE_ZA "Supplier code (part of ZA)";
+CM_ SG_ 1031 HMI_LED_SIDEMIRROR_LEFT "Demand of visual HMI for BSD, LCA, DOW in left side mirror";
+CM_ SG_ 1031 HMI_LED_SIDEMIRROR_RIGHT "Demand of visual HMI for BSD, LCA, DOW in right side mirror";
+CM_ SG_ 1031 PASSENGERMIRRORHORIZONTALJUMPVAL "Target position for front passenger's  horizontal external mirror movement";
+CM_ SG_ 1031 PASSENGER_MIRRORVERTICAL_JUMPVAL "Target position for front passenger's  vertical external mirror movement";
+CM_ SG_ 1031 PASSENGER_MIRRORVERTICAL_MOVREQ "Request to move the front passenger's vertical external mirror";
+CM_ SG_ 1031 PASSENGERMIRRORHORIZONTALMOVREQ "Request to move the front passenger's horizontal external mirror";
+CM_ SG_ 1031 DRIVER_MIRROR_VERTICAL_JUMPVAL "Target position for driver's vertical external mirror movement";
+CM_ SG_ 1031 DRIVER_MIRROR_VERTICAL_MOVREQ "Request to move the driver's vertical external mirror";
+CM_ SG_ 1031 DRIVER_MIRROR_HORIZONTAL_JUMPVAL "Target position for driver's horizontal external mirror movement";
+CM_ SG_ 1031 DRIVER_MIRROR_HORIZONTAL_MOVREQ "Request to move the driver's horizontal external mirror";
+CM_ SG_ 1498 RL_WINDOW_LIFTER_DEMAND "window lifter adjustment rear left";
+CM_ SG_ 1498 RR_WINDOW_LIFTER_DEMAND "window lifter adjustment rear right";
+CM_ SG_ 1498 OEC_RVM_CMD "The command for electrochromic passanger and driver exterior view mirror";
+CM_ SG_ 1498 E2E_CRC_ZCU_CL_DATA_14 "Description : 
+DATA_ID = 0x00F9
+From byte 1 to byte 32 / DATA_ID = 0x00F9
+";
+CM_ SG_ 1498 E2E_ALIVE_ZCU_CL_DATA_14 " E2E Process Counter for HS1_ZCU_CL_DATA_14 frame";
+CM_ SG_ 1466 DAY_LIGHT_MODE_CMD "This Flow Represent the status of the day/night Mode";
+CM_ SG_ 1466 PANEL_INTENSITY_CMD "This flow represent the Panel intensity command";
+CM_ SG_ 1466 POWER_MODE_STATUS "It represents the status of the vehicle when in user mode (standard power) or in logistic mode.";
+CM_ SG_ 1290 DRIVER_DOOR_OPEN_STATUS "Used to indicate the status of driver door";
+CM_ SG_ 1290 CRASH_UNLOCK_REQUEST "Redoudancy of crash unloking command --> to be main information ";
+CM_ SG_ 1290 CRASH_UNLOCKING_AUTHOR "Authorization to take into account CRASH INFO";
+CM_ SG_ 1290 WL_AUTHORIZATION "Authorization of window lifters";
+CM_ SG_ 1290 LED_LOCKING_STATUS_CMD "LED locking status driving request";
+CM_ SG_ 1290 CHILD_LOCK_LED "LED child security status driving request";
+CM_ SG_ 1290 WL_CENTRAL_CMD_FD "Window lifter centralized command";
+CM_ SG_ 1290 WL_CENTRAL_CMD_FP "Window lifter centralized command";
+CM_ SG_ 1290 WL_CENTRAL_CMD_RR "Window lifter centralized command";
+CM_ SG_ 1290 WL_CENTRAL_CMD_RL "Window lifter centralized command";
+CM_ SG_ 1290 DOOR_LATCH_CMD_FD "Command of the latch of the driver door";
+CM_ SG_ 1290 DOOR_LATCH_CMD_FP "Command of the latch of the front passenger door";
+CM_ SG_ 1290 DOOR_LATCH_CMD_RL "Command of the latch of the rear left door";
+CM_ SG_ 1290 DOOR_LATCH_CMD_RR "Command of the latch of the rear right door";
+CM_ SG_ 1290 PASSENGER_DOOR_OPEN_STATUS "Front passenger door's open status";
+CM_ SG_ 1290 REAR_LEFT_DOOR_OPEN_STATUS "Used to indicate the status of rear left door";
+CM_ SG_ 1290 REAR_RIGHT_DOOR_OPEN_STATUS "Used to indicate the status of rear right door";
+CM_ SG_ 1290 TURN_LEFT_CMD "Turn signals left side command for repeaters.";
+CM_ SG_ 1290 TURN_RIGHT_CMD "Turn signals right side command for repeaters.";
+CM_ SG_ 1290 RVM_MOV_DMD_PASS "The passanger demande to move de position of the external mirror";
+CM_ SG_ 1290 RVM_MOV_DMD_DRIV "The driver demande to move de position of the external mirror";
+CM_ SG_ 1290 E2E_CRC_ZCU_CL_DATA_5 "Description : 
+DATA_ID = 0x00F8
+From byte 1 to byte 32 / DATA_ID = 0x00F8
+";
+CM_ SG_ 1290 E2E_ALIVE_ZCU_CL_DATA_5 " E2E Process Counter for HS1_ZCU_CL_DATA_5 frame";
+BA_DEF_ SG_  "Accuracy" STRING ;
+BA_DEF_ SG_  "Event trans." ENUM  "Yes","No";
+BA_DEF_ SG_  "GenSigStartValue" INT 0 2147483647;
+BA_DEF_ SG_  "GenSigInactiveValue" INT 0 2147483647;
+BA_DEF_ SG_  "GenSigSendType" ENUM  "cyclicAndSpontaneousWithDelay","cyclic","spontaneousWithDelay","N_A","vector_leerstring";
+BA_DEF_ BO_  "DiagRequest" ENUM  "No","Yes";
+BA_DEF_ BO_  "Period [ms]" INT 0 65535;
+BA_DEF_ BO_  "Type" ENUM  "P","P+E","E","-";
+BA_DEF_ BO_  "DiagResponse" ENUM  "No","Yes";
+BA_DEF_ BO_  "NmMessage" ENUM  "No","Yes";
+BA_DEF_ BO_  "GenMsgSendType" ENUM  "cyclic","cyclicAndSpontaneousWithDelay","spontaneousWithDelay","N_A";
+BA_DEF_ BO_  "GenMsgTimeoutTime" INT 0 10000;
+BA_DEF_ BO_  "GenMsgNrOfRepetition" INT 0 255;
+BA_DEF_ BO_  "GenMsgILSupport" ENUM  "No","Yes";
+BA_DEF_ BO_  "GenMsgStartDelayTime" INT 0 65535;
+BA_DEF_ BO_  "GenMsgCycleTimeFast" INT 0 65535;
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ BO_  "GenMsgDelayTime" INT 0 65535;
+BA_DEF_ BO_  "DiagState" ENUM  "No","Yes";
+BA_DEF_ BO_  "VFrameFormat" ENUM  "StandardCAN","ExtendedCAN","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","StandardCAN_FD","ExtendedCAN_FD";
+BA_DEF_ BO_  "CANFD_BRS" ENUM  "0","1";
+BA_DEF_  "Manufacturer" STRING ;
+BA_DEF_  "NmType" STRING ;
+BA_DEF_  "BusType" STRING ;
+BA_DEF_  "Baudrate" INT 0 1000000;
+BA_DEF_  "DBName" STRING ;
+BA_DEF_  "Version" HEX 0 255;
+BA_DEF_  "VersionWeek" INT 0 53;
+BA_DEF_  "VersionYear" INT 0 99;
+BA_DEF_ BU_  "NodeLayerModules" STRING ;
+BA_DEF_ BU_  "Description" STRING ;
+BA_DEF_ BU_  "NmStationAddress" HEX 0 255;
+BA_DEF_ BU_  "NmNode" ENUM  "No","Yes";
+BA_DEF_ BU_  "ILUsed" ENUM  "No","Yes";
+BA_DEF_ BU_  "TpOwnSystemEcuNumber" HEX 0 255;
+BA_DEF_ BU_  "NmNodeType" ENUM  "kMaster","kSlave15","kSlave30","none";
+BA_DEF_ BU_  "NwmNodeType" ENUM  "kMaster","kSlave15","kSlave30","none";
+BA_DEF_DEF_  "Accuracy" "";
+BA_DEF_DEF_  "Event trans." "No";
+BA_DEF_DEF_  "GenSigStartValue" 0;
+BA_DEF_DEF_  "GenSigInactiveValue" 0;
+BA_DEF_DEF_  "GenSigSendType" "";
+BA_DEF_DEF_  "DiagRequest" "No";
+BA_DEF_DEF_  "Period [ms]" 0;
+BA_DEF_DEF_  "Type" "-";
+BA_DEF_DEF_  "DiagResponse" "No";
+BA_DEF_DEF_  "NmMessage" "No";
+BA_DEF_DEF_  "GenMsgSendType" "N_A";
+BA_DEF_DEF_  "GenMsgTimeoutTime" 0;
+BA_DEF_DEF_  "GenMsgNrOfRepetition" 0;
+BA_DEF_DEF_  "GenMsgILSupport" "No";
+BA_DEF_DEF_  "GenMsgStartDelayTime" 0;
+BA_DEF_DEF_  "GenMsgCycleTimeFast" 0;
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_DEF_DEF_  "GenMsgDelayTime" 0;
+BA_DEF_DEF_  "DiagState" "No";
+BA_DEF_DEF_  "VFrameFormat" "StandardCAN_FD";
+BA_DEF_DEF_  "CANFD_BRS" "0";
+BA_DEF_DEF_  "Manufacturer" "Fiat";
+BA_DEF_DEF_  "NmType" "";
+BA_DEF_DEF_  "BusType" "CAN";
+BA_DEF_DEF_  "Baudrate" 500000;
+BA_DEF_DEF_  "DBName" "CAN";
+BA_DEF_DEF_  "Version" 160;
+BA_DEF_DEF_  "VersionWeek" 22;
+BA_DEF_DEF_  "VersionYear" 24;
+BA_DEF_DEF_  "NodeLayerModules" "Osek_TP.dll";
+BA_DEF_DEF_  "Description" "";
+BA_DEF_DEF_  "NmStationAddress" 0;
+BA_DEF_DEF_  "NmNode" "Yes";
+BA_DEF_DEF_  "ILUsed" "Yes";
+BA_DEF_DEF_  "TpOwnSystemEcuNumber" 0;
+BA_DEF_DEF_  "NmNodeType" "none";
+BA_DEF_DEF_  "NwmNodeType" "none";
+BA_ "VersionYear" 24;
+BA_ "VersionWeek" 22;
+BA_ "Baudrate" 5000;
+BA_ "NmType" "Stellantis_Class_C";
+BA_ "Manufacturer" "Stellantis";
+BA_ "DBName" "HS_CAN1";
+BA_ "NmStationAddress" BU_ ZCU_CL 10;
+BA_ "NmStationAddress" BU_ DCU_D 39;
+BA_ "NmStationAddress" BU_ DCU_P 40;
+BA_ "NmStationAddress" BU_ DCU_RL 41;
+BA_ "NmStationAddress" BU_ DCU_RR 42;
+BA_ "NmStationAddress" BU_ FLU_xx 130;
+BA_ "CANFD_BRS" BO_ 2651930624 0;
+BA_ "VFrameFormat" BO_ 2651930624 1;
+BA_ "DiagState" BO_ 2651930624 0;
+BA_ "GenMsgDelayTime" BO_ 2651930624 10;
+BA_ "GenMsgILSupport" BO_ 2651930624 1;
+BA_ "GenMsgTimeoutTime" BO_ 2651930624 2500;
+BA_ "GenMsgSendType" BO_ 2651930624 2;
+BA_ "NmMessage" BO_ 2651930624 0;
+BA_ "DiagResponse" BO_ 2651930624 0;
+BA_ "DiagRequest" BO_ 2651930624 0;
+BA_ "CANFD_BRS" BO_ 2651930663 0;
+BA_ "VFrameFormat" BO_ 2651930663 1;
+BA_ "DiagState" BO_ 2651930663 0;
+BA_ "GenMsgILSupport" BO_ 2651930663 1;
+BA_ "GenMsgTimeoutTime" BO_ 2651930663 2500;
+BA_ "GenMsgSendType" BO_ 2651930663 2;
+BA_ "NmMessage" BO_ 2651930663 0;
+BA_ "DiagResponse" BO_ 2651930663 0;
+BA_ "DiagRequest" BO_ 2651930663 0;
+BA_ "CANFD_BRS" BO_ 2651930664 0;
+BA_ "VFrameFormat" BO_ 2651930664 1;
+BA_ "DiagState" BO_ 2651930664 0;
+BA_ "GenMsgILSupport" BO_ 2651930664 1;
+BA_ "GenMsgTimeoutTime" BO_ 2651930664 2500;
+BA_ "GenMsgSendType" BO_ 2651930664 2;
+BA_ "NmMessage" BO_ 2651930664 0;
+BA_ "DiagResponse" BO_ 2651930664 0;
+BA_ "DiagRequest" BO_ 2651930664 0;
+BA_ "CANFD_BRS" BO_ 2651930665 0;
+BA_ "VFrameFormat" BO_ 2651930665 1;
+BA_ "DiagState" BO_ 2651930665 0;
+BA_ "GenMsgILSupport" BO_ 2651930665 1;
+BA_ "GenMsgTimeoutTime" BO_ 2651930665 2500;
+BA_ "GenMsgSendType" BO_ 2651930665 2;
+BA_ "NmMessage" BO_ 2651930665 0;
+BA_ "DiagResponse" BO_ 2651930665 0;
+BA_ "DiagRequest" BO_ 2651930665 0;
+BA_ "CANFD_BRS" BO_ 2651930666 0;
+BA_ "VFrameFormat" BO_ 2651930666 1;
+BA_ "DiagState" BO_ 2651930666 0;
+BA_ "GenMsgILSupport" BO_ 2651930666 1;
+BA_ "GenMsgTimeoutTime" BO_ 2651930666 2500;
+BA_ "GenMsgSendType" BO_ 2651930666 2;
+BA_ "NmMessage" BO_ 2651930666 0;
+BA_ "DiagResponse" BO_ 2651930666 0;
+BA_ "DiagRequest" BO_ 2651930666 0;
+BA_ "CANFD_BRS" BO_ 2651930754 0;
+BA_ "VFrameFormat" BO_ 2651930754 1;
+BA_ "DiagState" BO_ 2651930754 0;
+BA_ "GenMsgILSupport" BO_ 2651930754 1;
+BA_ "GenMsgTimeoutTime" BO_ 2651930754 2500;
+BA_ "GenMsgSendType" BO_ 2651930754 2;
+BA_ "NmMessage" BO_ 2651930754 0;
+BA_ "DiagResponse" BO_ 2651930754 0;
+BA_ "DiagRequest" BO_ 2651930754 0;
+BA_ "CANFD_BRS" BO_ 1251 0;
+BA_ "VFrameFormat" BO_ 1251 0;
+BA_ "DiagState" BO_ 1251 0;
+BA_ "GenMsgCycleTime" BO_ 1251 200;
+BA_ "GenMsgILSupport" BO_ 1251 1;
+BA_ "GenMsgSendType" BO_ 1251 1;
+BA_ "NmMessage" BO_ 1251 0;
+BA_ "DiagResponse" BO_ 1251 0;
+BA_ "Period [ms]" BO_ 1251 200;
+BA_ "DiagRequest" BO_ 1251 0;
+BA_ "CANFD_BRS" BO_ 1319 0;
+BA_ "VFrameFormat" BO_ 1319 0;
+BA_ "DiagState" BO_ 1319 0;
+BA_ "GenMsgCycleTime" BO_ 1319 200;
+BA_ "GenMsgILSupport" BO_ 1319 1;
+BA_ "GenMsgSendType" BO_ 1319 0;
+BA_ "NmMessage" BO_ 1319 0;
+BA_ "DiagResponse" BO_ 1319 0;
+BA_ "Period [ms]" BO_ 1319 200;
+BA_ "DiagRequest" BO_ 1319 0;
+BA_ "CANFD_BRS" BO_ 1252 0;
+BA_ "VFrameFormat" BO_ 1252 0;
+BA_ "DiagState" BO_ 1252 0;
+BA_ "GenMsgCycleTime" BO_ 1252 200;
+BA_ "GenMsgILSupport" BO_ 1252 1;
+BA_ "GenMsgSendType" BO_ 1252 1;
+BA_ "NmMessage" BO_ 1252 0;
+BA_ "DiagResponse" BO_ 1252 0;
+BA_ "Period [ms]" BO_ 1252 200;
+BA_ "DiagRequest" BO_ 1252 0;
+BA_ "CANFD_BRS" BO_ 1320 0;
+BA_ "VFrameFormat" BO_ 1320 0;
+BA_ "DiagState" BO_ 1320 0;
+BA_ "GenMsgCycleTime" BO_ 1320 200;
+BA_ "GenMsgILSupport" BO_ 1320 1;
+BA_ "GenMsgSendType" BO_ 1320 0;
+BA_ "NmMessage" BO_ 1320 0;
+BA_ "DiagResponse" BO_ 1320 0;
+BA_ "Period [ms]" BO_ 1320 200;
+BA_ "DiagRequest" BO_ 1320 0;
+BA_ "CANFD_BRS" BO_ 1253 0;
+BA_ "VFrameFormat" BO_ 1253 0;
+BA_ "DiagState" BO_ 1253 0;
+BA_ "GenMsgCycleTime" BO_ 1253 200;
+BA_ "GenMsgILSupport" BO_ 1253 1;
+BA_ "GenMsgSendType" BO_ 1253 1;
+BA_ "NmMessage" BO_ 1253 0;
+BA_ "DiagResponse" BO_ 1253 0;
+BA_ "Period [ms]" BO_ 1253 200;
+BA_ "DiagRequest" BO_ 1253 0;
+BA_ "CANFD_BRS" BO_ 1254 0;
+BA_ "VFrameFormat" BO_ 1254 0;
+BA_ "DiagState" BO_ 1254 0;
+BA_ "GenMsgCycleTime" BO_ 1254 200;
+BA_ "GenMsgILSupport" BO_ 1254 1;
+BA_ "GenMsgSendType" BO_ 1254 1;
+BA_ "NmMessage" BO_ 1254 0;
+BA_ "DiagResponse" BO_ 1254 0;
+BA_ "Period [ms]" BO_ 1254 200;
+BA_ "DiagRequest" BO_ 1254 0;
+BA_ "CANFD_BRS" BO_ 2564554481 0;
+BA_ "VFrameFormat" BO_ 2564554481 1;
+BA_ "DiagState" BO_ 2564554481 0;
+BA_ "GenMsgCycleTime" BO_ 2564554481 0;
+BA_ "GenMsgILSupport" BO_ 2564554481 0;
+BA_ "GenMsgSendType" BO_ 2564554481 2;
+BA_ "NmMessage" BO_ 2564554481 0;
+BA_ "DiagResponse" BO_ 2564554481 0;
+BA_ "Period [ms]" BO_ 2564554481 0;
+BA_ "DiagRequest" BO_ 2564554481 1;
+BA_ "CANFD_BRS" BO_ 2564431601 0;
+BA_ "VFrameFormat" BO_ 2564431601 1;
+BA_ "DiagState" BO_ 2564431601 0;
+BA_ "GenMsgILSupport" BO_ 2564431601 0;
+BA_ "GenMsgSendType" BO_ 2564431601 2;
+BA_ "NmMessage" BO_ 2564431601 0;
+BA_ "DiagResponse" BO_ 2564431601 0;
+BA_ "DiagRequest" BO_ 2564431601 1;
+BA_ "CANFD_BRS" BO_ 2564434417 0;
+BA_ "VFrameFormat" BO_ 2564434417 1;
+BA_ "DiagState" BO_ 2564434417 0;
+BA_ "GenMsgILSupport" BO_ 2564434417 0;
+BA_ "GenMsgSendType" BO_ 2564434417 2;
+BA_ "NmMessage" BO_ 2564434417 0;
+BA_ "DiagResponse" BO_ 2564434417 0;
+BA_ "DiagRequest" BO_ 2564434417 1;
+BA_ "CANFD_BRS" BO_ 2564434673 0;
+BA_ "VFrameFormat" BO_ 2564434673 1;
+BA_ "DiagState" BO_ 2564434673 0;
+BA_ "GenMsgILSupport" BO_ 2564434673 0;
+BA_ "GenMsgSendType" BO_ 2564434673 2;
+BA_ "NmMessage" BO_ 2564434673 0;
+BA_ "DiagResponse" BO_ 2564434673 0;
+BA_ "DiagRequest" BO_ 2564434673 1;
+BA_ "CANFD_BRS" BO_ 2564434929 0;
+BA_ "VFrameFormat" BO_ 2564434929 1;
+BA_ "DiagState" BO_ 2564434929 0;
+BA_ "GenMsgILSupport" BO_ 2564434929 0;
+BA_ "GenMsgSendType" BO_ 2564434929 2;
+BA_ "NmMessage" BO_ 2564434929 0;
+BA_ "DiagResponse" BO_ 2564434929 0;
+BA_ "DiagRequest" BO_ 2564434929 1;
+BA_ "CANFD_BRS" BO_ 2564481265 0;
+BA_ "VFrameFormat" BO_ 2564481265 1;
+BA_ "DiagState" BO_ 2564481265 0;
+BA_ "GenMsgILSupport" BO_ 2564481265 0;
+BA_ "GenMsgSendType" BO_ 2564481265 2;
+BA_ "NmMessage" BO_ 2564481265 0;
+BA_ "DiagResponse" BO_ 2564481265 0;
+BA_ "DiagRequest" BO_ 2564481265 1;
+BA_ "CANFD_BRS" BO_ 2564485406 0;
+BA_ "VFrameFormat" BO_ 2564485406 1;
+BA_ "DiagState" BO_ 2564485406 0;
+BA_ "GenMsgILSupport" BO_ 2564485406 0;
+BA_ "GenMsgSendType" BO_ 2564485406 2;
+BA_ "NmMessage" BO_ 2564485406 0;
+BA_ "DiagResponse" BO_ 2564485406 1;
+BA_ "DiagRequest" BO_ 2564485406 0;
+BA_ "CANFD_BRS" BO_ 2564485417 0;
+BA_ "VFrameFormat" BO_ 2564485417 1;
+BA_ "DiagState" BO_ 2564485417 0;
+BA_ "GenMsgILSupport" BO_ 2564485417 0;
+BA_ "GenMsgSendType" BO_ 2564485417 2;
+BA_ "NmMessage" BO_ 2564485417 0;
+BA_ "DiagResponse" BO_ 2564485417 1;
+BA_ "DiagRequest" BO_ 2564485417 0;
+BA_ "CANFD_BRS" BO_ 2564485418 0;
+BA_ "VFrameFormat" BO_ 2564485418 1;
+BA_ "DiagState" BO_ 2564485418 0;
+BA_ "GenMsgILSupport" BO_ 2564485418 0;
+BA_ "GenMsgSendType" BO_ 2564485418 2;
+BA_ "NmMessage" BO_ 2564485418 0;
+BA_ "DiagResponse" BO_ 2564485418 1;
+BA_ "DiagRequest" BO_ 2564485418 0;
+BA_ "CANFD_BRS" BO_ 2564485419 0;
+BA_ "VFrameFormat" BO_ 2564485419 1;
+BA_ "DiagState" BO_ 2564485419 0;
+BA_ "GenMsgILSupport" BO_ 2564485419 0;
+BA_ "GenMsgSendType" BO_ 2564485419 2;
+BA_ "NmMessage" BO_ 2564485419 0;
+BA_ "DiagResponse" BO_ 2564485419 1;
+BA_ "DiagRequest" BO_ 2564485419 0;
+BA_ "CANFD_BRS" BO_ 2564485600 0;
+BA_ "VFrameFormat" BO_ 2564485600 1;
+BA_ "DiagState" BO_ 2564485600 0;
+BA_ "GenMsgILSupport" BO_ 2564485600 0;
+BA_ "GenMsgSendType" BO_ 2564485600 2;
+BA_ "NmMessage" BO_ 2564485600 0;
+BA_ "DiagResponse" BO_ 2564485600 1;
+BA_ "DiagRequest" BO_ 2564485600 0;
+BA_ "CANFD_BRS" BO_ 2654339111 0;
+BA_ "VFrameFormat" BO_ 2654339111 1;
+BA_ "DiagState" BO_ 2654339111 0;
+BA_ "GenMsgCycleTime" BO_ 2654339111 1000;
+BA_ "GenMsgILSupport" BO_ 2654339111 1;
+BA_ "GenMsgSendType" BO_ 2654339111 0;
+BA_ "NmMessage" BO_ 2654339111 0;
+BA_ "DiagResponse" BO_ 2654339111 0;
+BA_ "Period [ms]" BO_ 2654339111 1000;
+BA_ "DiagRequest" BO_ 2654339111 0;
+BA_ "CANFD_BRS" BO_ 2654339112 0;
+BA_ "VFrameFormat" BO_ 2654339112 1;
+BA_ "DiagState" BO_ 2654339112 0;
+BA_ "GenMsgCycleTime" BO_ 2654339112 1000;
+BA_ "GenMsgILSupport" BO_ 2654339112 1;
+BA_ "GenMsgSendType" BO_ 2654339112 0;
+BA_ "NmMessage" BO_ 2654339112 0;
+BA_ "DiagResponse" BO_ 2654339112 0;
+BA_ "Period [ms]" BO_ 2654339112 1000;
+BA_ "DiagRequest" BO_ 2654339112 0;
+BA_ "CANFD_BRS" BO_ 2654339113 0;
+BA_ "VFrameFormat" BO_ 2654339113 1;
+BA_ "DiagState" BO_ 2654339113 0;
+BA_ "GenMsgCycleTime" BO_ 2654339113 1000;
+BA_ "GenMsgILSupport" BO_ 2654339113 1;
+BA_ "GenMsgSendType" BO_ 2654339113 0;
+BA_ "NmMessage" BO_ 2654339113 0;
+BA_ "DiagResponse" BO_ 2654339113 0;
+BA_ "Period [ms]" BO_ 2654339113 1000;
+BA_ "DiagRequest" BO_ 2654339113 0;
+BA_ "CANFD_BRS" BO_ 2654339114 0;
+BA_ "VFrameFormat" BO_ 2654339114 1;
+BA_ "DiagState" BO_ 2654339114 0;
+BA_ "GenMsgCycleTime" BO_ 2654339114 1000;
+BA_ "GenMsgILSupport" BO_ 2654339114 1;
+BA_ "GenMsgSendType" BO_ 2654339114 0;
+BA_ "NmMessage" BO_ 2654339114 0;
+BA_ "DiagResponse" BO_ 2654339114 0;
+BA_ "Period [ms]" BO_ 2654339114 1000;
+BA_ "DiagRequest" BO_ 2654339114 0;
+BA_ "CANFD_BRS" BO_ 2654339202 0;
+BA_ "VFrameFormat" BO_ 2654339202 1;
+BA_ "DiagState" BO_ 2654339202 0;
+BA_ "GenMsgCycleTime" BO_ 2654339202 1000;
+BA_ "GenMsgILSupport" BO_ 2654339202 1;
+BA_ "GenMsgSendType" BO_ 2654339202 0;
+BA_ "NmMessage" BO_ 2654339202 0;
+BA_ "DiagResponse" BO_ 2654339202 0;
+BA_ "Period [ms]" BO_ 2654339202 1000;
+BA_ "DiagRequest" BO_ 2654339202 0;
+BA_ "CANFD_BRS" BO_ 2654502951 0;
+BA_ "VFrameFormat" BO_ 2654502951 1;
+BA_ "DiagState" BO_ 2654502951 0;
+BA_ "GenMsgCycleTime" BO_ 2654502951 1000;
+BA_ "GenMsgILSupport" BO_ 2654502951 1;
+BA_ "GenMsgSendType" BO_ 2654502951 0;
+BA_ "NmMessage" BO_ 2654502951 0;
+BA_ "DiagResponse" BO_ 2654502951 0;
+BA_ "Period [ms]" BO_ 2654502951 1000;
+BA_ "DiagRequest" BO_ 2654502951 0;
+BA_ "CANFD_BRS" BO_ 2654502952 0;
+BA_ "VFrameFormat" BO_ 2654502952 1;
+BA_ "DiagState" BO_ 2654502952 0;
+BA_ "GenMsgCycleTime" BO_ 2654502952 1000;
+BA_ "GenMsgILSupport" BO_ 2654502952 1;
+BA_ "GenMsgSendType" BO_ 2654502952 0;
+BA_ "NmMessage" BO_ 2654502952 0;
+BA_ "DiagResponse" BO_ 2654502952 0;
+BA_ "Period [ms]" BO_ 2654502952 1000;
+BA_ "DiagRequest" BO_ 2654502952 0;
+BA_ "CANFD_BRS" BO_ 2654502953 0;
+BA_ "VFrameFormat" BO_ 2654502953 1;
+BA_ "DiagState" BO_ 2654502953 0;
+BA_ "GenMsgCycleTime" BO_ 2654502953 1000;
+BA_ "GenMsgILSupport" BO_ 2654502953 1;
+BA_ "GenMsgSendType" BO_ 2654502953 0;
+BA_ "NmMessage" BO_ 2654502953 0;
+BA_ "DiagResponse" BO_ 2654502953 0;
+BA_ "Period [ms]" BO_ 2654502953 1000;
+BA_ "DiagRequest" BO_ 2654502953 0;
+BA_ "CANFD_BRS" BO_ 2654502954 0;
+BA_ "VFrameFormat" BO_ 2654502954 1;
+BA_ "DiagState" BO_ 2654502954 0;
+BA_ "GenMsgCycleTime" BO_ 2654502954 1000;
+BA_ "GenMsgILSupport" BO_ 2654502954 1;
+BA_ "GenMsgSendType" BO_ 2654502954 0;
+BA_ "NmMessage" BO_ 2654502954 0;
+BA_ "DiagResponse" BO_ 2654502954 0;
+BA_ "Period [ms]" BO_ 2654502954 1000;
+BA_ "DiagRequest" BO_ 2654502954 0;
+BA_ "CANFD_BRS" BO_ 2654503042 0;
+BA_ "VFrameFormat" BO_ 2654503042 1;
+BA_ "DiagState" BO_ 2654503042 0;
+BA_ "GenMsgCycleTime" BO_ 2654503042 1000;
+BA_ "GenMsgILSupport" BO_ 2654503042 1;
+BA_ "GenMsgSendType" BO_ 2654503042 0;
+BA_ "NmMessage" BO_ 2654503042 0;
+BA_ "DiagResponse" BO_ 2654503042 0;
+BA_ "Period [ms]" BO_ 2654503042 1000;
+BA_ "DiagRequest" BO_ 2654503042 0;
+BA_ "CANFD_BRS" BO_ 2654502922 0;
+BA_ "VFrameFormat" BO_ 2654502922 1;
+BA_ "DiagState" BO_ 2654502922 0;
+BA_ "GenMsgCycleTime" BO_ 2654502922 1000;
+BA_ "GenMsgILSupport" BO_ 2654502922 1;
+BA_ "GenMsgSendType" BO_ 2654502922 0;
+BA_ "NmMessage" BO_ 2654502922 0;
+BA_ "DiagResponse" BO_ 2654502922 0;
+BA_ "Period [ms]" BO_ 2654502922 1000;
+BA_ "DiagRequest" BO_ 2654502922 0;
+BA_ "CANFD_BRS" BO_ 39 0;
+BA_ "VFrameFormat" BO_ 39 0;
+BA_ "DiagState" BO_ 39 0;
+BA_ "GenMsgCycleTime" BO_ 39 0;
+BA_ "GenMsgILSupport" BO_ 39 1;
+BA_ "GenMsgSendType" BO_ 39 2;
+BA_ "NmMessage" BO_ 39 0;
+BA_ "DiagResponse" BO_ 39 0;
+BA_ "Period [ms]" BO_ 39 0;
+BA_ "DiagRequest" BO_ 39 0;
+BA_ "CANFD_BRS" BO_ 40 0;
+BA_ "VFrameFormat" BO_ 40 0;
+BA_ "DiagState" BO_ 40 0;
+BA_ "GenMsgCycleTime" BO_ 40 0;
+BA_ "GenMsgILSupport" BO_ 40 1;
+BA_ "GenMsgSendType" BO_ 40 2;
+BA_ "NmMessage" BO_ 40 0;
+BA_ "DiagResponse" BO_ 40 0;
+BA_ "Period [ms]" BO_ 40 0;
+BA_ "DiagRequest" BO_ 40 0;
+BA_ "CANFD_BRS" BO_ 41 0;
+BA_ "VFrameFormat" BO_ 41 0;
+BA_ "DiagState" BO_ 41 0;
+BA_ "GenMsgCycleTime" BO_ 41 0;
+BA_ "GenMsgILSupport" BO_ 41 1;
+BA_ "GenMsgSendType" BO_ 41 2;
+BA_ "NmMessage" BO_ 41 0;
+BA_ "DiagResponse" BO_ 41 0;
+BA_ "Period [ms]" BO_ 41 0;
+BA_ "DiagRequest" BO_ 41 0;
+BA_ "CANFD_BRS" BO_ 42 0;
+BA_ "VFrameFormat" BO_ 42 0;
+BA_ "DiagState" BO_ 42 0;
+BA_ "GenMsgCycleTime" BO_ 42 0;
+BA_ "GenMsgILSupport" BO_ 42 1;
+BA_ "GenMsgSendType" BO_ 42 2;
+BA_ "NmMessage" BO_ 42 0;
+BA_ "DiagResponse" BO_ 42 0;
+BA_ "Period [ms]" BO_ 42 0;
+BA_ "DiagRequest" BO_ 42 0;
+BA_ "CANFD_BRS" BO_ 130 0;
+BA_ "VFrameFormat" BO_ 130 0;
+BA_ "DiagState" BO_ 130 0;
+BA_ "GenMsgCycleTime" BO_ 130 0;
+BA_ "GenMsgILSupport" BO_ 130 1;
+BA_ "GenMsgSendType" BO_ 130 2;
+BA_ "NmMessage" BO_ 130 0;
+BA_ "DiagResponse" BO_ 130 0;
+BA_ "Period [ms]" BO_ 130 0;
+BA_ "DiagRequest" BO_ 130 0;
+BA_ "CANFD_BRS" BO_ 10 0;
+BA_ "VFrameFormat" BO_ 10 0;
+BA_ "DiagState" BO_ 10 0;
+BA_ "GenMsgCycleTime" BO_ 10 0;
+BA_ "GenMsgILSupport" BO_ 10 1;
+BA_ "GenMsgSendType" BO_ 10 2;
+BA_ "NmMessage" BO_ 10 0;
+BA_ "DiagResponse" BO_ 10 0;
+BA_ "Period [ms]" BO_ 10 0;
+BA_ "DiagRequest" BO_ 10 0;
+BA_ "CANFD_BRS" BO_ 2654208039 0;
+BA_ "VFrameFormat" BO_ 2654208039 1;
+BA_ "DiagState" BO_ 2654208039 0;
+BA_ "GenMsgCycleTime" BO_ 2654208039 200;
+BA_ "GenMsgILSupport" BO_ 2654208039 0;
+BA_ "GenMsgSendType" BO_ 2654208039 0;
+BA_ "NmMessage" BO_ 2654208039 1;
+BA_ "DiagResponse" BO_ 2654208039 0;
+BA_ "Period [ms]" BO_ 2654208039 200;
+BA_ "DiagRequest" BO_ 2654208039 0;
+BA_ "CANFD_BRS" BO_ 2654208040 0;
+BA_ "VFrameFormat" BO_ 2654208040 1;
+BA_ "DiagState" BO_ 2654208040 0;
+BA_ "GenMsgCycleTime" BO_ 2654208040 200;
+BA_ "GenMsgILSupport" BO_ 2654208040 0;
+BA_ "GenMsgSendType" BO_ 2654208040 0;
+BA_ "NmMessage" BO_ 2654208040 1;
+BA_ "DiagResponse" BO_ 2654208040 0;
+BA_ "Period [ms]" BO_ 2654208040 200;
+BA_ "DiagRequest" BO_ 2654208040 0;
+BA_ "CANFD_BRS" BO_ 2654208041 0;
+BA_ "VFrameFormat" BO_ 2654208041 1;
+BA_ "DiagState" BO_ 2654208041 0;
+BA_ "GenMsgCycleTime" BO_ 2654208041 200;
+BA_ "GenMsgILSupport" BO_ 2654208041 0;
+BA_ "GenMsgSendType" BO_ 2654208041 0;
+BA_ "NmMessage" BO_ 2654208041 1;
+BA_ "DiagResponse" BO_ 2654208041 0;
+BA_ "Period [ms]" BO_ 2654208041 200;
+BA_ "DiagRequest" BO_ 2654208041 0;
+BA_ "CANFD_BRS" BO_ 2654208042 0;
+BA_ "VFrameFormat" BO_ 2654208042 1;
+BA_ "DiagState" BO_ 2654208042 0;
+BA_ "GenMsgCycleTime" BO_ 2654208042 200;
+BA_ "GenMsgILSupport" BO_ 2654208042 0;
+BA_ "GenMsgSendType" BO_ 2654208042 0;
+BA_ "NmMessage" BO_ 2654208042 1;
+BA_ "DiagResponse" BO_ 2654208042 0;
+BA_ "Period [ms]" BO_ 2654208042 200;
+BA_ "DiagRequest" BO_ 2654208042 0;
+BA_ "CANFD_BRS" BO_ 2654208010 0;
+BA_ "VFrameFormat" BO_ 2654208010 1;
+BA_ "DiagState" BO_ 2654208010 0;
+BA_ "GenMsgCycleTime" BO_ 2654208010 200;
+BA_ "GenMsgILSupport" BO_ 2654208010 0;
+BA_ "GenMsgSendType" BO_ 2654208010 0;
+BA_ "NmMessage" BO_ 2654208010 1;
+BA_ "DiagResponse" BO_ 2654208010 0;
+BA_ "Period [ms]" BO_ 2654208010 200;
+BA_ "DiagRequest" BO_ 2654208010 0;
+BA_ "CANFD_BRS" BO_ 1031 0;
+BA_ "VFrameFormat" BO_ 1031 0;
+BA_ "DiagState" BO_ 1031 0;
+BA_ "GenMsgCycleTime" BO_ 1031 100;
+BA_ "GenMsgILSupport" BO_ 1031 1;
+BA_ "GenMsgSendType" BO_ 1031 1;
+BA_ "NmMessage" BO_ 1031 0;
+BA_ "DiagResponse" BO_ 1031 0;
+BA_ "Period [ms]" BO_ 1031 100;
+BA_ "DiagRequest" BO_ 1031 0;
+BA_ "CANFD_BRS" BO_ 1498 0;
+BA_ "VFrameFormat" BO_ 1498 0;
+BA_ "DiagState" BO_ 1498 0;
+BA_ "GenMsgCycleTime" BO_ 1498 200;
+BA_ "GenMsgILSupport" BO_ 1498 1;
+BA_ "GenMsgSendType" BO_ 1498 1;
+BA_ "NmMessage" BO_ 1498 0;
+BA_ "DiagResponse" BO_ 1498 0;
+BA_ "Period [ms]" BO_ 1498 200;
+BA_ "DiagRequest" BO_ 1498 0;
+BA_ "CANFD_BRS" BO_ 1466 0;
+BA_ "VFrameFormat" BO_ 1466 0;
+BA_ "DiagState" BO_ 1466 0;
+BA_ "GenMsgCycleTime" BO_ 1466 250;
+BA_ "GenMsgILSupport" BO_ 1466 1;
+BA_ "GenMsgSendType" BO_ 1466 0;
+BA_ "NmMessage" BO_ 1466 0;
+BA_ "DiagResponse" BO_ 1466 0;
+BA_ "Period [ms]" BO_ 1466 250;
+BA_ "DiagRequest" BO_ 1466 0;
+BA_ "CANFD_BRS" BO_ 1290 0;
+BA_ "VFrameFormat" BO_ 1290 0;
+BA_ "DiagState" BO_ 1290 0;
+BA_ "GenMsgCycleTime" BO_ 1290 200;
+BA_ "GenMsgILSupport" BO_ 1290 1;
+BA_ "GenMsgSendType" BO_ 1290 1;
+BA_ "NmMessage" BO_ 1290 0;
+BA_ "DiagResponse" BO_ 1290 0;
+BA_ "Period [ms]" BO_ 1290 200;
+BA_ "DiagRequest" BO_ 1290 0;
+BA_ "GenSigSendType" SG_ 2651930624 Digit_01 2;
+BA_ "GenSigInactiveValue" SG_ 2651930624 Digit_01 0;
+BA_ "Event trans." SG_ 2651930624 Digit_01 1;
+BA_ "GenSigSendType" SG_ 2651930624 Digit_02 2;
+BA_ "GenSigInactiveValue" SG_ 2651930624 Digit_02 0;
+BA_ "Event trans." SG_ 2651930624 Digit_02 1;
+BA_ "GenSigSendType" SG_ 2651930624 Digit_03 2;
+BA_ "GenSigInactiveValue" SG_ 2651930624 Digit_03 0;
+BA_ "Event trans." SG_ 2651930624 Digit_03 1;
+BA_ "GenSigSendType" SG_ 2651930624 Digit_04 2;
+BA_ "GenSigInactiveValue" SG_ 2651930624 Digit_04 0;
+BA_ "Event trans." SG_ 2651930624 Digit_04 1;
+BA_ "GenSigSendType" SG_ 2651930624 Digit_05 2;
+BA_ "GenSigInactiveValue" SG_ 2651930624 Digit_05 0;
+BA_ "Event trans." SG_ 2651930624 Digit_05 1;
+BA_ "GenSigSendType" SG_ 2651930624 Digit_06 2;
+BA_ "GenSigInactiveValue" SG_ 2651930624 Digit_06 0;
+BA_ "Event trans." SG_ 2651930624 Digit_06 1;
+BA_ "GenSigSendType" SG_ 2651930624 Digit_07 2;
+BA_ "GenSigInactiveValue" SG_ 2651930624 Digit_07 0;
+BA_ "Event trans." SG_ 2651930624 Digit_07 1;
+BA_ "GenSigSendType" SG_ 2651930624 Digit_08 2;
+BA_ "GenSigInactiveValue" SG_ 2651930624 Digit_08 0;
+BA_ "Event trans." SG_ 2651930624 Digit_08 1;
+BA_ "GenSigSendType" SG_ 2651930624 Digit_09 2;
+BA_ "GenSigInactiveValue" SG_ 2651930624 Digit_09 0;
+BA_ "Event trans." SG_ 2651930624 Digit_09 1;
+BA_ "GenSigSendType" SG_ 2651930624 Digit_10 2;
+BA_ "GenSigInactiveValue" SG_ 2651930624 Digit_10 0;
+BA_ "Event trans." SG_ 2651930624 Digit_10 1;
+BA_ "GenSigSendType" SG_ 2651930624 Digit_11 2;
+BA_ "GenSigInactiveValue" SG_ 2651930624 Digit_11 0;
+BA_ "Event trans." SG_ 2651930624 Digit_11 1;
+BA_ "GenSigSendType" SG_ 2651930663 Digit_02_DCU_D 2;
+BA_ "GenSigInactiveValue" SG_ 2651930663 Digit_02_DCU_D 0;
+BA_ "Event trans." SG_ 2651930663 Digit_02_DCU_D 0;
+BA_ "Accuracy" SG_ 2651930663 Digit_02_DCU_D "-";
+BA_ "GenSigSendType" SG_ 2651930663 Digit_01_DCU_D 2;
+BA_ "GenSigInactiveValue" SG_ 2651930663 Digit_01_DCU_D 0;
+BA_ "Event trans." SG_ 2651930663 Digit_01_DCU_D 0;
+BA_ "GenSigSendType" SG_ 2651930663 Digit_03_DCU_D 2;
+BA_ "GenSigInactiveValue" SG_ 2651930663 Digit_03_DCU_D 0;
+BA_ "Event trans." SG_ 2651930663 Digit_03_DCU_D 0;
+BA_ "Accuracy" SG_ 2651930663 Digit_03_DCU_D "-";
+BA_ "GenSigSendType" SG_ 2651930663 Digit_04_DCU_D 2;
+BA_ "GenSigInactiveValue" SG_ 2651930663 Digit_04_DCU_D 0;
+BA_ "Event trans." SG_ 2651930663 Digit_04_DCU_D 0;
+BA_ "Accuracy" SG_ 2651930663 Digit_04_DCU_D "-";
+BA_ "GenSigSendType" SG_ 2651930663 Digit_05_DCU_D 2;
+BA_ "GenSigInactiveValue" SG_ 2651930663 Digit_05_DCU_D 0;
+BA_ "Event trans." SG_ 2651930663 Digit_05_DCU_D 0;
+BA_ "Accuracy" SG_ 2651930663 Digit_05_DCU_D "-";
+BA_ "GenSigSendType" SG_ 2651930663 Digit_06_DCU_D 2;
+BA_ "GenSigInactiveValue" SG_ 2651930663 Digit_06_DCU_D 0;
+BA_ "Event trans." SG_ 2651930663 Digit_06_DCU_D 0;
+BA_ "Accuracy" SG_ 2651930663 Digit_06_DCU_D "-";
+BA_ "GenSigSendType" SG_ 2651930663 Digit_07_DCU_D 2;
+BA_ "GenSigInactiveValue" SG_ 2651930663 Digit_07_DCU_D 0;
+BA_ "Event trans." SG_ 2651930663 Digit_07_DCU_D 0;
+BA_ "Accuracy" SG_ 2651930663 Digit_07_DCU_D "-";
+BA_ "GenSigSendType" SG_ 2651930663 Digit_08_DCU_D 2;
+BA_ "GenSigInactiveValue" SG_ 2651930663 Digit_08_DCU_D 0;
+BA_ "Event trans." SG_ 2651930663 Digit_08_DCU_D 0;
+BA_ "Accuracy" SG_ 2651930663 Digit_08_DCU_D "-";
+BA_ "GenSigSendType" SG_ 2651930663 Digit_09_DCU_D 2;
+BA_ "GenSigInactiveValue" SG_ 2651930663 Digit_09_DCU_D 0;
+BA_ "Event trans." SG_ 2651930663 Digit_09_DCU_D 0;
+BA_ "GenSigSendType" SG_ 2651930663 Digit_10_DCU_D 2;
+BA_ "GenSigInactiveValue" SG_ 2651930663 Digit_10_DCU_D 0;
+BA_ "Event trans." SG_ 2651930663 Digit_10_DCU_D 0;
+BA_ "GenSigSendType" SG_ 2651930663 Digit_11_DCU_D 2;
+BA_ "GenSigInactiveValue" SG_ 2651930663 Digit_11_DCU_D 0;
+BA_ "Event trans." SG_ 2651930663 Digit_11_DCU_D 0;
+BA_ "GenSigSendType" SG_ 2651930664 Digit_02_DCU_P 2;
+BA_ "GenSigInactiveValue" SG_ 2651930664 Digit_02_DCU_P 0;
+BA_ "Event trans." SG_ 2651930664 Digit_02_DCU_P 0;
+BA_ "Accuracy" SG_ 2651930664 Digit_02_DCU_P "-";
+BA_ "GenSigSendType" SG_ 2651930664 Digit_01_DCU_P 2;
+BA_ "GenSigInactiveValue" SG_ 2651930664 Digit_01_DCU_P 0;
+BA_ "Event trans." SG_ 2651930664 Digit_01_DCU_P 0;
+BA_ "GenSigSendType" SG_ 2651930664 Digit_03_DCU_P 2;
+BA_ "GenSigInactiveValue" SG_ 2651930664 Digit_03_DCU_P 0;
+BA_ "Event trans." SG_ 2651930664 Digit_03_DCU_P 0;
+BA_ "Accuracy" SG_ 2651930664 Digit_03_DCU_P "-";
+BA_ "GenSigSendType" SG_ 2651930664 Digit_04_DCU_P 2;
+BA_ "GenSigInactiveValue" SG_ 2651930664 Digit_04_DCU_P 0;
+BA_ "Event trans." SG_ 2651930664 Digit_04_DCU_P 0;
+BA_ "Accuracy" SG_ 2651930664 Digit_04_DCU_P "-";
+BA_ "GenSigSendType" SG_ 2651930664 Digit_05_DCU_P 2;
+BA_ "GenSigInactiveValue" SG_ 2651930664 Digit_05_DCU_P 0;
+BA_ "Event trans." SG_ 2651930664 Digit_05_DCU_P 0;
+BA_ "Accuracy" SG_ 2651930664 Digit_05_DCU_P "-";
+BA_ "GenSigSendType" SG_ 2651930664 Digit_06_DCU_P 2;
+BA_ "GenSigInactiveValue" SG_ 2651930664 Digit_06_DCU_P 0;
+BA_ "Event trans." SG_ 2651930664 Digit_06_DCU_P 0;
+BA_ "Accuracy" SG_ 2651930664 Digit_06_DCU_P "-";
+BA_ "GenSigSendType" SG_ 2651930664 Digit_07_DCU_P 2;
+BA_ "GenSigInactiveValue" SG_ 2651930664 Digit_07_DCU_P 0;
+BA_ "Event trans." SG_ 2651930664 Digit_07_DCU_P 0;
+BA_ "Accuracy" SG_ 2651930664 Digit_07_DCU_P "-";
+BA_ "GenSigSendType" SG_ 2651930664 Digit_08_DCU_P 2;
+BA_ "GenSigInactiveValue" SG_ 2651930664 Digit_08_DCU_P 0;
+BA_ "Event trans." SG_ 2651930664 Digit_08_DCU_P 0;
+BA_ "Accuracy" SG_ 2651930664 Digit_08_DCU_P "-";
+BA_ "GenSigSendType" SG_ 2651930664 Digit_09_DCU_P 2;
+BA_ "GenSigInactiveValue" SG_ 2651930664 Digit_09_DCU_P 0;
+BA_ "Event trans." SG_ 2651930664 Digit_09_DCU_P 0;
+BA_ "Accuracy" SG_ 2651930664 Digit_09_DCU_P "-";
+BA_ "GenSigSendType" SG_ 2651930664 Digit_10_DCU_P 2;
+BA_ "GenSigInactiveValue" SG_ 2651930664 Digit_10_DCU_P 0;
+BA_ "Event trans." SG_ 2651930664 Digit_10_DCU_P 0;
+BA_ "Accuracy" SG_ 2651930664 Digit_10_DCU_P "-";
+BA_ "GenSigSendType" SG_ 2651930664 Digit_11_DCU_P 2;
+BA_ "GenSigInactiveValue" SG_ 2651930664 Digit_11_DCU_P 0;
+BA_ "Event trans." SG_ 2651930664 Digit_11_DCU_P 0;
+BA_ "Accuracy" SG_ 2651930664 Digit_11_DCU_P "-";
+BA_ "GenSigSendType" SG_ 2651930665 Digit_01_DCU_RL 2;
+BA_ "GenSigInactiveValue" SG_ 2651930665 Digit_01_DCU_RL 0;
+BA_ "Event trans." SG_ 2651930665 Digit_01_DCU_RL 0;
+BA_ "GenSigSendType" SG_ 2651930665 Digit_02_DCU_RL 2;
+BA_ "GenSigInactiveValue" SG_ 2651930665 Digit_02_DCU_RL 0;
+BA_ "Event trans." SG_ 2651930665 Digit_02_DCU_RL 0;
+BA_ "Accuracy" SG_ 2651930665 Digit_02_DCU_RL "-";
+BA_ "GenSigSendType" SG_ 2651930665 Digit_03_DCU_RL 2;
+BA_ "GenSigInactiveValue" SG_ 2651930665 Digit_03_DCU_RL 0;
+BA_ "Event trans." SG_ 2651930665 Digit_03_DCU_RL 0;
+BA_ "Accuracy" SG_ 2651930665 Digit_03_DCU_RL "-";
+BA_ "GenSigSendType" SG_ 2651930665 Digit_04_DCU_RL 2;
+BA_ "GenSigInactiveValue" SG_ 2651930665 Digit_04_DCU_RL 0;
+BA_ "Event trans." SG_ 2651930665 Digit_04_DCU_RL 0;
+BA_ "Accuracy" SG_ 2651930665 Digit_04_DCU_RL "-";
+BA_ "GenSigSendType" SG_ 2651930665 Digit_05_DCU_RL 2;
+BA_ "GenSigInactiveValue" SG_ 2651930665 Digit_05_DCU_RL 0;
+BA_ "Event trans." SG_ 2651930665 Digit_05_DCU_RL 0;
+BA_ "Accuracy" SG_ 2651930665 Digit_05_DCU_RL "-";
+BA_ "GenSigSendType" SG_ 2651930665 Digit_06_DCU_RL 2;
+BA_ "GenSigInactiveValue" SG_ 2651930665 Digit_06_DCU_RL 0;
+BA_ "Event trans." SG_ 2651930665 Digit_06_DCU_RL 0;
+BA_ "Accuracy" SG_ 2651930665 Digit_06_DCU_RL "-";
+BA_ "GenSigSendType" SG_ 2651930665 Digit_07_DCU_RL 2;
+BA_ "GenSigInactiveValue" SG_ 2651930665 Digit_07_DCU_RL 0;
+BA_ "Event trans." SG_ 2651930665 Digit_07_DCU_RL 0;
+BA_ "Accuracy" SG_ 2651930665 Digit_07_DCU_RL "-";
+BA_ "GenSigSendType" SG_ 2651930665 Digit_09_DCU_RL 2;
+BA_ "GenSigInactiveValue" SG_ 2651930665 Digit_09_DCU_RL 0;
+BA_ "Event trans." SG_ 2651930665 Digit_09_DCU_RL 0;
+BA_ "GenSigSendType" SG_ 2651930665 Digit_10_DCU_RL 2;
+BA_ "GenSigInactiveValue" SG_ 2651930665 Digit_10_DCU_RL 0;
+BA_ "Event trans." SG_ 2651930665 Digit_10_DCU_RL 0;
+BA_ "GenSigSendType" SG_ 2651930665 Digit_11_DCU_RL 2;
+BA_ "GenSigInactiveValue" SG_ 2651930665 Digit_11_DCU_RL 0;
+BA_ "Event trans." SG_ 2651930665 Digit_11_DCU_RL 0;
+BA_ "GenSigSendType" SG_ 2651930665 Digit_08_DCU_RL 2;
+BA_ "GenSigInactiveValue" SG_ 2651930665 Digit_08_DCU_RL 0;
+BA_ "Event trans." SG_ 2651930665 Digit_08_DCU_RL 0;
+BA_ "GenSigSendType" SG_ 2651930666 Digit_01_DCU_RR 2;
+BA_ "GenSigInactiveValue" SG_ 2651930666 Digit_01_DCU_RR 0;
+BA_ "Event trans." SG_ 2651930666 Digit_01_DCU_RR 0;
+BA_ "GenSigSendType" SG_ 2651930666 Digit_02_DCU_RR 2;
+BA_ "GenSigInactiveValue" SG_ 2651930666 Digit_02_DCU_RR 0;
+BA_ "Event trans." SG_ 2651930666 Digit_02_DCU_RR 0;
+BA_ "Accuracy" SG_ 2651930666 Digit_02_DCU_RR "-";
+BA_ "GenSigSendType" SG_ 2651930666 Digit_03_DCU_RR 2;
+BA_ "GenSigInactiveValue" SG_ 2651930666 Digit_03_DCU_RR 0;
+BA_ "Event trans." SG_ 2651930666 Digit_03_DCU_RR 0;
+BA_ "Accuracy" SG_ 2651930666 Digit_03_DCU_RR "-";
+BA_ "GenSigSendType" SG_ 2651930666 Digit_04_DCU_RR 2;
+BA_ "GenSigInactiveValue" SG_ 2651930666 Digit_04_DCU_RR 0;
+BA_ "Event trans." SG_ 2651930666 Digit_04_DCU_RR 0;
+BA_ "Accuracy" SG_ 2651930666 Digit_04_DCU_RR "-";
+BA_ "GenSigSendType" SG_ 2651930666 Digit_05_DCU_RR 2;
+BA_ "GenSigInactiveValue" SG_ 2651930666 Digit_05_DCU_RR 0;
+BA_ "Event trans." SG_ 2651930666 Digit_05_DCU_RR 0;
+BA_ "Accuracy" SG_ 2651930666 Digit_05_DCU_RR "-";
+BA_ "GenSigSendType" SG_ 2651930666 Digit_06_DCU_RR 2;
+BA_ "GenSigInactiveValue" SG_ 2651930666 Digit_06_DCU_RR 0;
+BA_ "Event trans." SG_ 2651930666 Digit_06_DCU_RR 0;
+BA_ "Accuracy" SG_ 2651930666 Digit_06_DCU_RR "-";
+BA_ "GenSigSendType" SG_ 2651930666 Digit_07_DCU_RR 2;
+BA_ "GenSigInactiveValue" SG_ 2651930666 Digit_07_DCU_RR 0;
+BA_ "Event trans." SG_ 2651930666 Digit_07_DCU_RR 0;
+BA_ "Accuracy" SG_ 2651930666 Digit_07_DCU_RR "-";
+BA_ "GenSigSendType" SG_ 2651930666 Digit_08_DCU_RR 2;
+BA_ "GenSigInactiveValue" SG_ 2651930666 Digit_08_DCU_RR 0;
+BA_ "Event trans." SG_ 2651930666 Digit_08_DCU_RR 0;
+BA_ "Accuracy" SG_ 2651930666 Digit_08_DCU_RR "-";
+BA_ "GenSigSendType" SG_ 2651930666 Digit_09_DCU_RR 2;
+BA_ "GenSigInactiveValue" SG_ 2651930666 Digit_09_DCU_RR 0;
+BA_ "Event trans." SG_ 2651930666 Digit_09_DCU_RR 0;
+BA_ "GenSigSendType" SG_ 2651930666 Digit_10_DCU_RR 2;
+BA_ "GenSigInactiveValue" SG_ 2651930666 Digit_10_DCU_RR 0;
+BA_ "Event trans." SG_ 2651930666 Digit_10_DCU_RR 0;
+BA_ "GenSigSendType" SG_ 2651930666 Digit_11_DCU_RR 2;
+BA_ "GenSigInactiveValue" SG_ 2651930666 Digit_11_DCU_RR 0;
+BA_ "Event trans." SG_ 2651930666 Digit_11_DCU_RR 0;
+BA_ "GenSigSendType" SG_ 2651930754 Digit_06_FLU_XX 2;
+BA_ "GenSigInactiveValue" SG_ 2651930754 Digit_06_FLU_XX 0;
+BA_ "Event trans." SG_ 2651930754 Digit_06_FLU_XX 0;
+BA_ "Accuracy" SG_ 2651930754 Digit_06_FLU_XX "-";
+BA_ "GenSigSendType" SG_ 2651930754 Digit_02_FLU_XX 2;
+BA_ "GenSigInactiveValue" SG_ 2651930754 Digit_02_FLU_XX 0;
+BA_ "Event trans." SG_ 2651930754 Digit_02_FLU_XX 0;
+BA_ "Accuracy" SG_ 2651930754 Digit_02_FLU_XX "-";
+BA_ "GenSigSendType" SG_ 2651930754 Digit_01_FLU_XX 2;
+BA_ "GenSigInactiveValue" SG_ 2651930754 Digit_01_FLU_XX 0;
+BA_ "Event trans." SG_ 2651930754 Digit_01_FLU_XX 0;
+BA_ "Accuracy" SG_ 2651930754 Digit_01_FLU_XX "-";
+BA_ "GenSigSendType" SG_ 2651930754 Digit_03_FLU_XX 2;
+BA_ "GenSigInactiveValue" SG_ 2651930754 Digit_03_FLU_XX 0;
+BA_ "Event trans." SG_ 2651930754 Digit_03_FLU_XX 0;
+BA_ "Accuracy" SG_ 2651930754 Digit_03_FLU_XX "-";
+BA_ "GenSigSendType" SG_ 2651930754 Digit_04_FLU_XX 2;
+BA_ "GenSigInactiveValue" SG_ 2651930754 Digit_04_FLU_XX 0;
+BA_ "Event trans." SG_ 2651930754 Digit_04_FLU_XX 0;
+BA_ "Accuracy" SG_ 2651930754 Digit_04_FLU_XX "-";
+BA_ "GenSigSendType" SG_ 2651930754 Digit_05_FLU_XX 2;
+BA_ "GenSigInactiveValue" SG_ 2651930754 Digit_05_FLU_XX 0;
+BA_ "Event trans." SG_ 2651930754 Digit_05_FLU_XX 0;
+BA_ "Accuracy" SG_ 2651930754 Digit_05_FLU_XX "-";
+BA_ "GenSigSendType" SG_ 2651930754 Digit_07_FLU_XX 2;
+BA_ "GenSigInactiveValue" SG_ 2651930754 Digit_07_FLU_XX 0;
+BA_ "Event trans." SG_ 2651930754 Digit_07_FLU_XX 0;
+BA_ "Accuracy" SG_ 2651930754 Digit_07_FLU_XX "-";
+BA_ "GenSigSendType" SG_ 2651930754 Digit_08_FLU_XX 2;
+BA_ "GenSigInactiveValue" SG_ 2651930754 Digit_08_FLU_XX 0;
+BA_ "Event trans." SG_ 2651930754 Digit_08_FLU_XX 0;
+BA_ "Accuracy" SG_ 2651930754 Digit_08_FLU_XX "-";
+BA_ "GenSigSendType" SG_ 2651930754 Digit_09_FLU_XX 2;
+BA_ "GenSigInactiveValue" SG_ 2651930754 Digit_09_FLU_XX 0;
+BA_ "Event trans." SG_ 2651930754 Digit_09_FLU_XX 0;
+BA_ "Accuracy" SG_ 2651930754 Digit_09_FLU_XX "-";
+BA_ "GenSigSendType" SG_ 2651930754 Digit_10_FLU_XX 2;
+BA_ "GenSigInactiveValue" SG_ 2651930754 Digit_10_FLU_XX 0;
+BA_ "Event trans." SG_ 2651930754 Digit_10_FLU_XX 0;
+BA_ "Accuracy" SG_ 2651930754 Digit_10_FLU_XX "-";
+BA_ "GenSigSendType" SG_ 2651930754 Digit_11_FLU_XX 2;
+BA_ "GenSigInactiveValue" SG_ 2651930754 Digit_11_FLU_XX 0;
+BA_ "Event trans." SG_ 2651930754 Digit_11_FLU_XX 0;
+BA_ "Accuracy" SG_ 2651930754 Digit_11_FLU_XX "-";
+BA_ "GenSigSendType" SG_ 1251 FREE_4 0;
+BA_ "GenSigInactiveValue" SG_ 1251 FREE_4 0;
+BA_ "Event trans." SG_ 1251 FREE_4 1;
+BA_ "GenSigSendType" SG_ 1251 WL_CALIB_STS_FD 0;
+BA_ "GenSigInactiveValue" SG_ 1251 WL_CALIB_STS_FD 0;
+BA_ "GenSigStartValue" SG_ 1251 WL_CALIB_STS_FD 1;
+BA_ "Event trans." SG_ 1251 WL_CALIB_STS_FD 1;
+BA_ "GenSigSendType" SG_ 1251 WL_POSITION_STATUS_FD 0;
+BA_ "GenSigInactiveValue" SG_ 1251 WL_POSITION_STATUS_FD 0;
+BA_ "GenSigStartValue" SG_ 1251 WL_POSITION_STATUS_FD 3;
+BA_ "Event trans." SG_ 1251 WL_POSITION_STATUS_FD 0;
+BA_ "GenSigSendType" SG_ 1251 WL_MVMNT_FD 0;
+BA_ "GenSigInactiveValue" SG_ 1251 WL_MVMNT_FD 0;
+BA_ "GenSigStartValue" SG_ 1251 WL_MVMNT_FD 0;
+BA_ "Event trans." SG_ 1251 WL_MVMNT_FD 1;
+BA_ "GenSigSendType" SG_ 1251 CHILD_SECURITY_RQST 0;
+BA_ "GenSigInactiveValue" SG_ 1251 CHILD_SECURITY_RQST 0;
+BA_ "GenSigStartValue" SG_ 1251 CHILD_SECURITY_RQST 0;
+BA_ "Event trans." SG_ 1251 CHILD_SECURITY_RQST 0;
+BA_ "GenSigSendType" SG_ 1251 DOOR_OPENING_STATE_FD 0;
+BA_ "GenSigInactiveValue" SG_ 1251 DOOR_OPENING_STATE_FD 0;
+BA_ "GenSigStartValue" SG_ 1251 DOOR_OPENING_STATE_FD 0;
+BA_ "Event trans." SG_ 1251 DOOR_OPENING_STATE_FD 0;
+BA_ "GenSigSendType" SG_ 1251 LOCK_PUSH_USER_RQST_FD 0;
+BA_ "GenSigInactiveValue" SG_ 1251 LOCK_PUSH_USER_RQST_FD 0;
+BA_ "GenSigStartValue" SG_ 1251 LOCK_PUSH_USER_RQST_FD 0;
+BA_ "Event trans." SG_ 1251 LOCK_PUSH_USER_RQST_FD 0;
+BA_ "GenSigSendType" SG_ 1251 UN_LOCK_PUSH_USER_RQST_FD 0;
+BA_ "GenSigInactiveValue" SG_ 1251 UN_LOCK_PUSH_USER_RQST_FD 0;
+BA_ "GenSigStartValue" SG_ 1251 UN_LOCK_PUSH_USER_RQST_FD 0;
+BA_ "Event trans." SG_ 1251 UN_LOCK_PUSH_USER_RQST_FD 0;
+BA_ "GenSigSendType" SG_ 1251 DOOR_KEY_RQST_FD 0;
+BA_ "GenSigInactiveValue" SG_ 1251 DOOR_KEY_RQST_FD 0;
+BA_ "GenSigStartValue" SG_ 1251 DOOR_KEY_RQST_FD 0;
+BA_ "Event trans." SG_ 1251 DOOR_KEY_RQST_FD 0;
+BA_ "GenSigSendType" SG_ 1251 INT_HANDLE_ACT_STATUS_FD 0;
+BA_ "GenSigInactiveValue" SG_ 1251 INT_HANDLE_ACT_STATUS_FD 0;
+BA_ "GenSigStartValue" SG_ 1251 INT_HANDLE_ACT_STATUS_FD 0;
+BA_ "Event trans." SG_ 1251 INT_HANDLE_ACT_STATUS_FD 0;
+BA_ "GenSigSendType" SG_ 1251 DOOR_LOCKING_STATE_FD 0;
+BA_ "GenSigInactiveValue" SG_ 1251 DOOR_LOCKING_STATE_FD 0;
+BA_ "GenSigStartValue" SG_ 1251 DOOR_LOCKING_STATE_FD 2;
+BA_ "Event trans." SG_ 1251 DOOR_LOCKING_STATE_FD 0;
+BA_ "GenSigSendType" SG_ 1251 WL_USER_DISTANT_CMD_FP 0;
+BA_ "GenSigInactiveValue" SG_ 1251 WL_USER_DISTANT_CMD_FP 0;
+BA_ "GenSigStartValue" SG_ 1251 WL_USER_DISTANT_CMD_FP 0;
+BA_ "Event trans." SG_ 1251 WL_USER_DISTANT_CMD_FP 0;
+BA_ "GenSigSendType" SG_ 1251 WL_USER_DISTANT_CMD_RL 0;
+BA_ "GenSigInactiveValue" SG_ 1251 WL_USER_DISTANT_CMD_RL 0;
+BA_ "GenSigStartValue" SG_ 1251 WL_USER_DISTANT_CMD_RL 0;
+BA_ "Event trans." SG_ 1251 WL_USER_DISTANT_CMD_RL 0;
+BA_ "GenSigSendType" SG_ 1251 WL_USER_DISTANT_CMD_RR 0;
+BA_ "GenSigInactiveValue" SG_ 1251 WL_USER_DISTANT_CMD_RR 0;
+BA_ "GenSigStartValue" SG_ 1251 WL_USER_DISTANT_CMD_RR 0;
+BA_ "Event trans." SG_ 1251 WL_USER_DISTANT_CMD_RR 0;
+BA_ "GenSigSendType" SG_ 1251 WL_POSITION_STEP_FD 0;
+BA_ "GenSigInactiveValue" SG_ 1251 WL_POSITION_STEP_FD 0;
+BA_ "GenSigStartValue" SG_ 1251 WL_POSITION_STEP_FD 2047;
+BA_ "Event trans." SG_ 1251 WL_POSITION_STEP_FD 1;
+BA_ "GenSigSendType" SG_ 1251 D_EXT_MIR_ADJ_FAIL_STS 0;
+BA_ "GenSigInactiveValue" SG_ 1251 D_EXT_MIR_ADJ_FAIL_STS 0;
+BA_ "GenSigStartValue" SG_ 1251 D_EXT_MIR_ADJ_FAIL_STS 0;
+BA_ "Event trans." SG_ 1251 D_EXT_MIR_ADJ_FAIL_STS 1;
+BA_ "GenSigSendType" SG_ 1251 RVM_FOLD_MIRR_SELEC 0;
+BA_ "GenSigInactiveValue" SG_ 1251 RVM_FOLD_MIRR_SELEC 0;
+BA_ "GenSigStartValue" SG_ 1251 RVM_FOLD_MIRR_SELEC 2;
+BA_ "Event trans." SG_ 1251 RVM_FOLD_MIRR_SELEC 1;
+BA_ "GenSigSendType" SG_ 1251 E2E_CRC_DCU_D_DATA_1 0;
+BA_ "GenSigInactiveValue" SG_ 1251 E2E_CRC_DCU_D_DATA_1 0;
+BA_ "Event trans." SG_ 1251 E2E_CRC_DCU_D_DATA_1 1;
+BA_ "GenSigSendType" SG_ 1251 E2E_ALIVE_DCU_D_DATA_1 0;
+BA_ "GenSigInactiveValue" SG_ 1251 E2E_ALIVE_DCU_D_DATA_1 0;
+BA_ "Event trans." SG_ 1251 E2E_ALIVE_DCU_D_DATA_1 1;
+BA_ "GenSigSendType" SG_ 1319 D_EXT_MIR_VERT_MOV_STS 1;
+BA_ "GenSigInactiveValue" SG_ 1319 D_EXT_MIR_VERT_MOV_STS 0;
+BA_ "GenSigStartValue" SG_ 1319 D_EXT_MIR_VERT_MOV_STS 0;
+BA_ "Event trans." SG_ 1319 D_EXT_MIR_VERT_MOV_STS 1;
+BA_ "GenSigSendType" SG_ 1319 D_EXT_MIR_HOR_MOV_STS 1;
+BA_ "GenSigInactiveValue" SG_ 1319 D_EXT_MIR_HOR_MOV_STS 0;
+BA_ "GenSigStartValue" SG_ 1319 D_EXT_MIR_HOR_MOV_STS 0;
+BA_ "Event trans." SG_ 1319 D_EXT_MIR_HOR_MOV_STS 1;
+BA_ "GenSigSendType" SG_ 1319 EXT_TEMP_RAW_DEG_C 1;
+BA_ "GenSigInactiveValue" SG_ 1319 EXT_TEMP_RAW_DEG_C 0;
+BA_ "GenSigStartValue" SG_ 1319 EXT_TEMP_RAW_DEG_C 4095;
+BA_ "Event trans." SG_ 1319 EXT_TEMP_RAW_DEG_C 1;
+BA_ "GenSigSendType" SG_ 1319 EXT_TEMP_FAILURE 1;
+BA_ "GenSigInactiveValue" SG_ 1319 EXT_TEMP_FAILURE 0;
+BA_ "GenSigStartValue" SG_ 1319 EXT_TEMP_FAILURE 0;
+BA_ "Event trans." SG_ 1319 EXT_TEMP_FAILURE 1;
+BA_ "GenSigSendType" SG_ 1319 EXT_TEMP_RAW_VOL 1;
+BA_ "GenSigInactiveValue" SG_ 1319 EXT_TEMP_RAW_VOL 0;
+BA_ "GenSigStartValue" SG_ 1319 EXT_TEMP_RAW_VOL 511;
+BA_ "Event trans." SG_ 1319 EXT_TEMP_RAW_VOL 1;
+BA_ "GenSigSendType" SG_ 1252 FREE_4 0;
+BA_ "GenSigInactiveValue" SG_ 1252 FREE_4 0;
+BA_ "Event trans." SG_ 1252 FREE_4 1;
+BA_ "GenSigSendType" SG_ 1252 WL_CALIB_STS_FP 0;
+BA_ "GenSigInactiveValue" SG_ 1252 WL_CALIB_STS_FP 0;
+BA_ "GenSigStartValue" SG_ 1252 WL_CALIB_STS_FP 1;
+BA_ "Event trans." SG_ 1252 WL_CALIB_STS_FP 1;
+BA_ "GenSigSendType" SG_ 1252 WL_POSITION_STATUS_FP 0;
+BA_ "GenSigInactiveValue" SG_ 1252 WL_POSITION_STATUS_FP 0;
+BA_ "GenSigStartValue" SG_ 1252 WL_POSITION_STATUS_FP 3;
+BA_ "Event trans." SG_ 1252 WL_POSITION_STATUS_FP 0;
+BA_ "GenSigSendType" SG_ 1252 WL_MVMNT_FP 0;
+BA_ "GenSigInactiveValue" SG_ 1252 WL_MVMNT_FP 0;
+BA_ "GenSigStartValue" SG_ 1252 WL_MVMNT_FP 0;
+BA_ "Event trans." SG_ 1252 WL_MVMNT_FP 1;
+BA_ "GenSigSendType" SG_ 1252 DOOR_OPENING_STATE_FP 0;
+BA_ "GenSigInactiveValue" SG_ 1252 DOOR_OPENING_STATE_FP 0;
+BA_ "GenSigStartValue" SG_ 1252 DOOR_OPENING_STATE_FP 0;
+BA_ "Event trans." SG_ 1252 DOOR_OPENING_STATE_FP 0;
+BA_ "GenSigSendType" SG_ 1252 LOCK_PUSH_USER_RQST_FP 0;
+BA_ "GenSigInactiveValue" SG_ 1252 LOCK_PUSH_USER_RQST_FP 0;
+BA_ "GenSigStartValue" SG_ 1252 LOCK_PUSH_USER_RQST_FP 0;
+BA_ "Event trans." SG_ 1252 LOCK_PUSH_USER_RQST_FP 0;
+BA_ "GenSigSendType" SG_ 1252 UN_LOCK_PUSH_USER_RQST_FP 0;
+BA_ "GenSigInactiveValue" SG_ 1252 UN_LOCK_PUSH_USER_RQST_FP 0;
+BA_ "GenSigStartValue" SG_ 1252 UN_LOCK_PUSH_USER_RQST_FP 0;
+BA_ "Event trans." SG_ 1252 UN_LOCK_PUSH_USER_RQST_FP 0;
+BA_ "GenSigSendType" SG_ 1252 DOOR_KEY_RQST_FP 0;
+BA_ "GenSigInactiveValue" SG_ 1252 DOOR_KEY_RQST_FP 0;
+BA_ "GenSigStartValue" SG_ 1252 DOOR_KEY_RQST_FP 0;
+BA_ "Event trans." SG_ 1252 DOOR_KEY_RQST_FP 0;
+BA_ "GenSigSendType" SG_ 1252 INT_HANDLE_ACT_STATUS_FP 0;
+BA_ "GenSigInactiveValue" SG_ 1252 INT_HANDLE_ACT_STATUS_FP 0;
+BA_ "GenSigStartValue" SG_ 1252 INT_HANDLE_ACT_STATUS_FP 0;
+BA_ "Event trans." SG_ 1252 INT_HANDLE_ACT_STATUS_FP 0;
+BA_ "GenSigSendType" SG_ 1252 DOOR_LOCKING_STATE_FP 0;
+BA_ "GenSigInactiveValue" SG_ 1252 DOOR_LOCKING_STATE_FP 0;
+BA_ "GenSigStartValue" SG_ 1252 DOOR_LOCKING_STATE_FP 2;
+BA_ "Event trans." SG_ 1252 DOOR_LOCKING_STATE_FP 0;
+BA_ "GenSigSendType" SG_ 1252 WL_POSITION_STEP_FP 0;
+BA_ "GenSigInactiveValue" SG_ 1252 WL_POSITION_STEP_FP 0;
+BA_ "GenSigStartValue" SG_ 1252 WL_POSITION_STEP_FP 2047;
+BA_ "Event trans." SG_ 1252 WL_POSITION_STEP_FP 1;
+BA_ "GenSigSendType" SG_ 1252 ROW_EXT_MIR_ADJ_FAIL_STS 0;
+BA_ "GenSigInactiveValue" SG_ 1252 ROW_EXT_MIR_ADJ_FAIL_STS 0;
+BA_ "GenSigStartValue" SG_ 1252 ROW_EXT_MIR_ADJ_FAIL_STS 0;
+BA_ "Event trans." SG_ 1252 ROW_EXT_MIR_ADJ_FAIL_STS 1;
+BA_ "GenSigSendType" SG_ 1252 E2E_CRC_DCU_P_DATA_1 0;
+BA_ "GenSigInactiveValue" SG_ 1252 E2E_CRC_DCU_P_DATA_1 0;
+BA_ "Event trans." SG_ 1252 E2E_CRC_DCU_P_DATA_1 1;
+BA_ "GenSigSendType" SG_ 1252 E2E_ALIVE_DCU_P_DATA_1 0;
+BA_ "GenSigInactiveValue" SG_ 1252 E2E_ALIVE_DCU_P_DATA_1 0;
+BA_ "Event trans." SG_ 1252 E2E_ALIVE_DCU_P_DATA_1 1;
+BA_ "GenSigSendType" SG_ 1320 EXT_TEMP_RAW_DEG_C 1;
+BA_ "GenSigInactiveValue" SG_ 1320 EXT_TEMP_RAW_DEG_C 0;
+BA_ "GenSigStartValue" SG_ 1320 EXT_TEMP_RAW_DEG_C 4095;
+BA_ "Event trans." SG_ 1320 EXT_TEMP_RAW_DEG_C 1;
+BA_ "GenSigSendType" SG_ 1320 EXT_TEMP_FAILURE 1;
+BA_ "GenSigInactiveValue" SG_ 1320 EXT_TEMP_FAILURE 0;
+BA_ "GenSigStartValue" SG_ 1320 EXT_TEMP_FAILURE 0;
+BA_ "Event trans." SG_ 1320 EXT_TEMP_FAILURE 1;
+BA_ "GenSigSendType" SG_ 1320 EXT_TEMP_RAW_VOL 1;
+BA_ "GenSigInactiveValue" SG_ 1320 EXT_TEMP_RAW_VOL 0;
+BA_ "GenSigStartValue" SG_ 1320 EXT_TEMP_RAW_VOL 511;
+BA_ "Event trans." SG_ 1320 EXT_TEMP_RAW_VOL 1;
+BA_ "GenSigSendType" SG_ 1253 WL_CALIB_STS_RL 0;
+BA_ "GenSigInactiveValue" SG_ 1253 WL_CALIB_STS_RL 0;
+BA_ "GenSigStartValue" SG_ 1253 WL_CALIB_STS_RL 1;
+BA_ "Event trans." SG_ 1253 WL_CALIB_STS_RL 1;
+BA_ "GenSigSendType" SG_ 1253 WL_POSITION_STATUS_RL 0;
+BA_ "GenSigInactiveValue" SG_ 1253 WL_POSITION_STATUS_RL 0;
+BA_ "GenSigStartValue" SG_ 1253 WL_POSITION_STATUS_RL 3;
+BA_ "Event trans." SG_ 1253 WL_POSITION_STATUS_RL 0;
+BA_ "GenSigSendType" SG_ 1253 WL_MVMNT_RL 0;
+BA_ "GenSigInactiveValue" SG_ 1253 WL_MVMNT_RL 0;
+BA_ "GenSigStartValue" SG_ 1253 WL_MVMNT_RL 0;
+BA_ "Event trans." SG_ 1253 WL_MVMNT_RL 1;
+BA_ "GenSigSendType" SG_ 1253 DOOR_CHILD_LATCH_STATE_RL 0;
+BA_ "GenSigInactiveValue" SG_ 1253 DOOR_CHILD_LATCH_STATE_RL 0;
+BA_ "GenSigStartValue" SG_ 1253 DOOR_CHILD_LATCH_STATE_RL 0;
+BA_ "Event trans." SG_ 1253 DOOR_CHILD_LATCH_STATE_RL 0;
+BA_ "GenSigSendType" SG_ 1253 DOOR_OPENING_STATE_RL 0;
+BA_ "GenSigInactiveValue" SG_ 1253 DOOR_OPENING_STATE_RL 0;
+BA_ "GenSigStartValue" SG_ 1253 DOOR_OPENING_STATE_RL 0;
+BA_ "Event trans." SG_ 1253 DOOR_OPENING_STATE_RL 0;
+BA_ "GenSigSendType" SG_ 1253 INT_HANDLE_ACT_STATUS_RL 0;
+BA_ "GenSigInactiveValue" SG_ 1253 INT_HANDLE_ACT_STATUS_RL 0;
+BA_ "GenSigStartValue" SG_ 1253 INT_HANDLE_ACT_STATUS_RL 0;
+BA_ "Event trans." SG_ 1253 INT_HANDLE_ACT_STATUS_RL 0;
+BA_ "GenSigSendType" SG_ 1253 DOOR_LOCKING_STATE_RL 0;
+BA_ "GenSigInactiveValue" SG_ 1253 DOOR_LOCKING_STATE_RL 0;
+BA_ "GenSigStartValue" SG_ 1253 DOOR_LOCKING_STATE_RL 2;
+BA_ "Event trans." SG_ 1253 DOOR_LOCKING_STATE_RL 0;
+BA_ "GenSigSendType" SG_ 1253 WL_POSITION_STEP_RL 0;
+BA_ "GenSigInactiveValue" SG_ 1253 WL_POSITION_STEP_RL 0;
+BA_ "GenSigStartValue" SG_ 1253 WL_POSITION_STEP_RL 2047;
+BA_ "Event trans." SG_ 1253 WL_POSITION_STEP_RL 1;
+BA_ "GenSigSendType" SG_ 1254 WL_CALIB_STS_RR 0;
+BA_ "GenSigInactiveValue" SG_ 1254 WL_CALIB_STS_RR 0;
+BA_ "GenSigStartValue" SG_ 1254 WL_CALIB_STS_RR 1;
+BA_ "Event trans." SG_ 1254 WL_CALIB_STS_RR 1;
+BA_ "GenSigSendType" SG_ 1254 WL_POSITION_STATUS_RR 0;
+BA_ "GenSigInactiveValue" SG_ 1254 WL_POSITION_STATUS_RR 0;
+BA_ "GenSigStartValue" SG_ 1254 WL_POSITION_STATUS_RR 3;
+BA_ "Event trans." SG_ 1254 WL_POSITION_STATUS_RR 0;
+BA_ "GenSigSendType" SG_ 1254 WL_MVMNT_RR 0;
+BA_ "GenSigInactiveValue" SG_ 1254 WL_MVMNT_RR 0;
+BA_ "GenSigStartValue" SG_ 1254 WL_MVMNT_RR 0;
+BA_ "Event trans." SG_ 1254 WL_MVMNT_RR 1;
+BA_ "GenSigSendType" SG_ 1254 DOOR_CHILD_LATCH_STATE_RR 0;
+BA_ "GenSigInactiveValue" SG_ 1254 DOOR_CHILD_LATCH_STATE_RR 0;
+BA_ "GenSigStartValue" SG_ 1254 DOOR_CHILD_LATCH_STATE_RR 0;
+BA_ "Event trans." SG_ 1254 DOOR_CHILD_LATCH_STATE_RR 0;
+BA_ "GenSigSendType" SG_ 1254 DOOR_OPENING_STATE_RR 0;
+BA_ "GenSigInactiveValue" SG_ 1254 DOOR_OPENING_STATE_RR 0;
+BA_ "GenSigStartValue" SG_ 1254 DOOR_OPENING_STATE_RR 0;
+BA_ "Event trans." SG_ 1254 DOOR_OPENING_STATE_RR 0;
+BA_ "GenSigSendType" SG_ 1254 INT_HANDLE_ACT_STATUS_RR 0;
+BA_ "GenSigInactiveValue" SG_ 1254 INT_HANDLE_ACT_STATUS_RR 0;
+BA_ "GenSigStartValue" SG_ 1254 INT_HANDLE_ACT_STATUS_RR 0;
+BA_ "Event trans." SG_ 1254 INT_HANDLE_ACT_STATUS_RR 0;
+BA_ "GenSigSendType" SG_ 1254 DOOR_LOCKING_STATE_RR 0;
+BA_ "GenSigInactiveValue" SG_ 1254 DOOR_LOCKING_STATE_RR 0;
+BA_ "GenSigStartValue" SG_ 1254 DOOR_LOCKING_STATE_RR 2;
+BA_ "Event trans." SG_ 1254 DOOR_LOCKING_STATE_RR 0;
+BA_ "GenSigSendType" SG_ 1254 WL_POSITION_STEP_RR 0;
+BA_ "GenSigInactiveValue" SG_ 1254 WL_POSITION_STEP_RR 0;
+BA_ "GenSigStartValue" SG_ 1254 WL_POSITION_STEP_RR 2047;
+BA_ "Event trans." SG_ 1254 WL_POSITION_STEP_RR 1;
+BA_ "GenSigSendType" SG_ 2564554481 N_PDU 2;
+BA_ "GenSigInactiveValue" SG_ 2564554481 N_PDU 0;
+BA_ "Event trans." SG_ 2564554481 N_PDU 1;
+BA_ "GenSigSendType" SG_ 2564431601 N_PDU 2;
+BA_ "GenSigInactiveValue" SG_ 2564431601 N_PDU 0;
+BA_ "Event trans." SG_ 2564431601 N_PDU 1;
+BA_ "GenSigSendType" SG_ 2564434417 N_PDU 2;
+BA_ "GenSigInactiveValue" SG_ 2564434417 N_PDU 0;
+BA_ "Event trans." SG_ 2564434417 N_PDU 1;
+BA_ "GenSigSendType" SG_ 2564434673 N_PDU 2;
+BA_ "GenSigInactiveValue" SG_ 2564434673 N_PDU 0;
+BA_ "Event trans." SG_ 2564434673 N_PDU 1;
+BA_ "GenSigSendType" SG_ 2564434929 N_PDU 2;
+BA_ "GenSigInactiveValue" SG_ 2564434929 N_PDU 0;
+BA_ "Event trans." SG_ 2564434929 N_PDU 1;
+BA_ "GenSigSendType" SG_ 2564481265 N_PDU 2;
+BA_ "GenSigInactiveValue" SG_ 2564481265 N_PDU 0;
+BA_ "Event trans." SG_ 2564481265 N_PDU 1;
+BA_ "GenSigSendType" SG_ 2564485406 N_PDU 2;
+BA_ "GenSigInactiveValue" SG_ 2564485406 N_PDU 0;
+BA_ "Event trans." SG_ 2564485406 N_PDU 1;
+BA_ "GenSigSendType" SG_ 2564485417 N_PDU 2;
+BA_ "GenSigInactiveValue" SG_ 2564485417 N_PDU 0;
+BA_ "Event trans." SG_ 2564485417 N_PDU 1;
+BA_ "GenSigSendType" SG_ 2564485418 N_PDU 2;
+BA_ "GenSigInactiveValue" SG_ 2564485418 N_PDU 0;
+BA_ "Event trans." SG_ 2564485418 N_PDU 1;
+BA_ "GenSigSendType" SG_ 2564485419 N_PDU 2;
+BA_ "GenSigInactiveValue" SG_ 2564485419 N_PDU 0;
+BA_ "Event trans." SG_ 2564485419 N_PDU 1;
+BA_ "GenSigSendType" SG_ 2564485600 N_PDU 2;
+BA_ "GenSigInactiveValue" SG_ 2564485600 N_PDU 0;
+BA_ "Event trans." SG_ 2564485600 N_PDU 1;
+BA_ "GenSigSendType" SG_ 2654339111 DES_DCU_D 1;
+BA_ "GenSigInactiveValue" SG_ 2654339111 DES_DCU_D 0;
+BA_ "GenSigStartValue" SG_ 2654339111 DES_DCU_D 0;
+BA_ "Event trans." SG_ 2654339111 DES_DCU_D 1;
+BA_ "GenSigSendType" SG_ 2654339111 EOL_DCU_D 1;
+BA_ "GenSigInactiveValue" SG_ 2654339111 EOL_DCU_D 0;
+BA_ "GenSigStartValue" SG_ 2654339111 EOL_DCU_D 0;
+BA_ "Event trans." SG_ 2654339111 EOL_DCU_D 1;
+BA_ "GenSigSendType" SG_ 2654339111 CurrentFailSts_DCU_D 1;
+BA_ "GenSigInactiveValue" SG_ 2654339111 CurrentFailSts_DCU_D 0;
+BA_ "GenSigStartValue" SG_ 2654339111 CurrentFailSts_DCU_D 0;
+BA_ "Event trans." SG_ 2654339111 CurrentFailSts_DCU_D 1;
+BA_ "GenSigSendType" SG_ 2654339111 GenericFailSts_DCU_D 1;
+BA_ "GenSigInactiveValue" SG_ 2654339111 GenericFailSts_DCU_D 0;
+BA_ "Event trans." SG_ 2654339111 GenericFailSts_DCU_D 1;
+BA_ "GenSigSendType" SG_ 2654339112 DES_DCU_P 1;
+BA_ "GenSigInactiveValue" SG_ 2654339112 DES_DCU_P 0;
+BA_ "GenSigStartValue" SG_ 2654339112 DES_DCU_P 0;
+BA_ "Event trans." SG_ 2654339112 DES_DCU_P 1;
+BA_ "GenSigSendType" SG_ 2654339112 EOL_DCU_P 1;
+BA_ "GenSigInactiveValue" SG_ 2654339112 EOL_DCU_P 0;
+BA_ "GenSigStartValue" SG_ 2654339112 EOL_DCU_P 0;
+BA_ "Event trans." SG_ 2654339112 EOL_DCU_P 1;
+BA_ "GenSigSendType" SG_ 2654339112 CurrentFailSts_DCU_P 1;
+BA_ "GenSigInactiveValue" SG_ 2654339112 CurrentFailSts_DCU_P 0;
+BA_ "GenSigStartValue" SG_ 2654339112 CurrentFailSts_DCU_P 0;
+BA_ "Event trans." SG_ 2654339112 CurrentFailSts_DCU_P 1;
+BA_ "GenSigSendType" SG_ 2654339112 GenericFailSts_DCU_P 1;
+BA_ "GenSigInactiveValue" SG_ 2654339112 GenericFailSts_DCU_P 0;
+BA_ "Event trans." SG_ 2654339112 GenericFailSts_DCU_P 1;
+BA_ "GenSigSendType" SG_ 2654339113 DES_DCU_RL 1;
+BA_ "GenSigInactiveValue" SG_ 2654339113 DES_DCU_RL 0;
+BA_ "GenSigStartValue" SG_ 2654339113 DES_DCU_RL 0;
+BA_ "Event trans." SG_ 2654339113 DES_DCU_RL 1;
+BA_ "GenSigSendType" SG_ 2654339113 EOL_DCU_RL 1;
+BA_ "GenSigInactiveValue" SG_ 2654339113 EOL_DCU_RL 0;
+BA_ "GenSigStartValue" SG_ 2654339113 EOL_DCU_RL 0;
+BA_ "Event trans." SG_ 2654339113 EOL_DCU_RL 1;
+BA_ "GenSigSendType" SG_ 2654339113 CurrentFailSts_DCU_RL 1;
+BA_ "GenSigInactiveValue" SG_ 2654339113 CurrentFailSts_DCU_RL 0;
+BA_ "GenSigStartValue" SG_ 2654339113 CurrentFailSts_DCU_RL 0;
+BA_ "Event trans." SG_ 2654339113 CurrentFailSts_DCU_RL 1;
+BA_ "GenSigSendType" SG_ 2654339113 GenericFailSts_DCU_RL 1;
+BA_ "GenSigInactiveValue" SG_ 2654339113 GenericFailSts_DCU_RL 0;
+BA_ "Event trans." SG_ 2654339113 GenericFailSts_DCU_RL 1;
+BA_ "GenSigSendType" SG_ 2654339114 DES_DCU_RR 1;
+BA_ "GenSigInactiveValue" SG_ 2654339114 DES_DCU_RR 0;
+BA_ "GenSigStartValue" SG_ 2654339114 DES_DCU_RR 0;
+BA_ "Event trans." SG_ 2654339114 DES_DCU_RR 1;
+BA_ "GenSigSendType" SG_ 2654339114 EOL_DCU_RR 1;
+BA_ "GenSigInactiveValue" SG_ 2654339114 EOL_DCU_RR 0;
+BA_ "GenSigStartValue" SG_ 2654339114 EOL_DCU_RR 0;
+BA_ "Event trans." SG_ 2654339114 EOL_DCU_RR 1;
+BA_ "GenSigSendType" SG_ 2654339114 CurrentFailSts_DCU_RR 1;
+BA_ "GenSigInactiveValue" SG_ 2654339114 CurrentFailSts_DCU_RR 0;
+BA_ "GenSigStartValue" SG_ 2654339114 CurrentFailSts_DCU_RR 0;
+BA_ "Event trans." SG_ 2654339114 CurrentFailSts_DCU_RR 1;
+BA_ "GenSigSendType" SG_ 2654339114 GenericFailSts_DCU_RR 1;
+BA_ "GenSigInactiveValue" SG_ 2654339114 GenericFailSts_DCU_RR 0;
+BA_ "Event trans." SG_ 2654339114 GenericFailSts_DCU_RR 1;
+BA_ "GenSigSendType" SG_ 2654339202 DES_FLU_XX 1;
+BA_ "GenSigInactiveValue" SG_ 2654339202 DES_FLU_XX 0;
+BA_ "GenSigStartValue" SG_ 2654339202 DES_FLU_XX 0;
+BA_ "Event trans." SG_ 2654339202 DES_FLU_XX 1;
+BA_ "GenSigSendType" SG_ 2654339202 EOL_FLU_XX 1;
+BA_ "GenSigInactiveValue" SG_ 2654339202 EOL_FLU_XX 0;
+BA_ "GenSigStartValue" SG_ 2654339202 EOL_FLU_XX 0;
+BA_ "Event trans." SG_ 2654339202 EOL_FLU_XX 1;
+BA_ "GenSigSendType" SG_ 2654339202 CurrentFailSts_FLU_XX 1;
+BA_ "GenSigInactiveValue" SG_ 2654339202 CurrentFailSts_FLU_XX 0;
+BA_ "GenSigStartValue" SG_ 2654339202 CurrentFailSts_FLU_XX 0;
+BA_ "Event trans." SG_ 2654339202 CurrentFailSts_FLU_XX 1;
+BA_ "GenSigSendType" SG_ 2654339202 GenericFailSts_FLU_XX 1;
+BA_ "GenSigInactiveValue" SG_ 2654339202 GenericFailSts_FLU_XX 0;
+BA_ "Event trans." SG_ 2654339202 GenericFailSts_FLU_XX 1;
+BA_ "GenSigSendType" SG_ 2654502951 FREE_1 1;
+BA_ "GenSigInactiveValue" SG_ 2654502951 FREE_1 0;
+BA_ "Event trans." SG_ 2654502951 FREE_1 1;
+BA_ "GenSigSendType" SG_ 2654502951 LOST_COM 1;
+BA_ "GenSigInactiveValue" SG_ 2654502951 LOST_COM 0;
+BA_ "Event trans." SG_ 2654502951 LOST_COM 1;
+BA_ "GenSigSendType" SG_ 2654502951 NM_STATE 1;
+BA_ "GenSigInactiveValue" SG_ 2654502951 NM_STATE 0;
+BA_ "Event trans." SG_ 2654502951 NM_STATE 1;
+BA_ "GenSigSendType" SG_ 2654502951 RESERVED_1 1;
+BA_ "GenSigInactiveValue" SG_ 2654502951 RESERVED_1 0;
+BA_ "Event trans." SG_ 2654502951 RESERVED_1 1;
+BA_ "GenSigSendType" SG_ 2654502952 FREE_1 1;
+BA_ "GenSigInactiveValue" SG_ 2654502952 FREE_1 0;
+BA_ "Event trans." SG_ 2654502952 FREE_1 1;
+BA_ "GenSigSendType" SG_ 2654502952 LOST_COM 1;
+BA_ "GenSigInactiveValue" SG_ 2654502952 LOST_COM 0;
+BA_ "Event trans." SG_ 2654502952 LOST_COM 1;
+BA_ "GenSigSendType" SG_ 2654502952 NM_STATE 1;
+BA_ "GenSigInactiveValue" SG_ 2654502952 NM_STATE 0;
+BA_ "Event trans." SG_ 2654502952 NM_STATE 1;
+BA_ "GenSigSendType" SG_ 2654502952 RESERVED_1 1;
+BA_ "GenSigInactiveValue" SG_ 2654502952 RESERVED_1 0;
+BA_ "Event trans." SG_ 2654502952 RESERVED_1 1;
+BA_ "GenSigSendType" SG_ 2654502953 FREE_1 1;
+BA_ "GenSigInactiveValue" SG_ 2654502953 FREE_1 0;
+BA_ "Event trans." SG_ 2654502953 FREE_1 1;
+BA_ "GenSigSendType" SG_ 2654502953 LOST_COM 1;
+BA_ "GenSigInactiveValue" SG_ 2654502953 LOST_COM 0;
+BA_ "Event trans." SG_ 2654502953 LOST_COM 1;
+BA_ "GenSigSendType" SG_ 2654502953 NM_STATE 1;
+BA_ "GenSigInactiveValue" SG_ 2654502953 NM_STATE 0;
+BA_ "Event trans." SG_ 2654502953 NM_STATE 1;
+BA_ "GenSigSendType" SG_ 2654502953 RESERVED_1 1;
+BA_ "GenSigInactiveValue" SG_ 2654502953 RESERVED_1 0;
+BA_ "Event trans." SG_ 2654502953 RESERVED_1 1;
+BA_ "GenSigSendType" SG_ 2654502954 FREE_1 1;
+BA_ "GenSigInactiveValue" SG_ 2654502954 FREE_1 0;
+BA_ "Event trans." SG_ 2654502954 FREE_1 1;
+BA_ "GenSigSendType" SG_ 2654502954 LOST_COM 1;
+BA_ "GenSigInactiveValue" SG_ 2654502954 LOST_COM 0;
+BA_ "Event trans." SG_ 2654502954 LOST_COM 1;
+BA_ "GenSigSendType" SG_ 2654502954 NM_STATE 1;
+BA_ "GenSigInactiveValue" SG_ 2654502954 NM_STATE 0;
+BA_ "Event trans." SG_ 2654502954 NM_STATE 1;
+BA_ "GenSigSendType" SG_ 2654502954 RESERVED_1 1;
+BA_ "GenSigInactiveValue" SG_ 2654502954 RESERVED_1 0;
+BA_ "Event trans." SG_ 2654502954 RESERVED_1 1;
+BA_ "GenSigSendType" SG_ 2654503042 FREE_1 1;
+BA_ "GenSigInactiveValue" SG_ 2654503042 FREE_1 0;
+BA_ "Event trans." SG_ 2654503042 FREE_1 1;
+BA_ "GenSigSendType" SG_ 2654503042 LOST_COM 1;
+BA_ "GenSigInactiveValue" SG_ 2654503042 LOST_COM 0;
+BA_ "Event trans." SG_ 2654503042 LOST_COM 1;
+BA_ "GenSigSendType" SG_ 2654503042 NM_STATE 1;
+BA_ "GenSigInactiveValue" SG_ 2654503042 NM_STATE 0;
+BA_ "Event trans." SG_ 2654503042 NM_STATE 1;
+BA_ "GenSigSendType" SG_ 2654503042 RESERVED_1 1;
+BA_ "GenSigInactiveValue" SG_ 2654503042 RESERVED_1 0;
+BA_ "Event trans." SG_ 2654503042 RESERVED_1 1;
+BA_ "GenSigSendType" SG_ 2654502922 FREE_1 1;
+BA_ "GenSigInactiveValue" SG_ 2654502922 FREE_1 0;
+BA_ "Event trans." SG_ 2654502922 FREE_1 1;
+BA_ "GenSigSendType" SG_ 2654502922 LOST_COM 1;
+BA_ "GenSigInactiveValue" SG_ 2654502922 LOST_COM 0;
+BA_ "Event trans." SG_ 2654502922 LOST_COM 1;
+BA_ "GenSigSendType" SG_ 2654502922 NM_STATE 1;
+BA_ "GenSigInactiveValue" SG_ 2654502922 NM_STATE 0;
+BA_ "Event trans." SG_ 2654502922 NM_STATE 1;
+BA_ "GenSigSendType" SG_ 2654502922 RESERVED_1 1;
+BA_ "GenSigInactiveValue" SG_ 2654502922 RESERVED_1 0;
+BA_ "Event trans." SG_ 2654502922 RESERVED_1 1;
+BA_ "GenSigSendType" SG_ 39 FREE_8 2;
+BA_ "GenSigInactiveValue" SG_ 39 FREE_8 0;
+BA_ "Event trans." SG_ 39 FREE_8 1;
+BA_ "GenSigSendType" SG_ 39 VERSION_SYSTEME 2;
+BA_ "GenSigInactiveValue" SG_ 39 VERSION_SYSTEME 0;
+BA_ "Event trans." SG_ 39 VERSION_SYSTEME 1;
+BA_ "GenSigSendType" SG_ 39 VERSION_APPLI 2;
+BA_ "GenSigInactiveValue" SG_ 39 VERSION_APPLI 0;
+BA_ "Event trans." SG_ 39 VERSION_APPLI 1;
+BA_ "GenSigSendType" SG_ 39 VERSION_SOFT 2;
+BA_ "GenSigInactiveValue" SG_ 39 VERSION_SOFT 0;
+BA_ "Event trans." SG_ 39 VERSION_SOFT 1;
+BA_ "GenSigSendType" SG_ 39 EDITION_SOFT 2;
+BA_ "GenSigInactiveValue" SG_ 39 EDITION_SOFT 0;
+BA_ "Event trans." SG_ 39 EDITION_SOFT 1;
+BA_ "GenSigSendType" SG_ 39 EDITION_CALIB 2;
+BA_ "GenSigInactiveValue" SG_ 39 EDITION_CALIB 0;
+BA_ "Event trans." SG_ 39 EDITION_CALIB 1;
+BA_ "GenSigSendType" SG_ 39 SUPPLIER_CODE_ZA 2;
+BA_ "GenSigInactiveValue" SG_ 39 SUPPLIER_CODE_ZA 0;
+BA_ "Event trans." SG_ 39 SUPPLIER_CODE_ZA 1;
+BA_ "GenSigSendType" SG_ 40 FREE_8 2;
+BA_ "GenSigInactiveValue" SG_ 40 FREE_8 0;
+BA_ "Event trans." SG_ 40 FREE_8 1;
+BA_ "GenSigSendType" SG_ 40 VERSION_SYSTEME 2;
+BA_ "GenSigInactiveValue" SG_ 40 VERSION_SYSTEME 0;
+BA_ "Event trans." SG_ 40 VERSION_SYSTEME 1;
+BA_ "GenSigSendType" SG_ 40 VERSION_APPLI 2;
+BA_ "GenSigInactiveValue" SG_ 40 VERSION_APPLI 0;
+BA_ "Event trans." SG_ 40 VERSION_APPLI 1;
+BA_ "GenSigSendType" SG_ 40 VERSION_SOFT 2;
+BA_ "GenSigInactiveValue" SG_ 40 VERSION_SOFT 0;
+BA_ "Event trans." SG_ 40 VERSION_SOFT 1;
+BA_ "GenSigSendType" SG_ 40 EDITION_SOFT 2;
+BA_ "GenSigInactiveValue" SG_ 40 EDITION_SOFT 0;
+BA_ "Event trans." SG_ 40 EDITION_SOFT 1;
+BA_ "GenSigSendType" SG_ 40 EDITION_CALIB 2;
+BA_ "GenSigInactiveValue" SG_ 40 EDITION_CALIB 0;
+BA_ "Event trans." SG_ 40 EDITION_CALIB 1;
+BA_ "GenSigSendType" SG_ 40 SUPPLIER_CODE_ZA 2;
+BA_ "GenSigInactiveValue" SG_ 40 SUPPLIER_CODE_ZA 0;
+BA_ "Event trans." SG_ 40 SUPPLIER_CODE_ZA 1;
+BA_ "GenSigSendType" SG_ 41 FREE_8 2;
+BA_ "GenSigInactiveValue" SG_ 41 FREE_8 0;
+BA_ "Event trans." SG_ 41 FREE_8 1;
+BA_ "GenSigSendType" SG_ 41 VERSION_SYSTEME 2;
+BA_ "GenSigInactiveValue" SG_ 41 VERSION_SYSTEME 0;
+BA_ "Event trans." SG_ 41 VERSION_SYSTEME 1;
+BA_ "GenSigSendType" SG_ 41 VERSION_APPLI 2;
+BA_ "GenSigInactiveValue" SG_ 41 VERSION_APPLI 0;
+BA_ "Event trans." SG_ 41 VERSION_APPLI 1;
+BA_ "GenSigSendType" SG_ 41 VERSION_SOFT 2;
+BA_ "GenSigInactiveValue" SG_ 41 VERSION_SOFT 0;
+BA_ "Event trans." SG_ 41 VERSION_SOFT 1;
+BA_ "GenSigSendType" SG_ 41 EDITION_SOFT 2;
+BA_ "GenSigInactiveValue" SG_ 41 EDITION_SOFT 0;
+BA_ "Event trans." SG_ 41 EDITION_SOFT 1;
+BA_ "GenSigSendType" SG_ 41 EDITION_CALIB 2;
+BA_ "GenSigInactiveValue" SG_ 41 EDITION_CALIB 0;
+BA_ "Event trans." SG_ 41 EDITION_CALIB 1;
+BA_ "GenSigSendType" SG_ 41 SUPPLIER_CODE_ZA 2;
+BA_ "GenSigInactiveValue" SG_ 41 SUPPLIER_CODE_ZA 0;
+BA_ "Event trans." SG_ 41 SUPPLIER_CODE_ZA 1;
+BA_ "GenSigSendType" SG_ 42 FREE_8 2;
+BA_ "GenSigInactiveValue" SG_ 42 FREE_8 0;
+BA_ "Event trans." SG_ 42 FREE_8 1;
+BA_ "GenSigSendType" SG_ 42 VERSION_SYSTEME 2;
+BA_ "GenSigInactiveValue" SG_ 42 VERSION_SYSTEME 0;
+BA_ "Event trans." SG_ 42 VERSION_SYSTEME 1;
+BA_ "GenSigSendType" SG_ 42 VERSION_APPLI 2;
+BA_ "GenSigInactiveValue" SG_ 42 VERSION_APPLI 0;
+BA_ "Event trans." SG_ 42 VERSION_APPLI 1;
+BA_ "GenSigSendType" SG_ 42 VERSION_SOFT 2;
+BA_ "GenSigInactiveValue" SG_ 42 VERSION_SOFT 0;
+BA_ "Event trans." SG_ 42 VERSION_SOFT 1;
+BA_ "GenSigSendType" SG_ 42 EDITION_SOFT 2;
+BA_ "GenSigInactiveValue" SG_ 42 EDITION_SOFT 0;
+BA_ "Event trans." SG_ 42 EDITION_SOFT 1;
+BA_ "GenSigSendType" SG_ 42 EDITION_CALIB 2;
+BA_ "GenSigInactiveValue" SG_ 42 EDITION_CALIB 0;
+BA_ "Event trans." SG_ 42 EDITION_CALIB 1;
+BA_ "GenSigSendType" SG_ 42 SUPPLIER_CODE_ZA 2;
+BA_ "GenSigInactiveValue" SG_ 42 SUPPLIER_CODE_ZA 0;
+BA_ "Event trans." SG_ 42 SUPPLIER_CODE_ZA 1;
+BA_ "GenSigSendType" SG_ 130 FREE_8 2;
+BA_ "GenSigInactiveValue" SG_ 130 FREE_8 0;
+BA_ "Event trans." SG_ 130 FREE_8 1;
+BA_ "GenSigSendType" SG_ 130 VERSION_SYSTEME 2;
+BA_ "GenSigInactiveValue" SG_ 130 VERSION_SYSTEME 0;
+BA_ "Event trans." SG_ 130 VERSION_SYSTEME 1;
+BA_ "GenSigSendType" SG_ 130 VERSION_APPLI 2;
+BA_ "GenSigInactiveValue" SG_ 130 VERSION_APPLI 0;
+BA_ "Event trans." SG_ 130 VERSION_APPLI 1;
+BA_ "GenSigSendType" SG_ 130 VERSION_SOFT 2;
+BA_ "GenSigInactiveValue" SG_ 130 VERSION_SOFT 0;
+BA_ "Event trans." SG_ 130 VERSION_SOFT 1;
+BA_ "GenSigSendType" SG_ 130 EDITION_SOFT 2;
+BA_ "GenSigInactiveValue" SG_ 130 EDITION_SOFT 0;
+BA_ "Event trans." SG_ 130 EDITION_SOFT 1;
+BA_ "GenSigSendType" SG_ 130 EDITION_CALIB 2;
+BA_ "GenSigInactiveValue" SG_ 130 EDITION_CALIB 0;
+BA_ "Event trans." SG_ 130 EDITION_CALIB 1;
+BA_ "GenSigSendType" SG_ 130 SUPPLIER_CODE_ZA 2;
+BA_ "GenSigInactiveValue" SG_ 130 SUPPLIER_CODE_ZA 0;
+BA_ "Event trans." SG_ 130 SUPPLIER_CODE_ZA 1;
+BA_ "GenSigSendType" SG_ 10 FREE_8 2;
+BA_ "GenSigInactiveValue" SG_ 10 FREE_8 0;
+BA_ "Event trans." SG_ 10 FREE_8 1;
+BA_ "GenSigSendType" SG_ 10 VERSION_SYSTEME 2;
+BA_ "GenSigInactiveValue" SG_ 10 VERSION_SYSTEME 0;
+BA_ "Event trans." SG_ 10 VERSION_SYSTEME 1;
+BA_ "GenSigSendType" SG_ 10 VERSION_APPLI 2;
+BA_ "GenSigInactiveValue" SG_ 10 VERSION_APPLI 0;
+BA_ "Event trans." SG_ 10 VERSION_APPLI 1;
+BA_ "GenSigSendType" SG_ 10 VERSION_SOFT 2;
+BA_ "GenSigInactiveValue" SG_ 10 VERSION_SOFT 0;
+BA_ "Event trans." SG_ 10 VERSION_SOFT 1;
+BA_ "GenSigSendType" SG_ 10 EDITION_SOFT 2;
+BA_ "GenSigInactiveValue" SG_ 10 EDITION_SOFT 0;
+BA_ "Event trans." SG_ 10 EDITION_SOFT 1;
+BA_ "GenSigSendType" SG_ 10 EDITION_CALIB 2;
+BA_ "GenSigInactiveValue" SG_ 10 EDITION_CALIB 0;
+BA_ "Event trans." SG_ 10 EDITION_CALIB 1;
+BA_ "GenSigSendType" SG_ 10 SUPPLIER_CODE_ZA 2;
+BA_ "GenSigInactiveValue" SG_ 10 SUPPLIER_CODE_ZA 0;
+BA_ "Event trans." SG_ 10 SUPPLIER_CODE_ZA 1;
+BA_ "GenSigSendType" SG_ 2654208039 WakeRsn_DCU_D 1;
+BA_ "GenSigInactiveValue" SG_ 2654208039 WakeRsn_DCU_D 0;
+BA_ "Event trans." SG_ 2654208039 WakeRsn_DCU_D 1;
+BA_ "GenSigSendType" SG_ 2654208039 WakeCntr_DCU_D 1;
+BA_ "GenSigInactiveValue" SG_ 2654208039 WakeCntr_DCU_D 0;
+BA_ "Event trans." SG_ 2654208039 WakeCntr_DCU_D 1;
+BA_ "GenSigSendType" SG_ 2654208039 WakeUpNodeAddress 1;
+BA_ "GenSigInactiveValue" SG_ 2654208039 WakeUpNodeAddress 0;
+BA_ "Event trans." SG_ 2654208039 WakeUpNodeAddress 1;
+BA_ "GenSigSendType" SG_ 2654208039 WakeReq_DCU_D 1;
+BA_ "GenSigInactiveValue" SG_ 2654208039 WakeReq_DCU_D 0;
+BA_ "Event trans." SG_ 2654208039 WakeReq_DCU_D 1;
+BA_ "GenSigSendType" SG_ 2654208040 WakeRsn_DCU_P 1;
+BA_ "GenSigInactiveValue" SG_ 2654208040 WakeRsn_DCU_P 0;
+BA_ "Event trans." SG_ 2654208040 WakeRsn_DCU_P 1;
+BA_ "GenSigSendType" SG_ 2654208040 WakeCntr_DCU_P 1;
+BA_ "GenSigInactiveValue" SG_ 2654208040 WakeCntr_DCU_P 0;
+BA_ "Event trans." SG_ 2654208040 WakeCntr_DCU_P 1;
+BA_ "GenSigSendType" SG_ 2654208040 WakeUpNodeAddress 1;
+BA_ "GenSigInactiveValue" SG_ 2654208040 WakeUpNodeAddress 0;
+BA_ "Event trans." SG_ 2654208040 WakeUpNodeAddress 1;
+BA_ "GenSigSendType" SG_ 2654208040 WakeReq_DCU_P 1;
+BA_ "GenSigInactiveValue" SG_ 2654208040 WakeReq_DCU_P 0;
+BA_ "Event trans." SG_ 2654208040 WakeReq_DCU_P 1;
+BA_ "GenSigSendType" SG_ 2654208041 WakeRsn_DCU_RL 1;
+BA_ "GenSigInactiveValue" SG_ 2654208041 WakeRsn_DCU_RL 0;
+BA_ "Event trans." SG_ 2654208041 WakeRsn_DCU_RL 1;
+BA_ "GenSigSendType" SG_ 2654208041 WakeCntr_DCU_RL 1;
+BA_ "GenSigInactiveValue" SG_ 2654208041 WakeCntr_DCU_RL 0;
+BA_ "Event trans." SG_ 2654208041 WakeCntr_DCU_RL 1;
+BA_ "GenSigSendType" SG_ 2654208041 WakeUpNodeAddress 1;
+BA_ "GenSigInactiveValue" SG_ 2654208041 WakeUpNodeAddress 0;
+BA_ "Event trans." SG_ 2654208041 WakeUpNodeAddress 1;
+BA_ "GenSigSendType" SG_ 2654208041 WakeReq_DCU_RL 1;
+BA_ "GenSigInactiveValue" SG_ 2654208041 WakeReq_DCU_RL 0;
+BA_ "Event trans." SG_ 2654208041 WakeReq_DCU_RL 1;
+BA_ "GenSigSendType" SG_ 2654208042 WakeRsn_DCU_RR 1;
+BA_ "GenSigInactiveValue" SG_ 2654208042 WakeRsn_DCU_RR 0;
+BA_ "Event trans." SG_ 2654208042 WakeRsn_DCU_RR 1;
+BA_ "GenSigSendType" SG_ 2654208042 WakeCntr_DCU_RR 1;
+BA_ "GenSigInactiveValue" SG_ 2654208042 WakeCntr_DCU_RR 0;
+BA_ "Event trans." SG_ 2654208042 WakeCntr_DCU_RR 1;
+BA_ "GenSigSendType" SG_ 2654208042 WakeUpNodeAddress 1;
+BA_ "GenSigInactiveValue" SG_ 2654208042 WakeUpNodeAddress 0;
+BA_ "Event trans." SG_ 2654208042 WakeUpNodeAddress 1;
+BA_ "GenSigSendType" SG_ 2654208042 WakeReq_DCU_RR 1;
+BA_ "GenSigInactiveValue" SG_ 2654208042 WakeReq_DCU_RR 0;
+BA_ "Event trans." SG_ 2654208042 WakeReq_DCU_RR 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node0 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node0 0;
+BA_ "Event trans." SG_ 2654208010 Node0 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node1 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node1 0;
+BA_ "Event trans." SG_ 2654208010 Node1 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node2 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node2 0;
+BA_ "Event trans." SG_ 2654208010 Node2 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node3 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node3 0;
+BA_ "Event trans." SG_ 2654208010 Node3 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node4 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node4 0;
+BA_ "Event trans." SG_ 2654208010 Node4 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node5 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node5 0;
+BA_ "Event trans." SG_ 2654208010 Node5 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node6 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node6 0;
+BA_ "Event trans." SG_ 2654208010 Node6 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node7 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node7 0;
+BA_ "Event trans." SG_ 2654208010 Node7 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node8 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node8 0;
+BA_ "Event trans." SG_ 2654208010 Node8 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node9 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node9 0;
+BA_ "Event trans." SG_ 2654208010 Node9 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node10 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node10 0;
+BA_ "Event trans." SG_ 2654208010 Node10 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node11 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node11 0;
+BA_ "Event trans." SG_ 2654208010 Node11 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node12 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node12 0;
+BA_ "Event trans." SG_ 2654208010 Node12 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node13 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node13 0;
+BA_ "Event trans." SG_ 2654208010 Node13 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node14 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node14 0;
+BA_ "Event trans." SG_ 2654208010 Node14 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node15 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node15 0;
+BA_ "Event trans." SG_ 2654208010 Node15 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node16 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node16 0;
+BA_ "Event trans." SG_ 2654208010 Node16 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node17 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node17 0;
+BA_ "Event trans." SG_ 2654208010 Node17 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node18 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node18 0;
+BA_ "Event trans." SG_ 2654208010 Node18 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node19 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node19 0;
+BA_ "Event trans." SG_ 2654208010 Node19 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node20 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node20 0;
+BA_ "Event trans." SG_ 2654208010 Node20 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node21 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node21 0;
+BA_ "Event trans." SG_ 2654208010 Node21 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node22 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node22 0;
+BA_ "Event trans." SG_ 2654208010 Node22 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node23 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node23 0;
+BA_ "Event trans." SG_ 2654208010 Node23 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node24 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node24 0;
+BA_ "Event trans." SG_ 2654208010 Node24 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node25 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node25 0;
+BA_ "Event trans." SG_ 2654208010 Node25 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node26 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node26 0;
+BA_ "Event trans." SG_ 2654208010 Node26 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node27 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node27 0;
+BA_ "Event trans." SG_ 2654208010 Node27 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node28 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node28 0;
+BA_ "Event trans." SG_ 2654208010 Node28 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node29 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node29 0;
+BA_ "Event trans." SG_ 2654208010 Node29 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node30 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node30 0;
+BA_ "Event trans." SG_ 2654208010 Node30 1;
+BA_ "GenSigSendType" SG_ 2654208010 Node31 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Node31 0;
+BA_ "Event trans." SG_ 2654208010 Node31 1;
+BA_ "GenSigSendType" SG_ 2654208010 MainWakeSts_ZCU_CL 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 MainWakeSts_ZCU_CL 0;
+BA_ "Event trans." SG_ 2654208010 MainWakeSts_ZCU_CL 1;
+BA_ "GenSigSendType" SG_ 2654208010 WakeRsn_ZCU_CL 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 WakeRsn_ZCU_CL 0;
+BA_ "Event trans." SG_ 2654208010 WakeRsn_ZCU_CL 1;
+BA_ "GenSigSendType" SG_ 2654208010 WakeCntr_ZCU_CL 1;
+BA_ "GenSigInactiveValue" SG_ 2654208010 WakeCntr_ZCU_CL 0;
+BA_ "Event trans." SG_ 2654208010 WakeCntr_ZCU_CL 1;
+BA_ "GenSigSendType" SG_ 1031 HMI_LED_SIDEMIRROR_LEFT 0;
+BA_ "GenSigInactiveValue" SG_ 1031 HMI_LED_SIDEMIRROR_LEFT 0;
+BA_ "GenSigStartValue" SG_ 1031 HMI_LED_SIDEMIRROR_LEFT 0;
+BA_ "Event trans." SG_ 1031 HMI_LED_SIDEMIRROR_LEFT 1;
+BA_ "GenSigSendType" SG_ 1031 HMI_LED_SIDEMIRROR_RIGHT 0;
+BA_ "GenSigInactiveValue" SG_ 1031 HMI_LED_SIDEMIRROR_RIGHT 0;
+BA_ "GenSigStartValue" SG_ 1031 HMI_LED_SIDEMIRROR_RIGHT 0;
+BA_ "Event trans." SG_ 1031 HMI_LED_SIDEMIRROR_RIGHT 1;
+BA_ "GenSigSendType" SG_ 1031 PASSENGERMIRRORHORIZONTALJUMPVAL 0;
+BA_ "GenSigInactiveValue" SG_ 1031 PASSENGERMIRRORHORIZONTALJUMPVAL 0;
+BA_ "GenSigStartValue" SG_ 1031 PASSENGERMIRRORHORIZONTALJUMPVAL 0;
+BA_ "Event trans." SG_ 1031 PASSENGERMIRRORHORIZONTALJUMPVAL 1;
+BA_ "GenSigSendType" SG_ 1031 PASSENGER_MIRRORVERTICAL_JUMPVAL 0;
+BA_ "GenSigInactiveValue" SG_ 1031 PASSENGER_MIRRORVERTICAL_JUMPVAL 0;
+BA_ "GenSigStartValue" SG_ 1031 PASSENGER_MIRRORVERTICAL_JUMPVAL 0;
+BA_ "Event trans." SG_ 1031 PASSENGER_MIRRORVERTICAL_JUMPVAL 1;
+BA_ "GenSigSendType" SG_ 1031 PASSENGER_MIRRORVERTICAL_MOVREQ 0;
+BA_ "GenSigInactiveValue" SG_ 1031 PASSENGER_MIRRORVERTICAL_MOVREQ 0;
+BA_ "GenSigStartValue" SG_ 1031 PASSENGER_MIRRORVERTICAL_MOVREQ 0;
+BA_ "Event trans." SG_ 1031 PASSENGER_MIRRORVERTICAL_MOVREQ 1;
+BA_ "GenSigSendType" SG_ 1031 PASSENGERMIRRORHORIZONTALMOVREQ 0;
+BA_ "GenSigInactiveValue" SG_ 1031 PASSENGERMIRRORHORIZONTALMOVREQ 0;
+BA_ "GenSigStartValue" SG_ 1031 PASSENGERMIRRORHORIZONTALMOVREQ 0;
+BA_ "Event trans." SG_ 1031 PASSENGERMIRRORHORIZONTALMOVREQ 1;
+BA_ "GenSigSendType" SG_ 1031 DRIVER_MIRROR_VERTICAL_JUMPVAL 0;
+BA_ "GenSigInactiveValue" SG_ 1031 DRIVER_MIRROR_VERTICAL_JUMPVAL 0;
+BA_ "GenSigStartValue" SG_ 1031 DRIVER_MIRROR_VERTICAL_JUMPVAL 0;
+BA_ "Event trans." SG_ 1031 DRIVER_MIRROR_VERTICAL_JUMPVAL 1;
+BA_ "GenSigSendType" SG_ 1031 DRIVER_MIRROR_VERTICAL_MOVREQ 0;
+BA_ "GenSigInactiveValue" SG_ 1031 DRIVER_MIRROR_VERTICAL_MOVREQ 0;
+BA_ "GenSigStartValue" SG_ 1031 DRIVER_MIRROR_VERTICAL_MOVREQ 0;
+BA_ "Event trans." SG_ 1031 DRIVER_MIRROR_VERTICAL_MOVREQ 1;
+BA_ "GenSigSendType" SG_ 1031 DRIVER_MIRROR_HORIZONTAL_JUMPVAL 0;
+BA_ "GenSigInactiveValue" SG_ 1031 DRIVER_MIRROR_HORIZONTAL_JUMPVAL 0;
+BA_ "GenSigStartValue" SG_ 1031 DRIVER_MIRROR_HORIZONTAL_JUMPVAL 0;
+BA_ "Event trans." SG_ 1031 DRIVER_MIRROR_HORIZONTAL_JUMPVAL 1;
+BA_ "GenSigSendType" SG_ 1031 DRIVER_MIRROR_HORIZONTAL_MOVREQ 0;
+BA_ "GenSigInactiveValue" SG_ 1031 DRIVER_MIRROR_HORIZONTAL_MOVREQ 0;
+BA_ "GenSigStartValue" SG_ 1031 DRIVER_MIRROR_HORIZONTAL_MOVREQ 0;
+BA_ "Event trans." SG_ 1031 DRIVER_MIRROR_HORIZONTAL_MOVREQ 1;
+BA_ "GenSigSendType" SG_ 1498 FREE_4 0;
+BA_ "GenSigInactiveValue" SG_ 1498 FREE_4 0;
+BA_ "Event trans." SG_ 1498 FREE_4 1;
+BA_ "GenSigSendType" SG_ 1498 RL_WINDOW_LIFTER_DEMAND 0;
+BA_ "GenSigInactiveValue" SG_ 1498 RL_WINDOW_LIFTER_DEMAND 0;
+BA_ "GenSigStartValue" SG_ 1498 RL_WINDOW_LIFTER_DEMAND 0;
+BA_ "Event trans." SG_ 1498 RL_WINDOW_LIFTER_DEMAND 0;
+BA_ "GenSigSendType" SG_ 1498 RR_WINDOW_LIFTER_DEMAND 0;
+BA_ "GenSigInactiveValue" SG_ 1498 RR_WINDOW_LIFTER_DEMAND 0;
+BA_ "GenSigStartValue" SG_ 1498 RR_WINDOW_LIFTER_DEMAND 0;
+BA_ "Event trans." SG_ 1498 RR_WINDOW_LIFTER_DEMAND 0;
+BA_ "GenSigSendType" SG_ 1498 OEC_RVM_CMD 0;
+BA_ "GenSigInactiveValue" SG_ 1498 OEC_RVM_CMD 0;
+BA_ "GenSigStartValue" SG_ 1498 OEC_RVM_CMD 0;
+BA_ "Event trans." SG_ 1498 OEC_RVM_CMD 1;
+BA_ "GenSigSendType" SG_ 1498 E2E_CRC_ZCU_CL_DATA_14 0;
+BA_ "GenSigInactiveValue" SG_ 1498 E2E_CRC_ZCU_CL_DATA_14 0;
+BA_ "Event trans." SG_ 1498 E2E_CRC_ZCU_CL_DATA_14 1;
+BA_ "GenSigSendType" SG_ 1498 E2E_ALIVE_ZCU_CL_DATA_14 0;
+BA_ "GenSigInactiveValue" SG_ 1498 E2E_ALIVE_ZCU_CL_DATA_14 0;
+BA_ "Event trans." SG_ 1498 E2E_ALIVE_ZCU_CL_DATA_14 1;
+BA_ "GenSigSendType" SG_ 1466 DAY_LIGHT_MODE_CMD 1;
+BA_ "GenSigInactiveValue" SG_ 1466 DAY_LIGHT_MODE_CMD 0;
+BA_ "GenSigStartValue" SG_ 1466 DAY_LIGHT_MODE_CMD 0;
+BA_ "Event trans." SG_ 1466 DAY_LIGHT_MODE_CMD 1;
+BA_ "GenSigSendType" SG_ 1466 PANEL_INTENSITY_CMD 1;
+BA_ "GenSigInactiveValue" SG_ 1466 PANEL_INTENSITY_CMD 0;
+BA_ "GenSigStartValue" SG_ 1466 PANEL_INTENSITY_CMD 0;
+BA_ "Event trans." SG_ 1466 PANEL_INTENSITY_CMD 1;
+BA_ "GenSigSendType" SG_ 1466 POWER_MODE_STATUS 1;
+BA_ "GenSigInactiveValue" SG_ 1466 POWER_MODE_STATUS 0;
+BA_ "GenSigStartValue" SG_ 1466 POWER_MODE_STATUS 0;
+BA_ "Event trans." SG_ 1466 POWER_MODE_STATUS 1;
+BA_ "GenSigSendType" SG_ 1290 FREE_4 0;
+BA_ "GenSigInactiveValue" SG_ 1290 FREE_4 0;
+BA_ "Event trans." SG_ 1290 FREE_4 1;
+BA_ "GenSigSendType" SG_ 1290 DRIVER_DOOR_OPEN_STATUS 0;
+BA_ "GenSigInactiveValue" SG_ 1290 DRIVER_DOOR_OPEN_STATUS 0;
+BA_ "GenSigStartValue" SG_ 1290 DRIVER_DOOR_OPEN_STATUS 0;
+BA_ "Event trans." SG_ 1290 DRIVER_DOOR_OPEN_STATUS 0;
+BA_ "GenSigSendType" SG_ 1290 CRASH_UNLOCK_REQUEST 0;
+BA_ "GenSigInactiveValue" SG_ 1290 CRASH_UNLOCK_REQUEST 0;
+BA_ "GenSigStartValue" SG_ 1290 CRASH_UNLOCK_REQUEST 0;
+BA_ "Event trans." SG_ 1290 CRASH_UNLOCK_REQUEST 0;
+BA_ "GenSigSendType" SG_ 1290 CRASH_UNLOCKING_AUTHOR 0;
+BA_ "GenSigInactiveValue" SG_ 1290 CRASH_UNLOCKING_AUTHOR 0;
+BA_ "GenSigStartValue" SG_ 1290 CRASH_UNLOCKING_AUTHOR 2;
+BA_ "Event trans." SG_ 1290 CRASH_UNLOCKING_AUTHOR 0;
+BA_ "GenSigSendType" SG_ 1290 WL_AUTHORIZATION 0;
+BA_ "GenSigInactiveValue" SG_ 1290 WL_AUTHORIZATION 0;
+BA_ "GenSigStartValue" SG_ 1290 WL_AUTHORIZATION 0;
+BA_ "Event trans." SG_ 1290 WL_AUTHORIZATION 1;
+BA_ "GenSigSendType" SG_ 1290 LED_LOCKING_STATUS_CMD 0;
+BA_ "GenSigInactiveValue" SG_ 1290 LED_LOCKING_STATUS_CMD 0;
+BA_ "GenSigStartValue" SG_ 1290 LED_LOCKING_STATUS_CMD 0;
+BA_ "Event trans." SG_ 1290 LED_LOCKING_STATUS_CMD 0;
+BA_ "GenSigSendType" SG_ 1290 CHILD_LOCK_LED 0;
+BA_ "GenSigInactiveValue" SG_ 1290 CHILD_LOCK_LED 0;
+BA_ "GenSigStartValue" SG_ 1290 CHILD_LOCK_LED 0;
+BA_ "Event trans." SG_ 1290 CHILD_LOCK_LED 0;
+BA_ "GenSigSendType" SG_ 1290 WL_CENTRAL_CMD_FD 0;
+BA_ "GenSigInactiveValue" SG_ 1290 WL_CENTRAL_CMD_FD 0;
+BA_ "GenSigStartValue" SG_ 1290 WL_CENTRAL_CMD_FD 0;
+BA_ "Event trans." SG_ 1290 WL_CENTRAL_CMD_FD 0;
+BA_ "GenSigSendType" SG_ 1290 WL_CENTRAL_CMD_FP 0;
+BA_ "GenSigInactiveValue" SG_ 1290 WL_CENTRAL_CMD_FP 0;
+BA_ "GenSigStartValue" SG_ 1290 WL_CENTRAL_CMD_FP 0;
+BA_ "Event trans." SG_ 1290 WL_CENTRAL_CMD_FP 0;
+BA_ "GenSigSendType" SG_ 1290 WL_CENTRAL_CMD_RR 0;
+BA_ "GenSigInactiveValue" SG_ 1290 WL_CENTRAL_CMD_RR 0;
+BA_ "GenSigStartValue" SG_ 1290 WL_CENTRAL_CMD_RR 0;
+BA_ "Event trans." SG_ 1290 WL_CENTRAL_CMD_RR 0;
+BA_ "GenSigSendType" SG_ 1290 WL_CENTRAL_CMD_RL 0;
+BA_ "GenSigInactiveValue" SG_ 1290 WL_CENTRAL_CMD_RL 0;
+BA_ "GenSigStartValue" SG_ 1290 WL_CENTRAL_CMD_RL 0;
+BA_ "Event trans." SG_ 1290 WL_CENTRAL_CMD_RL 0;
+BA_ "GenSigSendType" SG_ 1290 DOOR_LATCH_CMD_FD 0;
+BA_ "GenSigInactiveValue" SG_ 1290 DOOR_LATCH_CMD_FD 0;
+BA_ "GenSigStartValue" SG_ 1290 DOOR_LATCH_CMD_FD 0;
+BA_ "Event trans." SG_ 1290 DOOR_LATCH_CMD_FD 0;
+BA_ "GenSigSendType" SG_ 1290 DOOR_LATCH_CMD_FP 0;
+BA_ "GenSigInactiveValue" SG_ 1290 DOOR_LATCH_CMD_FP 0;
+BA_ "GenSigStartValue" SG_ 1290 DOOR_LATCH_CMD_FP 0;
+BA_ "Event trans." SG_ 1290 DOOR_LATCH_CMD_FP 0;
+BA_ "GenSigSendType" SG_ 1290 DOOR_LATCH_CMD_RL 0;
+BA_ "GenSigInactiveValue" SG_ 1290 DOOR_LATCH_CMD_RL 0;
+BA_ "GenSigStartValue" SG_ 1290 DOOR_LATCH_CMD_RL 0;
+BA_ "Event trans." SG_ 1290 DOOR_LATCH_CMD_RL 0;
+BA_ "GenSigSendType" SG_ 1290 DOOR_LATCH_CMD_RR 0;
+BA_ "GenSigInactiveValue" SG_ 1290 DOOR_LATCH_CMD_RR 0;
+BA_ "GenSigStartValue" SG_ 1290 DOOR_LATCH_CMD_RR 0;
+BA_ "Event trans." SG_ 1290 DOOR_LATCH_CMD_RR 0;
+BA_ "GenSigSendType" SG_ 1290 PASSENGER_DOOR_OPEN_STATUS 0;
+BA_ "GenSigInactiveValue" SG_ 1290 PASSENGER_DOOR_OPEN_STATUS 0;
+BA_ "GenSigStartValue" SG_ 1290 PASSENGER_DOOR_OPEN_STATUS 0;
+BA_ "Event trans." SG_ 1290 PASSENGER_DOOR_OPEN_STATUS 0;
+BA_ "GenSigSendType" SG_ 1290 REAR_LEFT_DOOR_OPEN_STATUS 0;
+BA_ "GenSigInactiveValue" SG_ 1290 REAR_LEFT_DOOR_OPEN_STATUS 0;
+BA_ "GenSigStartValue" SG_ 1290 REAR_LEFT_DOOR_OPEN_STATUS 0;
+BA_ "Event trans." SG_ 1290 REAR_LEFT_DOOR_OPEN_STATUS 0;
+BA_ "GenSigSendType" SG_ 1290 REAR_RIGHT_DOOR_OPEN_STATUS 0;
+BA_ "GenSigInactiveValue" SG_ 1290 REAR_RIGHT_DOOR_OPEN_STATUS 0;
+BA_ "GenSigStartValue" SG_ 1290 REAR_RIGHT_DOOR_OPEN_STATUS 0;
+BA_ "Event trans." SG_ 1290 REAR_RIGHT_DOOR_OPEN_STATUS 0;
+BA_ "GenSigSendType" SG_ 1290 TURN_LEFT_CMD 0;
+BA_ "GenSigInactiveValue" SG_ 1290 TURN_LEFT_CMD 0;
+BA_ "GenSigStartValue" SG_ 1290 TURN_LEFT_CMD 0;
+BA_ "Event trans." SG_ 1290 TURN_LEFT_CMD 1;
+BA_ "GenSigSendType" SG_ 1290 TURN_RIGHT_CMD 0;
+BA_ "GenSigInactiveValue" SG_ 1290 TURN_RIGHT_CMD 0;
+BA_ "GenSigStartValue" SG_ 1290 TURN_RIGHT_CMD 0;
+BA_ "Event trans." SG_ 1290 TURN_RIGHT_CMD 1;
+BA_ "GenSigSendType" SG_ 1290 RVM_FOLD_UNFOLD_CMD 0;
+BA_ "GenSigInactiveValue" SG_ 1290 RVM_FOLD_UNFOLD_CMD 0;
+BA_ "GenSigStartValue" SG_ 1290 RVM_FOLD_UNFOLD_CMD 2;
+BA_ "Event trans." SG_ 1290 RVM_FOLD_UNFOLD_CMD 1;
+BA_ "GenSigSendType" SG_ 1290 R_VIEW_MIR_DEF_CMD 0;
+BA_ "GenSigInactiveValue" SG_ 1290 R_VIEW_MIR_DEF_CMD 0;
+BA_ "GenSigStartValue" SG_ 1290 R_VIEW_MIR_DEF_CMD 0;
+BA_ "Event trans." SG_ 1290 R_VIEW_MIR_DEF_CMD 1;
+BA_ "GenSigSendType" SG_ 1290 RVM_MOV_DMD_PASS 0;
+BA_ "GenSigInactiveValue" SG_ 1290 RVM_MOV_DMD_PASS 0;
+BA_ "GenSigStartValue" SG_ 1290 RVM_MOV_DMD_PASS 0;
+BA_ "Event trans." SG_ 1290 RVM_MOV_DMD_PASS 1;
+BA_ "GenSigSendType" SG_ 1290 RVM_MOV_DMD_DRIV 0;
+BA_ "GenSigInactiveValue" SG_ 1290 RVM_MOV_DMD_DRIV 0;
+BA_ "GenSigStartValue" SG_ 1290 RVM_MOV_DMD_DRIV 0;
+BA_ "Event trans." SG_ 1290 RVM_MOV_DMD_DRIV 1;
+BA_ "GenSigSendType" SG_ 1290 E2E_CRC_ZCU_CL_DATA_5 0;
+BA_ "GenSigInactiveValue" SG_ 1290 E2E_CRC_ZCU_CL_DATA_5 0;
+BA_ "Event trans." SG_ 1290 E2E_CRC_ZCU_CL_DATA_5 1;
+BA_ "GenSigSendType" SG_ 1290 E2E_ALIVE_ZCU_CL_DATA_5 0;
+BA_ "GenSigInactiveValue" SG_ 1290 E2E_ALIVE_ZCU_CL_DATA_5 0;
+BA_ "Event trans." SG_ 1290 E2E_ALIVE_ZCU_CL_DATA_5 1;
+VAL_ 1251 WL_CALIB_STS_FD 0 "Calibrated " 1 "Not_Calibrated" ;
+VAL_ 1251 WL_POSITION_STATUS_FD 0 "INTERMEDIATE" 1 "OPEN" 2 "CLOSE" 3 "UNKNOWN" ;
+VAL_ 1251 WL_MVMNT_FD 0 "NO_MOVEMENT" 1 "MOVE_DOWN" 2 "MOVE_UP" 3 "RESERVED" ;
+VAL_ 1251 CHILD_SECURITY_RQST 0 "NO_REQUEST" 1 "REQUEST" ;
+VAL_ 1251 DOOR_OPENING_STATE_FD 0 "DEFECTIVE" 1 "CLOSED" 2 "OPEN" 3 "NOT_AVAILABLE" ;
+VAL_ 1251 LOCK_PUSH_USER_RQST_FD 0 "NO_REQUEST" 1 "SHORT_REQUEST" 2 "LONG_REQUEST" 3 "RESERVED" ;
+VAL_ 1251 UN_LOCK_PUSH_USER_RQST_FD 0 "NO_REQUEST" 1 "SHORT_REQUEST" 2 "LONG_REQUEST" 3 "RESERVED" ;
+VAL_ 1251 DOOR_KEY_RQST_FD 0 "NONE" 1 "ACTION" 2 "LOCK" 3 "UNLOCK" ;
+VAL_ 1251 INT_HANDLE_ACT_STATUS_FD 0 "NOT_ACTIVATED" 1 "ACTIVATED" 2 "DEFECTIVE" 3 "RESERVED" ;
+VAL_ 1251 DOOR_LOCKING_STATE_FD 0 "NOT_AVAILABLE" 1 "LOCKED" 2 "UNLOCKED" 3 "RESERVED" ;
+VAL_ 1251 WL_USER_DISTANT_CMD_FP 0 "No request " 1 "Manual closing " 2 "Automatic closing " 3 "Manual opening" 4 "Automatic opening " 5 "Manual closing second notch" 6 "Reserved" 7 "Reserved" ;
+VAL_ 1251 WL_USER_DISTANT_CMD_RL 0 "No request " 1 "Manual closing " 2 "Automatic closing " 3 "Manual opening" 4 "Automatic opening " 5 "Manual closing second notch" 6 "Reserved" 7 "Reserved" ;
+VAL_ 1251 WL_USER_DISTANT_CMD_RR 0 "No request " 1 "Manual closing " 2 "Automatic closing " 3 "Manual opening" 4 "Automatic opening " 5 "Manual closing second notch" 6 "Reserved" 7 "Reserved" ;
+VAL_ 1251 D_EXT_MIR_ADJ_FAIL_STS 0 "Fail_not_present" 1 "Fail_present" ;
+VAL_ 1251 RVM_FOLD_MIRR_SELEC 0 "Fold" 1 "Unfold" 2 "No_dmd" 3 "Reserved" ;
+VAL_ 1319 D_EXT_MIR_VERT_MOV_STS 0 "Stopped" 1 "Ongoing" 2 "Out_of_range" 3 "SNA" ;
+VAL_ 1319 D_EXT_MIR_HOR_MOV_STS 0 "Stopped" 1 "Ongoing" 2 "Out_of_range" 3 "SNA" ;
+VAL_ 1319 EXT_TEMP_FAILURE 0 "no Fail" 1 "Fail" ;
+VAL_ 1252 WL_CALIB_STS_FP 0 "Calibrated " 1 "Not_Calibrated" ;
+VAL_ 1252 WL_POSITION_STATUS_FP 0 "INTERMEDIATE" 1 "OPEN" 2 "CLOSE" 3 "UNKNOWN" ;
+VAL_ 1252 WL_MVMNT_FP 0 "NO_MOVEMENT" 1 "MOVE_DOWN" 2 "MOVE_UP" 3 "RESERVED" ;
+VAL_ 1252 DOOR_OPENING_STATE_FP 0 "DEFECTIVE" 1 "CLOSED" 2 "OPEN" 3 "NOT_AVAILABLE" ;
+VAL_ 1252 LOCK_PUSH_USER_RQST_FP 0 "NO_REQUEST" 1 "SHORT_REQUEST" 2 "LONG_REQUEST" 3 "RESERVED" ;
+VAL_ 1252 UN_LOCK_PUSH_USER_RQST_FP 0 "NO_REQUEST" 1 "SHORT_REQUEST" 2 "LONG_REQUEST" 3 "RESERVED" ;
+VAL_ 1252 DOOR_KEY_RQST_FP 0 "NONE" 1 "ACTION" 2 "LOCK" 3 "UNLOCK" ;
+VAL_ 1252 INT_HANDLE_ACT_STATUS_FP 0 "NOT_ACTIVATED" 1 "ACTIVATED" 2 "DEFECTIVE" 3 "RESERVED" ;
+VAL_ 1252 DOOR_LOCKING_STATE_FP 0 "NOT_AVAILABLE" 1 "LOCKED" 2 "UNLOCKED" 3 "RESERVED" ;
+VAL_ 1252 ROW_EXT_MIR_ADJ_FAIL_STS 0 "Fail_not_present" 1 "Fail_present" ;
+VAL_ 1320 EXT_TEMP_FAILURE 0 "no Fail" 1 "Fail" ;
+VAL_ 1253 WL_CALIB_STS_RL 0 "Calibrated " 1 "Not_Calibrated" ;
+VAL_ 1253 WL_POSITION_STATUS_RL 0 "INTERMEDIATE" 1 "OPEN" 2 "CLOSE" 3 "UNKNOWN" ;
+VAL_ 1253 WL_MVMNT_RL 0 "NO_MOVEMENT" 1 "MOVE_DOWN" 2 "MOVE_UP" 3 "RESERVED" ;
+VAL_ 1253 DOOR_CHILD_LATCH_STATE_RL 0 "UNLOCKED" 1 "LOCKED" ;
+VAL_ 1253 DOOR_OPENING_STATE_RL 0 "DEFECTIVE" 1 "CLOSED" 2 "OPEN" 3 "NOT_AVAILABLE" ;
+VAL_ 1253 INT_HANDLE_ACT_STATUS_RL 0 "NOT_ACTIVATED" 1 "ACTIVATED" 2 "DEFECTIVE" 3 "RESERVED" ;
+VAL_ 1253 DOOR_LOCKING_STATE_RL 0 "NOT_AVAILABLE" 1 "LOCKED" 2 "UNLOCKED" 3 "RESERVED" ;
+VAL_ 1254 WL_CALIB_STS_RR 0 "Calibrated " 1 "Not_Calibrated" ;
+VAL_ 1254 WL_POSITION_STATUS_RR 0 "INTERMEDIATE" 1 "OPEN" 2 "CLOSE" 3 "UNKNOWN" ;
+VAL_ 1254 WL_MVMNT_RR 0 "NO_MOVEMENT" 1 "MOVE_DOWN" 2 "MOVE_UP" 3 "RESERVED" ;
+VAL_ 1254 DOOR_CHILD_LATCH_STATE_RR 0 "UNLOCKED" 1 "LOCKED" ;
+VAL_ 1254 DOOR_OPENING_STATE_RR 0 "DEFECTIVE" 1 "CLOSED" 2 "OPEN" 3 "NOT_AVAILABLE" ;
+VAL_ 1254 INT_HANDLE_ACT_STATUS_RR 0 "NOT_ACTIVATED" 1 "ACTIVATED" 2 "DEFECTIVE" 3 "RESERVED" ;
+VAL_ 1254 DOOR_LOCKING_STATE_RR 0 "NOT_AVAILABLE" 1 "LOCKED" 2 "UNLOCKED" 3 "RESERVED" ;
+VAL_ 2654502951 LOST_COM 0 "No fault" 1 "Fault present" ;
+VAL_ 2654502951 NM_STATE 0 "NM inactive" 1 "NM active" ;
+VAL_ 2654502952 LOST_COM 0 "No fault" 1 "Fault present" ;
+VAL_ 2654502952 NM_STATE 0 "NM inactive" 1 "NM active" ;
+VAL_ 2654502953 LOST_COM 0 "No fault" 1 "Fault present" ;
+VAL_ 2654502953 NM_STATE 0 "NM inactive" 1 "NM active" ;
+VAL_ 2654502954 LOST_COM 0 "No fault" 1 "Fault present" ;
+VAL_ 2654502954 NM_STATE 0 "NM inactive" 1 "NM active" ;
+VAL_ 2654503042 LOST_COM 0 "No fault" 1 "Fault present" ;
+VAL_ 2654503042 NM_STATE 0 "NM inactive" 1 "NM active" ;
+VAL_ 2654502922 LOST_COM 0 "No fault" 1 "Fault present" ;
+VAL_ 2654502922 NM_STATE 0 "NM inactive" 1 "NM active" ;
+VAL_ 1031 HMI_LED_SIDEMIRROR_LEFT 0 "NoRequest " 1 "DayRequest" 2 "NightRequest " 3 "DayBlinkingRequest " 4 "NightBlinkingRequest" 5 "Reserved" 6 "Reserved" 7 "Reserved" ;
+VAL_ 1031 HMI_LED_SIDEMIRROR_RIGHT 0 "NoRequest " 1 "DayRequest" 2 "NightRequest " 3 "DayBlinkingRequest " 4 "NightBlinkingRequest" 5 "Reserved" 6 "Reserved" 7 "Reserved" ;
+VAL_ 1031 PASSENGER_MIRRORVERTICAL_MOVREQ 0 "NoMovementRequested" 1 "Increment" 2 "Decrement" 3 "Jump" ;
+VAL_ 1031 PASSENGERMIRRORHORIZONTALMOVREQ 0 "NoMovementRequested" 1 "Increment" 2 "Decrement" 3 "Jump" ;
+VAL_ 1031 DRIVER_MIRROR_VERTICAL_MOVREQ 0 "NoMovementRequested" 1 "Increment" 2 "Decrement" 3 "Jump" ;
+VAL_ 1031 DRIVER_MIRROR_HORIZONTAL_MOVREQ 0 "NoMovementRequested" 1 "Increment" 2 "Decrement" 3 "Jump" ;
+VAL_ 1498 RL_WINDOW_LIFTER_DEMAND 0 "No request " 1 "Manual closing " 2 "Automatic closing " 3 "Manual opening" 4 "Automatic opening " 5 "Manual closing second notch" 6 "Reserved" 7 "Reserved" ;
+VAL_ 1498 RR_WINDOW_LIFTER_DEMAND 0 "No request " 1 "Manual closing " 2 "Automatic closing " 3 "Manual opening" 4 "Automatic opening " 5 "Manual closing second notch" 6 "Reserved" 7 "Reserved" ;
+VAL_ 1466 DAY_LIGHT_MODE_CMD 0 "Night" 1 "Day" ;
+VAL_ 1466 POWER_MODE_STATUS 0 "Standrad_Power" 1 "Logistic_Mode_On" ;
+VAL_ 1290 DRIVER_DOOR_OPEN_STATUS 0 "Closed" 1 "Open" ;
+VAL_ 1290 CRASH_UNLOCK_REQUEST 0 "NO_REQUEST" 1 "REQUEST" ;
+VAL_ 1290 CRASH_UNLOCKING_AUTHOR 0 "INVALID" 1 "AUTHORIZED" 2 "NOT_AUTHORIZED" 3 "INVALID" ;
+VAL_ 1290 WL_AUTHORIZATION 0 "NOT_AUTHORIZED" 1 "FRONT_ONLY" 2 "FRONT_AND_REAR" 3 "RESERVED" ;
+VAL_ 1290 LED_LOCKING_STATUS_CMD 0 "No Request" 1 "Request" 2 "Blinking request" 3 "Quick Blinking request" ;
+VAL_ 1290 CHILD_LOCK_LED 0 "OFF" 1 "ON_BLINKING" 2 "ON_FIXED" 3 "RESERVED" ;
+VAL_ 1290 WL_CENTRAL_CMD_FD 0 "No request" 1 "Manual closing" 2 "Automatic closing" 3 "Manual opening" 4 "Automatic opening " 5 "Short drop position " 6 "Half opening position" 7 "Stop" ;
+VAL_ 1290 WL_CENTRAL_CMD_FP 0 "No request" 1 "Manual closing" 2 "Automatic closing" 3 "Manual opening" 4 "Automatic opening " 5 "Short drop position " 6 "Half opening position" 7 "Stop" ;
+VAL_ 1290 WL_CENTRAL_CMD_RR 0 "No request" 1 "Manual closing" 2 "Automatic closing" 3 "Manual opening" 4 "Automatic opening " 5 "Short drop position " 6 "Half opening position" 7 "Stop" ;
+VAL_ 1290 WL_CENTRAL_CMD_RL 0 "No request" 1 "Manual closing" 2 "Automatic closing" 3 "Manual opening" 4 "Automatic opening " 5 "Short drop position " 6 "Half opening position" 7 "Stop" ;
+VAL_ 1290 DOOR_LATCH_CMD_FD 0 "NONE" 1 "EXTERNAL_LOCK" 2 "INTERNAL_LOCK" 3 "RESERVED" 4 "BOUNCE" 5 "EXTERNAL_UNLOCK" 6 "INTERNAL_UNLOCK" 7 "DOUBLE_UNLOCK" ;
+VAL_ 1290 DOOR_LATCH_CMD_FP 0 "NONE" 1 "EXTERNAL_LOCK" 2 "INTERNAL_LOCK" 3 "RESERVED" 4 "BOUNCE" 5 "EXTERNAL_UNLOCK" 6 "INTERNAL_UNLOCK" 7 "DOUBLE_UNLOCK" ;
+VAL_ 1290 DOOR_LATCH_CMD_RL 0 "NONE" 1 "EXTERNAL_LOCK" 2 "INTERNAL_LOCK" 3 "RESERVED" 4 "BOUNCE" 5 "EXTERNAL_UNLOCK" 6 "INTERNAL_UNLOCK" 7 "DOUBLE_UNLOCK" ;
+VAL_ 1290 DOOR_LATCH_CMD_RR 0 "NONE" 1 "EXTERNAL_LOCK" 2 "INTERNAL_LOCK" 3 "RESERVED" 4 "BOUNCE" 5 "EXTERNAL_UNLOCK" 6 "INTERNAL_UNLOCK" 7 "DOUBLE_UNLOCK" ;
+VAL_ 1290 PASSENGER_DOOR_OPEN_STATUS 0 "Closed" 1 "Open" ;
+VAL_ 1290 REAR_LEFT_DOOR_OPEN_STATUS 0 "Closed" 1 "Open" ;
+VAL_ 1290 REAR_RIGHT_DOOR_OPEN_STATUS 0 "Closed" 1 "Open" ;
+VAL_ 1290 TURN_LEFT_CMD 0 "False" 1 "True" ;
+VAL_ 1290 TURN_RIGHT_CMD 0 "False" 1 "True" ;
+VAL_ 1290 RVM_FOLD_UNFOLD_CMD 0 "Fold" 1 "Unfold" 2 "No_cmd" 3 "Reserved" ;
+VAL_ 1290 R_VIEW_MIR_DEF_CMD 0 "NO_REQUEST" 1 "REQUEST" ;
+VAL_ 1290 RVM_MOV_DMD_PASS 0 "No_Dmd" 1 "Up" 2 "Down" 3 "Left" 4 "Right" 5 "Reserved" 6 "Reserved" 7 "Reserved" ;
+VAL_ 1290 RVM_MOV_DMD_DRIV 0 "No_dmd" 1 "Up" 2 "Down" 3 "Left" 4 "Right" 5 "Reserved" 6 "Reserved" 7 "Reserved" ;
+

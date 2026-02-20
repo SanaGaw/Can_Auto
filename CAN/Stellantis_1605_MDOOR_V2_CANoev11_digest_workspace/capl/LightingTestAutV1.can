@@ -1,0 +1,3713 @@
+/*@!Encoding:1252*/
+
+includes
+{
+  #include "UDS_Library.cin"
+}
+
+variables
+{
+  double randomVoltage;      // Random voltage between 12V and 15V
+  double actualVoltage;      // Actual voltage
+  int result1, result2,result3,result4; // Results from CheckSignalMatch
+  int luminosite;
+  float randomf;
+  
+  msTimer rampTimer;
+  //int steps = 4;            // number of steps to test
+  //int currentStep = 0;
+  //double meas;
+  double exp;
+  double t ;
+  //double I0   = 10.0;        // initial intensity
+  //double IT   = 100.0;       // target intensity
+  double T    = 5000.0;      // total time [ms]
+  //float tolerance=0.6;
+  int allMessagesReceived = 1; 
+  dword timeout = 1000; 
+ 
+  int checkDCUAwakeResult;   // Result from CheckDCUAwake()
+  
+  /* --- Global configuration (adjust before running) --- */
+double I0       = 0.0;    // starting intensity (units of your sensor)
+double IT       = 100.0;    // target intensity
+int    T_ms     = 2000;   // total ramp time in milliseconds (integer)
+int    steps    = 10;     // number of steps (must be > 0)
+double tolerance = 0.6;   // allowed absolute error (same units as sensor)
+
+/* --- Global state variables (no computed initializers) --- */
+int    currentStep = 0;
+int    stepTimeMs   = 0;   
+int    elapsedMs    = 0;
+int    remainingMs  = 0;
+
+double progress = 0.0;     // progress fraction [0..1]
+double expected = 0.0;
+double meas     = 0.0;
+  
+  ////////////////////////////////////////////////////////////
+  //calibration constatnt
+  int DC_LED_CHILD_SECU=100;
+  int Amb_Door_Light_1 =1;
+  int Amb_Door_Light_2 =2;
+  int Amb_Door_Light_3 =3;
+  byte LEDS_OL_INHIB_ACTIVATION = 0 ;
+  byte bitMasks[6] = {32, 16, 8,4, 2, 1};
+  int bitToCheck ;
+  
+  ////////////////////////////////////////////////////////////
+   //UDS variabl
+  byte requestData_ReadDTCCount[3] = {0x19, 0x01, 0x00}; // Request to Read DTC Count (Service 0x19, sub-function 0x01).
+  
+  byte expectedPositiveResponse_ReadDTCCount[6] = {0x59, 0x01, 0x7F, 0x00, 0x00, 0x26}; // Expected positive response for Read DTC Count (Service 0x19, sub-function 0x01).
+  
+  int result;             // Stores the result of test operations (1 for pass, 0 for fail, -1 for no response).
+  
+  diagRequest DCU.*req; 
+  
+  // DID check variables 
+ 
+  struct BitCheck {
+     int bytePosition; // Byte position in the DID response data (0-based index)
+     int bitPosition; // Bit position within the byte (0-7)
+     int expectedValue; // Expected value of the bit (0 or 1)
+     };
+  char logBuffer[200];
+}
+// Function to check if DCU_D and DCU_P are awake
+int CheckDCUAwake()
+{
+   
+  allMessagesReceived = 1;  // Assume all messages are received
+
+  // DCU_D Messages
+  if (testWaitForSignalAvailable(BACK_LIGHT_INTENSITY_CMD, timeout)==0)  // )
+  {
+    allMessagesReceived = 0;
+    TestStepFail("BACK_LIGHT_INTENSITY_CMD message not received.");
+  } 
+  else
+     testStepPass("BACK_LIGHT_INTENSITY_CMD message available.");
+  
+
+  if (testWaitForSignalAvailable(ExternalTemperatureC, timeout)==0)  // )
+  {
+    allMessagesReceived = 0;
+    TestStepFail("ExternalTemperatureC message not received.");
+  }
+   else
+     testStepPass("ExternalTemperatureC message available.");
+  
+  if (testWaitForSignalAvailable(CurrentFailSts_DCU_D, timeout)==0)  // STATUS_C_DCU_D
+  {
+    allMessagesReceived = 0;
+    TestStepFail("DCU_D STATUS_C_DCU_D message not received.");
+  }
+   else
+     testStepPass("DCU_D STATUS_C_DCU_D message available.");
+  // DCU_P Messages
+
+  if (testWaitForSignalAvailable(MainWakeSts_ZCU_CL, timeout)==0)  // MainWakeSts_ZCU_CL)
+  {
+    allMessagesReceived = 0;
+    TestStepFail("MainWakeSts_ZCU_CL message not received.");
+  }
+   else
+     testStepPass("MainWakeSts_ZCU_CL message message available.");
+  
+  if (testWaitForSignalAvailable(RVM_AUTHORIZATION, timeout)==0)  // RVM_AUTHORIZATION,)
+  {
+    allMessagesReceived = 0;
+    TestStepFail("RVM_AUTHORIZATION,T message not received.");
+  }
+   else
+     testStepPass("RVM_AUTHORIZATION, message available.");
+  if (testWaitForSignalAvailable(CurrentFailSts_DCU_P, timeout)==0)  // STATUS_C_DCU_P
+  {
+    allMessagesReceived = 0;
+    TestStepFail("DCU_P STATUS_C_DCU_P message not received.");
+  }
+   else
+     testStepPass("DCU_P STATUS_C_DCU_P message received.");
+  if (allMessagesReceived)
+  {
+    return 1;  // All messages received successfully
+  }
+  else
+  {
+    TestStepFail("Not all required messages were received from DCU_D and DCU_P.");
+    return 0;
+  }
+  
+}
+// Function to check if DCU_D and DCU_P are sleep
+int CheckDCUsleep()
+{
+  dword timeout = 1000;  // 1 second (1000 ms)
+  int allMessagesNotReceived = 1;  // Assume all messages are not received
+
+  // DCU_D Messages
+  if (TestWaitForMessage(0x360, timeout))  // AMBIENT_TEMPERATURE (DCU_D)
+  {
+    allMessagesNotReceived = 0;
+    TestStepFail("DCU_D AMBIENT_TEMPERATURE message received.");
+  }
+
+  if (TestWaitForMessage(0x560, timeout))  // DOOR_STATUS_FD (DCU_D)
+  {
+    allMessagesNotReceived = 0;
+    TestStepFail("DCU_D DOOR_STATUS_FD message received.");
+  }
+
+  if (TestWaitForMessage(0x792, timeout))  // MIRROR_ADJUSTMENT (DCU_D)
+  {
+    allMessagesNotReceived = 0;
+    TestStepFail("DCU_D MIRROR_ADJUSTMENT message  received.");
+  }
+
+  if (TestWaitForMessage(0x1E360027, timeout))  // STATUS_C_DCU_D
+  {
+    allMessagesNotReceived = 0;
+    TestStepFail("DCU_D STATUS_C_DCU_D message  received.");
+  }
+
+  // DCU_P Messages
+  if (TestWaitForMessage(0x360, timeout))  // AMBIENT_TEMPERATURE (DCU_P)
+  {
+    allMessagesNotReceived = 0;
+    TestStepFail("DCU_P AMBIENT_TEMPERATURE message  received.");
+  }
+
+  if (TestWaitForMessage(0x561, timeout))  // DOOR_STATUS_FP (DCU_P)
+  {
+    allMessagesNotReceived = 0;
+    TestStepFail("DCU_P DOOR_STATUS_FP message  received.");
+  }
+
+  if (TestWaitForMessage(0x5C5, timeout))  // PASSENGER_MIRROR_ADJUSTMENT (DCU_P)
+  {
+    allMessagesNotReceived = 0;
+    TestStepFail("DCU_P PASSENGER_MIRROR_ADJUSTMENT message  received.");
+  }
+
+  if (TestWaitForMessage(0x1E360028, timeout))  // STATUS_C_DCU_P
+  {
+    allMessagesNotReceived = 0;
+    TestStepFail("DCU_P STATUS_C_DCU_P message  received.");
+  }
+
+  if (allMessagesNotReceived)
+  {
+    return 1;  // All messages Not received 
+  }
+  else
+  {
+    TestStepFail("at least one message are received from DCU_D and DCU_P.");
+    return 0;
+  }
+}
+
+
+
+// Returns 1 if the specified MSB-first bit is set, 0 otherwise
+int checkBitMSB(byte value, int msbBitPos)
+{
+  if (msbBitPos < 1 || msbBitPos > 6) 
+    return 0; // invalid bit position
+
+  return (value & bitMasks[msbBitPos - 1]) != 0;
+}
+
+
+
+
+//***************************************************************************************
+
+//***************************************************************************************
+//                          backlight function management
+
+//("Initial conditions backlight function function");
+testfunction InitialSetup_backlight()
+{
+  // Set DCU to awake on demande
+  @sysvar::Phase_Vie::sysvar_AWAKE_MODE = 7; 
+  testWaitForTimeout(100);
+  
+  // Check DCU_D and DCU_P are awake
+  checkDCUAwakeResult = CheckDCUAwake();  
+  if (checkDCUAwakeResult != 1)
+  {
+    TestStepFail("DCU_Wake_Check", "DCU wake status check FAILED - Expected: All DCUs awake, Actual: One or more DCUs not responding");
+  }
+  else
+  {
+    TestStepPass("DCU_Wake_Check", "DCU wake status check PASSED - All DCUs are awake as expected");
+  }
+
+  // Set power supply to a random value between 12V and 15V
+  @sysvar::HIL::ECU::FD::Enable = 1;
+  @sysvar::HIL::ECU::FP::Enable = 1;
+  
+  randomVoltage = random(3.0) + 12;
+  testWaitForTimeout(100);
+  @sysvar::HIL::UBatt::Internal::RefVoltage = randomVoltage;
+  testWaitForTimeout(350);
+  actualVoltage = @sysvar::HIL::UBatt::Internal::Voltage;
+  
+  if ((actualVoltage >= (randomVoltage - 0.1)) && (actualVoltage <= (randomVoltage + 0.1)))
+  {
+    TestStepPass("Voltage_Check", "Power supply voltage PASSED - Expected: %.2fV ±0.1V, Measured: %.2fV", 
+                 randomVoltage, actualVoltage);
+  }
+  else 
+  {
+    TestStepFail("Voltage_Check", "Power supply voltage FAILED - Expected: %.2fV ±0.1V, Measured: %.2fV", 
+                 randomVoltage, actualVoltage);
+  }
+
+  testWaitForTesterConfirmation("débrancher les pouchs LIN");
+  testSetEcuOnline(DCD_LIN_DCU_D);
+  testSetEcuOnline(DCP_LIN_DCU_P);
+  testSetEcuOnline(DCRR_DCU_RR_LIN);
+  testSetEcuOnline(DCRL_DCU_RL_LIN);
+  
+  TestCaseComment("Initialization of system completed");
+}
+
+// Check the Backlight push management
+
+// Step 1: Set DAY_LGT_MD  ='DAY'/PANEL_INTS = Invalid
+testfunction SettodayRequest()
+{
+  
+
+  // Set DAY_LGT_MD  to "day" Request
+  @EV_ETAT_JN = 0;  // day request
+  // @EV_LUMINOSITE = 0;
+  @EV_SECU_ETAT_SEV=0;  //invalid
+  testWaitForTimeout(100);
+  // Check that the action was properly done
+  //<<DCU FD>> 
+  result1 = CheckSignalMatch(DAY_LGT_MD_DCD_LIN_DCU_D , 0);
+  if (result1 != 1)
+    TestStepFail(" transmits  Day mode to DCD on  the LIN network  fail");
+  else
+    TestStepPass("transmits  Day mode to DCD on  the LIN network  done");
+  //<<DCU FP>>
+  result1 = CheckSignalMatch(DAY_LGT_MD_DCP_LIN_DCU_P , 0);
+  if (result1 != 1)
+    TestStepFail(" transmits  Day mode to DCP on  the LIN network  fail");
+  else
+    TestStepPass("transmits  Day mode to DCP on  the LIN network  done");
+  //<<DCU RL>>
+  result1 = CheckSignalMatch(DAY_LGT_MD_DCRL_DCU_RL_LIN , 0);
+  if (result1 != 1)
+    TestStepFail(" transmits  Day mode to DCRL on  the LIN network  fail");
+  else
+    TestStepPass("transmits  Day mode to DCRL on  the LIN network  done");
+  //<<DCU RR>>
+  result1 = CheckSignalMatch(DAY_LGT_MD_DCRR_DCU_RR_LIN , 0);
+  if (result1 != 1)
+    TestStepFail(" transmits  Day mode to DCRR on  the LIN network  fail");
+  else
+    TestStepPass("transmits  Day mode to DCRR on  the LIN network  done");
+  
+  testWaitForTimeout(100);
+  TestCaseComment("Set DAY_LGT_MD to day request and invalid completed");
+  //DID_0x7027(100,1);
+}
+// Step 2: Set DAY_LGT_MD  ='NIGHT'/PANEL_INTS = 0 (minimum value)
+testfunction Settonightrequest_brightness100()
+{
+ 
+
+  // Set DAY_LGT_MD  to "night" Request
+  @EV_ETAT_JN = 1;  // night request
+  @EV_LUMINOSITE = 100;
+  //@EV_SECU_ETAT_SEV=0;  //invalid
+  testWaitForTimeout(200);
+  
+  // Check that the action was properly done
+  //<<DCU FD>> 
+  result1 = CheckSignalMatch(DAY_LGT_MD_DCD_LIN_DCU_D , 1);
+  result2 = CheckSignalMatch(PANEL_INTS_DCD_LIN_DCU_D , 100);
+  if (result1 != 1)
+    TestStepFail(" transmits  night mode to DCD on  the LIN network  fail");
+  else
+    TestStepPass("transmits  night mode to DCD on  the LIN network  done");
+  if (result2 != 1)
+    TestStepFail(" transmits  brightness =100 to DCD on  the LIN network  fail");
+  else
+    TestStepPass("transmits  brightness =100 to DCD on  the LIN network  done");
+  
+  //<<DCU FP>>
+  result1 = CheckSignalMatch(DAY_LGT_MD_DCP_LIN_DCU_P , 1);
+  result2 = CheckSignalMatch(PANEL_INTS_DCP_LIN_DCU_P , 100);
+  if (result1 != 1)
+    TestStepFail(" transmits  night mode to DCP on  the LIN network  fail");
+  else
+    TestStepPass("transmits  night mode to DCP on  the LIN network  done");
+  if (result2 != 1)
+    TestStepFail(" transmits  brightness =100  to DCP on  the LIN network  fail");
+  else
+    TestStepPass("transmits  brightness =100 to DCP on  the LIN network  done");
+  
+  
+  //<<DCU RL>>
+  result1 = CheckSignalMatch(DAY_LGT_MD_DCRL_DCU_RL_LIN , 1);
+  result2 = CheckSignalMatch(PANEL_INTS_DCRL_DCU_RL_LIN , 100);
+  if (result1 != 1)
+    TestStepFail(" transmits  night mode to DCRL on  the LIN network  fail");
+  else
+    TestStepPass("transmits  night mode to DCRL on  the LIN network  done");
+  if (result2 != 1)
+    TestStepFail(" transmits   brightness =100 to DCRL on  the LIN network  fail");
+  else
+    TestStepPass("transmits   brightness =100 to DCRL on  the LIN network  done");
+  
+  
+  //<<DCU RR>>
+  result1 = CheckSignalMatch(DAY_LGT_MD_DCRR_DCU_RR_LIN , 1);
+  result2 = CheckSignalMatch(PANEL_INTS_DCRR_DCU_RR_LIN, 100);
+  if (result1 != 1)
+    TestStepFail(" transmits  NIGHT mode to DCRR on  the LIN network  fail");
+  else
+    TestStepPass("transmits  NIGHT mode to DCRR on  the LIN network  done");
+   if (result2 != 1)
+    TestStepFail(" transmits  brightness =100 to DCRR on  the LIN network  fail");
+  else
+    TestStepPass("transmits   brightness =100  to DCRR on  the LIN network  done"); 
+    
+  testWaitForTimeout(100);
+  TestCaseComment("Set DAY_LGT_MD to night request and brightness=100 completed");
+  DID_0x7027(100,1);
+  
+}
+// Step 3: Set DAY_LGT_MD  ='NIGHT'/ PANEL_INTS =  0 to 100 (50% )
+testfunction Settonightrequest_between0_100()
+{
+ 
+
+  // Set DAY_LGT_MD  to "night" Request
+  @EV_ETAT_JN = 1;  // night request
+  luminosite=random(100);
+  @EV_LUMINOSITE = luminosite;
+  //@EV_SECU_ETAT_SEV=0;  //invalid
+  testWaitForTimeout(100);
+  
+  // Check that the action was properly done
+  //<<DCU FD>> 
+  result1 = CheckSignalMatch(DAY_LGT_MD_DCD_LIN_DCU_D , 1);
+  result2 = CheckSignalMatch(PANEL_INTS_DCD_LIN_DCU_D , luminosite);
+  if (result1 != 1)
+    TestStepFail(" transmits  night mode to DCD on  the LIN network  fail");
+  else
+    TestStepPass("transmits  nightmode to DCD on  the LIN network  done");
+  if (result2 != 1)
+    TestStepFail(" transmits  brightness to DCD on  the LIN network  fail");
+  else
+    TestStepPass("transmits  brightness  to DCD on  the LIN network  done");
+  
+  //<<DCU FP>>
+  result1 = CheckSignalMatch(DAY_LGT_MD_DCP_LIN_DCU_P , 1);
+  result2 = CheckSignalMatch(PANEL_INTS_DCP_LIN_DCU_P ,luminosite);
+  if (result1 != 1)
+    TestStepFail(" transmits  night mode to DCP on  the LIN network  fail");
+  else
+    TestStepPass("transmits  night mode to DCP on  the LIN network  done");
+  if (result2 != 1)
+    TestStepFail(" transmits  brightness  to DCP on  the LIN network  fail");
+  else
+    TestStepPass("transmits  brightness to DCP on  the LIN network  done");
+  
+  
+  //<<DCU RL>>
+  result1 = CheckSignalMatch(DAY_LGT_MD_DCRL_DCU_RL_LIN , 1);
+  result2 = CheckSignalMatch(PANEL_INTS_DCRL_DCU_RL_LIN , luminosite);
+  if (result1 != 1)
+    TestStepFail(" transmits  night mode to DCRL on  the LIN network  fail");
+  else
+    TestStepPass("transmits  night mode to DCRL on  the LIN network  done");
+  if (result2 != 1)
+    TestStepFail(" transmits   brightness  to DCRL on  the LIN network  fail");
+  else
+    TestStepPass("transmits   brightness  to DCRL on  the LIN network  done");
+  
+  
+  //<<DCU RR>>
+  result1 = CheckSignalMatch(DAY_LGT_MD_DCRR_DCU_RR_LIN , 1);
+  result2 = CheckSignalMatch(PANEL_INTS_DCRR_DCU_RR_LIN,luminosite);
+  if (result1 != 1)
+    TestStepFail(" transmits  NIGHT mode to DCRR on  the LIN network  fail");
+  else
+    TestStepPass("transmits  NIGHT mode to DCRR on  the LIN network  done");
+   if (result2 != 1)
+    TestStepFail(" transmits  brightness  to DCRR on  the LIN network  fail");
+  else
+    TestStepPass("transmits   brightness   to DCRR on  the LIN network  done"); 
+   
+  testWaitForTimeout(100);
+  TestCaseComment("Set DAY_LGT_MD to night request and brightness=50 completed");
+  DID_0x7027(luminosite,1);
+}
+// Step 4: Set DAY_LGT_MD  ='DAY'/ PANEL_INTS =  0 to 100 (50% )
+testfunction Settodayrequest_brightness0()
+{
+  
+  // Set DAY_LGT_MD  to "DAY" Request
+  @EV_ETAT_JN = 0;  // DAY request
+  @EV_LUMINOSITE = 0;
+  //@EV_SECU_ETAT_SEV=0;  //invalid
+  testWaitForTimeout(100);
+  
+  // Check that the action was properly done
+  //<<DCU FD>> 
+  result1 = CheckSignalMatch(DAY_LGT_MD_DCD_LIN_DCU_D , 0);
+  result2 = CheckSignalMatch(PANEL_INTS_DCD_LIN_DCU_D , 0);
+  if (result1 != 1)
+    TestStepFail(" transmits  DAY mode to DCD on  the LIN network  fail");
+  else
+    TestStepPass("transmits  DAY mode to DCD on  the LIN network  done");
+  if (result2 != 1)
+    TestStepFail(" transmits  brightness =50 to DCD on  the LIN network  fail");
+  else
+    TestStepPass("transmits  brightness =50 to DCD on  the LIN network  done");
+  
+  //<<DCU FP>>
+  result1 = CheckSignalMatch(DAY_LGT_MD_DCP_LIN_DCU_P , 0);
+  result2 = CheckSignalMatch(PANEL_INTS_DCP_LIN_DCU_P , 0);
+  if (result1 != 1)
+    TestStepFail(" transmits  DAY mode to DCP on  the LIN network  fail");
+  else
+    TestStepPass("transmits  DAY mode to DCP on  the LIN network  done");
+  if (result2 != 1)
+    TestStepFail(" transmits  brightness =50  to DCP on  the LIN network  fail");
+  else
+    TestStepPass("transmits  brightness =50 to DCP on  the LIN network  done");
+  
+  
+  //<<DCU RL>>
+  result1 = CheckSignalMatch(DAY_LGT_MD_DCRL_DCU_RL_LIN , 0);
+  result2 = CheckSignalMatch(PANEL_INTS_DCRL_DCU_RL_LIN , 0);
+  if (result1 != 1)
+    TestStepFail(" transmits  DAY mode to DCRL on  the LIN network  fail");
+  else
+    TestStepPass("transmits  DAY mode to DCRL on  the LIN network  done");
+  if (result2 != 1)
+    TestStepFail(" transmits   brightness =50 to DCRL on  the LIN network  fail");
+  else
+    TestStepPass("transmits   brightness =50 to DCRL on  the LIN network  done");
+  
+  
+  //<<DCU RR>>
+  result1 = CheckSignalMatch(DAY_LGT_MD_DCRR_DCU_RR_LIN , 0);
+  result2 = CheckSignalMatch(PANEL_INTS_DCRR_DCU_RR_LIN, 0);
+  if (result1 != 1)
+    TestStepFail(" transmits  Day mode to DCRR on  the LIN network  fail");
+  else
+    TestStepPass("transmits  Day mode to DCRR on  the LIN network  done");
+   if (result2 != 1)
+    TestStepFail(" transmits  brightness =50 to DCRR on  the LIN network  fail");
+  else
+    TestStepPass("transmits   brightness =50  to DCRR on  the LIN network  done"); 
+  
+  
+  testWaitForTimeout(100);
+  TestCaseComment("Set DAY_LGT_MD to DAY request and brightness=50 completed");
+
+  DID_0x7027(0,0);
+}
+
+
+testfunction DID_0x7027(int brightness, int dayNight)
+{ 
+  byte didJoystick[2] = {0x70, 0x27};  // DID for joystick inputs 
+  struct BitCheck joystickCheck;
+  
+  TestCaseComment("Testing the Brightness");
+  ReadDIDAndCheckSpecificByte(didJoystick,2,brightness);
+  
+  // Check Joystick inputs via the DID 0x0294, Byte 0*****************************************************************
+  TestCaseComment("Testing the ETAT_JIN : Day/Night mode");
+  joystickCheck.bytePosition = 0;    // Byte 0 of DID 0x0294
+  joystickCheck.bitPosition = 4;     // Bit for night mode input
+  joystickCheck.expectedValue = dayNight;   // Use dayNight parameter (1=day, 0=night)
+  ReadDIDAndCheckBitStatus(didJoystick, joystickCheck);
+  
+
+  
+// SECU SV = 10 (binary 1010) on bits 3,2,1,0 =========================================================================
+  // SECU_ETAT SEV should equal 10 (binary 1010) on bits 3,2,1,0
+  
+  TestCaseComment("Testing SECU_ETAT SEV Bit 3 (MSB) - should be 1");
+  joystickCheck.bytePosition = 0;    // Byte 0 of DID 0x0294
+  joystickCheck.bitPosition = 3;     // Bit 3 of SECU_ETAT SEV
+  joystickCheck.expectedValue = 1;   // Expect 1 (MSB of 1010)
+  ReadDIDAndCheckBitStatus(didJoystick, joystickCheck);
+  
+  TestCaseComment("Testing SECU_ETAT SEV Bit 2 - should be 0");
+  joystickCheck.bytePosition = 0;    // Byte 0 of DID 0x0294
+  joystickCheck.bitPosition = 2;     // Bit 2 of SECU_ETAT SEV
+  joystickCheck.expectedValue = 0;   // Expect 0
+  ReadDIDAndCheckBitStatus(didJoystick, joystickCheck);
+  
+  TestCaseComment("Testing SECU_ETAT SEV Bit 1 - should be 1");
+  joystickCheck.bytePosition = 0;    // Byte 0 of DID 0x0294
+  joystickCheck.bitPosition = 1;     // Bit 1 of SECU_ETAT SEV
+  joystickCheck.expectedValue = 1;   // Expect 1
+  ReadDIDAndCheckBitStatus(didJoystick, joystickCheck);
+  
+  TestCaseComment("Testing SECU_ETAT SEV Bit 0 (LSB) - should be 0");
+  joystickCheck.bytePosition = 0;    // Byte 0 of DID 0x0294
+  joystickCheck.bitPosition = 0;     // Bit 0 of SECU_ETAT SEV
+  joystickCheck.expectedValue = 0;   // Expect 0 (LSB of 1010)
+  ReadDIDAndCheckBitStatus(didJoystick, joystickCheck);
+}
+//
+testfunction DID_0x0292()
+ {
+/*   
+  byte didPANEL_INTS[2] = {0x70, 0x27};  // DID for joystick inputs 
+  struct BitCheck PANEL_INTS;
+  
+  TestCaseComment("Testing the Brightness");
+  ReadDIDAndCheckSpecificByte(didPANEL_INTS,2,100);
+  
+  // Check Joystick inputs via the DID 0x0294, Byte 0*****************************************************************
+  TestCaseComment("Testing the ETAT_JIN : Day/Night mode");
+  PANEL_INTS.bytePosition = 0;    // Byte 0 of DID 0x0294
+  PANEL_INTS.bitPosition = 4;     // Bit for night mode input
+  PANEL_INTS.expectedValue = 1;   // Use dayNight parameter (1=day, 0=night)
+  ReadDIDAndCheckBitStatus(didPANEL_INTS, PANEL_INTS);
+  
+*/
+  
+
+  
+
+ } 
+//test functions:
+testfunction SET_To_0_Intensity()
+{
+  @sysvar::HPC_DATA_13::sysvar_DCD_BACK_LIGHT_INTENSITY_CMD=0;
+  @sysvar::HPC_DATA_13::sysvar_DCP_BACK_LIGHT_INTENSITY_CMD=0;
+  testWaitForTimeout(5000);
+   // Check that the action was properly done
+  //<<DCU FD>> 
+  result1 = checkSignalInRange(sysvar::VTS::S_RHEOST_LED_DOOR_FD::PWMDC, 0,6);
+  if (result1 != 1)
+    TestStepFail(" set  to minimum brightness  fail");
+  else
+    TestStepPass("Door lights of driver  decrease to minimum brightness");
+  //<<DCU FP>>
+  result1 = checkSignalInRange(sysvar::VTS::S_RHEOST_LED_DOOR_FP::PWMDC, 0,6);
+  if (result1 != 1)
+    TestStepFail(" set  to minimum brightness  fail");
+  else
+    TestStepPass("Door lights of front side  decrease to minimum brightnes");
+}
+
+testfunction SET_To_100_Intensity()
+{
+  
+   @sysvar::HPC_DATA_13::sysvar_DCD_BACK_LIGHT_INTENSITY_CMD=100;
+  @sysvar::HPC_DATA_13::sysvar_DCP_BACK_LIGHT_INTENSITY_CMD=100;
+  testWaitForTimeout(5000);
+   // Check that the action was properly done
+  //<<DCU FD>> 
+  result1 = checkSignalInRange(sysvar::VTS::S_RHEOST_LED_DOOR_FD::PWMDC, 0,6);
+  if (result1 != 1)
+    TestStepFail(" set  to minimum brightness  fail");
+  else
+    TestStepPass("Door lights of driver  decrease to minimum brightness");
+  //<<DCU FP>>
+  result1 = checkSignalInRange(sysvar::VTS::S_RHEOST_LED_DOOR_FP::PWMDC, 0,6);
+  if (result1 != 1)
+    TestStepFail(" set  to minimum brightness  fail");
+  else
+    TestStepPass("Door lights of front side  decrease to minimum brightnes");
+  
+  
+}
+////////////////////////////////////////
+/////////////////////////////////////////////
+/* ======================================================================================== */
+
+
+
+/* --- Helper functions --- */
+double quadraticIntensity(double base, double target, double prog)
+{
+  return base + (target - base) * prog * prog;
+}
+
+double absDiff(double a, double b)
+{
+  if (a >= b) return a - b;
+  else        return b - a;
+}
+
+/* --- Timer handler (uses only global variables) --- */
+on timer rampTimer
+{
+  /* compute progress fraction (0..1) */
+  if (steps > 0)
+    progress = (double)currentStep / (double)steps;
+  else
+    progress = 0.0;
+
+  expected = quadraticIntensity(I0, IT, progress);
+
+  /* Driver door measurement */
+  meas = @sysvar::HIL::ECU::FD::S_RHEOST_LED_DOOR_FD::Voltage;
+  if (absDiff(meas, expected) <= tolerance)
+    TestStepPass("Driver door light matches expected ramp (meas ~ expected)");
+  else
+  {
+    //write("Driver mismatch: meas=%f expected=%f step=%d prog=%f", meas, expected, currentStep, progress);
+    TestStepFail("Driver door light DOES NOT match expected ramp");
+  }
+
+  /* Passenger door measurement */
+  meas = @sysvar::HIL::ECU::FP::S_RHEOST_LED_DOOR_FP::Voltage;
+  if (absDiff(meas, expected) <= tolerance)
+    TestStepPass("Passenger door light matches expected ramp (meas ~ expected)");
+  else
+  {
+    //write("Passenger mismatch: meas=%f expected=%f step=%d prog=%f", meas, expected, currentStep, progress);
+    TestStepFail("Passenger door light DOES NOT match expected ramp");
+  }
+
+  /* advance step and schedule next tick if any time remains */
+  currentStep++;
+
+  elapsedMs   = currentStep * stepTimeMs;
+  remainingMs = T_ms - elapsedMs;
+
+  if (remainingMs > 0)
+  {
+    //int nextMs = stepTimeMs;
+    if (stepTimeMs > remainingMs) stepTimeMs = remainingMs;  // ensure we end exactly at T_ms
+    setTimer(rampTimer, stepTimeMs);                     // uses integer global variable -> allowed
+  }
+  else
+  {
+    TestStepPass("=== Quadratic Ramp Test Done ===");
+  }
+}
+
+/* --- Test entry point --- */
+testfunction quadratique_check()
+{
+  write("=== Quadratic Ramp Test Start ===");
+
+  /* basic validation */
+  if (steps <= 0)
+  {
+    TestStepFail("Invalid configuration: 'steps' must be > 0");
+    return;
+  }
+  if (T_ms <= 0)
+  {
+    TestStepFail("Invalid configuration: 'T_ms' must be > 0");
+    return;
+  }
+
+  /* compute step time at runtime (assignment only) */
+  stepTimeMs = T_ms / steps;   // integer division; OK because stepTimeMs is a global variable
+  if (stepTimeMs < 1) stepTimeMs = 1; // ensure at least 1 ms (avoids recursion)
+
+  currentStep = 0;
+  elapsedMs   = 0;
+  remainingMs = T_ms;
+
+  //write("Quadratic ramp: I0=%f IT=%f T_ms=%d steps=%d stepTimeMs=%d", I0, IT, T_ms, steps, stepTimeMs);
+
+  setTimer(rampTimer, stepTimeMs);   // schedule first timer tick
+}
+
+/* ======================================================================================== */
+///////////////////////////////////////
+///////////////////////////////////////
+/*
+testfunction TRANSITION_TIME()
+{
+  T=random(400)*0.01;
+  
+  @sysvar::HPC_DATA_13::sysvar_BACKLIGHT_TRANSITION_TIME_CMD=T;
+}
+/////////////////
+/* Function to compute expected quadratic intensity 
+double quadraticIntensity(double I0, double IT, double T, double t)
+{
+  return I0 + (IT - I0) * (t / T) * (t / T);
+}
+
+double absDiff(double a, double b)
+{
+  if (a >= b) return a - b;
+  else        return b - a;
+}
+on timer rampTimer
+{
+   t   = (currentStep * T) / steps;     // current time
+   exp = quadraticIntensity(I0, IT, T, t);
+
+  // Here read the real measured value 
+  meas = @sysvar::HIL::ECU::FD::S_RHEOST_LED_DOOR_FD::Voltage; // 
+
+  if (absDiff(meas , exp) < tolerance) // tolerance =  unit
+  {
+    TestStepPass("Door lights of driver  hange with  the expected brightness");
+  }
+  else
+  {
+    TestStepFail(" change withe the expected brightness  fail");
+  }
+  meas =@sysvar::HIL::ECU::FP::S_RHEOST_LED_DOOR_FP::Voltage; // 
+
+  if (absDiff(meas , exp) < tolerance) // tolerance =  unit
+  {
+    TestStepPass("Door lights of Passanger change with  the expected brightness");
+  }
+  else
+  {
+    TestStepFail(" change withe the expected brightness  fail");
+  }
+  currentStep++;
+
+  if (currentStep < steps)
+  {
+    //double stepTime = T / steps;
+    
+   setTimer(rampTimer, T / steps);  // schedule next step
+  }
+  else
+  {
+    
+     TestStepPass("=== Quadratic Ramp Test Done ===");
+  }
+}
+  
+testfunction quadratique_check()
+{
+  double steptime = T / steps;
+  //* CAPL code to test quadratic backlight transition */
+
+
+
+
+
+/* Test case start 
+
+  //write("=== Quadratic Ramp Test Start ===");
+
+  currentStep = 0;
+  
+  
+  setTimer(rampTimer,steptime);   // schedule first timer
+}
+
+
+*/
+/* ======================================================================================== */
+testfunction proxi_Left_Steering()
+{} 
+testfunction proxi_Right_Steering()
+{}   
+  
+  
+
+/////////////////////////////////////////////
+
+//test cases:
+
+//Applicable if if $LIGHT_PRESENCE_RHEOST = ‘Rheostated’ AND $KP_RVM_CMD_TYPE = ‘Joystick LIN available’
+testcase Rheostated_Joystick()
+{
+  TestCaseTitle("Case1","DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+ 
+  
+   InitialSetup_backlight();
+    SettodayRequest();
+    Settonightrequest_brightness100();
+
+    //Repeat the test using different values of BACK_LIGHT_INTENSITY_CMD
+    Settonightrequest_between0_100();
+    Settonightrequest_between0_100();
+    Settonightrequest_between0_100();
+   Settodayrequest_brightness0();  
+ TestCaseComment("Check the HMI Backlight  management without Rheostat completed");
+}
+//Applicable if $LIGHT_PRESENCE_RHEOST = ‘Rheostated’ AND $KP_RVM_CMD_TYPE = ‘RVM Wiring’
+testcase Rheostated_Wiring()
+{
+  TestCaseTitle("Case2","DCU_SPx_LIGHT_BACKLIGHT_0002_01");
+  InitialSetup_backlight();
+  SET_To_0_Intensity();
+  T=random(400)*0.01;
+  I0   = 0;        // initial intensity
+  IT   = 100.0;       // target intensity
+  @sysvar::HPC_DATA_13::sysvar_DCD_BACK_LIGHT_INTENSITY_CMD=100;
+  @sysvar::HPC_DATA_13::sysvar_DCP_BACK_LIGHT_INTENSITY_CMD=100;
+  quadratique_check();
+  
+  SET_To_0_Intensity();
+  I0   = 0;        // initial intensity
+  IT   = random(200)*0.5;       // target intensity
+  @sysvar::HPC_DATA_13::sysvar_DCD_BACK_LIGHT_INTENSITY_CMD=IT ;
+  @sysvar::HPC_DATA_13::sysvar_DCP_BACK_LIGHT_INTENSITY_CMD=IT ;
+  T=random(400)*0.01;
+  quadratique_check();
+  
+  
+  
+  SET_To_0_Intensity();
+  I0   = 0;        // initial intensity
+  IT   = 110;       // target intensity Invalid
+  @sysvar::HPC_DATA_13::sysvar_DCD_BACK_LIGHT_INTENSITY_CMD=110 ;
+  @sysvar::HPC_DATA_13::sysvar_DCP_BACK_LIGHT_INTENSITY_CMD=110 ;
+  T=random(400)*0.01;
+  testWaitForTimeout(5000);
+  //<<DCU FD>> 
+  result1 = checkSignalInRange(sysvar::VTS::S_RHEOST_LED_DOOR_FD::PWMDC, 0,6);
+  if (result1 != 1)
+    TestStepFail(" set  to minimum brightness  fail");
+  else
+    TestStepPass("Door lights of driver  is off");
+  //<<DCU FP>>
+  result1 = checkSignalInRange(sysvar::VTS::S_RHEOST_LED_DOOR_FP::PWMDC, 0,6);
+  if (result1 != 1)
+    TestStepFail(" set  to minimum brightness  fail");
+  else
+    TestStepPass("Door lights of passanger side  dis OFF");
+  
+ TestCaseComment("Check the HMI Backlight  management with Rheostat completed");
+}
+//
+testcase Rheostated_LIN()
+{ 
+  TestCaseTitle("Case3","DCU_SPx_LIGHT_BACKLIGHT_0003_01");
+  InitialSetup_backlight();
+  
+  //set to 0
+  @sysvar::HPC_DATA_13::sysvar_DCD_BACK_LIGHT_INTENSITY_CMD=0;
+  @sysvar::HPC_DATA_13::sysvar_DCP_BACK_LIGHT_INTENSITY_CMD=0;
+  testWaitForTimeout(5000);
+   //<<DCU FD>> 
+ 
+  result2 = CheckSignalMatch(PANEL_INTS_DCD_LIN_DCU_D , 0);
+  
+  if (result2 != 1)
+    TestStepFail(" transmits  brightness =0 to DCD on  the LIN network  fail");
+  else
+    TestStepPass("transmits  brightness =0 to DCD on  the LIN network  done");
+  
+  //<<DCU FP>>
+  
+  result2 = CheckSignalMatch(PANEL_INTS_DCP_LIN_DCU_P , 0);
+  
+  if (result2 != 1)
+    TestStepFail(" transmits  brightness =0  to DCP on  the LIN network  fail");
+  else
+    TestStepPass("transmits  brightness =0 to DCP on  the LIN network  done");
+  
+  
+  
+  DID_0x0292(); //
+  
+   //set to 100
+  @sysvar::HPC_DATA_13::sysvar_DCD_BACK_LIGHT_INTENSITY_CMD=100;
+  @sysvar::HPC_DATA_13::sysvar_DCP_BACK_LIGHT_INTENSITY_CMD=0;
+  testWaitForTimeout(5000);
+   //<<DCU FD>> 
+ 
+  result2 = CheckSignalMatch(PANEL_INTS_DCD_LIN_DCU_D , 100);
+  
+  if (result2 != 1)
+    TestStepFail(" transmits  brightness =100 to DCD on  the LIN network  fail");
+  else
+    TestStepPass("transmits  brightness =100 to DCD on  the LIN network  done");
+  
+  //<<DCU FP>>
+  
+  result2 = CheckSignalMatch(PANEL_INTS_DCP_LIN_DCU_P , 100);
+  
+  if (result2 != 1)
+    TestStepFail(" transmits  brightness =100  to DCP on  the LIN network  fail");
+  else
+    TestStepPass("transmits  brightness =100 to DCP on  the LIN network  done");
+  
+  
+  DID_0x0292();
+  
+  
+  
+  //set to rnadom value
+  IT   = random(200)*0.5; 
+  @sysvar::HPC_DATA_13::sysvar_DCD_BACK_LIGHT_INTENSITY_CMD=IT;
+  @sysvar::HPC_DATA_13::sysvar_DCP_BACK_LIGHT_INTENSITY_CMD=IT;
+  testWaitForTimeout(5000);
+   //<<DCU FD>> 
+ 
+  result2 = CheckSignalMatch(PANEL_INTS_DCD_LIN_DCU_D , IT);
+  
+  if (result2 != 1)
+    TestStepFail(" transmits  brightness =0 to DCD on  the LIN network  fail");
+  else
+    TestStepPass("transmits  brightness =0 to DCD on  the LIN network  done");
+  
+  //<<DCU FP>>
+  
+  result2 = CheckSignalMatch(PANEL_INTS_DCP_LIN_DCU_P , IT);
+  
+  if (result2 != 1)
+    TestStepFail(" transmits  brightness =IT  to DCP on  the LIN network  fail");
+  else
+    TestStepPass("transmits  brightness =IT to DCP on  the LIN network  done");
+  
+  
+  DID_0x0292();
+  
+  
+  
+  
+  
+  
+  
+ TestCaseComment("Check the HMI Backlight  management without Rheostat lIN completed");
+}
+//
+testcase Backlight_OL_detection()
+{ TestCaseTitle("Case4","DCU_SPx_LIGHT_BACKLIGHT_0004_01");
+ TestCaseComment("Check the HMI Backlight  management without Rheostat completed");
+}
+//
+testcase WL_Authorization()
+{ 
+  TestCaseTitle("Case5","DCU_SPx_LIGHT_BACKLIGHT_0005_01");
+  // set to Not autorized
+ @EV_WL_AUTHORIZATION=0;
+ result1 = CheckSignalMatch(ACC_DLY_ACT_LIN_DCU_D ,0);
+  
+  if (result1 != 1)
+    
+    TestStepFail(" <<DCU FD>> doesn't send to DCD on the LIN Network ACC_DLY_ACT=0");
+  else
+    TestStepPass("<<DCU FD>> send to DCD on the LIN Network ACC_DLY_ACT=0");
+ 
+  
+ TestCaseComment("Check the HMI Backlight  management without Rheostat completed");
+  
+  
+  
+  // set to front only
+ @EV_WL_AUTHORIZATION=1;
+ result1 = CheckSignalMatch(ACC_DLY_ACT_LIN_DCU_D ,1);
+  
+  if (result1 != 1)
+    
+    TestStepFail(" <<DCU FD>> doesn't send to DCD on the LIN Network ACC_DLY_ACT=1");
+  else
+    TestStepPass("<<DCU FD>> send to DCD on the LIN Network ACC_DLY_ACT=1");
+ 
+  
+ TestCaseComment("Check the HMI Backlight  management without Rheostat completed");
+  
+  
+  // set to Front and rear
+ @EV_WL_AUTHORIZATION=2;
+ result1 = CheckSignalMatch(ACC_DLY_ACT_LIN_DCU_D ,1);
+  
+  if (result1 != 1)
+    
+    TestStepFail(" <<DCU FD>> doesn't send to DCD on the LIN Network ACC_DLY_ACT=1");
+  else
+    TestStepPass("<<DCU FD>> send to DCD on the LIN Network ACC_DLY_ACT=1");
+ 
+  
+ TestCaseComment("Check the HMI Backlight  management without Rheostat completed");
+}
+
+//Driver_Side= "Left_Steering" and Applicable for $PS_HMI_OUTPUT_ACT = Enable
+testcase  PS_PDPC_Enable()
+{   
+  TestCaseTitle("Case6","DCU_SPx_LIGHT_BACKLIGHT_0006_01");
+  
+   proxi_Left_Steering();
+   InitialSetup_backlight();
+   //Put WL_Authorization  = ‘Not_Authorized’ & RVM_Authorization= ‘Not_Authorized’
+   
+   @EV_WL_AUTHORIZATION=0;
+   @EV_RVM_AUTHORIZATION=0;
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPC::AvgVoltage, -1,1);
+  if (result1 != 1)
+    TestStepFail(" set S_PS_PDPC= EBS (0V)  fail");
+  else
+    TestStepPass("S_PS_PDPC= EBS (0V)");
+  
+  //Put WL_Authorization  = ‘FRONT_ONLY’ and  RVM_Authorization= 'Not_Authorized’
+  
+  @EV_WL_AUTHORIZATION=1;
+   @EV_RVM_AUTHORIZATION=0;
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPC::AvgVoltage, 11,13);
+  if (result1 != 1)
+    TestStepFail("  S_PS_PDPC swithces from EBS (0V) to EHS (12V)   fail");
+  else
+    TestStepPass(" S_PS_PDPC swithces from EBS (0V) to EHS (12V) ");
+  
+  //Put WL_Authorization  =‘FRONT_AND_REAR’ & RVM_Authorization= 'Not_Authorized’
+  
+  @EV_WL_AUTHORIZATION=2;
+   @EV_RVM_AUTHORIZATION=0;
+    result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPC::AvgVoltage, 11,13);
+  if (result1 != 1)
+    TestStepFail("  S_PS_PDPC swithces from EBS (0V) to EHS (12V)   fail");
+  else
+    TestStepPass(" S_PS_PDPC swithces from EBS (0V) to EHS (12V) ");
+  
+  //Put WL_Authorization  = ‘Not_Authorized’ & RVM_Authorization= ‘Authorized’
+
+  @EV_WL_AUTHORIZATION=0;
+  @EV_RVM_AUTHORIZATION=1;
+   result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPC::AvgVoltage, 11,13);
+  if (result1 != 1)
+    TestStepFail("  S_PS_PDPC swithces from EBS (0V) to EHS (12V)   fail");
+  else
+    TestStepPass(" S_PS_PDPC swithces from EBS (0V) to EHS (12V) ");
+  
+  
+  //Put WL_Authorization  = ‘FRONT_ONLY’ or ‘FRONT_AND_REAR’ & RVM_Authorization= ‘Authorized’
+  @EV_WL_AUTHORIZATION=2;
+  @EV_RVM_AUTHORIZATION=1;
+   result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPC::AvgVoltage, 11,13);
+  if (result1 != 1)
+    TestStepFail("  S_PS_PDPC swithces from EBS (0V) to EHS (12V)   fail");
+  else
+    TestStepPass(" S_PS_PDPC swithces from EBS (0V) to EHS (12V) ");
+  
+  
+  
+ TestCaseComment("Management of PS_PDPC_RQT completed");
+}
+//
+//Driver_Side= "Left_Steering" and Applicable for $PS_HMI_OUTPUT_ACT = Disabled
+testcase PS_PDPC_Disabled()
+{
+  TestCaseTitle("Case7","DCU_SPx_LIGHT_BACKLIGHT_0007_01");
+  
+   proxi_Left_Steering();
+   InitialSetup_backlight();
+  //Put WL_Authorization  = ‘FRONT_ONLY’ or ‘FRONT_AND_REAR’ & RVM_Authorization= ‘Authorized’
+  @EV_WL_AUTHORIZATION=2;
+  @EV_RVM_AUTHORIZATION=1;
+   result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPC::AvgVoltage, 11,13);
+  if (result1 != 1)
+    TestStepFail("  S_PS_PDPC swithces from EBS (0V) to EHS (12V)   fail");
+  else
+    TestStepPass(" S_PS_PDPC swithces from EBS (0V) to EHS (12V) ");
+  
+  
+  
+ TestCaseComment("Management of PS_PDPC_RQT completed");
+
+}
+//Applicable for $PS_HMI_OUTPUT_ACT = Enable
+testcase PS_PDPP_FP_Enable()
+{  
+  
+   TestCaseTitle("Case8","DCU_SPx_LIGHT_BACKLIGHT_0008_01");
+   proxi_Left_Steering();
+   InitialSetup_backlight();
+   //Put WL_Authorization  = ‘Not_Authorized’ & RVM_Authorization= ‘Not_Authorized’
+   
+   @EV_WL_AUTHORIZATION=0;
+   @EV_RVM_AUTHORIZATION=0;
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_FP::AvgVoltage, -1,1);
+  if (result1 != 1)
+    TestStepFail(" set S_PS_PDPP= EBS (0V)  fail");
+  else
+    TestStepPass("S_PS_PDPP= EBS (0V)");
+  
+  //Put WL_Authorization  = ‘FRONT_ONLY’ and  RVM_Authorization= 'Not_Authorized’
+  
+  @EV_WL_AUTHORIZATION=1;
+   @EV_RVM_AUTHORIZATION=0;
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_FP::AvgVoltage, 11,13);
+  if (result1 != 1)
+    TestStepFail("  S_PS_PDPP swithces from EBS (0V) to EHS (12V)   fail");
+  else
+    TestStepPass(" S_PS_PDPP swithces from EBS (0V) to EHS (12V) ");
+  
+  //Put WL_Authorization  =‘FRONT_AND_REAR’ & RVM_Authorization= 'Not_Authorized’
+  
+  @EV_WL_AUTHORIZATION=2;
+   @EV_RVM_AUTHORIZATION=0;
+   result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_FP::AvgVoltage, 11,13);
+  if (result1 != 1)
+    TestStepFail("  S_PS_PDPP swithces from EBS (0V) to EHS (12V)   fail");
+  else
+    TestStepPass(" S_PS_PDPP swithces from EBS (0V) to EHS (12V) ");
+  
+  //Put WL_Authorization  = ‘Not_Authorized’ & RVM_Authorization= ‘Authorized’
+
+  @EV_WL_AUTHORIZATION=0;
+  @EV_RVM_AUTHORIZATION=1;
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_FP::AvgVoltage, 11,13);
+  if (result1 != 1)
+    TestStepFail("  S_PS_PDPP swithces from EBS (0V) to EHS (12V)   fail");
+  else
+    TestStepPass(" S_PS_PDPP swithces from EBS (0V) to EHS (12V) ");
+  
+  
+  //Put WL_Authorization  = ‘FRONT_ONLY’ or ‘FRONT_AND_REAR’ & RVM_Authorization= ‘Authorized’
+  @EV_WL_AUTHORIZATION=2;
+  @EV_RVM_AUTHORIZATION=1;
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_FP::AvgVoltage, 11,13);
+  if (result1 != 1)
+    TestStepFail("  S_PS_PDPP swithces from EBS (0V) to EHS (12V)   fail");
+  else
+    TestStepPass(" S_PS_PDPP swithces from EBS (0V) to EHS (12V) ");
+  
+  
+  
+ TestCaseComment("Management of PS_PDPP_RQT completed");
+
+}
+//Applicable for $PS_HMI_OUTPUT_ACT =  Disabled
+testcase PS_PDPP_FP_Disabled()
+{
+  TestCaseTitle("Case9","DCU_SPx_LIGHT_BACKLIGHT_0009_01");
+  proxi_Left_Steering();
+  InitialSetup_backlight();
+  //Put WL_Authorization  = ‘FRONT_ONLY’ or ‘FRONT_AND_REAR’ & RVM_Authorization= ‘Authorized’
+  @EV_WL_AUTHORIZATION=2;
+  @EV_RVM_AUTHORIZATION=1;
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_FP::AvgVoltage, -1,1);
+  if (result1 != 1)
+    TestStepFail("  S_PS_PDPP swithces from EHS (12V)  to EBS (0V)   fail");
+  else
+    TestStepPass(" S_PS_PDPP swithces from EHS (12V) to EBS (0V) ");
+  
+  
+ TestCaseComment("Check the HMI Backlight  management without Rheostat completed");
+}
+// Applicable for $PS_HMI_OUTPUT_ACT = Enable
+testcase PS_PDPP_Rx_Enable()
+{
+  TestCaseTitle("Case10","DCU_SPx_LIGHT_BACKLIGHT_0010_01");
+   proxi_Left_Steering();
+   InitialSetup_backlight();
+   //Put WL_Authorization  = ‘Not_Authorized’ & RVM_Authorization= ‘Not_Authorized’
+   
+   @EV_WL_AUTHORIZATION=0;
+   @EV_RVM_AUTHORIZATION=0;
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RL::Avg, -1,1);
+  if (result1 != 1)
+    TestStepFail(" set S_PS_PDPP_RL= EBS (0V)  fail");
+  else
+    TestStepPass("S_PS_PDPP_RL= EBS (0V)");
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RR::Avg, -1,1);
+  if (result1 != 1)
+    TestStepFail(" set S_PS_PDPP_RR= EBS (0V)  fail");
+  else
+    TestStepPass("S_PS_PDPP_RR= EBS (0V)");
+  //Put WL_Authorization  = ‘FRONT_ONLY’ and  RVM_Authorization= 'Not_Authorized’
+  
+  @EV_WL_AUTHORIZATION=1;
+  @EV_RVM_AUTHORIZATION=0;
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RL::Avg, -1,1);
+  if (result1 != 1)
+    TestStepFail(" set S_PS_PDPP_RL= EBS (0V)  fail");
+  else
+    TestStepPass("S_PS_PDPP_RL= EBS (0V)");
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RR::Avg, -1,1);
+  if (result1 != 1)
+    TestStepFail(" set S_PS_PDPP_RR= EBS (0V)  fail");
+  else
+    TestStepPass("S_PS_PDPP_RR= EBS (0V)");
+  
+  //Put WL_Authorization  =‘FRONT_AND_REAR’ & RVM_Authorization= 'Not_Authorized’
+  
+  @EV_WL_AUTHORIZATION=2;
+  @EV_RVM_AUTHORIZATION=0;
+   result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RL::Avg, 11,13);
+  if (result1 != 1)
+    TestStepFail("  S_PS_PDPP_RL swithces from EBS (0V) to EHS (12V)   fail");
+  else
+    TestStepPass(" S_PS_PDPP_RL swithces from EBS (0V) to EHS (12V) ");
+   result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RR::Avg, 11,13);
+  if (result1 != 1)
+    TestStepFail("  S_PS_PDPP_RR swithces from EBS (0V) to EHS (12V)   fail");
+  else
+    TestStepPass(" S_PS_PDPP_RR swithces from EBS (0V) to EHS (12V) ");
+  
+  //Put WL_Authorization  = ‘Not_Authorized’ & RVM_Authorization= ‘Authorized’
+
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RL::Avg, -1,1);
+  if (result1 != 1)
+    TestStepFail(" set S_PS_PDPP_RL= EBS (0V)  fail");
+  else
+    TestStepPass("S_PS_PDPP_RL= EBS (0V)");
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RR::Avg, -1,1);
+  if (result1 != 1)
+    TestStepFail(" set S_PS_PDPP_RR= EBS (0V)  fail");
+  else
+    TestStepPass("S_PS_PDPP_RR= EBS (0V)");
+  
+  
+  //Put WL_Authorization  = ‘FRONT_ONLY’ or ‘FRONT_AND_REAR’ & RVM_Authorization= ‘Authorized’
+  @EV_WL_AUTHORIZATION=1;
+  @EV_RVM_AUTHORIZATION=1;
+  
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RL::Avg, -1,1);
+  if (result1 != 1)
+    TestStepFail(" set S_PS_PDPP_RL= EBS (0V)  fail");
+  else
+    TestStepPass("S_PS_PDPP_RL= EBS (0V)");
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RR::Avg, -1,1);
+  if (result1 != 1)
+    TestStepFail(" set S_PS_PDPP_RR= EBS (0V)  fail");
+  else
+    TestStepPass("S_PS_PDPP_RR= EBS (0V)");
+}
+// Applicable for $PS_HMI_OUTPUT_ACT = Disabled
+testcase PS_PDPP_Rx_Disabled()
+{
+  TestCaseTitle("Case11","DCU_SPx_LIGHT_BACKLIGHT_0011_01");
+  
+  proxi_Left_Steering();
+  InitialSetup_backlight();
+  //Put WL_Authorization  = ‘FRONT_ONLY’ or ‘FRONT_AND_REAR’ & RVM_Authorization= ‘Authorized’
+  @EV_WL_AUTHORIZATION=2;
+  
+   
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RL::Avg, -1,1);
+  if (result1 != 1)
+    TestStepFail(" set S_PS_PDPP_RL= EBS (0V)  fail");
+  else
+    TestStepPass("S_PS_PDPP_RL= EBS (0V)");
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RR::Avg, -1,1);
+  if (result1 != 1)
+    TestStepFail(" set S_PS_PDPP_RR= EBS (0V)  fail");
+  else
+  
+ TestCaseComment("Check the HMI Backlight  management without Rheostat completed");
+}
+
+//Driver_Side= "Right_Steering"
+
+testcase  PS_PDPC_Enable_RS()
+{   
+  
+  
+   proxi_Right_Steering();
+   InitialSetup_backlight();
+   //Put WL_Authorization  = ‘Not_Authorized’ & RVM_Authorization= ‘Not_Authorized’
+   
+   @EV_WL_AUTHORIZATION=0;
+   @EV_RVM_AUTHORIZATION=0;
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPC::AvgVoltage, -1,1);
+  if (result1 != 1)
+    TestStepFail(" set S_PS_PDPC= EBS (0V)  fail");
+  else
+    TestStepPass("S_PS_PDPC= EBS (0V)");
+  
+  //Put WL_Authorization  = ‘FRONT_ONLY’ and  RVM_Authorization= 'Not_Authorized’
+  
+  @EV_WL_AUTHORIZATION=1;
+   @EV_RVM_AUTHORIZATION=0;
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPC::AvgVoltage, 11,13);
+  if (result1 != 1)
+    TestStepFail("  S_PS_PDPC swithces from EBS (0V) to EHS (12V)   fail");
+  else
+    TestStepPass(" S_PS_PDPC swithces from EBS (0V) to EHS (12V) ");
+  
+  //Put WL_Authorization  =‘FRONT_AND_REAR’ & RVM_Authorization= 'Not_Authorized’
+  
+  @EV_WL_AUTHORIZATION=2;
+   @EV_RVM_AUTHORIZATION=0;
+    result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPC::AvgVoltage, 11,13);
+  if (result1 != 1)
+    TestStepFail("  S_PS_PDPC swithces from EBS (0V) to EHS (12V)   fail");
+  else
+    TestStepPass(" S_PS_PDPC swithces from EBS (0V) to EHS (12V) ");
+  
+  //Put WL_Authorization  = ‘Not_Authorized’ & RVM_Authorization= ‘Authorized’
+
+  @EV_WL_AUTHORIZATION=0;
+  @EV_RVM_AUTHORIZATION=1;
+   result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPC::AvgVoltage, 11,13);
+  if (result1 != 1)
+    TestStepFail("  S_PS_PDPC swithces from EBS (0V) to EHS (12V)   fail");
+  else
+    TestStepPass(" S_PS_PDPC swithces from EBS (0V) to EHS (12V) ");
+  
+  
+  //Put WL_Authorization  = ‘FRONT_ONLY’ or ‘FRONT_AND_REAR’ & RVM_Authorization= ‘Authorized’
+  @EV_WL_AUTHORIZATION=2;
+  @EV_RVM_AUTHORIZATION=1;
+   result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPC::AvgVoltage, 11,13);
+  if (result1 != 1)
+    TestStepFail("  S_PS_PDPC swithces from EBS (0V) to EHS (12V)   fail");
+  else
+    TestStepPass(" S_PS_PDPC swithces from EBS (0V) to EHS (12V) ");
+  
+  
+  
+ TestCaseComment("Management of PS_PDPC_RQT completed");
+}
+//Driver_Side= "Right_Steering" and Applicable for $PS_HMI_OUTPUT_ACT = Disabled
+testcase PS_PDPC_Disabled_RS()
+{
+  
+  
+   proxi_Right_Steering();
+   InitialSetup_backlight();
+  //Put WL_Authorization  = ‘FRONT_ONLY’ or ‘FRONT_AND_REAR’ & RVM_Authorization= ‘Authorized’
+  @EV_WL_AUTHORIZATION=2;
+  @EV_RVM_AUTHORIZATION=1;
+   result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPC::AvgVoltage, 11,13);
+  if (result1 != 1)
+    TestStepFail("  S_PS_PDPC swithces from EBS (0V) to EHS (12V)   fail");
+  else
+    TestStepPass(" S_PS_PDPC swithces from EBS (0V) to EHS (12V) ");
+  
+  
+  
+ TestCaseComment("Management of PS_PDPC_RQT completed");
+
+}
+//Applicable for $PS_HMI_OUTPUT_ACT = Enable
+testcase PS_PDPP_FP_Enable_RS()
+{
+   proxi_Right_Steering();
+   InitialSetup_backlight();
+   //Put WL_Authorization  = ‘Not_Authorized’ & RVM_Authorization= ‘Not_Authorized’
+   
+   @EV_WL_AUTHORIZATION=0;
+   @EV_RVM_AUTHORIZATION=0;
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_FP::AvgVoltage, -1,1);
+  if (result1 != 1)
+    TestStepFail(" set S_PS_PDPP= EBS (0V)  fail");
+  else
+    TestStepPass("S_PS_PDPP= EBS (0V)");
+  
+  //Put WL_Authorization  = ‘FRONT_ONLY’ and  RVM_Authorization= 'Not_Authorized’
+  
+  @EV_WL_AUTHORIZATION=1;
+   @EV_RVM_AUTHORIZATION=0;
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_FP::AvgVoltage, 11,13);
+  if (result1 != 1)
+    TestStepFail("  S_PS_PDPP swithces from EBS (0V) to EHS (12V)   fail");
+  else
+    TestStepPass(" S_PS_PDPP swithces from EBS (0V) to EHS (12V) ");
+  
+  //Put WL_Authorization  =‘FRONT_AND_REAR’ & RVM_Authorization= 'Not_Authorized’
+  
+  @EV_WL_AUTHORIZATION=2;
+   @EV_RVM_AUTHORIZATION=0;
+   result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_FP::AvgVoltage, 11,13);
+  if (result1 != 1)
+    TestStepFail("  S_PS_PDPP swithces from EBS (0V) to EHS (12V)   fail");
+  else
+    TestStepPass(" S_PS_PDPP swithces from EBS (0V) to EHS (12V) ");
+  
+  //Put WL_Authorization  = ‘Not_Authorized’ & RVM_Authorization= ‘Authorized’
+
+  @EV_WL_AUTHORIZATION=0;
+  @EV_RVM_AUTHORIZATION=1;
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_FP::AvgVoltage, 11,13);
+  if (result1 != 1)
+    TestStepFail("  S_PS_PDPP swithces from EBS (0V) to EHS (12V)   fail");
+  else
+    TestStepPass(" S_PS_PDPP swithces from EBS (0V) to EHS (12V) ");
+  
+  
+  //Put WL_Authorization  = ‘FRONT_ONLY’ or ‘FRONT_AND_REAR’ & RVM_Authorization= ‘Authorized’
+  @EV_WL_AUTHORIZATION=2;
+  @EV_RVM_AUTHORIZATION=1;
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_FP::AvgVoltage, 11,13);
+  if (result1 != 1)
+    TestStepFail("  S_PS_PDPP swithces from EBS (0V) to EHS (12V)   fail");
+  else
+    TestStepPass(" S_PS_PDPP swithces from EBS (0V) to EHS (12V) ");
+  
+  
+  
+ TestCaseComment("Management of PS_PDPP_RQT completed");
+ TestCaseComment("Check the HMI Backlight  management without Rheostat completed");
+}
+//Applicable for $PS_HMI_OUTPUT_ACT =  Disabled
+testcase PS_PDPP_FP_Disabled_RS()
+{
+  
+  proxi_Right_Steering();
+  InitialSetup_backlight();
+  //Put WL_Authorization  = ‘FRONT_ONLY’ or ‘FRONT_AND_REAR’ & RVM_Authorization= ‘Authorized’
+  @EV_WL_AUTHORIZATION=2;
+  @EV_RVM_AUTHORIZATION=1;
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_FP::AvgVoltage, -1,1);
+  if (result1 != 1)
+    TestStepFail("  S_PS_PDPP swithces from EHS (12V)  to EBS (0V)   fail");
+  else
+    TestStepPass(" S_PS_PDPP swithces from EHS (12V) to EBS (0V) ");
+  
+  
+ TestCaseComment("Check the HMI Backlight  management without Rheostat completed");
+}
+// Applicable for $PS_HMI_OUTPUT_ACT = Enable
+testcase PS_PDPP_Rx_Enable_RS()
+{
+  
+   proxi_Right_Steering();
+   InitialSetup_backlight();
+   //Put WL_Authorization  = ‘Not_Authorized’ & RVM_Authorization= ‘Not_Authorized’
+   
+   @EV_WL_AUTHORIZATION=0;
+   @EV_RVM_AUTHORIZATION=0;
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RL::Avg, -1,1);
+  if (result1 != 1)
+    TestStepFail(" set S_PS_PDPP_RL= EBS (0V)  fail");
+  else
+    TestStepPass("S_PS_PDPP_RL= EBS (0V)");
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RR::Avg, -1,1);
+  if (result1 != 1)
+    TestStepFail(" set S_PS_PDPP_RR= EBS (0V)  fail");
+  else
+    TestStepPass("S_PS_PDPP_RR= EBS (0V)");
+  //Put WL_Authorization  = ‘FRONT_ONLY’ and  RVM_Authorization= 'Not_Authorized’
+  
+  @EV_WL_AUTHORIZATION=1;
+  @EV_RVM_AUTHORIZATION=0;
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RL::Avg, -1,1);
+  if (result1 != 1)
+    TestStepFail(" set S_PS_PDPP_RL= EBS (0V)  fail");
+  else
+    TestStepPass("S_PS_PDPP_RL= EBS (0V)");
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RR::Avg, -1,1);
+  if (result1 != 1)
+    TestStepFail(" set S_PS_PDPP_RR= EBS (0V)  fail");
+  else
+    TestStepPass("S_PS_PDPP_RR= EBS (0V)");
+  
+  //Put WL_Authorization  =‘FRONT_AND_REAR’ & RVM_Authorization= 'Not_Authorized’
+  
+  @EV_WL_AUTHORIZATION=2;
+  @EV_RVM_AUTHORIZATION=0;
+   result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RL::Avg, 11,13);
+  if (result1 != 1)
+    TestStepFail("  S_PS_PDPP_RL swithces from EBS (0V) to EHS (12V)   fail");
+  else
+    TestStepPass(" S_PS_PDPP_RL swithces from EBS (0V) to EHS (12V) ");
+   result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RR::Avg, 11,13);
+  if (result1 != 1)
+    TestStepFail("  S_PS_PDPP_RR swithces from EBS (0V) to EHS (12V)   fail");
+  else
+    TestStepPass(" S_PS_PDPP_RR swithces from EBS (0V) to EHS (12V) ");
+  
+  //Put WL_Authorization  = ‘Not_Authorized’ & RVM_Authorization= ‘Authorized’
+
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RL::Avg, -1,1);
+  if (result1 != 1)
+    TestStepFail(" set S_PS_PDPP_RL= EBS (0V)  fail");
+  else
+    TestStepPass("S_PS_PDPP_RL= EBS (0V)");
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RR::Avg, -1,1);
+  if (result1 != 1)
+    TestStepFail(" set S_PS_PDPP_RR= EBS (0V)  fail");
+  else
+    TestStepPass("S_PS_PDPP_RR= EBS (0V)");
+  
+  
+  //Put WL_Authorization  = ‘FRONT_ONLY’ or ‘FRONT_AND_REAR’ & RVM_Authorization= ‘Authorized’
+  @EV_WL_AUTHORIZATION=1;
+  @EV_RVM_AUTHORIZATION=1;
+  
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RL::Avg, -1,1);
+  if (result1 != 1)
+    TestStepFail(" set S_PS_PDPP_RL= EBS (0V)  fail");
+  else
+    TestStepPass("S_PS_PDPP_RL= EBS (0V)");
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RR::Avg, -1,1);
+  if (result1 != 1)
+    TestStepFail(" set S_PS_PDPP_RR= EBS (0V)  fail");
+  else
+    TestStepPass("S_PS_PDPP_RR= EBS (0V)");
+}
+// Applicable for $PS_HMI_OUTPUT_ACT = Disabled
+testcase PS_PDPP_Rx_Disabled_RS()
+{
+  
+  
+  proxi_Right_Steering();
+  InitialSetup_backlight();
+  //Put WL_Authorization  = ‘FRONT_ONLY’ or ‘FRONT_AND_REAR’ & RVM_Authorization= ‘Authorized’
+  @EV_WL_AUTHORIZATION=2;
+  
+   
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RL::Avg, -1,1);
+  if (result1 != 1)
+    TestStepFail(" set S_PS_PDPP_RL= EBS (0V)  fail");
+  else
+    TestStepPass("S_PS_PDPP_RL= EBS (0V)");
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RR::Avg, -1,1);
+  if (result1 != 1)
+    TestStepFail(" set S_PS_PDPP_RR= EBS (0V)  fail");
+  else
+  
+ TestCaseComment("Check the HMI Backlight  management without Rheostat completed");
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//***************************************************************************************
+
+//***************************************************************************************
+
+//                           Led locking status management
+ 
+testfunction proxi_Door_Handle_Button_Type_Absent()
+{
+   
+}
+testfunction proxi_Door_Handle_Button_Type_Present()
+{
+   
+}
+testfunction proxi_Door_Handle_Button_Type_Driver_Only()
+{
+   
+}
+testfunction proxi_Door_Handle_Button_Type_front_Doors()
+{
+   
+}
+
+// ("Initial conditions ");
+testfunction InitialSetup_Led_locking()
+{
+  
+    
+     // Set DCU to awake on demande
+  @sysvar::Phase_Vie::sysvar_AWAKE_MODE = 7; 
+  testWaitForTimeout(100);
+  // Check DCU_D and DCU_P are awake
+  checkDCUAwakeResult = CheckDCUAwake();  
+  if (checkDCUAwakeResult != 1)
+  {
+    TestStepFail("DCU_D and/or DCU_P are not awake.");
+    
+  }
+  else
+      testStepPass("DCU wakedUp.");
+
+  // Set power supply to a random value between 12V and 15V
+  @sysvar::HIL::ECU::FD::Enable=1;
+  @sysvar::HIL::ECU::FP::Enable=1;
+  
+  randomVoltage = random(3.0)+12;
+  testWaitForTimeout(100);
+  @sysvar::HIL::UBatt::Internal::RefVoltage = randomVoltage;
+  testWaitForTimeout(350);
+  actualVoltage = @sysvar::HIL::UBatt::Internal::Voltage;
+  
+  if((actualVoltage >= (randomVoltage-0.1))&&(actualVoltage <= (randomVoltage+0.1)))
+    TestStepPass("Power supply reference voltage set to a random value between 12V and 15V.");
+  else 
+    TestStepFail("Voltage diferent of set value");
+
+   TestCaseComment("Initialization of system completed");
+}
+// Step 2: Driver Led locking 
+testfunction  Driver_Led_locking_status_management()
+{
+    
+
+  // put LED_LOCKING_STATUS_CMD='Request’ 
+  @EV_LED_LOCKING_STATUS_CMD= 1;  //'Request’
+  testWaitForTimeout(100);
+  // Check that the action was properly done
+  //<<DCU FD>> Locked
+  result1 = CheckSignalMatch(DriverLockLight_LIN_DCU_D , 1);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (locked) to DCD on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (locked) to DCD on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FD::Avg, 4, 5.5);
+  if (result2 != 1)
+    TestStepFail(" The door lock indicator light should turns ON  ");
+  else
+    TestStepPass("The door lock indicator light turns ON");
+  testWaitForTimeout(100);
+  
+  
+  
+  // Set DriverLockLight = 'UnLocked'
+   @EV_LED_LOCKING_STATUS_CMD= 0;  // 'UnLocked'
+  testWaitForTimeout(100);
+  // Check that the action was properly done
+  //<<DCU FD>> 
+  result1 = CheckSignalMatch(DriverLockLight_LIN_DCU_D , 0);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (Unlocked) to DCD on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (Unlocked) to DCD on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FD::Avg,-0.1 , 0.2);
+   if (result2 != 1)
+    TestStepFail(" The door lock indicator light should turns OFF  ");
+  else
+    TestStepPass("The door lock indicator light turns OFF");
+  testWaitForTimeout(100);
+  
+  
+  // Set DriverLockLight = 'Blink_RQ'
+  @sysvar::BRAIN_7::sysvar_DriverLockLight= 2;  // 'Blink_RQ'
+  testWaitForTimeout(100);
+  // Check that the action was properly done
+  //<<DCU FD>> 
+  result1 = CheckSignalMatch(DriverLockLight_LIN_DCU_D , 2);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (Blink_RQ) to DCD on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (Blink_RQ) to DCD on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FD::Avg,4 , 5.5);
+  if (result2 == 1)
+    TestStepPass(" The door lock indicator light starts blinking");
+  else
+    TestStepFail("The door lock indicator light don't starts blinking");
+  testWaitForTimeout(100);
+  
+  // Set DriverLockLight = 'Quick blinking '
+  @sysvar::BRAIN_7::sysvar_DriverLockLight= 3;  // 'Quick Blink_RQ'
+  testWaitForTimeout(100);
+  // Check that the action was properly done
+  //<<DCU FD>> 
+  result1 = CheckSignalMatch(DriverLockLight_LIN_DCU_D ,3);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (Blink_RQ) to DCD on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (Blink_RQ) to DCD on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FD::Avg,4 , 5.5);
+  if (result2 == 1)
+    TestStepPass(" The door lock indicator light starts blinking");
+  else
+    TestStepFail("The door lock indicator light don't starts blinking");
+  testWaitForTimeout(100);
+  
+  TestCaseComment("Check the Driver Led locking status management completed");
+}
+// Step 3: Passenger Led locking 
+testfunction Passenger_Led_locking_status_management()
+{
+
+  // Set PassengerLockLight = 'Locked'
+  @sysvar::BRAIN_7::sysvar_PsngrLockLight= 1;  // 'Locked'
+  testWaitForTimeout(100);
+  // Check that the action was properly done
+  //<<DCU FP>> 
+  result1 = CheckSignalMatch(PsngrLockLight_LIN_DCU_P, 1);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (locked) to DCP on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (locked) to DCP on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FP::Avg,4 , 5.5);
+  if (result2 != 1)
+    TestStepFail(" The door lock indicator light should turns ON  ");
+  else
+    TestStepPass("The door lock indicator light turns ON");
+  testWaitForTimeout(100);
+  
+  
+  // Set PasengerLockLight = 'UnLocked'
+  @sysvar::BRAIN_7::sysvar_PsngrLockLight= 0;  // 'UnLocked'
+  testWaitForTimeout(100);
+  // Check that the action was properly done
+  //<<DCU FP>> 
+  result1 = CheckSignalMatch(PsngrLockLight_LIN_DCU_P , 0);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (Unlocked) to DCP on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (Unlocked) to DCP on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FP::Avg,0.1 , 0.2);
+   if (result2 != 1)
+    TestStepFail(" The door lock indicator light should turns OFF  ");
+  else
+    TestStepPass("The door lock indicator light turns OFF");
+  testWaitForTimeout(100);
+  
+  
+  
+  // Set PassengerLockLight = 'Blink_RQ'
+  @sysvar::BRAIN_7::sysvar_PsngrLockLight= 2;  // ''Blink_RQ''
+  testWaitForTimeout(100);
+  // Check that the action was properly done
+  //<<DCU FP>> 
+  result1 = CheckSignalMatch(PsngrLockLight_LIN_DCU_P , 2);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (Blink_RQ) to DCP on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (Blink_RQ) to DCP on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FP::Avg,4 , 5.5);
+  if (result2 == 1)
+    TestStepPass(" The door lock indicator light starts blinking");
+  else
+    TestStepFail("The door lock indicator light don't starts blinking");
+  testWaitForTimeout(100);
+  
+    @sysvar::BRAIN_7::sysvar_PsngrLockLight= 3;  // quiq blink''
+  testWaitForTimeout(100);
+  // Check that the action was properly done
+  //<<DCU FP>> 
+   result1 = CheckSignalMatch(PsngrLockLight_LIN_DCU_P , 3);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (Blink_RQ) to DCP on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (Blink_RQ) to DCP on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FP::Avg,4 , 5.5);
+  if (result2 == 1)
+    TestStepPass(" The door lock indicator light starts blinking");
+  else
+    TestStepFail("The door lock indicator light don't starts blinking");
+  testWaitForTimeout(100);
+   
+}
+// Step 4: wiring Led locking 
+testfunction Led_locking_wiring_management()
+{
+    
+ 
+  proxi_Door_Handle_Button_Type_Driver_Only();
+  testWaitForTimeout(200);
+  // put LED_LOCKING_STATUS_CMD='Request’ 
+  @EV_LED_LOCKING_STATUS_CMD= 1;  //'Request’
+  testWaitForTimeout(100);
+  // Check that the action was properly done
+  //<<DCU FD>> Locked
+  result1 = CheckSignalMatch(DriverLockLight_LIN_DCU_D , 1);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (locked) to DCD on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (locked) to DCD on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FD::Avg, 4, 5.5);
+  if (result2 != 1)
+    TestStepFail(" The door lock indicator light should turns ON  ");
+  else
+    TestStepPass("The door lock indicator light turns ON");
+  testWaitForTimeout(100);
+  
+  
+  
+  // Set DriverLockLight = 'UnLocked'
+   @EV_LED_LOCKING_STATUS_CMD= 0;  // 'UnLocked'
+  testWaitForTimeout(100);
+  // Check that the action was properly done
+  //<<DCU FD>> 
+  result1 = CheckSignalMatch(DriverLockLight_LIN_DCU_D , 0);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (Unlocked) to DCD on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (Unlocked) to DCD on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FD::Avg,-0.1 , 0.2);
+   if (result2 != 1)
+    TestStepFail(" The door lock indicator light should turns OFF  ");
+  else
+    TestStepPass("The door lock indicator light turns OFF");
+  testWaitForTimeout(100);
+  
+  
+  // Set DriverLockLight = 'Blink_RQ'
+  @sysvar::BRAIN_7::sysvar_DriverLockLight=2;  // 'Blink_RQ'
+  testWaitForTimeout(100);
+  // Check that the action was properly done
+  //<<DCU FD>> 
+  result1 = CheckSignalMatch(DriverLockLight_LIN_DCU_D , 2);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (Blink_RQ) to DCD on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (Blink_RQ) to DCD on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FD::Avg,4 , 5.5);
+  if (result2 == 1)
+    TestStepPass(" The door lock indicator light starts blinking");
+  else
+    TestStepFail("The door lock indicator light don't starts blinking");
+  testWaitForTimeout(100);
+  
+    // Set DCU to sleep
+  @sysvar::Phase_Vie::sysvar_AWAKE_MODE = 5; 
+  testWaitForTimeout(1000);
+  // Check DCU_D and DCU_P SLEEP
+  checkDCUAwakeResult = CheckDCUsleep();  
+  if (checkDCUAwakeResult != 1)
+  {
+    TestStepFail("DCU_D and/or DCU_P are not sleeped.");
+    
+  }
+  else
+      testStepPass("DCU sleeped.");
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FD::Avg,4 , 5.5);
+  if (result2 == 1)
+    TestStepPass(" The door lock indicator light CONTUNUE blinking in sleep mode");
+  else
+    TestStepFail("The door lock indicator light don't continue blinking in sleep mode");
+  
+  
+  // Set DCU to awake on demande
+  @sysvar::Phase_Vie::sysvar_AWAKE_MODE = 7; 
+  testWaitForTimeout(1000);
+  // Check DCU_D and DCU_P are awake
+  checkDCUAwakeResult = CheckDCUAwake();  
+  if (checkDCUAwakeResult != 1)
+  {
+    TestStepFail("DCU_D and/or DCU_P are not awake.");
+    
+  }
+  else
+      testStepPass("DCU wakedUp.");
+  
+   // Set DriverLockLight = 'Quick blinking '
+  @sysvar::BRAIN_7::sysvar_DriverLockLight= 3;  // 'Blink_RQ'
+  testWaitForTimeout(100);
+  // Check that the action was properly done
+  //<<DCU FD>> 
+  result1 = CheckSignalMatch(DriverLockLight_LIN_DCU_D , 3);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (Blink_RQ) to DCD on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (Blink_RQ) to DCD on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FD::Avg,4 , 5.5);
+  if (result2 == 1)
+    TestStepPass(" The door lock indicator light starts blinking");
+  else
+    TestStepFail("The door lock indicator light don't starts blinking");
+  testWaitForTimeout(100);
+  
+   
+  // Set DriverLockLight = 'No  request'
+   @EV_LED_LOCKING_STATUS_CMD= 0;  // 'UnLocked'
+  testWaitForTimeout(100);
+  // Check that the action was properly done
+  //<<DCU FD>> 
+  result1 = CheckSignalMatch(DriverLockLight_LIN_DCU_D , 0);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (Unlocked) to DCD on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (Unlocked) to DCD on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FD::Avg,-0.1 , 0.2);
+   if (result2 != 1)
+    TestStepFail(" The door lock indicator light should turns OFF  ");
+  else
+    TestStepPass("The door lock indicator light turns OFF");
+  testWaitForTimeout(100);
+  
+  
+  ////////////////////////////////////////////////////////////////////////////
+  ///////////////////////////////////////////////////////////////////////////
+  proxi_Door_Handle_Button_Type_front_Doors();
+  
+  testWaitForTimeout(200);
+  // put LED_LOCKING_STATUS_CMD='Request’ 
+  @EV_LED_LOCKING_STATUS_CMD= 1;  //'Request’
+  testWaitForTimeout(100);
+  // Check that the action was properly done
+  //<<DCU FD>> Locked
+  result1 = CheckSignalMatch(DriverLockLight_LIN_DCU_D , 1);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (locked) to DCD on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (locked) to DCD on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FD::Avg, 4, 5.5);
+  if (result2 != 1)
+    TestStepFail(" The door lock indicator light should turns ON  ");
+  else
+    TestStepPass("The door lock indicator light turns ON");
+  testWaitForTimeout(100);
+  result1 = CheckSignalMatch(PsngrLockLight_LIN_DCU_P, 1);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (locked) to DCP on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (locked) to DCP on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FP::Avg,4 , 5.5);
+  if (result2 != 1)
+    TestStepFail(" The door lock indicator light should turns ON  ");
+  else
+    TestStepPass("The door lock indicator light turns ON");
+  testWaitForTimeout(100);
+  
+  
+  
+  // Set DriverLockLight = 'UnLocked'
+   @EV_LED_LOCKING_STATUS_CMD= 0;  // 'UnLocked'
+  testWaitForTimeout(100);
+  // Check that the action was properly done
+  //<<DCU FD>> 
+  result1 = CheckSignalMatch(DriverLockLight_LIN_DCU_D , 0);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (Unlocked) to DCD on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (Unlocked) to DCD on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FD::Avg,-0.1 , 0.2);
+   if (result2 != 1)
+    TestStepFail(" The door lock indicator light should turns OFF  ");
+  else
+    TestStepPass("The door lock indicator light turns OFF");
+  testWaitForTimeout(100);
+  result1 = CheckSignalMatch(PsngrLockLight_LIN_DCU_P , 0);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (Unlocked) to DCP on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (Unlocked) to DCP on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FP::Avg,-0.1 , 0.2);
+   if (result2 != 1)
+    TestStepFail(" The door lock indicator light should turns OFF  ");
+  else
+    TestStepPass("The door lock indicator light turns OFF");
+  testWaitForTimeout(100);
+  
+  
+  // Set DriverLockLight = 'Blink_RQ'
+  @EV_LED_LOCKING_STATUS_CMD= 2; // 'Blink_RQ'
+  testWaitForTimeout(100);
+  // Check that the action was properly done
+  //<<DCU FD>> 
+  result1 = CheckSignalMatch(DriverLockLight_LIN_DCU_D , 2);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (Blink_RQ) to DCD on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (Blink_RQ) to DCD on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FD::Avg,4 , 5.5);
+  if (result2 == 1)
+    TestStepPass(" The door lock indicator light starts blinking");
+  else
+    TestStepFail("The door lock indicator light don't starts blinking");
+  testWaitForTimeout(100);
+  // Check that the action was properly done
+  //<<DCU FP>> 
+  result1 = CheckSignalMatch(PsngrLockLight_LIN_DCU_P , 2);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (Blink_RQ) to DCP on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (Blink_RQ) to DCP on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FP::Avg,4 , 5.5);
+  if (result2 == 1)
+    TestStepPass(" The door lock indicator light starts blinking");
+  else
+    TestStepFail("The door lock indicator light don't starts blinking");
+  testWaitForTimeout(100);
+    // Set DCU to sleep
+  @sysvar::Phase_Vie::sysvar_AWAKE_MODE = 5; 
+  testWaitForTimeout(1000);
+  // Check DCU_D and DCU_P SLEEP
+  checkDCUAwakeResult = CheckDCUsleep();  
+  if (checkDCUAwakeResult != 1)
+  {
+    TestStepFail("DCU_D and/or DCU_P are not sleeped.");
+    
+  }
+  else
+      testStepPass("DCU sleeped.");
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FD::Avg,4 , 5.5);
+  if (result2 == 1)
+    TestStepPass(" The door lock indicator light CONTUNUE blinking in sleep mode");
+  else
+    TestStepFail("The door lock indicator light don't continue blinking in sleep mode");
+  
+   result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FP::Avg,4 , 5.5);
+  if (result2 == 1)
+    TestStepPass(" The door lock indicator light continue blinking");
+  else
+    TestStepFail("The door lock indicator light don't continue blinking");
+  // Set DCU to awake on demande
+  @sysvar::Phase_Vie::sysvar_AWAKE_MODE = 7; 
+  testWaitForTimeout(1000);
+  // Check DCU_D and DCU_P are awake
+  checkDCUAwakeResult = CheckDCUAwake();  
+  if (checkDCUAwakeResult != 1)
+  {
+    TestStepFail("DCU_D and/or DCU_P are not awake.");
+    
+  }
+  else
+      testStepPass("DCU wakedUp.");
+  
+   // Set DriverLockLight = 'Quick blinking '
+  @EV_LED_LOCKING_STATUS_CMD= 3;  // 'Blink_RQ'
+  testWaitForTimeout(100);
+  // Check that the action was properly done
+  //<<DCU FD>> 
+  result1 = CheckSignalMatch(DriverLockLight_LIN_DCU_D , 3);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (Blink_RQ) to DCD on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (Blink_RQ) to DCD on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FD::Avg,4 , 5.5);
+  if (result2 == 1)
+    TestStepPass(" The door lock indicator light starts blinking");
+  else
+    TestStepFail("The door lock indicator light don't starts blinking");
+  testWaitForTimeout(100);
+  result1 = CheckSignalMatch(PsngrLockLight_LIN_DCU_P , 3);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (Blink_RQ) to DCP on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (Blink_RQ) to DCP on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FP::Avg,4 , 5.5);
+  if (result2 == 1)
+    TestStepPass(" The door lock indicator light starts blinking");
+  else
+    TestStepFail("The door lock indicator light don't starts blinking");
+  testWaitForTimeout(100);
+   
+  // Set DriverLockLight = 'No  request'
+   @EV_LED_LOCKING_STATUS_CMD= 0;  // 'UnLocked'
+  testWaitForTimeout(100);
+  // Check that the action was properly done
+  //<<DCU FD>> 
+  result1 = CheckSignalMatch(DriverLockLight_LIN_DCU_D , 0);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (Unlocked) to DCD on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (Unlocked) to DCD on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FD::Avg,-0.1 , 0.2);
+   if (result2 != 1)
+    TestStepFail(" The door lock indicator light should turns OFF  ");
+  else
+    TestStepPass("The door lock indicator light turns OFF");
+  testWaitForTimeout(100);
+  result1 = CheckSignalMatch(PsngrLockLight_LIN_DCU_P , 0);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (Unlocked) to DCP on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (Unlocked) to DCP on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FP::Avg,-0.1 , 0.2);
+   if (result2 != 1)
+    TestStepFail(" The door lock indicator light should turns OFF  ");
+  else
+    TestStepPass("The door lock indicator light turns OFF");
+  testWaitForTimeout(100);
+  
+  TestCaseComment("Check the Rear Right Led locking status management  completed");
+}
+// Step 5: 
+testfunction LED_LOCKING_PASS_Activ()
+{
+    proxi_Door_Handle_Button_Type_Absent();
+  // Set PassengerLockLight = 'Blink_RQ'
+  @sysvar::BRAIN_7::sysvar_PsngrLockLight= 2;  // ''Blink_RQ''
+  testWaitForTimeout(100);
+  // Check that the action was properly done
+  //<<DCU FP>> 
+  result1 = CheckSignalMatch(PsngrLockLight_LIN_DCU_P , 2);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (Blink_RQ) to DCP on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (Blink_RQ) to DCP on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FP::Avg,4 , 5.5);
+  if (result2 == 1)
+    TestStepPass(" The door lock indicator light starts blinking");
+  else
+    TestStepFail("The door lock indicator light don't starts blinking");
+  testWaitForTimeout(100);
+  
+  // Set PasengerLockLight = 'UnLocked'
+  @sysvar::BRAIN_7::sysvar_PsngrLockLight= 0;  // 'UnLocked'
+  testWaitForTimeout(100);
+  // Check that the action was properly done
+  //<<DCU FP>> 
+  result1 = CheckSignalMatch(PsngrLockLight_LIN_DCU_P , 0);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (Unlocked) to DCP on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (Unlocked) to DCP on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FP::Avg,0.1 , 0.2);
+   if (result2 != 1)
+    TestStepFail(" The door lock indicator light should turns OFF  ");
+  else
+    TestStepPass("The door lock indicator light turns OFF");
+  testWaitForTimeout(100);
+   @sysvar::BRAIN_7::sysvar_PsngrLockLight= 3;  // quiq blink''
+  testWaitForTimeout(100);
+  // Check that the action was properly done
+  //<<DCU FP>> 
+   result1 = CheckSignalMatch(PsngrLockLight_LIN_DCU_P , 3);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  (Blink_RQ) to DCP on  the LIN network  fail");
+  else
+    TestStepPass("transmits  (Blink_RQ) to DCP on  the LIN network  done");
+  testWaitForTimeout(100);
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FP::Avg,4 , 5.5);
+  if (result2 == 1)
+    TestStepPass(" The door lock indicator light starts blinking");
+  else
+    TestStepFail("The door lock indicator light don't starts blinking");
+  testWaitForTimeout(100);
+  
+    // Set DCU to sleep
+  @sysvar::Phase_Vie::sysvar_AWAKE_MODE = 5; 
+  testWaitForTimeout(1000);
+  // Check DCU_D and DCU_P SLEEP
+  checkDCUAwakeResult = CheckDCUsleep();  
+  if (checkDCUAwakeResult != 1)
+  {
+    TestStepFail("DCU_D and/or DCU_P are not sleeped.");
+    
+  }
+  else
+      testStepPass("DCU sleeped.");
+  result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FD::Avg,4 , 5.5);
+  if (result2 == 1)
+    TestStepPass(" The door lock indicator light CONTUNUE blinking in sleep mode");
+  else
+    TestStepFail("The door lock indicator light don't continue blinking in sleep mode");
+  
+  TestCaseComment("Check LED_LOCKING_PASS_Activ test  completed");
+}
+
+
+////////////////////////////////
+//testcases:
+
+
+
+//Applicable If $WL_SWITCHPACK_TYPE = ‘LIN available’
+testcase  Driver_Led_locking()
+{
+  TestCaseTitle("Case1","DCU_SPx_LIGHT_LOCKINGLED_0001_01");
+  InitialSetup_Led_locking();
+  Driver_Led_locking_status_management();
+  
+ TestCaseComment("Check the Driver Led locking for driver completed");
+}
+//If $WL_SWITCHPACK_TYPE = ‘LIN available’
+testcase passanger_Led_locking()
+{
+  TestCaseTitle("Case2","DCU_SPx_LIGHT_LOCKINGLED_0002_01");
+  InitialSetup_Led_locking();
+  Passenger_Led_locking_status_management();
+  
+ TestCaseComment("Check the Driver Led locking for passanger  completed");
+}
+//
+testcase Wiring()
+{
+  TestCaseTitle("Case3","DCU_SPx_LIGHT_LOCKINGLED_0003_01");
+  
+  InitialSetup_Led_locking();
+  Led_locking_wiring_management();
+  
+  
+ TestCaseComment("Check the Driver Led locking wiring  completed");
+}
+//
+testcase LED_LOCKING_PASS_Active()
+{ 
+  TestCaseTitle("Case4","DCU_SPx_LIGHT_LOCKINGLED_0004_01");
+  proxi_Door_Handle_Button_Type_Absent();
+  InitialSetup_Led_locking();
+  LED_LOCKING_PASS_Activ();
+ TestCaseComment("Check the Driver Led locking LED_LOCKING_PASS_ACTIVE = activated  completed");
+}
+//
+testcase Openload_detection()
+{
+  TestCaseTitle("Case5","DCU_SPx_LIGHT_LOCKINGLED_0005_01");
+  TestCaseComment("Need calibration ");
+ TestCaseComment("Openload check completed ");
+}
+
+
+
+
+//***************************************************************************************
+
+//***************************************************************************************
+//                          Lighting function management
+ /*
+
+
+// Step 5: PuddleLight_RearL = 0  to 100% 
+testcase PuddleLight_RearL_0to100()
+{
+    TestCaseTitle("Step 5","PuddleLight_RearL = 0  to 100 ");
+  TestCaseDescription("In the frame 0x386 DOOR_CONTROLS_2 and 0x242 BRAIN_8 :change PuddleLight AmbMapPocket then check the transmition and output");
+
+  // Set PuddleLight to 0 PuddleLight_RearL = 50 
+  @sysvar::DOOR_CONTROLS_2::sysvar_PuddleLight_Drv= 0;  
+  @sysvar::DOOR_CONTROLS_2::sysvar_PuddleLight_Psng= 0;
+  @sysvar::DOOR_CONTROLS_2::sysvar_PuddleLight_Rear_L= 50;
+  @sysvar::DOOR_CONTROLS_2::sysvar_PuddleLight_RearR= 0;
+  // AmbMapPocket to 0 
+  @sysvar::BRAIN_8::sysvar_AmbMapPocket=0;
+  testWaitForTimeout(100);
+  // Check that the action was properly done(PuddleLight):
+  
+  
+  //<<DCU FD>> 
+  result1 = CheckSignalMatch(PuddleLight_Drv , 0);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  PuddleLight_Drv= 0 to DCD on  the CAN network  fail");
+  else
+    TestStepPass("transmits  PuddleLight_Drv= 0 to DCD on  the CAN network  done");
+  testWaitForTimeout(100);
+  result2 = CheckSignalMatch(sysvar::VTS::S_DOOR_THRESHOLD_LIGHTING_FD::DigitalOutput , 0);
+  if (result2 != 1)
+    TestStepFail(" DOOR_THRESHOLD_LIGHTING_FD is different to Zero ");
+  else
+    TestStepPass("DOOR_THRESHOLD_LIGHTING_FD is equal to Zero");
+  testWaitForTimeout(100);
+  
+ 
+  //<<DCU FP>> 
+  result1 = CheckSignalMatch(PuddleLight_Psng , 0);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits PuddleLight_Psng = 0 to DCP on  the CAN network  fail");
+  else
+    TestStepPass("transmits  PuddleLight_Psng= 0 to DCP on  the CAN network  done");
+  testWaitForTimeout(100);
+  result2 = CheckSignalMatch(sysvar::VTS::S_DOOR_THRESHOLD_LIGHTING_FP::DigitalOutput , 0);
+  if (result2 != 1)
+    TestStepFail(" DOOR_THRESHOLD_LIGHTING_FP is different to Zero ");
+  else
+    TestStepPass("DOOR_THRESHOLD_LIGHTING_FP is equal to Zero");
+  testWaitForTimeout(100);
+  
+  //<<DCU RR>> 
+  result1 = CheckSignalMatch(PuddleLight_RearR, 0);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits PuddleLight_RearR = 0 to DCRR on  the CAN network  fail");
+  else
+    TestStepPass("transmits  PuddleLight_RearR= 0 to DCRR on  the CAN network  done");
+  testWaitForTimeout(100);
+  result2 = CheckSignalMatch(sysvar::VTS::S_DOOR_THRESHOLD_LIGHTING_RR::DigitalOutput , 0);
+  if (result2 != 1)
+    TestStepFail(" DOOR_THRESHOLD_LIGHTING_RR is different to Zero ");
+  else
+    TestStepPass("DOOR_THRESHOLD_LIGHTING_RR is equal to Zero");
+  testWaitForTimeout(100);
+  //<<DCU RL>> 
+  result1 = CheckSignalMatch(PuddleLight_RearL, 50);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits PuddleLight_RearL = 50 to DCRL on  the CAN network  fail");
+  else
+    TestStepPass("transmits  PuddleLight_RearL= 50 to DCRL on  the CAN network  done");
+  testWaitForTimeout(100);
+  result1 = checkSignalInRange(sysvar::VTS::S_DOOR_THRESHOLD_LIGHTING_RL::PWMDC, 48,54);
+  if (result1 != 1)
+    TestStepFail(" set  to  50% OF brightness  fail");
+  else
+    TestStepPass("DOOR_THRESHOLD_LIGHTING_RL dim to 50% intensity");
+  
+  testWaitForTimeout(100);
+  
+  // Check that the action was properly done(AmbMapPocket):
+  
+  result1 = CheckSignalMatch(AmbMapPocket, 0);
+  
+  if (result1 != 1)
+    TestStepFail("  EMPTY_DOOR_POCKET_LIGHTING_RQT = â€˜Not requestâ€™   fail");
+  else
+    TestStepPass(" EMPTY_DOOR_POCKET_LIGHTING_RQT = â€˜Not requestâ€™   done");
+  testWaitForTimeout(100);
+  result1 = CheckSignalMatch(sysvar::VTS::S_EMPTY_DOOR_POCKET_LIGHTING_FD::DigitalOutput , 0);
+  result2 = CheckSignalMatch(sysvar::VTS::S_EMPTY_DOOR_POCKET_LIGHTING_FP::DigitalOutput , 0);
+  result3 = CheckSignalMatch(sysvar::VTS::S_EMPTY_DOOR_POCKET_LIGHTING_RL::DigitalOutput , 0);
+  result4 = CheckSignalMatch(sysvar::VTS::S_EMPTY_DOOR_POCKET_LIGHTING_RR::DigitalOutput , 0);
+  if ((result1 != 1)||(result2 != 1)||(result3 != 1)||(result4 != 1))
+    TestStepFail(" EMPTY_DOOR_POCKET_LIGHTING_xx  is different to Zero  ");
+  else
+    TestStepPass("EMPTY_DOOR_POCKET_LIGHTING_xx  is equal to Zero ");
+  testWaitForTimeout(100);
+  
+  
+  TestCaseComment("Check all light set to 0  and PuddleLight_RearL = 50 verified");
+}
+
+*/
+
+//test functions
+// ("Initial conditions ");
+testfunction InitialSetup_Lighting()
+{
+  
+     // Set DCU to awake on demande
+  @sysvar::Phase_Vie::sysvar_AWAKE_MODE = 7; 
+  testWaitForTimeout(100);
+  // Check DCU_D and DCU_P are awake
+  checkDCUAwakeResult = CheckDCUAwake();  
+  if (checkDCUAwakeResult != 1)
+  {
+    TestStepFail("DCU_D and/or DCU_P are not awake.");
+    
+  }
+  else
+      testStepPass("DCU wakedUp.");
+
+  // Set power supply to a random value between 12V and 15V
+  @sysvar::HIL::ECU::FD::Enable=1;
+  @sysvar::HIL::ECU::FP::Enable=1;
+  
+  randomVoltage = random(3.0)+12;
+  testWaitForTimeout(100);
+  @sysvar::HIL::UBatt::Internal::RefVoltage = randomVoltage;
+  testWaitForTimeout(350);
+  actualVoltage = @sysvar::HIL::UBatt::Internal::Voltage;
+  
+  if((actualVoltage >= (randomVoltage-0.1))&&(actualVoltage <= (randomVoltage+0.1)))
+    TestStepPass("Power supply reference voltage set to a random value between 12V and 15V.");
+  else 
+    TestStepFail("Voltage diferent of set value");
+
+  
+  
+   TestCaseComment("Initialization of system completed");
+}
+
+//set function:
+testfunction DRIVER_DOOR_LIGHT_1_CMD()
+{
+  
+   
+     // set to 0 100
+  randomf = random(200)*0.5;
+  
+  @sysvar::LIGHT::sysvar_DRIVER_DOOR_LIGHT_1=randomf;
+  testWaitForTimeout(50);
+  // Check that the action was properly done(PuddleLight):
+  
+  /*
+  //<<DCU FD>> 
+  result1 = CheckSignalMatch($DRIVER_DOOR_LIGHT_1_CMD , 50);
+  
+  if (result1 != 1)
+    TestStepFail(" transmits  PuddleLight_Drv= 50 to DCD on  the CAN network  fail");
+  else
+    TestStepPass("transmits  PuddleLight_Drv= 50 to DCD on  the CAN network  done");
+  */
+   TestCaseComment("set to a value between 0 & 100 completed");
+}
+testfunction DRIVER_DOOR_LIGHT_2_CMD()
+{
+     // set to 0 100
+  randomf = random(200)*0.5;
+  
+  @sysvar::LIGHT::sysvar_DRIVER_DOOR_LIGHT_2=randomf;
+  testWaitForTimeout(50);
+   TestCaseComment("set to a value between 0 & 100 completed");
+}
+testfunction DRIVER_DOOR_LIGHT_3_CMD()
+{
+  
+     // set to 0 100
+  randomf = random(200)*0.5;
+  
+  @sysvar::LIGHT::sysvar_DRIVER_DOOR_LIGHT_3=randomf;
+  testWaitForTimeout(50);
+    TestCaseComment("set to a value between 0 & 100 completed");
+}
+//
+testfunction FR_PSN_DOOR_LIGHT_1_CMD()
+{
+ 
+   
+     // set to 0 100
+  randomf = random(200)*0.5;
+  
+  @sysvar::LIGHT::sysvar_FR_PSN_DOOR_LIGHT_1=randomf;
+  testWaitForTimeout(50);
+   TestCaseComment("set to a value between 0 & 100 completed");
+}
+testfunction FR_PSN_DOOR_LIGHT_2_CMD()
+{
+ 
+     // set to 0 100
+  randomf = random(200)*0.5;
+  
+  @sysvar::LIGHT::sysvar_FR_PSN_DOOR_LIGHT_2=randomf;
+  testWaitForTimeout(50);
+  
+    TestCaseComment("set to a value between 0 & 100 completed");
+}
+testfunction FR_PSN_DOOR_LIGHT_3_CMD()
+{
+  
+     // set to 0 100
+  randomf = random(200)*0.5;
+  
+  @sysvar::LIGHT::sysvar_FR_PSN_DOOR_LIGHT_3=randomf;
+  testWaitForTimeout(50);
+  
+   TestCaseComment("set to a value between 0 & 100 completed");
+}
+//
+testfunction DRIVER_DOOR_LIGHT_1_CMD_0()
+{
+  //set to 0
+   @sysvar::LIGHT::sysvar_DRIVER_DOOR_LIGHT_1=0;
+  testWaitForTimeout(50);
+  
+  TestCaseComment("set to 0 request completed");
+}
+testfunction DRIVER_DOOR_LIGHT_2_CMD_0()
+{
+  //set to 0
+  @sysvar::LIGHT::sysvar_DRIVER_DOOR_LIGHT_2=0;
+  testWaitForTimeout(50);
+  
+  TestCaseComment("set to 0 request completed");
+}
+testfunction DRIVER_DOOR_LIGHT_3_CMD_0()
+{ 
+  //set to 0
+  @sysvar::LIGHT::sysvar_DRIVER_DOOR_LIGHT_3=0;
+  testWaitForTimeout(50);
+  
+  TestCaseComment("set to 0 request completed");
+}
+//
+testfunction FR_PSN_DOOR_LIGHT_1_CMD_0()
+{
+  
+     // set to 0 
+  
+  @sysvar::LIGHT::sysvar_FR_PSN_DOOR_LIGHT_1=0;
+  testWaitForTimeout(50);
+   TestCaseComment("set to 0 request completed");
+}
+testfunction FR_PSN_DOOR_LIGHT_2_CMD_0()
+{
+     // set to 0 
+  
+  @sysvar::LIGHT::sysvar_FR_PSN_DOOR_LIGHT_2=0;
+  testWaitForTimeout(50);
+   TestCaseComment("set to 0 request completed");
+}
+testfunction FR_PSN_DOOR_LIGHT_3_CMD_0()
+{
+     // set to 0 
+  
+  @sysvar::LIGHT::sysvar_FR_PSN_DOOR_LIGHT_3=0;
+  testWaitForTimeout(50);
+  
+   TestCaseComment("set to 0 request completed");
+}
+
+//check function:
+testfunction DOOR_THRESHOLD_LIGHTING_FD()
+{
+  
+  
+  testWaitForTimeout(100);
+  result1 = checkSignalInRange(sysvar::VTS::S_DOOR_THRESHOLD_LIGHTING_FD::PWMDC,randomf-2 ,randomf+2);
+  if (result1 != 1)
+    TestStepFail(" set  to  request OF brightness  fail");
+  else
+    TestStepPass("DOOR_THRESHOLD_LIGHTING_FD dim to requested intensity");
+ 
+   TestCaseComment("Output verification completed");
+}
+testfunction DOOR_THRESHOLD_LIGHTING_FP()
+{
+  
+     testWaitForTimeout(100);
+  result1 = checkSignalInRange(sysvar::VTS::S_DOOR_THRESHOLD_LIGHTING_FP::PWMDC,randomf-2 ,randomf+2);
+  if (result1 != 1)
+    TestStepFail(" set  to  request OF brightness  fail");
+  else
+    TestStepPass("DOOR_THRESHOLD_LIGHTING_FD dim to requested intensity");
+  
+  TestCaseComment("Output verification completed");
+}
+//
+testfunction EMPTY_DOOR_POCKET_LIGHTING_FD()
+{
+  
+    testWaitForTimeout(100);
+  result1 = checkSignalInRange(sysvar::VTS::S_EMPTY_DOOR_POCKET_LIGHTING_FD::PWMDC,randomf-2 ,randomf+2);
+  if (result1 != 1)
+    TestStepFail(" set  to  request OF brightness  fail");
+  else
+    TestStepPass("DOOR_THRESHOLD_LIGHTING_FD dim to requested intensity");
+  TestCaseComment("Output verification completed");
+}
+testfunction EMPTY_DOOR_POCKET_LIGHTING_FP()
+{
+  testWaitForTimeout(100);
+  result1 = checkSignalInRange(sysvar::VTS::S_EMPTY_DOOR_POCKET_LIGHTING_FP::PWMDC,randomf-2 ,randomf+2);
+  if (result1 != 1)
+    TestStepFail(" set  to  request OF brightness  fail");
+  else
+    TestStepPass("DOOR_THRESHOLD_LIGHTING_FD dim to requested intensity");
+  
+   TestCaseComment("Initialization of system completed");
+}
+//
+testfunction INT_DOOR_HANDLE_LIGHTING_FD()
+{
+  
+   testWaitForTimeout(100);
+  result1 = checkSignalInRange(sysvar::VTS::S_INT_DOOR_HANDLE_LIGHTING_FD::PWMDC,randomf-2 ,randomf+2);
+  if (result1 != 1)
+    TestStepFail(" set  to  request OF brightness  fail");
+  else
+    TestStepPass("DOOR_THRESHOLD_LIGHTING_FD dim to requested intensity");
+  
+   TestCaseComment("Output verification completed");
+}
+testfunction INT_DOOR_HANDLE_LIGHTING_FP()
+{
+ testWaitForTimeout(100);
+  result1 = checkSignalInRange(sysvar::VTS::S_INT_DOOR_HANDLE_LIGHTING_FP::PWMDC,randomf-2 ,randomf+2);
+  if (result1 != 1)
+    TestStepFail(" set  to  request OF brightness  fail");
+  else
+    TestStepPass("DOOR_THRESHOLD_LIGHTING_FD dim to requested intensity");
+  
+   TestCaseComment("Output verification completed");
+}
+
+
+testfunction DOOR_THRESHOLD_LIGHTING_FD_Off()
+{
+   testWaitForTimeout(100);
+  result1 = checkSignalInRange(sysvar::VTS::S_DOOR_THRESHOLD_LIGHTING_FD::PWMDC,0 ,1);
+  if (result1 != 1)
+    TestStepFail(" set  to  0 brightness  fail");
+  else
+    TestStepPass("DOOR_THRESHOLD_LIGHTING_FD set to 0 intensity");
+ 
+   TestCaseComment("Output verification completed");
+}
+testfunction DOOR_THRESHOLD_LIGHTING_FP_Off()
+{
+  
+  testWaitForTimeout(100);
+  result1 = checkSignalInRange(sysvar::VTS::S_DOOR_THRESHOLD_LIGHTING_FP::PWMDC,0,1);
+  if (result1 != 1)
+    TestStepFail(" set  to  0 brightness  fail");
+  else
+    TestStepPass("DOOR_THRESHOLD_LIGHTING_FD set to 0 intensity");
+ 
+   TestCaseComment("Output verification completed");
+}
+//
+testfunction EMPTY_DOOR_POCKET_LIGHTING_FD_Off()
+{ 
+  testWaitForTimeout(100);
+  result1 = checkSignalInRange(sysvar::VTS::S_EMPTY_DOOR_POCKET_LIGHTING_FD::PWMDC,0,1);
+  if (result1 != 1)
+    TestStepFail(" set  to  0 brightness  fail");
+  else
+    TestStepPass("DOOR_THRESHOLD_LIGHTING_FD set to 0 intensity");
+ 
+   TestCaseComment("Output verification completed");
+}
+testfunction EMPTY_DOOR_POCKET_LIGHTING_FP_Off()
+{
+  
+  testWaitForTimeout(100);
+  result1 = checkSignalInRange(sysvar::VTS::S_EMPTY_DOOR_POCKET_LIGHTING_FP::PWMDC,0 ,1);
+   if (result1 != 1)
+    TestStepFail(" set  to  0 brightness  fail");
+  else
+    TestStepPass("DOOR_THRESHOLD_LIGHTING_FD set to 0 intensity");
+ 
+   TestCaseComment("Output verification completed");
+}
+//
+testfunction INT_DOOR_HANDLE_LIGHTING_FD_Off()
+{
+  
+   testWaitForTimeout(100);
+  result1 = checkSignalInRange(sysvar::VTS::S_INT_DOOR_HANDLE_LIGHTING_FD::PWMDC,0 ,1);
+   if (result1 != 1)
+    TestStepFail(" set  to  0 brightness  fail");
+  else
+    TestStepPass("DOOR_THRESHOLD_LIGHTING_FD set to 0 intensity");
+ 
+   TestCaseComment("Output verification completed");
+}
+testfunction INT_DOOR_HANDLE_LIGHTING_FP_Off()
+{
+  
+   testWaitForTimeout(100);
+  result1 = checkSignalInRange(sysvar::VTS::S_INT_DOOR_HANDLE_LIGHTING_FP::PWMDC,0,1);
+   if (result1 != 1)
+    TestStepFail(" set  to  0 brightness  fail");
+  else
+    TestStepPass("DOOR_THRESHOLD_LIGHTING_FD set to 0 intensity");
+ 
+   TestCaseComment("Output verification completed");
+}
+
+//test cases:
+testcase Amb_Door_Light_1()
+{
+  TestCaseTitle("Case1","DCU_SPx_LIGHT_ALL_0001_01");
+   //TestCaseDescription("Sets up the initial conditions for the LLighting test, waking up the DCU and ensuring voltage is correct.");
+    InitialSetup_Lighting();
+    
+    DRIVER_DOOR_LIGHT_1_CMD();
+    FR_PSN_DOOR_LIGHT_1_CMD();
+  
+   if (Amb_Door_Light_1 == 0){
+    DOOR_THRESHOLD_LIGHTING_FD_Off();
+    DOOR_THRESHOLD_LIGHTING_FP_Off();
+    EMPTY_DOOR_POCKET_LIGHTING_FD_Off();
+    EMPTY_DOOR_POCKET_LIGHTING_FP_Off();
+    INT_DOOR_HANDLE_LIGHTING_FD_Off();
+    INT_DOOR_HANDLE_LIGHTING_FP_Off();
+  }
+   if (Amb_Door_Light_1 ==1){
+    
+    INT_DOOR_HANDLE_LIGHTING_FD();
+    INT_DOOR_HANDLE_LIGHTING_FP();
+    DRIVER_DOOR_LIGHT_1_CMD_0();
+    FR_PSN_DOOR_LIGHT_1_CMD_0();
+    INT_DOOR_HANDLE_LIGHTING_FD_Off();
+    INT_DOOR_HANDLE_LIGHTING_FP_Off();
+    DRIVER_DOOR_LIGHT_1_CMD();
+    INT_DOOR_HANDLE_LIGHTING_FD();
+    INT_DOOR_HANDLE_LIGHTING_FP_Off();
+    DRIVER_DOOR_LIGHT_1_CMD_0();
+    FR_PSN_DOOR_LIGHT_1_CMD();
+    INT_DOOR_HANDLE_LIGHTING_FD_Off();
+    INT_DOOR_HANDLE_LIGHTING_FP();
+    DRIVER_DOOR_LIGHT_1_CMD();
+    FR_PSN_DOOR_LIGHT_1_CMD();
+    INT_DOOR_HANDLE_LIGHTING_FD();
+    INT_DOOR_HANDLE_LIGHTING_FP();
+    @sysvar::LIGHT::sysvar_DRIVER_DOOR_LIGHT_1=115;
+    @sysvar::LIGHT::sysvar_FR_PSN_DOOR_LIGHT_1=112;
+    testWaitForTimeout(100);
+    INT_DOOR_HANDLE_LIGHTING_FD_Off();
+    INT_DOOR_HANDLE_LIGHTING_FP_Off();
+  }
+   if (Amb_Door_Light_1 == 2){
+    
+    EMPTY_DOOR_POCKET_LIGHTING_FD();
+    EMPTY_DOOR_POCKET_LIGHTING_FP();
+    DRIVER_DOOR_LIGHT_1_CMD_0();
+    FR_PSN_DOOR_LIGHT_1_CMD_0();
+    EMPTY_DOOR_POCKET_LIGHTING_FD_Off();
+    EMPTY_DOOR_POCKET_LIGHTING_FP_Off();
+    DRIVER_DOOR_LIGHT_1_CMD();
+    EMPTY_DOOR_POCKET_LIGHTING_FD();
+    EMPTY_DOOR_POCKET_LIGHTING_FP_Off();
+    DRIVER_DOOR_LIGHT_1_CMD_0();
+    FR_PSN_DOOR_LIGHT_1_CMD();
+    EMPTY_DOOR_POCKET_LIGHTING_FD_Off();
+    EMPTY_DOOR_POCKET_LIGHTING_FP();
+    DRIVER_DOOR_LIGHT_1_CMD();
+    FR_PSN_DOOR_LIGHT_1_CMD();
+    EMPTY_DOOR_POCKET_LIGHTING_FD();
+    EMPTY_DOOR_POCKET_LIGHTING_FP();
+    @sysvar::LIGHT::sysvar_DRIVER_DOOR_LIGHT_1=115;
+    @sysvar::LIGHT::sysvar_FR_PSN_DOOR_LIGHT_1=112;
+    testWaitForTimeout(100);
+    EMPTY_DOOR_POCKET_LIGHTING_FD_Off();
+    EMPTY_DOOR_POCKET_LIGHTING_FP_Off();
+  }
+   if (Amb_Door_Light_1 == 3){
+    
+    DOOR_THRESHOLD_LIGHTING_FD();
+    DOOR_THRESHOLD_LIGHTING_FP();
+    DRIVER_DOOR_LIGHT_1_CMD_0();
+    FR_PSN_DOOR_LIGHT_1_CMD_0();
+    DOOR_THRESHOLD_LIGHTING_FD_Off();
+    DOOR_THRESHOLD_LIGHTING_FP_Off();
+    DRIVER_DOOR_LIGHT_1_CMD();
+    DOOR_THRESHOLD_LIGHTING_FD();
+    DOOR_THRESHOLD_LIGHTING_FP_Off();
+    DRIVER_DOOR_LIGHT_1_CMD_0();
+    FR_PSN_DOOR_LIGHT_1_CMD();
+    DOOR_THRESHOLD_LIGHTING_FD_Off();
+    DOOR_THRESHOLD_LIGHTING_FP();
+    DRIVER_DOOR_LIGHT_1_CMD();
+    FR_PSN_DOOR_LIGHT_1_CMD();
+    DOOR_THRESHOLD_LIGHTING_FD();
+    DOOR_THRESHOLD_LIGHTING_FP();
+    @sysvar::LIGHT::sysvar_DRIVER_DOOR_LIGHT_1=115;
+    @sysvar::LIGHT::sysvar_FR_PSN_DOOR_LIGHT_1=112;
+    testWaitForTimeout(100);
+    DOOR_THRESHOLD_LIGHTING_FD_Off();
+    DOOR_THRESHOLD_LIGHTING_FP_Off();}
+  
+   TestCaseComment("Check the Lighting 1 function management test completed");
+}
+//
+testcase Amb_Door_Light_2()
+{
+   TestCaseTitle("Case2","DCU_SPx_LIGHT_ALL_0002_01");
+   InitialSetup_Lighting();
+    
+    DRIVER_DOOR_LIGHT_2_CMD();
+    FR_PSN_DOOR_LIGHT_2_CMD();
+  
+   if (Amb_Door_Light_2 == 0){
+    DOOR_THRESHOLD_LIGHTING_FD_Off();
+    DOOR_THRESHOLD_LIGHTING_FP_Off();
+    EMPTY_DOOR_POCKET_LIGHTING_FD_Off();
+    EMPTY_DOOR_POCKET_LIGHTING_FP_Off();
+    INT_DOOR_HANDLE_LIGHTING_FD_Off();
+    INT_DOOR_HANDLE_LIGHTING_FP_Off();
+  }
+   if (Amb_Door_Light_2==1){
+    
+    INT_DOOR_HANDLE_LIGHTING_FD();
+    INT_DOOR_HANDLE_LIGHTING_FP();
+    DRIVER_DOOR_LIGHT_2_CMD_0();
+    FR_PSN_DOOR_LIGHT_2_CMD_0();
+    INT_DOOR_HANDLE_LIGHTING_FD_Off();
+    INT_DOOR_HANDLE_LIGHTING_FP_Off();
+    DRIVER_DOOR_LIGHT_2_CMD();
+    INT_DOOR_HANDLE_LIGHTING_FD();
+    INT_DOOR_HANDLE_LIGHTING_FP_Off();
+    DRIVER_DOOR_LIGHT_2_CMD_0();
+    FR_PSN_DOOR_LIGHT_2_CMD();
+    INT_DOOR_HANDLE_LIGHTING_FD_Off();
+    INT_DOOR_HANDLE_LIGHTING_FP();
+    DRIVER_DOOR_LIGHT_2_CMD();
+    FR_PSN_DOOR_LIGHT_2_CMD();
+    INT_DOOR_HANDLE_LIGHTING_FD();
+    INT_DOOR_HANDLE_LIGHTING_FP();
+    @sysvar::LIGHT::sysvar_DRIVER_DOOR_LIGHT_2=115;
+    @sysvar::LIGHT::sysvar_FR_PSN_DOOR_LIGHT_2=112;
+    testWaitForTimeout(100);
+    INT_DOOR_HANDLE_LIGHTING_FD_Off();
+    INT_DOOR_HANDLE_LIGHTING_FP_Off();
+  }
+   if (Amb_Door_Light_2 == 2){
+    
+    EMPTY_DOOR_POCKET_LIGHTING_FD();
+    EMPTY_DOOR_POCKET_LIGHTING_FP();
+    DRIVER_DOOR_LIGHT_2_CMD_0();
+    FR_PSN_DOOR_LIGHT_2_CMD_0();
+    EMPTY_DOOR_POCKET_LIGHTING_FD_Off();
+    EMPTY_DOOR_POCKET_LIGHTING_FP_Off();
+    DRIVER_DOOR_LIGHT_2_CMD();
+    EMPTY_DOOR_POCKET_LIGHTING_FD();
+    EMPTY_DOOR_POCKET_LIGHTING_FP_Off();
+    DRIVER_DOOR_LIGHT_2_CMD_0();
+    FR_PSN_DOOR_LIGHT_2_CMD();
+    EMPTY_DOOR_POCKET_LIGHTING_FD_Off();
+    EMPTY_DOOR_POCKET_LIGHTING_FP();
+    DRIVER_DOOR_LIGHT_2_CMD();
+    FR_PSN_DOOR_LIGHT_2_CMD();
+    EMPTY_DOOR_POCKET_LIGHTING_FD();
+    EMPTY_DOOR_POCKET_LIGHTING_FP();
+    @sysvar::LIGHT::sysvar_DRIVER_DOOR_LIGHT_2=115;
+    @sysvar::LIGHT::sysvar_FR_PSN_DOOR_LIGHT_2=112;
+    testWaitForTimeout(100);
+    EMPTY_DOOR_POCKET_LIGHTING_FD_Off();
+    EMPTY_DOOR_POCKET_LIGHTING_FP_Off();}
+  
+   if (Amb_Door_Light_2 == 3){
+    
+    DOOR_THRESHOLD_LIGHTING_FD();
+    DOOR_THRESHOLD_LIGHTING_FP();
+    DRIVER_DOOR_LIGHT_2_CMD_0();
+    FR_PSN_DOOR_LIGHT_2_CMD_0();
+    DOOR_THRESHOLD_LIGHTING_FD_Off();
+    DOOR_THRESHOLD_LIGHTING_FP_Off();
+    DRIVER_DOOR_LIGHT_2_CMD();
+    DOOR_THRESHOLD_LIGHTING_FD();
+    DOOR_THRESHOLD_LIGHTING_FP_Off();
+    DRIVER_DOOR_LIGHT_2_CMD_0();
+    FR_PSN_DOOR_LIGHT_2_CMD();
+    DOOR_THRESHOLD_LIGHTING_FD_Off();
+    DOOR_THRESHOLD_LIGHTING_FP();
+    DRIVER_DOOR_LIGHT_2_CMD();
+    FR_PSN_DOOR_LIGHT_2_CMD();
+    DOOR_THRESHOLD_LIGHTING_FD();
+    DOOR_THRESHOLD_LIGHTING_FP();
+    @sysvar::LIGHT::sysvar_DRIVER_DOOR_LIGHT_2=115;
+    @sysvar::LIGHT::sysvar_FR_PSN_DOOR_LIGHT_2=112;
+    testWaitForTimeout(100);
+    DOOR_THRESHOLD_LIGHTING_FD_Off();
+    DOOR_THRESHOLD_LIGHTING_FP_Off();}
+    
+  
+  
+   TestCaseComment("Check the Lighting 2 function management test completed");
+}
+//
+testcase Amb_Door_Light_3()
+{
+   TestCaseTitle("Case3","DCU_SPx_LIGHT_ALL_0003_01");
+   InitialSetup_Lighting();
+    
+    DRIVER_DOOR_LIGHT_3_CMD();
+    FR_PSN_DOOR_LIGHT_3_CMD();
+  
+   if (Amb_Door_Light_3== 0){
+    DOOR_THRESHOLD_LIGHTING_FD_Off();
+    DOOR_THRESHOLD_LIGHTING_FP_Off();
+    EMPTY_DOOR_POCKET_LIGHTING_FD_Off();
+    EMPTY_DOOR_POCKET_LIGHTING_FP_Off();
+    INT_DOOR_HANDLE_LIGHTING_FD_Off();
+    INT_DOOR_HANDLE_LIGHTING_FP_Off();
+  }
+   if (Amb_Door_Light_3 ==1){
+    
+    INT_DOOR_HANDLE_LIGHTING_FD();
+    INT_DOOR_HANDLE_LIGHTING_FP();
+    DRIVER_DOOR_LIGHT_3_CMD_0();
+    FR_PSN_DOOR_LIGHT_3_CMD_0();
+    INT_DOOR_HANDLE_LIGHTING_FD_Off();
+    INT_DOOR_HANDLE_LIGHTING_FP_Off();
+    DRIVER_DOOR_LIGHT_3_CMD();
+    INT_DOOR_HANDLE_LIGHTING_FD();
+    INT_DOOR_HANDLE_LIGHTING_FP_Off();
+    DRIVER_DOOR_LIGHT_3_CMD_0();
+    FR_PSN_DOOR_LIGHT_3_CMD();
+    INT_DOOR_HANDLE_LIGHTING_FD_Off();
+    INT_DOOR_HANDLE_LIGHTING_FP();
+    DRIVER_DOOR_LIGHT_3_CMD();
+    FR_PSN_DOOR_LIGHT_3_CMD();
+    INT_DOOR_HANDLE_LIGHTING_FD();
+    INT_DOOR_HANDLE_LIGHTING_FP();
+    @sysvar::LIGHT::sysvar_DRIVER_DOOR_LIGHT_3=115;
+    @sysvar::LIGHT::sysvar_FR_PSN_DOOR_LIGHT_3=112;
+    testWaitForTimeout(100);
+    INT_DOOR_HANDLE_LIGHTING_FD_Off();
+    INT_DOOR_HANDLE_LIGHTING_FP_Off();}
+  
+   if (Amb_Door_Light_3 == 2){
+    
+    EMPTY_DOOR_POCKET_LIGHTING_FD();
+    EMPTY_DOOR_POCKET_LIGHTING_FP();
+    DRIVER_DOOR_LIGHT_3_CMD_0();
+    FR_PSN_DOOR_LIGHT_3_CMD_0();
+    EMPTY_DOOR_POCKET_LIGHTING_FD_Off();
+    EMPTY_DOOR_POCKET_LIGHTING_FP_Off();
+    DRIVER_DOOR_LIGHT_3_CMD();
+    EMPTY_DOOR_POCKET_LIGHTING_FD();
+    EMPTY_DOOR_POCKET_LIGHTING_FP_Off();
+    DRIVER_DOOR_LIGHT_1_CMD_0();
+    FR_PSN_DOOR_LIGHT_1_CMD();
+    EMPTY_DOOR_POCKET_LIGHTING_FD_Off();
+    EMPTY_DOOR_POCKET_LIGHTING_FP();
+    DRIVER_DOOR_LIGHT_3_CMD();
+    FR_PSN_DOOR_LIGHT_3_CMD();
+    EMPTY_DOOR_POCKET_LIGHTING_FD();
+    EMPTY_DOOR_POCKET_LIGHTING_FP();
+    @sysvar::LIGHT::sysvar_DRIVER_DOOR_LIGHT_3=115;
+    @sysvar::LIGHT::sysvar_FR_PSN_DOOR_LIGHT_3=112;
+    testWaitForTimeout(100);
+    EMPTY_DOOR_POCKET_LIGHTING_FD_Off();
+    EMPTY_DOOR_POCKET_LIGHTING_FP_Off();}
+  
+   if (Amb_Door_Light_3 == 3){
+    
+    DOOR_THRESHOLD_LIGHTING_FD();
+    DOOR_THRESHOLD_LIGHTING_FP();
+    DRIVER_DOOR_LIGHT_3_CMD_0();
+    FR_PSN_DOOR_LIGHT_3_CMD_0();
+    DOOR_THRESHOLD_LIGHTING_FD_Off();
+    DOOR_THRESHOLD_LIGHTING_FP_Off();
+    DRIVER_DOOR_LIGHT_3_CMD();
+    DOOR_THRESHOLD_LIGHTING_FD();
+    DOOR_THRESHOLD_LIGHTING_FP_Off();
+    DRIVER_DOOR_LIGHT_3_CMD_0();
+    FR_PSN_DOOR_LIGHT_3_CMD();
+    DOOR_THRESHOLD_LIGHTING_FD_Off();
+    DOOR_THRESHOLD_LIGHTING_FP();
+    DRIVER_DOOR_LIGHT_3_CMD();
+    FR_PSN_DOOR_LIGHT_3_CMD();
+    DOOR_THRESHOLD_LIGHTING_FD();
+    DOOR_THRESHOLD_LIGHTING_FP();
+    @sysvar::LIGHT::sysvar_DRIVER_DOOR_LIGHT_3=115;
+    @sysvar::LIGHT::sysvar_FR_PSN_DOOR_LIGHT_3=112;
+    testWaitForTimeout(100);
+    DOOR_THRESHOLD_LIGHTING_FD_Off();
+    DOOR_THRESHOLD_LIGHTING_FP_Off();}
+    
+  
+  
+   TestCaseComment("Check the Lighting 3 function management test completed");
+}
+//
+testcase Amb_Door_Light_All()
+{
+  TestCaseTitle("Case4","DCU_SPx_LIGHT_ALL_0004_01");
+  InitialSetup_Lighting();
+  
+  DRIVER_DOOR_LIGHT_1_CMD();
+  FR_PSN_DOOR_LIGHT_1_CMD();
+  DRIVER_DOOR_LIGHT_2_CMD();
+  FR_PSN_DOOR_LIGHT_2_CMD();
+  DRIVER_DOOR_LIGHT_3_CMD();
+  FR_PSN_DOOR_LIGHT_3_CMD();
+  
+  
+   if (Amb_Door_Light_1 ==1)
+  {
+    INT_DOOR_HANDLE_LIGHTING_FD();
+    INT_DOOR_HANDLE_LIGHTING_FP();
+  }
+   if (Amb_Door_Light_1 == 2)
+  {
+    EMPTY_DOOR_POCKET_LIGHTING_FD();
+    EMPTY_DOOR_POCKET_LIGHTING_FP();
+  }
+   if (Amb_Door_Light_1 == 3)
+  {
+    DOOR_THRESHOLD_LIGHTING_FD();
+    DOOR_THRESHOLD_LIGHTING_FP();
+  }
+   if (Amb_Door_Light_2 ==1)
+  {
+    INT_DOOR_HANDLE_LIGHTING_FD();
+    INT_DOOR_HANDLE_LIGHTING_FP();
+  }
+   if (Amb_Door_Light_2 == 2)
+  {
+    EMPTY_DOOR_POCKET_LIGHTING_FD();
+    EMPTY_DOOR_POCKET_LIGHTING_FP();
+  }
+   if (Amb_Door_Light_2 == 3)
+  {
+    DOOR_THRESHOLD_LIGHTING_FD();
+    DOOR_THRESHOLD_LIGHTING_FP();
+   }
+   if (Amb_Door_Light_3 ==1)
+  {
+    INT_DOOR_HANDLE_LIGHTING_FD();
+    INT_DOOR_HANDLE_LIGHTING_FP();
+  }
+   if (Amb_Door_Light_3 == 2)
+  {
+    EMPTY_DOOR_POCKET_LIGHTING_FD();
+    EMPTY_DOOR_POCKET_LIGHTING_FP();
+  }
+   if (Amb_Door_Light_3 == 3)
+  {
+    DOOR_THRESHOLD_LIGHTING_FD();
+    DOOR_THRESHOLD_LIGHTING_FP();
+  }
+    
+   TestCaseComment("Activate all door interior lighting at the same time test completed");
+}
+//
+testcase OL_Lighting()
+{
+   TestCaseTitle("Case5","DCU_SPx_LIGHT_ALL_0005_01");
+  //HIL::ECU::FD::CMD_INHIB_RWL VTS::CMD_INHIB_RWL
+   TestCaseComment("Need calibration ");
+   TestCaseComment("Check OL_Lighting test completed");
+}
+
+
+
+//***************************************************************************************
+//Interior_door_handle
+//***************************************************************************************
+testcase Interior_door_handle_LS()
+{
+  TestCaseTitle("Case1","DCU_SPx_LIGHT_INTERIORHANDLE_0001_01");
+   TestCaseComment("Need calibration ");
+  
+   TestCaseComment("Initialization of system completed");
+}
+testcase Interior_door_handle_RS()
+{
+  TestCaseTitle("Case2","DCU_SPx_LIGHT_INTERIORHANDLE_0002_01");
+  TestCaseComment("Need calibration ");
+   TestCaseComment("Initialization of system completed");
+}
+
+
+
+
+//***************************************************************************************
+
+//***************************************************************************************
+
+//                           Child security status management
+ 
+// ("Initial conditions ");
+testfunction InitialSetup_Child_security()
+{
+  
+    // Set DCU to awake on demande
+  @sysvar::Phase_Vie::sysvar_AWAKE_MODE = 7; 
+  testWaitForTimeout(100);
+  // Check DCU_D and DCU_P are awake
+  checkDCUAwakeResult = CheckDCUAwake();  
+  if (checkDCUAwakeResult != 1)
+  {
+    TestStepFail("DCU_D and/or DCU_P are not awake.");
+    
+  }
+  else
+      testStepPass("DCU wakedUp.");
+
+  // Set power supply to a random value between 12V and 15V
+  @sysvar::HIL::ECU::FD::Enable=1;
+  @sysvar::HIL::ECU::FP::Enable=1;
+  
+  randomVoltage = random(3.0)+12;
+  testWaitForTimeout(100);
+  @sysvar::HIL::UBatt::Internal::RefVoltage = randomVoltage;
+  testWaitForTimeout(350);
+  actualVoltage = @sysvar::HIL::UBatt::Internal::Voltage;
+  
+  if((actualVoltage >= (randomVoltage-0.1))&&(actualVoltage <= (randomVoltage+0.1)))
+    TestStepPass("Power supply reference voltage set to a random value between 12V and 15V.");
+  else 
+    TestStepFail("Voltage diferent of set value");
+
+ 
+  
+   TestCaseComment("Initialization of system completed");
+}
+
+//test functions:
+testfunction check_NO_Error()
+{
+  result1 = CheckSignalMatch( CHILD_SECURITY_RQST, 1);
+  if (result1 != 1)
+    TestStepFail(" The led of childlock security RQST diffrent to request");
+  else
+    TestStepPass("The led of childlock security RQST= request");
+  testWaitForTimeout(100);
+}
+
+testfunction  ChildLock_LED_OFF_High()
+{
+    
+  
+  // Set to  ChildLock_LED 0 
+  @EV_LED_CHILDSECU_STATUS_CMD= 0;  
+ 
+  testWaitForTimeout(200);
+  // Check that the action was properly done:
+  
+  result1 = CheckSignalMatch( CHILD_SECURITY_RQST, 0);
+  if (result1 != 1)
+    TestStepFail(" The led of childlock security RQST diffrent to No request");
+  else
+    TestStepPass("The led of childlock security RQST= No request");
+  testWaitForTimeout(100);
+  // check results:
+  
+   result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPC::AvgVoltage,-0.2,0.2);
+  if (result1 != 1)
+    TestStepFail(" The led of childlock security S_PS_PDPC not OFF like expected fail");
+  else
+    TestStepPass("The led of childlock security S_PS_PDPC is OFF ");
+  
+  
+   result1 = checkSignalmatch(sysvar::HIL::ECU::FD::S_LED_CHILD_SECU_STATUS::DutyCycle,0);
+  if (result1 != 1)
+    TestStepFail(" The led of childlock security not OFF like expected fail");
+  else
+    TestStepPass("The led of childlock security is OFF ");
+  
+  
+   result1 = checkSignalMatch(CHILD_SECU_LED_STATUS,0);
+  if (result1 != 1)
+    TestStepFail(" The led of childlock security STATUS Error");
+  else
+    TestStepPass("The led of childlock security STATUS= No error ");
+  
+  TestCaseComment("Put ChildLock_LED=OFF test completed");
+}
+
+testfunction  ChildLock_LED_OFF_Low()
+{
+    
+  
+  // Set to  ChildLock_LED 0 
+  @EV_LED_CHILDSECU_STATUS_CMD= 0;  
+ 
+  testWaitForTimeout(200);
+  // Check that the action was properly done:
+  
+  result1 = CheckSignalMatch( CHILD_SECURITY_RQST, 0);
+  if (result1 != 1)
+    TestStepFail(" The led of childlock security RQST diffrent to No request");
+  else
+    TestStepPass("The led of childlock security RQST= No request");
+  testWaitForTimeout(100);
+  // check results:
+  
+   result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPC::AvgVoltage,-0.2,5.5);
+  if (result1 != 1)
+    TestStepFail(" The led of childlock security S_PS_PDPC not ON like expected fail");
+  else
+    TestStepPass("The led of childlock security S_PS_PDPC is ON ");
+  
+  
+  result1 = checkSignalInRange(sysvar::VTS::S_LED_CHILD_SECU_STATUS::Avg,0.5,5.5);
+  if (result1 != 1)
+    TestStepFail(" The led of childlock security not ON like expected fail");
+  else
+    TestStepPass("The led of childlock security is ON ");
+  
+  
+   result1 = checkSignalMatch(CHILD_SECU_LED_STATUS,0);
+  if (result1 != 1)
+    TestStepFail(" The led of childlock security STATUS Error");
+  else
+    TestStepPass("The led of childlock security STATUS= No error ");
+  
+  TestCaseComment("Put ChildLock_LED=OFF test completed");
+}
+
+testfunction ChildLock_LED_ON_High()
+{
+     
+  // Set to  ChildLock_LED ON FIXED
+  @EV_LED_CHILDSECU_STATUS_CMD= 2;  
+ 
+  testWaitForTimeout(200);
+  // Check that the action was properly done:
+  
+  result1 = CheckSignalMatch(CHILD_SECURITY_RQST , 2);
+  
+  if (result1 != 1)
+    TestStepFail(" child led ON FIXED transmit on  the CAN network  fail");
+  else
+    TestStepPass("transmits child led ON FIXED  on  the CAN network  done");
+  testWaitForTimeout(100);
+  // check results
+  
+  result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPC::AvgVoltage,-0.2,5.5);
+  if (result1 != 1)
+    TestStepFail(" The led of childlock security S_PS_PDPC not ON like expected fail");
+  else
+    TestStepPass("The led of childlock security S_PS_PDPC is ON ");
+  
+ result1 = checkSignalMatch(CHILD_SECU_LED_STATUS,0);
+  if (result1 != 1)
+    TestStepFail(" The led of childlock security STATUS Error");
+  else
+    TestStepPass("The led of childlock security STATUS= No error ");
+  testWaitForTimeout(100);
+  result1 = checkSignalInRange(sysvar::VTS::S_LED_CHILD_SECU_STATUS::Avg,0.5,5.5);
+  if (result1 != 1)
+    TestStepFail(" The led of childlock security not ON FIXED like expected fail");
+  else
+    TestStepPass("The led of childlock security is ON FIXED ");
+  
+  TestCaseComment("Put ChildLock_LED=ON FIXED test completed");
+}
+
+testfunction ChildLock_LED_ON_Low()
+{
+    
+  // Set to  ChildLock_LED ON FIXED
+  @EV_LED_CHILDSECU_STATUS_CMD= 2;  
+ 
+  testWaitForTimeout(200);
+  // Check that the action was properly done:
+  
+  result1 = CheckSignalMatch(CHILD_SECURITY_RQST , 2);
+  
+  if (result1 != 1)
+    TestStepFail(" child led ON FIXED transmit on  the CAN network  fail");
+  else
+    TestStepPass("transmits child led ON FIXED  on  the CAN network  done");
+  testWaitForTimeout(100);
+  // check results
+   result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPC::AvgVoltage,-0.2,0.2);
+  if (result1 != 1)
+    TestStepFail(" The led of childlock security S_PS_PDPC not OFF like expected fail");
+  else
+    TestStepPass("The led of childlock security S_PS_PDPC is OFF ");
+  
+    
+ result1 = checkSignalMatch(CHILD_SECU_LED_STATUS,0);
+  if (result1 != 1)
+    TestStepFail(" The led of childlock security STATUS Error");
+  else
+    TestStepPass("The led of childlock security STATUS= No error ");
+  testWaitForTimeout(100);
+  result1 = checkSignalInRange(sysvar::VTS::S_LED_CHILD_SECU_STATUS::Avg,-0.5,0.5);
+  if (result1 != 1)
+    TestStepFail(" The led of childlock security not OFF like expected fail");
+  else
+    TestStepPass("The led of childlock security is OFF ");
+  
+  TestCaseComment("Put ChildLock_LED=ON FIXED test completed");
+}
+
+testfunction ChildLock_LED_ON_BLINKING()
+{
+    
+  // Set to  ChildLock_LED ON Blinking
+  @EV_LED_CHILDSECU_STATUS_CMD= 1;  
+ 
+  testWaitForTimeout(100);
+  // Check that the action was properly done:
+  
+  result1 = CheckSignalMatch(CHILD_SECURITY_RQST  , 1);
+  
+  if (result1 != 1)
+    TestStepFail(" LED_CHILD_SECU ON BLINKING transmit on  the CAN network  fail");
+  else
+    TestStepPass("transmits LED_CHILD_SECU ON BLINKING  on  the CAN network  done");
+  testWaitForTimeout(100);
+  // check results
+   //  tape 1 : V rifie si la LED est allum e 
+     result1 = checkSignalInRange(sysvar::VTS::S_LED_CHILD_SECU_STATUS::Avg,-0.5,5.5);
+    
+    if (result1 == 1)  // Si la LED est allum e
+    {
+       
+        result1 = testWaitForSignalInRange(sysvar::VTS::S_LED_CHILD_SECU_STATUS::Avg,-0.5,0.5, 240);
+
+        // Analyse du r sultat
+        if (result1 == 1)
+        {
+           TestStepPass("LED  blinkign ");
+        }
+        else
+        {
+           TestStepFail("LED IS NOT blinking ");
+        }
+    }
+    else if (result1 == 0) // Si la LED est   teinte
+    {
+         result1 = testWaitForSignalInRange(sysvar::VTS::S_LED_CHILD_SECU_STATUS::Avg ,-0.5,5.5, 240);
+      
+       // Analyse du r sultat
+        if (result1 == 1)
+        {
+           TestStepPass("LED IS blinkign ");
+        }
+        else
+        {
+           TestStepFail("LED IS NOT blinking ");
+        }  
+      
+    }
+
+  testWaitForTimeout(100);
+    
+  result1 = checkSignalMatch(CHILD_SECU_LED_STATUS,0);
+  if (result1 != 1)
+    TestStepFail(" The led of childlock security STATUS Error");
+  else
+    TestStepPass("The led of childlock security STATUS= No error ");
+  TestCaseComment("childLock_LED= ON_BLINKING test  completed");
+}
+
+
+
+testfunction LED_OFF_LIN()
+{
+  // Set to  ChildLock_LED 0 
+  @EV_LED_CHILDSECU_STATUS_CMD= 0;  
+ 
+  testWaitForTimeout(200);
+  // Check that the action was properly done:
+  
+  result1 = checkSignalmatch(WIN_LkOut_SW_Response_LIN_DCU_D,0);
+  if (result1 != 1)
+    TestStepFail(" set WIN_LkOut_SW_Response= False fail");
+  else
+    TestStepPass("WIN_LkOut_SW_Response= False on LIN network");
+  // Check that the output :
+  testWaitForTimeout(100);
+  result1 = checkSignalmatch(sysvar::HIL::ECU::FD::S_LED_CHILD_SECU_STATUS::DutyCycle,0);
+  if (result1 != 1)
+    TestStepFail(" The led of childlock security not OFF like expected fail");
+  else
+    TestStepPass("The led of childlock security is OFF ");
+  
+}
+testfunction LED_ON_LIN()
+{
+  // Set to  ChildLock_LED 0 
+  @EV_LED_CHILDSECU_STATUS_CMD= 2;  
+ 
+  testWaitForTimeout(200);
+  // Check that the action was properly done:
+  
+  result1 = checkSignalmatch(WIN_LkOut_SW_Response_LIN_DCU_D,1);
+  if (result1 != 1)
+    TestStepFail(" set WIN_LkOut_SW_Response= True fail");
+  else
+    TestStepPass("WIN_LkOut_SW_Response= True on LIN network");
+  // Check that the output :
+   testWaitForTimeout(100);
+  result1 = checkSignalInRange(sysvar::VTS::S_LED_CHILD_SECU_STATUS::Avg,-0.5,5.5);
+  if (result1 != 1)
+    TestStepFail(" The led of childlock security not ON FIXED like expected fail");
+  else
+    TestStepPass("The led of childlock security is ON FIXED ");
+}
+testfunction LED_BLINK_LIN()
+{
+  // Set to  ChildLock_LED 0 
+  @EV_LED_CHILDSECU_STATUS_CMD= 1;  
+ 
+  testWaitForTimeout(200);
+  // Check that the action was properly done:
+  
+  result1 = checkSignalmatch(WIN_LkOut_SW_Response_LIN_DCU_D,0);
+  if (result1 != 1)
+    TestStepFail(" set WIN_LkOut_SW_Response= False fail");
+  else
+    TestStepPass("WIN_LkOut_SW_Response= False on LIN network");
+   // Check that the output :
+  testWaitForTimeout(100);
+  result1 = checkSignalmatch(sysvar::HIL::ECU::FD::S_LED_CHILD_SECU_STATUS::DutyCycle,0);
+  if (result1 != 1)
+    TestStepFail(" The led of childlock security not OFF like expected fail");
+  else
+    TestStepPass("The led of childlock security is OFF ");
+}
+
+
+// test cases :
+
+//test case Applicable if $WL_SWITCHPACK_TYPE = ‘LIN available’
+testcase Child_security_LIN_available()
+{
+  TestCaseTitle("Case1","DCU_SPx_LIGHT_CHILDSECURITY_0001_01");
+ 
+  InitialSetup_Child_security();
+  LED_OFF_LIN();
+  LED_ON_LIN();
+  LED_BLINK_LIN();
+   TestCaseComment("Child security status management test case 1 completed");
+}
+//Applicable if  $WL_SWITCHPACK_TYPE = ‘Wiring’ and $LED_CHIL_SECU_TYPE = ‘Activated high’
+testcase  Child_security_Wiring_high()
+{  
+  TestCaseTitle("Case2","DCU_SPx_LIGHT_CHILDSECURITY_0002_01");
+  InitialSetup_Child_security();
+  ChildLock_LED_OFF_High();
+  ChildLock_LED_ON_High();
+  ChildLock_LED_ON_BLINKING();
+ 
+  TestCaseComment("Child security status management wiring test completed");
+}
+// Step 3:Applicable if  $WL_SWITCHPACK_TYPE = ‘Wiring’ and  $LED_CHIL_SECU_TYPE = ‘Activated low’
+testcase Child_security_Wiring_low()
+{
+  TestCaseTitle("Case3","DCU_SPx_LIGHT_CHILDSECURITY_0003_01");
+  InitialSetup_Child_security();
+  ChildLock_LED_OFF_Low();
+  ChildLock_LED_ON_Low();
+  ChildLock_LED_ON_BLINKING();
+  TestCaseComment("Child security status management wiring test completed");
+}
+// Step 4:  Provocate un electric defect on on output of driving of the child  security LED (CC+, CC-  defect )
+testcase Child_security_Wiring_defect()
+{
+    TestCaseTitle("Case4","DCU_SPx_LIGHT_CHILDSECURITY_0004_01");
+  TestCaseComment("Provocate un electric defect test  completed");
+}
+
+// Step 5 Provocate an openload on Child Lock led 
+testcase Child_security_OL()
+{
+    TestCaseTitle("Case5","DCU_SPx_LIGHT_CHILDSECURITY_0005_01");
+  TestCaseComment("Need to spark the DTC - testing with testNotCompletedSinceLastClear mask ");
+  SVC19_CheckSpecificDTCs(0x97E415, 0x10);
+  TestCaseComment("Provocate un OLdefect test  completed");
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+//***************************************************************************************
+
+//***************************************************************************************
+
+//                           welcome lighting 10/09 
+ 
+// ("Initial conditions ");
+testfunction InitialSetup_welcome_lighting()
+{
+  
+    
+   // Set DCU to awake on demande
+  @sysvar::Phase_Vie::sysvar_AWAKE_MODE = 7; 
+  testWaitForTimeout(100);
+  // Check DCU_D and DCU_P are awake
+  checkDCUAwakeResult = CheckDCUAwake();  
+  if (checkDCUAwakeResult != 1)
+  {
+    TestStepFail("DCU_D and/or DCU_P are not awake.");
+    
+  }
+  else
+      testStepPass("DCU wakedUp.");
+
+  // Set power supply to a random value between 12V and 15V
+  @sysvar::HIL::ECU::FD::Enable=1;
+  @sysvar::HIL::ECU::FP::Enable=1;
+  
+  randomVoltage = random(3.0)+12;
+  testWaitForTimeout(100);
+  @sysvar::HIL::UBatt::Internal::RefVoltage = randomVoltage;
+  testWaitForTimeout(350);
+  actualVoltage = @sysvar::HIL::UBatt::Internal::Voltage;
+  
+  if((actualVoltage >= (randomVoltage-0.1))&&(actualVoltage <= (randomVoltage+0.1)))
+    TestStepPass("Power supply reference voltage set to a random value between 12V and 15V.");
+  else 
+    TestStepFail("Voltage diferent of set value");
+  
+  
+   TestCaseComment("Initialization of system completed");
+}
+// Step 2: 
+testfunction  RVM_PUDDLE_LAMPS_CMD()
+{
+  // Set Aprch_Imp to a value between 0.5% and 100%
+    
+    randomf = random(200)*0.5;
+    
+     
+  
+     @sysvar::BRAIN_9::sysvar_Aprch_Imp = randomf ; // Example value within range
+    testWaitForTimeout(50);
+  /*
+    // Verify RVM Welcome lighting state
+    result1=checkSignalInRange($RVM_PUDDLE_LAMPS_CMD,(randomf-0.1),(randomf+0.1));
+  
+    if (result1==1)
+    {
+        TestStepPass("RVM Welcome lighting is ON, and RVM_WLIGHT_RQT matches Aprch_Imp.");
+    }
+    else
+    {
+        TestStepFail("RVM Welcome lighting is not ON, or RVM_WLIGHT_RQT does not match Aprch_Imp.");
+    }
+  
+  */
+    testWaitForTimeout(300);
+    result1=checkSignalInRange(sysvar::VTS::S_RVM_EXT_LIGHT_FD::PWMDC,(randomf-5),(randomf+5));
+    result2=checkSignalInRange(sysvar::VTS::S_RVM_EXT_LIGHT_FP::PWMDC,(randomf-5),(randomf+5));
+    
+    if ((result1 != 1)||(result2 != 1))
+    
+    TestStepFail("Rvm Welcome lighting not turned ON");
+  else
+    TestStepPass("Rvm Welcome lighting  turned ON and RVM_WLIGHT_RQT matches Aprch_Imp.+-5");
+
+
+    TestCaseComment("Step 3 completed: Aprch_Imp set and RVM Welcome lighting behavior verified.");
+}
+// Step 3: 
+testfunction RVM_PUDDLE_LAMPS_CMD_0()
+{
+    
+
+    @sysvar::BRAIN_9::sysvar_Aprch_Imp = 0 ; // set to 0
+    
+   testWaitForTimeout(250);
+    result1=checkSignalInRange(sysvar::VTS::S_RVM_EXT_LIGHT_FD::PWMDC,0,1);
+    result2=checkSignalInRange(sysvar::VTS::S_RVM_EXT_LIGHT_FP::PWMDC,0,1);
+    
+    if ((result1 != 1)||(result2 != 1))
+    
+    TestStepFail("Rvm Welcome lighting not turned OFF");
+  else
+    TestStepPass("Rvm Welcome lighting  turned OFF and RVM_WLIGHT_RQT matches Aprch_Imp.+-5");
+  
+ TestCaseComment("set RVM_WLIGHT_RQT to 0  verified"); 
+}
+//step 4 : // Set Aprch_Imp to a value greater than 100%
+testfunction RVM_PUDDLE_LAMPS_CMD_SUP_100()
+{
+    // Set Aprch_Imp to a value greater than 100%
+    randomf = random(25)+101;
+    
+
+    // Verify RVM Welcome lighting state
+    @sysvar::BRAIN_9::sysvar_Aprch_Imp = randomf;
+    testWaitForTimeout(1600);
+    result1 = checksignalmatch(sysvar::VTS::S_RVM_EXT_LIGHT_FD::PWMDC,0);
+    result2 = checksignalmatch(sysvar::VTS::S_RVM_EXT_LIGHT_FP::PWMDC,0);
+    if ((result1==1) && (result2 ==1))
+    {
+        TestStepPass("RVM Welcome lighting is OFF when Aprch_Imp is greater than 100%.");
+    }
+    else
+    {
+        TestStepFail("RVM Welcome lighting is not OFF when Aprch_Imp is greater than 100%.");
+    }
+
+    TestCaseComment(" Aprch_Imp set above limit and RVM Welcome lighting behavior verified.");
+
+  
+ TestCaseComment("sensors power supply sleep mode verified"); 
+}
+//J
+//step5 : change proxi
+testfunction proxi_Exterior_Mirror_Courtesy_Lamps_Inactive()
+{
+  byte did2023[2] = {0x20, 0x23};
+  char calibrationHex[354] = "30303030303035343135333030303030303030303020240301070600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000001C6F7A5222000000000000000000000000000000000003000000600000000000002000002018000008001801000000000000000000000008000000000000010001000000040002000000001A0000010000000000000000000000020000000000000000000000000D08292000000000000000000000000043000300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+  
+  WriteCalibrationToDID(did2023, calibrationHex);
+}
+//
+testfunction proxi_Exterior_Mirror_Courtesy_Lamps_Active()
+{
+    
+}
+
+
+
+
+//check open load activation
+testfunction welcom_lighting_ol_activation()
+{
+  bitToCheck = 3;
+
+  if (checkBitMSB(LEDS_OL_INHIB_ACTIVATION, bitToCheck))
+  {
+    TestStepPass("OL_Activation_Check", "Open load activation status PASSED - Expected: Bit %d set, Actual: Bit %d is set", bitToCheck, bitToCheck);
+  }
+  else
+  {
+    TestStepFail("OL_Activation_Check", "Open load activation status FAILED - Expected: Bit %d set, Actual: Bit %d is not set", bitToCheck, bitToCheck);
+  }
+
+  TestCaseComment("Open load activation verification completed"); 
+}
+
+// provocate open load
+testfunction welcom_lighting_ol()
+{
+  @sysvar::VTS::S_RVM_EXT_LIGHT_FD::RelayOrgComponent = 1;
+  testWaitForTimeout(3000);
+  @sysvar::VTS::S_RVM_EXT_LIGHT_FD::RelayOrgComponent = 0;
+
+  TestStepPass("OL_Provocation", "Open load provocation completed - Relay set to 1 for 3 seconds, then reset to 0");
+  
+  TestCaseComment("Open load provocation completed successfully"); 
+}
+
+
+
+
+
+//testcases:
+
+testcase Welcome_lighting_management()
+ {
+  TestCaseTitle("Case1","DCU_SPx_LIGHT_WELCOMELIGHTING_0001_01");
+  proxi_Exterior_Mirror_Courtesy_Lamps_Active();
+  InitialSetup_welcome_lighting();
+  //no action :
+   // Validate initial state of RVM Welcome lighting
+     result1 = CheckSignalMatch(sysvar::VTS::S_RVM_EXT_LIGHT_FD::PWMDC, 0) ;
+     result2 = CheckSignalMatch(sysvar::VTS::S_RVM_EXT_LIGHT_FP::PWMDC, 0) ;
+  
+    if ( (result1 ==1)&&(result2==1))
+    {
+        TestStepPass("RVM Welcome lighting is OFF during initialization.");
+    }
+    else
+    {
+        TestStepFail("RVM Welcome lighting is not OFF during initialization.");
+    }
+  
+   RVM_PUDDLE_LAMPS_CMD();
+   RVM_PUDDLE_LAMPS_CMD_0();
+   RVM_PUDDLE_LAMPS_CMD();
+   RVM_PUDDLE_LAMPS_CMD_SUP_100();
+   proxi_Exterior_Mirror_Courtesy_Lamps_Inactive();
+   RVM_PUDDLE_LAMPS_CMD();
+   TestCaseComment("Initialization of system completed");
+}
+//
+testcase Welcome_OL()
+ {
+  TestCaseTitle("Case2","DCU_SPx_LIGHT_WELCOMELIGHTING_0002_01");
+  InitialSetup_welcome_lighting();
+  RVM_PUDDLE_LAMPS_CMD();
+  welcom_lighting_ol();
+  testWaitForTimeout(500); // Wait for 500 ms for bus stability.
+ 
+   TestCaseComment("Checking if the DTC A19917 is active  ");
+  SVC19_CheckSpecificDTCs(0xA19917, 0x08);
+
+  
+   TestCaseComment("Initialization of system completed");
+}

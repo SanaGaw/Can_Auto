@@ -1,0 +1,194 @@
+/*@!Encoding:1252*/
+includes
+{
+	#include "SetUp_VTSystem.cin"
+}
+
+variables
+{
+	/* ------------------------- */
+	/* ----  Miscellaneous  ---- */
+	/* ------------------------- */
+	
+	int 		PVMThreshold = 4;
+	float 	PWMDuration = 0.05;
+	
+}
+
+
+on start{
+	/* ------------------*/
+	/* ----  VT1004  ----*/
+	/* ------------------*/
+	
+		//Ch7 -> S_DOWN_WL_FP
+		// Alim puissance PWM	
+		SetUp_VT1004("VTS::S_DOWN_WL_FP", 0, PWMDuration , PVMThreshold);
+		@sysvar::VTS::S_DOWN_WL_FP::RelayOrgLoad = 1;
+	
+		//Ch8 -> S_UP_WL_FP
+		// Alim puissance PWM	
+		SetUp_VT1004("VTS::S_UP_WL_FP", 0, PWMDuration , PVMThreshold);
+		@sysvar::VTS::S_UP_WL_FP::RelayOrgLoad = 1;
+	
+		//Ch9 -> S_RVM_DEFROST_FP
+		// Sortie TOR+
+		SetUp_VT1004("VTS::S_RVM_DEFROST_FP", 0);
+		@sysvar::VTS::S_RVM_DEFROST_FP::RelayOrgLoad = 1;
+	
+		//Ch10 -> S_RVM_FOLD_FP
+		// Sortie Tor-/Tor+/HI
+		SetUp_VT1004("VTS::S_RVM_FOLD_FP", 0);
+		@sysvar::VTS::S_RVM_FOLD_FP::RelayOrgLoad = 1;
+	
+		//Ch11 -> S_MOTOR_EXTRACT_FP
+		// Sortie TOR+
+		SetUp_VT1004("VTS::S_MOTOR_EXTRACT_FP", 0);
+		@sysvar::VTS::S_MOTOR_EXTRACT_FP::RelayOrgLoad = 1;
+	
+		//Ch12 -> S_MOTOR_RETRACT_FP
+		// Sortie TOR+
+		SetUp_VT1004("VTS::S_MOTOR_RETRACT_FP", 0);
+		@sysvar::VTS::S_MOTOR_RETRACT_FP::RelayOrgLoad = 1;
+	
+	
+	/* ------------------*/
+	/* ----  VT2516  ----*/
+	/* ------------------*/
+	
+		//Ch9 -> INFO_POS_RVM_UD_FP
+		// Entrée Analogique
+		@sysvar::VTS::INFO_POS_RVM_UD_FP::RelayOrgComponent = 1;
+	
+		//Ch10 -> INFO_POS_RVM_RL_FP
+		// Entrée Analogique
+		@sysvar::VTS::INFO_POS_RVM_RL_FP::RelayOrgComponent = 1;
+	
+		//Ch11 -> INFO_TEMP_EXT_P_FP
+		// Entrée Analogique
+		@sysvar::VTS::INFO_TEMP_EXT_P_FP::RelayOrgComponent = 1;
+	
+		//Ch12 -> INFO_CPO_FP
+		// Entrée Analogique
+		@sysvar::VTS::INFO_CPO_FP::RelayOrgComponent = 1;
+		sysvar::VTS::INFO_CPO_FP.SetPWMVoltageHigh(10);
+		sysvar::VTS::INFO_CPO_FP.SetPWMVoltageLow(0);
+	
+		//Ch13 -> SENSOR_POSITION_FP
+		// Entrée Analogique
+		@sysvar::VTS::SENSOR_POSITION_FP::RelayOrgComponent = 1;
+	
+		//Ch14 -> S_RVM_EC_P_FP
+		// Sortie Analogique
+		@sysvar::VTS::S_RVM_EC_P_FP::RelayOrgComponent = 1;
+	
+		//Ch15 -> S_RVM_PS_POT_FP
+		// Sortie Analogique
+		@sysvar::VTS::S_RVM_PS_POT_FP::RelayOrgComponent = 1;
+	
+		//Ch16 -> PS_HE_COE_FLUSH_FP
+		// Sortie Analogique
+		@sysvar::VTS::PS_HE_COE_FLUSH_FP::RelayOrgComponent = 1;
+	
+		//Ch17 -> S_PS_PDPP_FP
+		// Sortie Numérique TOR+
+		@sysvar::VTS::S_PS_PDPP_FP::RelayOrgComponent = 1;
+	
+	
+	/* ------------------*/
+	/* ----  VT2848  ----*/
+	/* ------------------*/
+		
+		//Global
+		sysvar::VTS::VT2848_1.SetOutputSource(9,1);	//Channels 37-40
+		sysvar::VTS::VT2848_1.SetOutputSource(10,1);	//Channels 41-44
+		sysvar::VTS::VT2848_1.SetOutputSource(11,1);	//Channels 45-48
+		sysvar::VTS::VT2848_2.SetOutputSource(0,1); 	//Channels 49-52
+		sysvar::VTS::VT2848_2.SetOutputSource(1,1);	//Channels 52-56
+		sysvar::VTS::VT2848_2.SetOutputSource(2,1);	//Channels 57-60
+	
+	
+		//Ch39 -> CMD_PDPP_WL_UP_FP
+		// Entrée Analogique Tor+
+		SetUp_VT2848("VTS::CMD_PDPP_WL_UP_FP",1,0);
+	
+		//Ch40 -> CMD_PDPP_WL_DOWN_FP
+		// Entrée Analogique Tor+
+		SetUp_VT2848("VTS::CMD_PDPP_WL_DOWN_FP",1,0);
+	
+		//Ch41 -> INFO_CEV_FP
+		// Entrée Analogique Tor-
+		SetUp_VT2848("VTS::INFO_CEV_FP",2,0);
+	
+		//Ch42 -> INFO_CAV_FP
+		// Entrée Analogique Tor-
+		SetUp_VT2848("VTS::INFO_CAV_FP",2,0);
+	
+		//Ch43 -> INFO_LOCKING_PUSH_FP
+		// Entrée Analogique Tor-
+		SetUp_VT2848("VTS::INFO_LOCKING_PUSH_FP",2,0);
+	
+		//Ch44 -> INFO_UNLOCKING_PUSH_FP
+		// Entrée Analogique Tor-
+		SetUp_VT2848("VTS::INFO_UNLOCKING_PUSH_FP",2,0);
+	
+		//Ch45 -> S_RVM_UD_FP
+		// Sortie Tor-/Tor+/HI
+		SetUp_VT2848("VTS::S_RVM_UD_FP",1,0);
+	
+		//Ch46 -> S_RVM_COM_FP
+		// Sortie Tor-/Tor+/HI
+		SetUp_VT2848("VTS::S_RVM_COM_FP",1,0);
+	
+		//Ch47 -> S_RVM_RL_FP
+		// Sortie Tor-/Tor+/HI
+		SetUp_VT2848("VTS::S_RVM_RL_FP",1,0);
+	
+		//Ch48 -> S_RVM_BLINKER_FP
+		// Sortie PWM
+		SetUp_VT2848("VTS::S_RVM_BLINKER_FP",1,0);
+	
+		//Ch49 -> S_RVM_BSD_FP
+		// Sortie PWM
+		SetUp_VT2848("VTS::S_RVM_BSD_FP",2,1);
+	
+		//Ch50 -> S_RVM_EXT_LIGHT_FP
+		// Sortie PWM
+		SetUp_VT2848("VTS::S_RVM_EXT_LIGHT_FP",2,1);
+	
+		//Ch51 -> S_LATCH_EXT_LOCK_FP
+		// Sortie Tor-/Tor+/HI
+		SetUp_VT2848("VTS::S_LATCH_EXT_LOCK_FP",1,0);
+	
+		//Ch52 -> S_LATCH_COM_FP
+		// Sortie Tor-/Tor+/HI
+		SetUp_VT2848("VTS::S_LATCH_COM_FP",1,0);
+	
+		//Ch53 -> S_LATCH_INT_LOCK_FP
+		// Sortie Tor-/Tor+/HI
+		SetUp_VT2848("VTS::S_LATCH_INT_LOCK_FP",1,0);
+	
+		//Ch54 -> S_DOOR_THRESHOLD_LIGHTING_FP
+		// Sortie PWM
+		SetUp_VT2848("VTS::S_DOOR_THRESHOLD_LIGHTING_FP",0,1);
+	
+		//Ch55 -> S_EMPTY_DOOR_POCKET_LIGHTING_FP
+		// Sortie PWM
+		SetUp_VT2848("VTS::S_EMPTY_DOOR_POCKET_LIGHTING_FP",0,1);
+	
+		//Ch56 -> S_INT_DOOR_HANDLE_LIGHTING_FP
+		// Sortie PWM
+		SetUp_VT2848("VTS::S_INT_DOOR_HANDLE_LIGHTING_FP",0,1);
+	
+		//Ch57 -> S_RHEOST_LED_DOOR_FP
+		// Sortie PWM
+		SetUp_VT2848("VTS::S_RHEOST_LED_DOOR_FP",0,1);
+	
+		//Ch58 -> S_PS_LED_PDPP_FP__NOT_USED
+		// Sortie PWM
+		SetUp_VT2848("VTS::S_PS_LED_PDPP_FP__NOT_USED",0,1);
+	
+		//Ch59 -> S_LED_LOCKING_STATUS_FP
+		// Sortie PWM
+		SetUp_VT2848("VTS::S_LED_LOCKING_STATUS_FP",0,1);
+}

@@ -1,0 +1,547 @@
+/*@!Encoding:1252*/
+includes
+{
+  #include "..\Automation\DCU_Automation\LightingNew\Debug_14_10_2025\UDS_Library.cin"
+}
+
+variables
+{
+  //  SECU_ETAT_SEV
+  const int NON_ACTIVE = 0;
+  const int ACTIVE = 1;
+  /* Constants for day/night mode */
+  const int DAY_MODE = 0;
+  const int NIGHT_MODE = 1;
+  const int NO_BRIGHTNESS = -1;  /* Special value to indicate no brightness setting/checking */
+  
+  const int MediumWaitTime = 350;
+  const int Sleep_Timeout = 1000;
+  
+  char logBuffer[256];
+  diagRequest DCU.*req;
+  
+  struct BitCheck {
+    int bytePosition;   /* Byte position in the DID response data (0-based index) */
+    int bitPosition;    /* Bit position within the byte (0-7) */
+    int expectedValue;  /* Expected value of the bit (0 or 1) */
+  };
+}
+
+testcase Rheostated_Joystick()
+{
+  int randomBrightness;
+  int overallResult = 1;
+  int stepResult=1;
+  
+  TestCaseTitle("Case1", "DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+    /* Initialization and setup */
+    stepResult = CheckDCUAwake("STEP_1_DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+    if (!stepResult) overallResult = overallResult* 0;
+    stepResult = SetPower("STEP_1_DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+    if (!stepResult) overallResult =  overallResult* 0;
+    stepResult = SetDayNightMode("STEP_1_DCU_SPx_LIGHT_BACKLIGHT_0001_01", DAY_MODE, NO_BRIGHTNESS);
+    if  (overallResult)
+      testStepPass( "STEP_1_DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+    else 
+      testStepFail( "STEP_1_DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+    
+    /* Test sequence for night mode with various brightness levels */
+    stepResult = SetDayNightMode("STEP_2_DCU_SPx_LIGHT_BACKLIGHT_0001_01", NIGHT_MODE, 100); 
+    overallResult = testValidateSignalMatch("STEP_3_DCU_SPx_LIGHT_BACKLIGHT_0001_01",ETAT_JN,NIGHT_MODE);
+      if  (overallResult)
+      testStepPass( "STEP_3_DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+    else 
+      testStepFail( "STEP_3_DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+    overallResult = testValidateSignalMatch("STEP_4_DCU_SPx_LIGHT_BACKLIGHT_0001_01",LUMINOSITE,100);
+      if  (overallResult)
+      testStepPass( "STEP_4_DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+    else 
+      testStepFail( "STEP_4_DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+    overallResult = testValidateSignalMatch("STEP_5_DCU_SPx_LIGHT_BACKLIGHT_0001_01",SECU_ETAT_SEV,ACTIVE);
+      if  (overallResult)
+      testStepPass( "STEP_5_DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+    else 
+      testStepFail( "STEP_5_DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+    DID_0x7027("STEP_6_DCU_SPx_LIGHT_BACKLIGHT_0001_01", 100, NIGHT_MODE, ACTIVE);
+      
+    randomBrightness= random(200)*0.5;
+    stepResult = SetDayNightMode("STEP_7_DCU_SPx_LIGHT_BACKLIGHT_0001_01", NIGHT_MODE, randomBrightness);
+      overallResult = testValidateSignalMatch("STEP_8_DCU_SPx_LIGHT_BACKLIGHT_0001_01",ETAT_JN,NIGHT_MODE);
+      if  (overallResult)
+      testStepPass( "STEP_8_DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+    else 
+      testStepFail( "STEP_8_DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+    overallResult = testValidateSignalMatch("STEP_9_DCU_SPx_LIGHT_BACKLIGHT_0001_01",LUMINOSITE,randomBrightness);
+      if  (overallResult)
+      testStepPass( "STEP_9_DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+    else 
+      testStepFail( "STEP_9_DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+    overallResult = testValidateSignalMatch("STEP_10_DCU_SPx_LIGHT_BACKLIGHT_0001_01",SECU_ETAT_SEV,ACTIVE);
+      if  (overallResult)
+      testStepPass( "STEP_10_DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+    else 
+      testStepFail( "STEP_10_DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+    DID_0x7027("STEP_11_DCU_SPx_LIGHT_BACKLIGHT_0001_01", randomBrightness, NIGHT_MODE, ACTIVE);
+    
+      stepResult = SetDayNightMode("STEP_12_DCU_SPx_LIGHT_BACKLIGHT_0001_01", DAY_MODE, 0);
+      overallResult = testValidateSignalMatch("STEP_12_DCU_SPx_LIGHT_BACKLIGHT_0001_01",ETAT_JN,DAY_MODE);
+      if  (overallResult)
+      testStepPass( "STEP_12_DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+    else 
+      testStepFail( "STEP_12_DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+    overallResult = testValidateSignalMatch("STEP_13_DCU_SPx_LIGHT_BACKLIGHT_0001_01",LUMINOSITE,randomBrightness);
+      if  (overallResult)
+      testStepPass( "STEP_13_DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+    else 
+      testStepFail( "STEP_13_DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+    overallResult = testValidateSignalMatch("STEP_14_DCU_SPx_LIGHT_BACKLIGHT_0001_01",SECU_ETAT_SEV,ACTIVE);
+      if  (overallResult)
+      testStepPass( "STEP_14_DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+    else 
+      testStepFail( "STEP_14_DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+    DID_0x7027("STEP_15_DCU_SPx_LIGHT_BACKLIGHT_0001_01", randomBrightness, NIGHT_MODE, ACTIVE);
+    
+   DCUSleep("Closing DCU_SPx_LIGHT_BACKLIGHT_0001_01");
+
+  TestCaseComment("Check the HMI Backlight management without Rheostat completed");
+}
+
+/* Description: Verify DCU_D and DCU_P wake-up and communication */
+int CheckDCUAwake(char description[])
+{
+  int allMessagesReceived = 1;  /* Assume all messages are received */
+  
+  TestCaseComment("%s : Setting AWAKE_MODE to 7", description);
+  @sysvar::Phase_Vie::sysvar_AWAKE_MODE = 7; 
+  testWaitForTimeout(MediumWaitTime);
+  
+  /* DCU_D Messages */
+  TestCaseComment("%s : Checking BACK_LIGHT_INTENSITY_CMD message", description);
+  if (testWaitForSignalAvailable(BACK_LIGHT_INTENSITY_CMD, MediumWaitTime) == 0)
+  {
+    allMessagesReceived = 0;
+    TestCaseComment("%s : BACK_LIGHT_INTENSITY_CMD message not received from DCU_D", description);
+  }
+  else
+  {
+    TestCaseComment("%s : BACK_LIGHT_INTENSITY_CMD message available", description);
+  }
+  
+  TestCaseComment("%s : Checking ExternalTemperatureC message", description);
+  if (testWaitForSignalAvailable(ExternalTemperatureC, MediumWaitTime) == 0)
+  {
+    allMessagesReceived = 0;
+    TestCaseComment("%s : ExternalTemperatureC message not received", description);
+  }
+  else
+  {
+    TestCaseComment("%s : ExternalTemperatureC message available", description);
+  }
+  
+  TestCaseComment("%s : Checking DCU_D STATUS_C_DCU_D message", description);
+  if (testWaitForSignalAvailable(CurrentFailSts_DCU_D, MediumWaitTime) == 0)
+  {
+    allMessagesReceived = 0;
+    TestCaseComment("%s : DCU_D STATUS_C_DCU_D message not received", description);
+  }
+  else
+  {
+    TestCaseComment("%s : DCU_D STATUS_C_DCU_D message available", description);
+  }
+  
+  /* DCU_P Messages */
+  TestCaseComment("%s : Checking MainWakeSts_ZCU_CL message", description);
+  if (testWaitForSignalAvailable(MainWakeSts_ZCU_CL, MediumWaitTime) == 0)
+  {
+    allMessagesReceived = 0;
+    TestCaseComment("%s : MainWakeSts_ZCU_CL message not received", description);
+  }
+  else
+  {
+    TestCaseComment("%s : MainWakeSts_ZCU_CL message available", description);
+  }
+  
+  TestCaseComment("%s : Checking RVM_AUTHORIZATION message", description);
+  if (testWaitForSignalAvailable(RVM_AUTHORIZATION, MediumWaitTime) == 0)
+  {
+    allMessagesReceived = 0;
+    TestCaseComment("%s : RVM_AUTHORIZATION message not received", description);
+  }
+  else
+  {
+    TestCaseComment("%s : RVM_AUTHORIZATION message available", description);
+  }
+  
+  TestCaseComment("%s : Checking DCU_P STATUS_C_DCU_P message", description);
+  if (testWaitForSignalAvailable(CurrentFailSts_DCU_P, MediumWaitTime) == 0)
+  {
+    allMessagesReceived = 0;
+    TestCaseComment("%s : DCU_P STATUS_C_DCU_P message not received", description);
+  }
+  else
+  {
+    TestCaseComment("%s : DCU_P STATUS_C_DCU_P message received", description);
+  }
+  
+  if (allMessagesReceived)
+  {
+    TestCaseComment("%s : All required messages were received from DCU_D and DCU_P", description);
+    return 1;
+  }
+  else
+  {
+    TestCaseComment("%s : Not all required messages were received from DCU_D and DCU_P", description);
+    return 0;
+  }
+}
+
+/* Description: Set power supply voltage and verify it's correctly applied to both DCUs */
+int SetPower(char description[])
+{
+  long checkDCUAwakeResult;
+  float randomVoltage;
+  
+  TestCaseComment("%s : Starting power supply configuration", description);
+  
+  /* Enable power supply for both DCUs */
+  TestCaseComment("%s : Enabling power supply for DCU_D and DCU_P", description);
+  @sysvar::HIL::ECU::FD::Enable = 1;
+  @sysvar::HIL::ECU::FP::Enable = 1;
+  testWaitForTimeout(MediumWaitTime);
+  
+  /* Set power supply to a random value between 12V and 15V */
+  randomVoltage = random(3.0) + 12;
+  snprintf(logBuffer, elCount(logBuffer), "%s : Setting power supply voltage to %.2fV", description, randomVoltage);
+  TestCaseComment(logBuffer);
+  @sysvar::HIL::UBatt::Internal::RefVoltage = randomVoltage;
+  testWaitForTimeout(MediumWaitTime);
+  
+  /* Verify the actual voltage is within acceptable range */
+  snprintf(logBuffer, elCount(logBuffer), "%s : Verifying power supply voltage is correctly applied", description);
+  checkDCUAwakeResult = testValidateSignalInRange(logBuffer, 
+                                                   sysvar::HIL::UBatt::Internal::Voltage,
+                                                   (randomVoltage - 0.1),
+                                                   (randomVoltage + 0.1));
+   
+  if (checkDCUAwakeResult)
+  {
+    TestCaseComment("%s : Power supply voltage verified and within expected range", description);
+    return 1;
+  }
+  else 
+  {
+    TestCaseComment("%s : Power supply voltage out of expected range", description);
+    return 0;
+  }
+}
+
+/* Description: Set day/night mode and brightness, then verify transmission to all DCUs via LIN */
+int SetDayNightMode(char description[], int dayNightMode, int brightness)
+{
+  int result1, result2;
+  int allTestsPassed = 1;
+  char testComment[256];
+  
+  snprintf(testComment, 256, "%s : Setting mode to %d with brightness %d", description, dayNightMode, brightness);
+  TestCaseComment(testComment);
+  
+  /* Set the requested mode and brightness */
+  @EV_ETAT_JN = dayNightMode;  /* 0 for day, 1 for night */
+  
+  /* Only set brightness if it's not -1 (which means don't set it) */
+  if (brightness >= 0)
+  {
+    @EV_LUMINOSITE = brightness;
+  }
+  
+  testWaitForTimeout(MediumWaitTime);
+  
+  /* DCU FD */
+  TestCaseComment("%s : Verifying transmission to DCU FD (Front Driver)", description);
+  
+  snprintf(testComment, 256, "%s : DCU FD - DAY_LGT_MD_DCD_LIN_DCU_D expected %d", description, dayNightMode);
+  result1 = TestValidateSignalMatch(testComment, DAY_LGT_MD_DCD_LIN_DCU_D, dayNightMode);
+  
+  if (result1 != 1)
+  {
+    snprintf(testComment, 256, "%s : Transmits mode %d to DCD on the LIN network", description, dayNightMode);
+    TestCaseComment(testComment);
+    allTestsPassed = 0;
+  }
+  
+  if (brightness >= 0)
+  {
+    snprintf(testComment, 256, "%s : DCU FD - PANEL_INTS_DCD_LIN_DCU_D expected %d", description, brightness);
+    result2 = TestValidateSignalMatch(testComment, PANEL_INTS_DCD_LIN_DCU_D, brightness);
+    
+    if (result2 != 1)
+    {
+      snprintf(testComment, 256, "%s : Transmits brightness %d to DCD on the LIN network", description, brightness);
+      TestCaseComment(testComment);
+      allTestsPassed = 0;
+    }
+  }
+  
+  /* DCU FP */
+  TestCaseComment("%s : Verifying transmission to DCU FP (Front Passenger)", description);
+  
+  snprintf(testComment, 256, "%s : DCU FP - DAY_LGT_MD_DCP_LIN_DCU_P expected %d", description, dayNightMode);
+  result1 = TestValidateSignalMatch(testComment, DAY_LGT_MD_DCP_LIN_DCU_P, dayNightMode);
+  
+  if (result1 != 1)
+  {
+    snprintf(testComment, 256, "%s : Transmits mode %d to DCP on the LIN network", description, dayNightMode);
+    TestCaseComment(testComment);
+    allTestsPassed = 0;
+  }
+  
+  if (brightness >= 0)
+  {
+    snprintf(testComment, 256, "%s : DCU FP - PANEL_INTS_DCP_LIN_DCU_P expected %d", description, brightness);
+    result2 = TestValidateSignalMatch(testComment, PANEL_INTS_DCP_LIN_DCU_P, brightness);
+    
+    if (result2 != 1)
+    {
+      snprintf(testComment, 256, "%s : Transmits brightness %d to DCP on the LIN network", description, brightness);
+      TestCaseComment(testComment);
+      allTestsPassed = 0;
+    }
+  }
+  
+  /* DCU RL */
+  TestCaseComment("%s : Verifying transmission to DCU RL (Rear Left)", description);
+  
+  snprintf(testComment, 256, "%s : DCU RL - DAY_LGT_MD_DCRL_DCU_RL_LIN expected %d", description, dayNightMode);
+  result1 = TestValidateSignalMatch(testComment, DAY_LGT_MD_DCRL_DCU_RL_LIN, dayNightMode);
+  
+  if (result1 != 1)
+  {
+    snprintf(testComment, 256, "%s : Transmits mode %d to DCRL on the LIN network", description, dayNightMode);
+    TestCaseComment(testComment);
+    allTestsPassed = 0;
+  }
+  
+  if (brightness >= 0)
+  {
+    snprintf(testComment, 256, "%s : DCU RL - PANEL_INTS_DCRL_DCU_RL_LIN expected %d", description, brightness);
+    result2 = TestValidateSignalMatch(testComment, PANEL_INTS_DCRL_DCU_RL_LIN, brightness);
+    
+    if (result2 != 1)
+    {
+      snprintf(testComment, 256, "%s : Transmits brightness %d to DCRL on the LIN network", description, brightness);
+      TestCaseComment(testComment);
+      allTestsPassed = 0;
+    }
+  }
+  
+  /* DCU RR */
+  TestCaseComment("%s : Verifying transmission to DCU RR (Rear Right)", description);
+  
+  snprintf(testComment, 256, "%s : DCU RR - DAY_LGT_MD_DCRR_DCU_RR_LIN expected %d", description, dayNightMode);
+  result1 = TestValidateSignalMatch(testComment, DAY_LGT_MD_DCRR_DCU_RR_LIN, dayNightMode);
+  
+  if (result1 != 1)
+  {
+    snprintf(testComment, 256, "%s : Transmits mode %d to DCRR on the LIN network", description, dayNightMode);
+    TestCaseComment(testComment);
+    allTestsPassed = 0;
+  }
+  
+  if (brightness >= 0)
+  {
+    snprintf(testComment, 256, "%s : DCU RR - PANEL_INTS_DCRR_DCU_RR_LIN expected %d", description, brightness);
+    result2 = TestValidateSignalMatch(testComment, PANEL_INTS_DCRR_DCU_RR_LIN, brightness);
+    
+    if (result2 != 1)
+    {
+      snprintf(testComment, 256, "%s : Transmits brightness %d to DCRR on the LIN network", description, brightness);
+      TestCaseComment(testComment);
+      allTestsPassed = 0;
+    }
+  }
+  
+  testWaitForTimeout(100);
+  
+
+  if (allTestsPassed)
+  {
+    snprintf(testComment, 256, "%s : Set DAY_LGT_MD to mode %d with brightness %d completed for all DCUs", 
+             description, dayNightMode, brightness);
+    TestCaseComment(testComment);
+    return 1;
+  }
+  else
+  {
+    snprintf(testComment, 256, "%s : One or more DCUs failed to receive mode %d or brightness %d settings", 
+             description, dayNightMode, brightness);
+    TestCaseComment(testComment);
+    return 0;
+  }
+}
+
+/* Description: Verify DCU_D and DCU_P sleep state by checking that no messages are received */
+int DCUSleep(char description[])
+{
+  int allMessagesNotReceived = 1;  /* Assume all messages are NOT received (good for sleep) */
+  dword timeout = 1000;  /* 1 second (1000 ms) */
+  
+  TestCaseComment("%s : Setting AWAKE_MODE to 5 (SLEEP)", description);
+  @sysvar::Phase_Vie::sysvar_AWAKE_MODE = 5; 
+  testWaitForTimeout(Sleep_Timeout);
+  
+  TestCaseComment("%s : Checking if DCU_D and DCU_P are sleeping", description);
+  
+  /* DCU_D Messages - should NOT be received in sleep mode */
+  TestCaseComment("%s : Checking DCU_D AMBIENT_TEMPERATURE (0x360)", description);
+  if (TestWaitForMessage(0x360, timeout))  /* AMBIENT_TEMPERATURE (DCU_D) */
+  {
+    allMessagesNotReceived = 0;
+    TestCaseComment("%s : DCU_D AMBIENT_TEMPERATURE message received when should be sleeping", description);
+  }
+
+  TestCaseComment("%s : Checking DCU_D DOOR_STATUS_FD (0x560)", description);
+  if (TestWaitForMessage(0x560, timeout))  /* DOOR_STATUS_FD (DCU_D) */
+  {
+    allMessagesNotReceived = 0;
+    TestCaseComment("%s : DCU_D DOOR_STATUS_FD message received when should be sleeping", description);
+  }
+
+  TestCaseComment("%s : Checking DCU_D MIRROR_ADJUSTMENT (0x792)", description);
+  if (TestWaitForMessage(0x792, timeout))  /* MIRROR_ADJUSTMENT (DCU_D) */
+  {
+    allMessagesNotReceived = 0;
+    TestCaseComment("%s : DCU_D MIRROR_ADJUSTMENT message received when should be sleeping", description);
+  }
+
+  TestCaseComment("%s : Checking DCU_D STATUS_C_DCU_D (0x1E360027)", description);
+  if (TestWaitForMessage(0x1E360027, timeout))  /* STATUS_C_DCU_D */
+  {
+    allMessagesNotReceived = 0;
+    TestCaseComment("%s : DCU_D STATUS_C_DCU_D message received when should be sleeping", description);
+  }
+
+  /* DCU_P Messages - should NOT be received in sleep mode */
+  TestCaseComment("%s : Checking DCU_P AMBIENT_TEMPERATURE (0x360)", description);
+  if (TestWaitForMessage(0x360, timeout))  /* AMBIENT_TEMPERATURE (DCU_P) */
+  {
+    allMessagesNotReceived = 0;
+    TestCaseComment("%s : DCU_P AMBIENT_TEMPERATURE message received when should be sleeping", description);
+  }
+
+  TestCaseComment("%s : Checking DCU_P DOOR_STATUS_FP (0x561)", description);
+  if (TestWaitForMessage(0x561, timeout))  /* DOOR_STATUS_FP (DCU_P) */
+  {
+    allMessagesNotReceived = 0;
+    TestCaseComment("%s : DCU_P DOOR_STATUS_FP message received when should be sleeping", description);
+  }
+
+  TestCaseComment("%s : Checking DCU_P PASSENGER_MIRROR_ADJUSTMENT (0x5C5)", description);
+  if (TestWaitForMessage(0x5C5, timeout))  /* PASSENGER_MIRROR_ADJUSTMENT (DCU_P) */
+  {
+    allMessagesNotReceived = 0;
+    TestCaseComment("%s : DCU_P PASSENGER_MIRROR_ADJUSTMENT message received when should be sleeping", description);
+  }
+
+  TestCaseComment("%s : Checking DCU_P STATUS_C_DCU_P (0x1E360028)", description);
+  if (TestWaitForMessage(0x1E360028, timeout))  /* STATUS_C_DCU_P */
+  {
+    allMessagesNotReceived = 0;
+    TestCaseComment("%s : DCU_P STATUS_C_DCU_P message received when should be sleeping", description);
+  }
+
+  if (allMessagesNotReceived)
+  {
+    TestCaseComment("%s : No messages received from DCU_D and DCU_P (both are sleeping)", description);
+    return 1;
+  }
+  else
+  {
+    TestCaseComment("%s : At least one message was received from DCU_D and/or DCU_P when they should be sleeping", description);
+    return 0;
+  }
+}
+
+
+/* Description: Read DID 0x7027 and check brightness, day/night mode, and SECU_ETAT SEV status */
+testfunction DID_0x7027(char description[], int brightness, int dayNight, int secVstat)
+{ 
+  byte didJoystick[2] = {0x70, 0x27};  /* DID for joystick inputs */
+  struct BitCheck joystickCheck;
+  char testComment[256];
+  
+  snprintf(testComment, 256, "%s : Testing DID 0x7027 - Brightness: %d, DayNight: %d, SecVStat: %d", 
+           description, brightness, dayNight, secVstat);
+  TestCaseComment(testComment);
+  
+  /* Check brightness value in the DID */
+  snprintf(testComment, 256, "%s : Testing the Brightness value", description);
+  ReadDIDAndCheckSpecificByte(didJoystick, 2, brightness, "joystick inputs", testComment);
+  
+  /* Check ETAT_JIN : Day/Night mode */
+  snprintf(testComment, 256, "%s : Testing ETAT_JIN Day/Night mode (Bit 4)", description);
+  TestCaseComment(testComment);
+  joystickCheck.bytePosition = 0;    /* Byte 0 of DID 0x7027 */
+  joystickCheck.bitPosition = 4;     /* Bit for night mode input */
+  joystickCheck.expectedValue = dayNight;   /* Use dayNight parameter (1=night, 0=day) */
+  ReadDIDAndCheckBitStatus(didJoystick, joystickCheck);
+  
+  /* Check SECU_ETAT SEV status based on secVstat parameter */
+  if (secVstat == 1)  /* Active state */
+  {
+    snprintf(testComment, 256, "%s : SECU_ETAT SEV should be Active (1010 binary)", description);
+    TestCaseComment(testComment);
+    
+    /* SECU SV = 10 (binary 1010) on bits 3,2,1,0 when active */
+    joystickCheck.bytePosition = 0;    /* Byte 0 of DID 0x7027 */
+    joystickCheck.bitPosition = 3;     /* Bit 3 of SECU_ETAT SEV */
+    joystickCheck.expectedValue = 1;   /* Expect 1 (MSB of 1010) */
+    ReadDIDAndCheckBitStatus(didJoystick, joystickCheck);
+    
+    joystickCheck.bytePosition = 0;    /* Byte 0 of DID 0x7027 */
+    joystickCheck.bitPosition = 2;     /* Bit 2 of SECU_ETAT SEV */
+    joystickCheck.expectedValue = 0;   /* Expect 0 */
+    ReadDIDAndCheckBitStatus(didJoystick, joystickCheck);
+    
+    joystickCheck.bytePosition = 0;    /* Byte 0 of DID 0x7027 */
+    joystickCheck.bitPosition = 1;     /* Bit 1 of SECU_ETAT SEV */
+    joystickCheck.expectedValue = 1;   /* Expect 1 */
+    ReadDIDAndCheckBitStatus(didJoystick, joystickCheck);
+    
+    joystickCheck.bytePosition = 0;    /* Byte 0 of DID 0x7027 */
+    joystickCheck.bitPosition = 0;     /* Bit 0 of SECU_ETAT SEV */
+    joystickCheck.expectedValue = 0;   /* Expect 0 (LSB of 1010) */
+    ReadDIDAndCheckBitStatus(didJoystick, joystickCheck);
+  }
+  else if (secVstat == 0)  /* Non-active state */
+  {
+    snprintf(testComment, 256, "%s : SECU_ETAT SEV should be Non-active (0000 binary)", description);
+    TestCaseComment(testComment);
+    
+    /* SECU SV = 0 (binary 0000) on bits 3,2,1,0 when non-active */
+    joystickCheck.bytePosition = 0;    /* Byte 0 of DID 0x7027 */
+    joystickCheck.bitPosition = 3;     /* Bit 3 of SECU_ETAT SEV */
+    joystickCheck.expectedValue = 0;   /* Expect 0 */
+    ReadDIDAndCheckBitStatus(didJoystick, joystickCheck);
+    
+    joystickCheck.bytePosition = 0;    /* Byte 0 of DID 0x7027 */
+    joystickCheck.bitPosition = 2;     /* Bit 2 of SECU_ETAT SEV */
+    joystickCheck.expectedValue = 0;   /* Expect 0 */
+    ReadDIDAndCheckBitStatus(didJoystick, joystickCheck);
+    
+    joystickCheck.bytePosition = 0;    /* Byte 0 of DID 0x7027 */
+    joystickCheck.bitPosition = 1;     /* Bit 1 of SECU_ETAT SEV */
+    joystickCheck.expectedValue = 0;   /* Expect 0 */
+    ReadDIDAndCheckBitStatus(didJoystick, joystickCheck);
+    
+    joystickCheck.bytePosition = 0;    /* Byte 0 of DID 0x7027 */
+    joystickCheck.bitPosition = 0;     /* Bit 0 of SECU_ETAT SEV */
+    joystickCheck.expectedValue = 0;   /* Expect 0 */
+    ReadDIDAndCheckBitStatus(didJoystick, joystickCheck);
+  }
+  else
+  {
+    snprintf(testComment, 256, "%s : ERROR: Invalid secVstat value %d. Expected 0 or 1.", 
+             description, secVstat);
+    TestCaseComment(testComment);
+  }
+}

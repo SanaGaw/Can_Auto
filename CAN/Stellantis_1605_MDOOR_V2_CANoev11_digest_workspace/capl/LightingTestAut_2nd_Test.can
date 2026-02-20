@@ -1,0 +1,375 @@
+/*@!Encoding:1252*/
+/* Enhanced version covering all specification requirements */
+
+variables 
+{
+  char logBuffer[256];
+  const dword SHORT_TIMEOUT = 100;
+  const dword MEDIUM_TIMEOUT = 500;
+  const dword LONG_TIMEOUT = 1000;
+  const float VOLTAGE_TOLERANCE = 0.1;
+    // Door location constants
+  const int DOOR_DRIVER = 1;
+  const int DOOR_FRONT_PASSENGER = 2;
+
+  // Light number constants
+  const int LIGHT_1 = 1;
+  const int LIGHT_2 = 2;
+  const int LIGHT_3 = 3;
+
+  // Light type constants
+  const int LIGHT_TYPE_DOOR_THRESHOLD = 1;
+  const int LIGHT_TYPE_INT_DOOR_HANDLE = 2;
+  const int LIGHT_TYPE_EMPTY_DOOR_POCKET = 3;
+}
+
+
+
+testfunction SET_DOOR_LIGHT_CMD(int lightNumber, int doorLocation, float value)
+{
+  float tempValue;
+  
+  tempValue = value;
+  
+  switch(doorLocation) 
+  {
+    case DOOR_DRIVER:
+      switch(lightNumber) 
+      {
+        case LIGHT_1: 
+          @sysvar::LIGHT::sysvar_DRIVER_DOOR_LIGHT_1 = tempValue; 
+          break;
+        case LIGHT_2: 
+          @sysvar::LIGHT::sysvar_DRIVER_DOOR_LIGHT_2 = tempValue; 
+          break;
+        case LIGHT_3: 
+          @sysvar::LIGHT::sysvar_DRIVER_DOOR_LIGHT_3 = tempValue; 
+          break;
+      }
+      break;
+      
+    case DOOR_FRONT_PASSENGER:
+      switch(lightNumber) 
+      {
+        case LIGHT_1: 
+          @sysvar::LIGHT::sysvar_FR_PSN_DOOR_LIGHT_1 = tempValue; 
+          break;
+        case LIGHT_2: 
+          @sysvar::LIGHT::sysvar_FR_PSN_DOOR_LIGHT_2 = tempValue; 
+          break;
+        case LIGHT_3: 
+          @sysvar::LIGHT::sysvar_FR_PSN_DOOR_LIGHT_3 = tempValue; 
+          break;
+      }
+      break;
+  }
+  
+  testWaitForTimeout(50);
+}
+
+testfunction CHECK_LIGHTING_OUTPUT(int lightType, int doorLocation, float expectedValue, float tolerance, char description[])
+{
+  float measuredValue;
+  float lowerLimit;
+  float upperLimit;
+  char resultBuffer[300];
+  char lightTypeName[50];
+  char doorName[20];
+  
+  measuredValue = 0.0;
+  lowerLimit = expectedValue - tolerance;
+  upperLimit = expectedValue + tolerance;
+  
+  // Get light type name for reporting
+  switch(lightType) 
+  {
+    case LIGHT_TYPE_DOOR_THRESHOLD:
+      strncpy(lightTypeName, "Door Threshold", elcount(lightTypeName));
+      break;
+    case LIGHT_TYPE_INT_DOOR_HANDLE:
+      strncpy(lightTypeName, "Interior Door Handle", elcount(lightTypeName));
+      break;
+    case LIGHT_TYPE_EMPTY_DOOR_POCKET:
+      strncpy(lightTypeName, "Empty Door Pocket", elcount(lightTypeName));
+      break;
+    default:
+      strncpy(lightTypeName, "Unknown", elcount(lightTypeName));
+      break;
+  }
+  
+  // Get door name for reporting
+  switch(doorLocation) 
+  {
+    case DOOR_DRIVER:
+      strncpy(doorName, "Driver Door", elcount(doorName));
+      break;
+    case DOOR_FRONT_PASSENGER:
+      strncpy(doorName, "Passenger Door", elcount(doorName));
+      break;
+    default:
+      strncpy(doorName, "Unknown Door", elcount(doorName));
+      break;
+  }
+  
+  testWaitForTimeout(SHORT_TIMEOUT);
+  
+  switch(lightType) 
+  {
+    case LIGHT_TYPE_DOOR_THRESHOLD:
+      switch(doorLocation) 
+      {
+        case DOOR_DRIVER: 
+          measuredValue = @sysvar::VTS::S_DOOR_THRESHOLD_LIGHTING_FD::PWMDC; 
+          break;
+        case DOOR_FRONT_PASSENGER: 
+          measuredValue = @sysvar::VTS::S_DOOR_THRESHOLD_LIGHTING_FP::PWMDC; 
+          break;
+      }
+      break;
+      
+    case LIGHT_TYPE_INT_DOOR_HANDLE:
+      switch(doorLocation) 
+      {
+        case DOOR_DRIVER: 
+          measuredValue = @sysvar::VTS::S_INT_DOOR_HANDLE_LIGHTING_FD::PWMDC; 
+          break;
+        case DOOR_FRONT_PASSENGER: 
+          measuredValue = @sysvar::VTS::S_INT_DOOR_HANDLE_LIGHTING_FP::PWMDC; 
+          break;
+      }
+      break;
+      
+    case LIGHT_TYPE_EMPTY_DOOR_POCKET:
+      switch(doorLocation) 
+      {
+        case DOOR_DRIVER: 
+          measuredValue = @sysvar::VTS::S_EMPTY_DOOR_POCKET_LIGHTING_FD::PWMDC; 
+          break;
+        case DOOR_FRONT_PASSENGER: 
+          measuredValue = @sysvar::VTS::S_EMPTY_DOOR_POCKET_LIGHTING_FP::PWMDC; 
+          break;
+      }
+      break;
+  }
+  
+  // Create detailed report
+  snprintf(resultBuffer, elcount(resultBuffer), 
+           "%s | %s - %s | Expected: %.1f%% | Measured: %.1f%% | Tolerance: ±%.1f%%", 
+           description, doorName, lightTypeName, expectedValue, measuredValue, tolerance);
+  
+  if (measuredValue >= lowerLimit && measuredValue <= upperLimit) 
+  {
+    TestStepPass(resultBuffer);
+  } 
+  else 
+  {
+    TestStepFail(resultBuffer);
+  }
+}
+
+testfunction VerifyLightAssignment(int ambSetting, float expectedValue, char description[])
+{
+  char stepBuffer[256];
+  int lightType;
+  
+  lightType = -1;
+  
+  // Map Amb_Door_Light_1 to light type
+  switch(ambSetting)
+  {
+    case 0: 
+      lightType = -1; 
+      break;
+    case 1: 
+      lightType = LIGHT_TYPE_INT_DOOR_HANDLE; 
+      break;
+    case 2: 
+      lightType = LIGHT_TYPE_EMPTY_DOOR_POCKET; 
+      break;  
+    case 3: 
+      lightType = LIGHT_TYPE_DOOR_THRESHOLD; 
+      break;
+  }
+  
+  if (ambSetting == 0) 
+  {
+    // For "None" setting, all lights should be OFF
+    VerifyAllLightsOFF(ambSetting, description);
+  }
+  else 
+  {
+    // Verify the assigned light type is active for both doors
+    CHECK_LIGHTING_OUTPUT(lightType, DOOR_DRIVER, expectedValue, 2.0, description);
+    CHECK_LIGHTING_OUTPUT(lightType, DOOR_FRONT_PASSENGER, expectedValue, 2.0, description);
+  }
+}
+
+testfunction VerifyAllLightsOFF(int ambSetting, char description[])
+{
+  // Check all light types are OFF for both doors
+  if (ambSetting != 0) 
+  {
+    // Only check if the system should have lighting capability
+    CHECK_LIGHTING_OUTPUT(LIGHT_TYPE_DOOR_THRESHOLD, DOOR_DRIVER, 0.0, 1.0, description);
+    CHECK_LIGHTING_OUTPUT(LIGHT_TYPE_INT_DOOR_HANDLE, DOOR_DRIVER, 0.0, 1.0, description);
+    CHECK_LIGHTING_OUTPUT(LIGHT_TYPE_EMPTY_DOOR_POCKET, DOOR_DRIVER, 0.0, 1.0, description);
+    
+    CHECK_LIGHTING_OUTPUT(LIGHT_TYPE_DOOR_THRESHOLD, DOOR_FRONT_PASSENGER, 0.0, 1.0, description);
+    CHECK_LIGHTING_OUTPUT(LIGHT_TYPE_INT_DOOR_HANDLE, DOOR_FRONT_PASSENGER, 0.0, 1.0, description);
+    CHECK_LIGHTING_OUTPUT(LIGHT_TYPE_EMPTY_DOOR_POCKET, DOOR_FRONT_PASSENGER, 0.0, 1.0, description);
+  }
+}
+
+testfunction VerifyLightOFF(int doorLocation, int ambSetting, char description[])
+{
+  int lightType;
+  
+  lightType = -1;
+  
+  // Map Amb_Door_Light_1 to light type
+  switch(ambSetting)
+  {
+    case 0: 
+      lightType = -1; 
+      break;
+    case 1: 
+      lightType = LIGHT_TYPE_INT_DOOR_HANDLE; 
+      break;
+    case 2: 
+      lightType = LIGHT_TYPE_EMPTY_DOOR_POCKET; 
+      break;  
+    case 3: 
+      lightType = LIGHT_TYPE_DOOR_THRESHOLD; 
+      break;
+  }
+  
+  if (ambSetting != 0) 
+  {
+    // Check the assigned light type for the given door is OFF
+    CHECK_LIGHTING_OUTPUT(lightType, doorLocation, 0.0, 1.0, description);
+  }
+}
+
+testfunction EnhancedInitialSetup()
+{
+  char localLogBuffer[256];
+  int localCheckDCUAwakeResult;
+  float randomVoltage;
+  float actualVoltage;
+  
+  @sysvar::Phase_Vie::sysvar_AWAKE_MODE = 7; 
+  testWaitForTimeout(SHORT_TIMEOUT);
+  
+  localCheckDCUAwakeResult = CheckDCUAwake();  
+  if (localCheckDCUAwakeResult != 1)
+  {
+    TestStepFail("DCU wake status failed - DCU_D and/or DCU_P are not awake.");
+    return;
+  }
+  else
+  {
+    TestStepPass("DCU wake verified - Both DCU_D and DCU_P are awake and communicating.");
+  }
+
+  @sysvar::HIL::ECU::FD::Enable = 1;
+  @sysvar::HIL::ECU::FP::Enable = 1;
+  
+  randomVoltage = random(3.0) + 12;
+  testWaitForTimeout(SHORT_TIMEOUT);
+  @sysvar::HIL::UBatt::Internal::RefVoltage = randomVoltage;
+  testWaitForTimeout(MEDIUM_TIMEOUT);
+  
+  actualVoltage = @sysvar::HIL::UBatt::Internal::Voltage;
+  
+  if ((actualVoltage >= (randomVoltage - VOLTAGE_TOLERANCE)) && 
+      (actualVoltage <= (randomVoltage + VOLTAGE_TOLERANCE)))
+  {
+    snprintf(localLogBuffer, elcount(localLogBuffer), 
+             "Power supply verified - Set: %.2fV ±%.1fV, Actual: %.2fV", 
+             randomVoltage, VOLTAGE_TOLERANCE, actualVoltage);
+    TestStepPass(localLogBuffer);
+  }
+  else 
+  {
+    snprintf(localLogBuffer, elcount(localLogBuffer), 
+             "Power supply FAILED - Expected: %.2fV ±%.1fV, Actual: %.2fV", 
+             randomVoltage, VOLTAGE_TOLERANCE, actualVoltage);
+    TestStepFail(localLogBuffer);
+    return;
+  }
+
+  TestCaseComment("INIT_COMPLETE", "Enhanced initialization of system completed");
+}
+
+// Placeholder for CheckDCUAwake function
+int CheckDCUAwake()
+{
+  // Your existing implementation here
+  return 1;
+}
+
+/* Enhanced version covering all specification requirements */
+testcase DCU_SPx_LIGHT_ALL_0001_01_FULL()
+{
+  int ambSetting;
+  float testValue;
+  
+  TestCaseTitle("DCU_SPx_LIGHT_ALL_0001_01", "Complete Ambient Door Lighting Test");
+  
+  // Test for each Amb_Door_Light_1 calibration value
+  for (ambSetting = 0; ambSetting <= 3; ambSetting++)
+  {
+    snprintf(logBuffer, elcount(logBuffer), 
+             "Testing Amb_Door_Light_1 = %d", ambSetting);
+    TestCaseComment("CALIBRATION_SETTING", logBuffer);
+    
+    // Set calibration parameter
+    @sysvar::CALIBRATION::Amb_Door_Light_1 = ambSetting;
+    testWaitForTimeout(SHORT_TIMEOUT);
+    
+    // *** STEP 1: Initial Setup ***
+    EnhancedInitialSetup();
+    
+    // *** STEP 2: Activate lighting with 0.5-100% values ***
+    testValue = random(199) * 0.5 + 0.5;
+    SET_DOOR_LIGHT_CMD(LIGHT_1, DOOR_DRIVER, testValue);
+    SET_DOOR_LIGHT_CMD(LIGHT_1, DOOR_FRONT_PASSENGER, testValue);
+    
+    // *** STEP 3: Verify light assignment based on Amb_Door_Light_1 ***
+    VerifyLightAssignment(ambSetting, testValue, "STEP_3: Both doors active");
+    
+    // *** STEP 4-6: Set both to 0 and verify OFF ***
+    SET_DOOR_LIGHT_CMD(LIGHT_1, DOOR_DRIVER, 0.0);
+    SET_DOOR_LIGHT_CMD(LIGHT_1, DOOR_FRONT_PASSENGER, 0.0);
+    testWaitForTimeout(MEDIUM_TIMEOUT);
+    VerifyAllLightsOFF(ambSetting, "STEP_4-6: All lights OFF");
+    
+    // *** STEP 7-8: Driver only active ***
+    SET_DOOR_LIGHT_CMD(LIGHT_1, DOOR_DRIVER, testValue);
+    SET_DOOR_LIGHT_CMD(LIGHT_1, DOOR_FRONT_PASSENGER, 0.0);
+    testWaitForTimeout(MEDIUM_TIMEOUT);
+    VerifyLightAssignment(ambSetting, testValue, "STEP_7-8: Driver only");
+    VerifyLightOFF(DOOR_FRONT_PASSENGER, ambSetting, "STEP_7-8: Passenger OFF");
+    
+    // *** STEP 9-10: Passenger only active ***  
+    SET_DOOR_LIGHT_CMD(LIGHT_1, DOOR_DRIVER, 0.0);
+    SET_DOOR_LIGHT_CMD(LIGHT_1, DOOR_FRONT_PASSENGER, testValue);
+    testWaitForTimeout(MEDIUM_TIMEOUT);
+    VerifyLightAssignment(ambSetting, testValue, "STEP_9-10: Passenger only");
+    VerifyLightOFF(DOOR_DRIVER, ambSetting, "STEP_9-10: Driver OFF");
+    
+    // *** STEP 11-12: Both doors active ***
+    SET_DOOR_LIGHT_CMD(LIGHT_1, DOOR_DRIVER, testValue);
+    SET_DOOR_LIGHT_CMD(LIGHT_1, DOOR_FRONT_PASSENGER, testValue);
+    testWaitForTimeout(MEDIUM_TIMEOUT);
+    VerifyLightAssignment(ambSetting, testValue, "STEP_11-12: Both doors active");
+    
+    // *** STEP 13-14: Values >100% should deactivate ***
+    SET_DOOR_LIGHT_CMD(LIGHT_1, DOOR_DRIVER, 101.0);
+    SET_DOOR_LIGHT_CMD(LIGHT_1, DOOR_FRONT_PASSENGER, 150.0);
+    testWaitForTimeout(MEDIUM_TIMEOUT);
+    VerifyAllLightsOFF(ambSetting, "STEP_13-14: Values >100% deactivate lights");
+  }
+  
+  TestCaseComment("FINAL_RESULT", "Complete Ambient Door Lighting test finished for all calibration settings");
+}

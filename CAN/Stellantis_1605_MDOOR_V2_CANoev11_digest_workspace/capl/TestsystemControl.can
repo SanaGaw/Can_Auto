@@ -1,0 +1,75 @@
+/*@!Encoding:1252*/
+includes
+{ 
+  #include "Utils.cin"
+}
+
+variables
+{
+}
+
+on preStop
+{
+}
+
+// interactive usage
+
+
+/**
+*
+*/
+void MainTest ()
+{ const long eVTSInterconnectionModeSup1 = 1;
+  #if (TOOL_MAJOR_VERSION > 9)
+    #pragma message("On compile errors, remove following two consts")
+  #else
+    const long eVTSInterconnectionModeSup1 = 1;
+    const long eVTSRefVoltageModeInactive = 0;
+  #endif
+
+
+  long ret, ev;
+  long i;
+  double vSet;
+  char fctName[STRN_LEN] = "MainTest";
+  testWaitForTimeout(500);
+  
+  write("%9.3f %s", timenow_s(), fctName);
+  
+  
+  @HIL::UBatt::Internal::Enable=1;
+  
+  @HIL::UBatt::Internal::RefVoltage=12.0;
+  @HIL::UBatt::Internal::RefCurrent=80.0;
+  
+  @HIL::ECU::FD::Enable=1;
+  @HIL::ECU::FP::Enable=1;
+  @HIL::ECU::RL::Enable=1;
+  @HIL::ECU::RR::Enable=1;
+  
+  
+  // Set the PWM options for the INFO_CRASH
+//  vtsSetStimulationMode("VTS::INFO_CRASH", eVTSStimulationModeVoltage);
+//  vtsSetCurveType("VTS::INFO_CRASH", eVTSCurveTypePWM);
+//  // PWM signal will toggle between 0V and 5V
+//  vtsSetPWMVoltageLow("VTS::INFO_CRASH", 0.0);
+//  vtsSetPWMVoltageHigh("VTS::INFO_CRASH", 12.0);
+//  // Set the number of repeats to unlimited
+//  vtsSetPWMRepeats("VTS::INFO_CRASH", 0);
+//  // Set frequency (27Hz) and duty cycle (50%) values
+//  @sysvar::VTS::INFO_CRASH::PWMOutputFreq = 27.0;
+//  @sysvar::VTS::INFO_CRASH::PWMOutputDC = 50.0;
+//  // Start the stimulation
+//  vtsStartStimulation("VTS::INFO_CRASH");
+
+//  @HIL::ECU::INFO_CRASH::Enable=1;
+  
+  testWaitForMeasurementEnd(0);
+  
+  return; 
+}
+
+// Tests
+// 
+
+

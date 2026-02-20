@@ -1,0 +1,484 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<systemvariables version="4">
+  <namespace name="" comment="" interface="">
+    <namespace name="BRAIN_1" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_BatteryVolt_1" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="12" minValue="5" maxValue="17.775" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_BatteryVolt_1_SNA" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+    </namespace>
+    <namespace name="BRAIN_2" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_IGN_OFF_TIME_LNG" comment="" bitcount="64" isSigned="false" encoding="65001" type="longlong" startValue="0" minValue="0" minValuePhys="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_IGN_OFF_TIME_LNG_SNA" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+    </namespace>
+    <namespace name="BRAIN_3" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Comfort_Enable_Act" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+    </namespace>
+    <namespace name="BRAIN_7" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Central_Authorization" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="3" maxValuePhys="3">
+        <valuetable name="xxLocalAuthorization" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="Authorized" displayString="Authorized" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Not_Authorized" displayString="Not_Authorized" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="SNA" displayString="SNA" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_DoorsDeadLockReq" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+        <valuetable name="DoorsDeadLockReq" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="No_Basic_Request" displayString="No_Basic_Request" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Central_Undeadlock" displayString="Central_Undeadlock" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="Central_DeadLock" displayString="Central_DeadLock" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_DoorsLockUnlockReq" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="31" maxValuePhys="31">
+        <valuetable name="DoorsLockUnlockReq" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="No_Basic_Request" displayString="No_Basic_Request" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Central_Unlock" displayString="Central_Unlock" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="Central_Lock" displayString="Central_Lock" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="Driver_Unlock" displayString="Driver_Unlock" />
+          <valuetableentry value="4" lowerBound="4" upperBound="4" description="Driver_Lock" displayString="Driver_Lock" />
+          <valuetableentry value="5" lowerBound="5" upperBound="5" description="Passenger_Unlock" displayString="Passenger_Unlock" />
+          <valuetableentry value="6" lowerBound="6" upperBound="6" description="Passenger_Lock" displayString="Passenger_Lock" />
+          <valuetableentry value="7" lowerBound="7" upperBound="7" description="RR_Unlock" displayString="RR_Unlock" />
+          <valuetableentry value="8" lowerBound="8" upperBound="8" description="RR_Lock" displayString="RR_Lock" />
+          <valuetableentry value="9" lowerBound="9" upperBound="9" description="RL_Unlock" displayString="RL_Unlock" />
+          <valuetableentry value="10" lowerBound="10" upperBound="10" description="RL_Lock" displayString="RL_Lock" />
+          <valuetableentry value="12" lowerBound="12" upperBound="12" description="Front_Unlock" displayString="Front_Unlock" />
+          <valuetableentry value="13" lowerBound="13" upperBound="13" description="Front_Lock" displayString="Front_Lock" />
+          <valuetableentry value="14" lowerBound="14" upperBound="14" description="Rear_Unlock" displayString="Rear_Unlock" />
+          <valuetableentry value="15" lowerBound="15" upperBound="15" description="Rear_Lock" displayString="Rear_Lock" />
+          <valuetableentry value="31" lowerBound="31" upperBound="31" description="SNA" displayString="SNA" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_DoorsSts" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1">
+        <valuetable name="DoorStatus" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="Close" displayString="Close" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Open" displayString="Open" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_DriverLocal_Authorization" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="3" maxValuePhys="3">
+        <valuetable name="xxLocalAuthorization" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="Authorized" displayString="Authorized" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Not_Authorized" displayString="Not_Authorized" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="SNA" displayString="SNA" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_DriverLockLight" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="3" maxValuePhys="3">
+        <valuetable name="LockLight" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="Unlocked" displayString="Unlocked" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Locked" displayString="Locked" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="Blink_RQ" displayString="Blink_RQ" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="SNA" displayString="SNA" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_FpsFailSts" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1">
+        <valuetable name="FpsFailSts" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="Fail_not_Present" displayString="Fail_not_Present" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Fail_Present" displayString="Fail_Present" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_FPSSts" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1">
+        <valuetable name="FPSSts" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="Not_Active" displayString="Not_Active" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Active" displayString="Active" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_InternalReleaseLightReq" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="2" maxValuePhys="2">
+        <valuetable name="InternalReleaseLightReq" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="Off" displayString="Off" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Light_Lock" displayString="Light_Lock" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="Light_Unlock" displayString="Light_Unlock" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_LockUnlockRequestor" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="20" maxValuePhys="20">
+        <valuetable name="LockUnlockRequestor" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="REQUESTOR_DEFAULT" displayString="REQUESTOR_DEFAULT" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="REQUESTOR_CENTRAL_LOCK_SWITCH" displayString="REQUESTOR_CENTRAL_LOCK_SWITCH" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="REQUESTOR_LSM_SWITCH" displayString="REQUESTOR_LSM_SWITCH" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="REQUESTOR_RKE" displayString="REQUESTOR_RKE" />
+          <valuetableentry value="4" lowerBound="4" upperBound="4" description="REQUESTOR_PE" displayString="REQUESTOR_PE" />
+          <valuetableentry value="5" lowerBound="5" upperBound="5" description="REQUESTOR_AMAS" displayString="REQUESTOR_AMAS" />
+          <valuetableentry value="6" lowerBound="6" upperBound="6" description="REQUESTOR_UCONNECT" displayString="REQUESTOR_UCONNECT" />
+          <valuetableentry value="7" lowerBound="7" upperBound="7" description="REQUESTOR_REMOTE_START" displayString="REQUESTOR_REMOTE_START" />
+          <valuetableentry value="8" lowerBound="8" upperBound="8" description="REQUESTOR_SPEED_LOCK" displayString="REQUESTOR_SPEED_LOCK" />
+          <valuetableentry value="9" lowerBound="9" upperBound="9" description="REQUESTOR_FPS" displayString="REQUESTOR_FPS" />
+          <valuetableentry value="10" lowerBound="10" upperBound="10" description="REQUESTOR_RELOCK" displayString="REQUESTOR_RELOCK" />
+          <valuetableentry value="11" lowerBound="11" upperBound="11" description="REQUESTOR_AUTO_UNLOCK_DOOR_EXIT" displayString="REQUESTOR_AUTO_UNLOCK_DOOR_EXIT" />
+          <valuetableentry value="12" lowerBound="12" upperBound="12" description="REQUESTOR_LOGISTIC_MODE" displayString="REQUESTOR_LOGISTIC_MODE" />
+          <valuetableentry value="13" lowerBound="13" upperBound="13" description="REQUESTOR_CONSTITENCY" displayString="REQUESTOR_CONSTITENCY" />
+          <valuetableentry value="14" lowerBound="14" upperBound="14" description="REQUESTOR_FOB_SEARCH" displayString="REQUESTOR_FOB_SEARCH" />
+          <valuetableentry value="15" lowerBound="15" upperBound="15" description="REQUESTOR_KEY_ON_AUTH" displayString="REQUESTOR_KEY_ON_AUTH" />
+          <valuetableentry value="16" lowerBound="16" upperBound="16" description="REQUESTOR_DIAGNOSIS" displayString="REQUESTOR_DIAGNOSIS" />
+          <valuetableentry value="17" lowerBound="17" upperBound="17" description="REQUESTOR_MRM" displayString="REQUESTOR_MRM" />
+          <valuetableentry value="18" lowerBound="18" upperBound="18" description="REQUESTOR_INTERNAL_SWITCH" displayString="REQUESTOR_INTERNAL_SWITCH" />
+          <valuetableentry value="19" lowerBound="19" upperBound="19" description="REQUESTOR_PROXIMITY" displayString="REQUESTOR_PROXIMITY" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_LockUnlockVehicleSts" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="6" maxValuePhys="6">
+        <valuetable name="LockUnlockVehicleSts" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="All_Door_Unlocked" displayString="All_Door_Unlocked" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Driver_Door_Unlocked" displayString="Driver_Door_Unlocked" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="Locked" displayString="Locked" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="Passenger_Door_Unlocked" displayString="Passenger_Door_Unlocked" />
+          <valuetableentry value="4" lowerBound="4" upperBound="4" description="Driver_And_Passenger_Doors_Unlocked" displayString="Driver_And_Passenger_Doors_Unlocked" />
+          <valuetableentry value="5" lowerBound="5" upperBound="5" description="Rear_Door_Unlocked" displayString="Rear_Door_Unlocked" />
+          <valuetableentry value="6" lowerBound="6" upperBound="6" description="Front_Door_Unlocked" displayString="Front_Door_Unlocked" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_PsngrLocal_Authorization" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="3" maxValuePhys="3">
+        <valuetable name="xxLocalAuthorization" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="Authorized" displayString="Authorized" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Not_Authorized" displayString="Not_Authorized" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="SNA" displayString="SNA" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_PsngrLockLight" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="3" maxValuePhys="3">
+        <valuetable name="LockLight" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="Unlocked" displayString="Unlocked" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Locked" displayString="Locked" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="Blink_RQ" displayString="Blink_RQ" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="SNA" displayString="SNA" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_PW_LKOUT_Req" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1">
+        <valuetable name="PW_LKOUT_Req" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="False" displayString="False" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="True" displayString="True" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_RLLocal_Authorization" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="3" maxValuePhys="3">
+        <valuetable name="xxLocalAuthorization" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="Authorized" displayString="Authorized" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Not_Authorized" displayString="Not_Authorized" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="SNA" displayString="SNA" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_RLLockLight" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="3" maxValuePhys="3">
+        <valuetable name="LockLight" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="Unlocked" displayString="Unlocked" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Locked" displayString="Locked" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="Blink_RQ" displayString="Blink_RQ" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="SNA" displayString="SNA" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_RRLocal_Authorization" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="3" maxValuePhys="3">
+        <valuetable name="xxLocalAuthorization" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="Authorized" displayString="Authorized" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Not_Authorized" displayString="Not_Authorized" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="SNA" displayString="SNA" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_RRLockLight" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="3" maxValuePhys="3">
+        <valuetable name="LockLight" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="Unlocked" displayString="Unlocked" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Locked" displayString="Locked" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="Blink_RQ" displayString="Blink_RQ" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="SNA" displayString="SNA" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_xxLocal_Authorization" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="3" maxValuePhys="3">
+        <valuetable name="xxLocalAuthorization" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="Authorized" displayString="Authorized" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Not_Authorized" displayString="Not_Authorized" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="SNA" displayString="SNA" />
+        </valuetable>
+      </variable>
+    </namespace>
+    <namespace name="BRAIN_8" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="sysvar_AmbMapPocket" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="127.5" />
+    </namespace>
+    <namespace name="BRAIN_9" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="sysvar_Aprch_Imp" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="127.5" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_IntLight_LoadShed_Sts" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1">
+        <valuetable name="IntLight_LoadShed_Sts" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="Load_Shed_Not_Complete" displayString="Load_Shed_Not_Complete" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Load_Shed_Complete" displayString="Load_Shed_Complete" />
+        </valuetable>
+      </variable>
+    </namespace>
+    <namespace name="BRAIN_REAR_3" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_VehConfigMode" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="4" minValue="0" minValuePhys="0" maxValue="6" maxValuePhys="6">
+        <valuetable name="VehConfigMode" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="Fitting" displayString="Fitting" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Plant_Mode" displayString="Plant_Mode" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="Check" displayString="Check" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="Logistic_mode" displayString="Logistic_mode" />
+          <valuetableentry value="4" lowerBound="4" upperBound="4" description="Client" displayString="Client" />
+          <valuetableentry value="5" lowerBound="5" upperBound="5" description="Show_Room" displayString="Show_Room" />
+          <valuetableentry value="6" lowerBound="6" upperBound="6" description="Aftermarket" displayString="Aftermarket" />
+        </valuetable>
+      </variable>
+    </namespace>
+    <namespace name="BRAKE_1" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_VehicleSpeedVSOSig" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" />
+    </namespace>
+    <namespace name="Checksum_CRC" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Check_Counter_48F" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Check_Counter_560" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Check_Counter_5D3" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Check_Counter_5D4" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Check_Counter_5D5" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Check_CRC_48F" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Check_CRC_560" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Check_CRC_5D3" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Check_CRC_5D4" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Check_CRC_5D5" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Nb_Counter_Lock_0CB" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Nb_Counter_Lock_1EF" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Nb_Counter_Lock_354" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Nb_Counter_Lock_384" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Nb_Counter_Lock_385" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Nb_CRC_Lock_0CB" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Nb_CRC_Lock_1EF" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Nb_CRC_Lock_354" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Nb_CRC_Lock_384" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Nb_CRC_Lock_385" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" />
+    </namespace>
+    <namespace name="CS00011" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Superstate" comment="" bitcount="32" isSigned="true" encoding="65001" type="int">
+        <valuetable name="Superstate_CS00011" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="AWAKE_ON_DEMANDE" displayString="AWAKE_ON_DEMANDE" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="CONTINUOUSLY_AWAKE" displayString="CONTINUOUSLY_AWAKE" />
+        </valuetable>
+      </variable>
+    </namespace>
+    <namespace name="DOOR_CONTROLS_2" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="sysvar_PuddleLight_Drv" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="127.5" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="sysvar_PuddleLight_Psng" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="127.5" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="sysvar_PuddleLight_Rear_L" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="127.5" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="sysvar_PuddleLight_RearR" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="127.5" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="sysvar_PuddleLight_xx" comment="" bitcount="64" isSigned="true" encoding="65001" type="float" startValue="0" minValue="0" maxValue="127.5" />
+    </namespace>
+    <namespace name="ENDURANCE" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EDV_WL_LIN_WIRED" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+    </namespace>
+    <namespace name="FRAME_MGNT" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Loss_Brain_1" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Loss_Brain_2" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Loss_Brain_3" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Loss_Brain_4" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Loss_Brain_7" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Loss_Brain_8" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Loss_Brain_9" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Loss_Brain_Rear_3" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Loss_Brake_1" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Loss_Door_Controls" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Loss_Door_Controls_2" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Loss_Hybrid_RM_Motors_HS" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Loss_Ignition" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Loss_Ignition_2" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Loss_Postural_Comfort_Req_HS" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Loss_Pt_System_1" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Loss_Vin" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Loss_Wake_C_ZCU" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" />
+    </namespace>
+    <namespace name="HYBRID_RM_MOTORS_HS" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_MotorA_RPM" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="-32768" minValuePhys="-32768" maxValue="32767" maxValuePhys="32767" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_MotorB_RPM" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="-32768" minValuePhys="-32768" maxValue="32767" maxValuePhys="32767" />
+    </namespace>
+    <namespace name="IGNITION" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_CmdIgnSts" comment="" bitcount="32" isSigned="true" encoding="65001" type="int">
+        <valuetable name="CmdIgnSts" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="Initialization" displayString="Initialization" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="IGN_LK" displayString="IGN_LK" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="ACC" displayString="ACC" />
+          <valuetableentry value="4" lowerBound="4" upperBound="4" description="RUN" displayString="RUN" />
+          <valuetableentry value="5" lowerBound="5" upperBound="5" description="START" displayString="START" />
+          <valuetableentry value="7" lowerBound="7" upperBound="7" description="SNA" displayString="SNA" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_IgnitionOnCounter" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="65535" maxValuePhys="65535" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_KeyInIgnSts" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="1" minValue="0" minValuePhys="0" maxValue="3" maxValuePhys="3">
+        <valuetable name="KeyInIgnSts" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="KEY_DEF" displayString="KEY_DEF" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="KEY_NOT_IN_IGN" displayString="KEY_NOT_IN_IGN" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="KEY_IN_IGN" displayString="KEY_IN_IGN" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="SNA" displayString="SNA" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_PowerModeSts" comment="" bitcount="32" isSigned="true" encoding="65001" type="int">
+        <valuetable name="PowerModeSts" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="Standard_Power" displayString="Standard_Power" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Logistic_Mode_ON" displayString="Logistic_Mode_ON" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="Logistic_Mode_PR" displayString="Logistic_Mode_PR" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="LogisticModeON_and_EngineON" displayString="LogisticModeON_and_EngineON" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_RemStActvSts" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1">
+        <valuetable name="SCCActvSts" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="Remote_Start_Not_Active" displayString="Remote_Start_Not_Active" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Remote_Start_Active" displayString="Remote_Start_Active" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_SCCActvSts" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1">
+        <valuetable name="SCCActvSts" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="Remote_Start_Not_Active" displayString="Remote_Start_Not_Active" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Remote_Start_Active" displayString="Remote_Start_Active" />
+        </valuetable>
+      </variable>
+    </namespace>
+    <namespace name="IGNITION_2" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_OperationalModeSts" comment="" bitcount="32" isSigned="false" encoding="65001" type="int">
+        <valuetable name="OperationalModeSts" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="Initialization" displayString="Initialization" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Ignition_Off_WithoutKey" displayString="Ignition_Off_WithoutKey" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="Ignition_Off" displayString="Ignition_Off" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="Ignition_Acc" displayString="Ignition_Acc" />
+          <valuetableentry value="4" lowerBound="4" upperBound="4" description="Ignition_On" displayString="Ignition_On" />
+          <valuetableentry value="5" lowerBound="5" upperBound="5" description="Ignition_Pre_Start" displayString="Ignition_Pre_Start" />
+          <valuetableentry value="6" lowerBound="6" upperBound="6" description="Ignition_Start" displayString="Ignition_Start" />
+          <valuetableentry value="7" lowerBound="7" upperBound="7" description="Ignition_Cranking" displayString="Ignition_Cranking" />
+          <valuetableentry value="8" lowerBound="8" upperBound="8" description="Ignition_On_EngOn" displayString="Ignition_On_EngOn" />
+          <valuetableentry value="9" lowerBound="9" upperBound="9" description="Ignition_Pre_Acc" displayString="Ignition_Pre_Acc" />
+          <valuetableentry value="10" lowerBound="10" upperBound="10" description="Ignition_Pre_Off" displayString="Ignition_Pre_Off" />
+          <valuetableentry value="11" lowerBound="11" upperBound="11" description="Automatic_Cranking" displayString="Automatic_Cranking" />
+          <valuetableentry value="12" lowerBound="12" upperBound="12" description="Automatic_Stop" displayString="Automatic_Stop" />
+          <valuetableentry value="13" lowerBound="13" upperBound="13" description="Key_Authenticated" displayString="Key_Authenticated" />
+          <valuetableentry value="14" lowerBound="14" upperBound="14" description="Not_Used" displayString="Not_Used" />
+          <valuetableentry value="15" lowerBound="15" upperBound="15" description="SNA" displayString="SNA" />
+        </valuetable>
+      </variable>
+    </namespace>
+    <namespace name="LIN_DCD" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Dr_InteriorLockUnlock" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0">
+        <valuetable name="Lk_Sw" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="NO_RQ" displayString="NO_RQ" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="LK_RQ" displayString="LK_RQ" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="UNLK_RQ" displayString="UNLK_RQ" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="SNA" displayString="SNA" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_DrMirrSelSw_psd" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_MirrAdjSw_Dn_psd" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_MirrAdjSw_Lt_psd" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_MirrAdjSw_Rt_psd" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_MirrAdjSw_Up_psd" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_MirrFldSw_psd" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Psg_MirrSelSw_psd" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_PW_Adj_D" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_PW_Adj_P" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_PW_Adj_RL" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_PW_Adj_RR" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_WIN_LkOut_SW_RQ" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+    </namespace>
+    <namespace name="LIN_DCP" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Psg_InteriorLockUnlock" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0">
+        <valuetable name="Lk_Sw" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="NO_RQ" displayString="NO_RQ" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="LK_RQ" displayString="LK_RQ" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="UNLK_RQ" displayString="UNLK_RQ" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="SNA" displayString="SNA" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_PW_Adj_P" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+    </namespace>
+    <namespace name="LIN_DCRL" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_PW_Adj_RL" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_RL_InteriorLockUnlock" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0">
+        <valuetable name="Lk_Sw" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="NO_RQ" displayString="NO_RQ" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="LK_RQ" displayString="LK_RQ" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="UNLK_RQ" displayString="UNLK_RQ" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="SNA" displayString="SNA" />
+        </valuetable>
+      </variable>
+    </namespace>
+    <namespace name="LIN_DCRR" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_PW_Adj_RR" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_RR_InteriorLockUnlock" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0">
+        <valuetable name="Lk_Sw" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="NO_RQ" displayString="NO_RQ" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="LK_RQ" displayString="LK_RQ" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="UNLK_RQ" displayString="UNLK_RQ" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="SNA" displayString="SNA" />
+        </valuetable>
+      </variable>
+    </namespace>
+    <namespace name="LSMXX" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_LSMx_simu" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+    </namespace>
+    <namespace name="Panel" comment="" interface="">
+      <namespace name="Traffic" comment="" interface="">
+        <variable anlyzLocal="0" readOnly="false" valueSequence="false" unit="" name="CAN_1" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+      </namespace>
+    </namespace>
+    <namespace name="Phase_Vie" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_AWAKE_MODE" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="2" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_MainWakeSts" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_test" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Timer_EMCDetect" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="500" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Timer_Partial_Wake" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="40" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Timer_WaitBusSleep" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="1500" />
+    </namespace>
+    <namespace name="POSTURAL_COMFORT_REQ_HS" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="sysvar_DriverMirrorHorizontalJumpVal" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="127" maxValuePhys="127" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_DriverMirrorHorizontalMovReq" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="3" maxValuePhys="3">
+        <valuetable name="MirrorMovReq" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="NoMovementRequested" displayString="NoMovementRequested" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Increment" displayString="Increment" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="Decrement" displayString="Decrement" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="Jump" displayString="Jump" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="sysvar_DriverMirrorVerticalJumpVal" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="127" maxValuePhys="127" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_DriverMirrorVerticalMovReq" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="3" maxValuePhys="3">
+        <valuetable name="MirrorMovReq" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="NoMovementRequested" displayString="NoMovementRequested" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Increment" displayString="Increment" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="Decrement" displayString="Decrement" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="Jump" displayString="Jump" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="sysvar_PassengerMirrorHorizontalJumpVal" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="127" maxValuePhys="127" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_PassengerMirrorHorizontalMovReq" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="3" maxValuePhys="3">
+        <valuetable name="MirrorMovReq" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="NoMovementRequested" displayString="NoMovementRequested" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Increment" displayString="Increment" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="Decrement" displayString="Decrement" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="Jump" displayString="Jump" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="%" name="sysvar_PassengerMirrorVerticalJumpVal" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="127" maxValuePhys="127" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_PassengerMirrorVerticalMovReq" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="3" maxValuePhys="3">
+        <valuetable name="MirrorMovReq" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="NoMovementRequested" displayString="NoMovementRequested" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Increment" displayString="Increment" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="Decrement" displayString="Decrement" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="Jump" displayString="Jump" />
+        </valuetable>
+      </variable>
+    </namespace>
+    <namespace name="PT_SYSTEM_1" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_GearEngagedForDisplay_PT" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="12" minValue="0" minValuePhys="0">
+        <valuetable name="GearEngaged_Display_PT" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="Initialize" displayString="Initialize" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Gear_1st" displayString="Gear_1st" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="Gear_2nd" displayString="Gear_2nd" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="Gear_3rd" displayString="Gear_3rd" />
+          <valuetableentry value="4" lowerBound="4" upperBound="4" description="Gear_4th" displayString="Gear_4th" />
+          <valuetableentry value="5" lowerBound="5" upperBound="5" description="Gear_5th" displayString="Gear_5th" />
+          <valuetableentry value="6" lowerBound="6" upperBound="6" description="Gear_6th" displayString="Gear_6th" />
+          <valuetableentry value="7" lowerBound="7" upperBound="7" description="Gear_7th" displayString="Gear_7th" />
+          <valuetableentry value="8" lowerBound="8" upperBound="8" description="Gear_8th" displayString="Gear_8th" />
+          <valuetableentry value="9" lowerBound="9" upperBound="9" description="Gear_9th" displayString="Gear_9th" />
+          <valuetableentry value="12" lowerBound="12" upperBound="12" description="Park" displayString="Park" />
+          <valuetableentry value="13" lowerBound="13" upperBound="13" description="Neutral" displayString="Neutral" />
+          <valuetableentry value="14" lowerBound="14" upperBound="14" description="Reverse" displayString="Reverse" />
+          <valuetableentry value="15" lowerBound="15" upperBound="15" description="Drive" displayString="Drive" />
+          <valuetableentry value="16" lowerBound="16" upperBound="16" description="Low" displayString="Low" />
+          <valuetableentry value="17" lowerBound="17" upperBound="17" description="Manual" displayString="Manual" />
+          <valuetableentry value="18" lowerBound="18" upperBound="18" description="Sport_Mode" displayString="Sport_Mode" />
+          <valuetableentry value="31" lowerBound="31" upperBound="31" description="SNA" displayString="SNA" />
+        </valuetable>
+      </variable>
+    </namespace>
+    <namespace name="VIN" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="VIN_DATA" comment="" bitcount="64" isSigned="false" encoding="65001" type="longlong" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="VIN_MSG" comment="" bitcount="32" isSigned="false" encoding="65001" type="int">
+        <valuetable name="VIN" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="VIN_LO" displayString="VIN_LO" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="VIN_MID" displayString="VIN_MID" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="VIN_HI" displayString="VIN_HI" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="SNA" displayString="SNA" />
+        </valuetable>
+      </variable>
+    </namespace>
+  </namespace>
+</systemvariables>

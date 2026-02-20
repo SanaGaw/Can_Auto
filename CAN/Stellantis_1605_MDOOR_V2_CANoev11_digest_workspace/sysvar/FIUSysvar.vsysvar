@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<systemvariables version="4">
+  <namespace name="" comment="" interface="">
+    <namespace name="HIL" comment="" interface="">
+      <namespace name="FIU" comment="" interface="">
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="busInterrupts" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="busShorts" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="busTerm" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="ChannelID" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="1" minValue="1" minValuePhys="1" maxValue="4" maxValuePhys="4">
+          <valuetable name="Custom" definesMinMax="true">
+            <valuetableentry value="1" lowerBound="1" upperBound="1" description="CAN1" displayString="CAN1" />
+            <valuetableentry value="2" lowerBound="2" upperBound="2" description="CAN2" displayString="CAN2" />
+            <valuetableentry value="3" lowerBound="3" upperBound="3" description="CAN3" displayString="CAN3" />
+            <valuetableentry value="4" lowerBound="4" upperBound="4" description="CAN4" displayString="CAN4" />
+          </valuetable>
+        </variable>
+        <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Execute" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+        <variable anlyzLocal="2" readOnly="true" valueSequence="false" unit="" name="SchematicID" comment="" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="1" maxValuePhys="1" />
+      </namespace>
+    </namespace>
+  </namespace>
+</systemvariables>

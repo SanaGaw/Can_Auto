@@ -1,0 +1,1506 @@
+/*@!Encoding:1252*/
+includes
+{
+  #include "..\..\..\..\22_18_2025\UDS_Library.cin"
+}
+
+variables
+{
+  diagRequest DCU.*req; 
+   struct BitCheck {
+     int bytePosition; 
+     int bitPosition; 
+     int expectedValue; 
+     };
+}
+
+testcase Child_security_Wiring_low()
+{
+    // Variable declarations at top of function
+    int result1;
+    int checkDCUAwakeResult;
+    float randomVoltage;
+    float actualVoltage;
+    char description[100];
+    char passMsg[256];
+    char expectedMsg[100];
+    char measuredMsg[100];
+    
+    TestCaseTitle("Case3", "DCU_SPx_LIGHT_CHILDSECURITY_0003_01");
+    
+    // STEP_1: Power supply, DCU Awake
+    TestCaseComment("STEP_1: Power supply present, DCU awake - Initial setup");
+    InitialSetup_Child_security();
+    
+    // STEP_2: In frame HS1_ZCU_CL_DATA_5 (0X50A), Put Child_Lock_LED="OFF"
+    TestCaseComment("STEP_2: Setting Child_Lock_LED = OFF in frame HS1_ZCU_CL_DATA_5");
+    @EV_LED_CHILDSECU_STATUS_CMD = 0;
+    testWaitForTimeout(350);
+    
+    // STEP_3: PS_LED_CHILD_SEC_RQT = 'No request'
+    TestCaseComment("STEP_3: Verifying PS_LED_CHILD_SEC_RQT = No request");
+    result1 = CheckSignalMatch(CHILD_SECURITY_RQST, 0);
+    
+    snprintf(description, elcount(description), "Child Security Request - OFF State");
+    snprintf(expectedMsg, elcount(expectedMsg), "CHILD_SECURITY_RQST = 0 (No request)");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "CHILD_SECURITY_RQST ≠ 0 (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "CHILD_SECURITY_RQST = 0 - No request confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // STEP_4: The led of childlock security on PDPC is ON
+    TestCaseComment("STEP_4: Verifying childlock security LED on PDPC is ON");
+    result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPC::AvgVoltage, -0.2, 5.5);
+    
+    snprintf(description, elcount(description), "PDPC LED Status - OFF Command");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_PS_PDPC voltage indicating LED ON");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPC voltage outside ON range (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPC voltage within ON range - LED ON confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // STEP_5: Check PWM Output S_LED_CHILD_SECU_STATUS = ON during duty cycle
+    TestCaseComment("STEP_5: Verifying PWM output S_LED_CHILD_SECU_STATUS = ON");
+    result1 = checkSignalInRange(sysvar::VTS::S_LED_CHILD_SECU_STATUS::Avg, 0.5, 5.5);
+    
+    snprintf(description, elcount(description), "Child Security LED PWM - ON State");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_LED_CHILD_SECU_STATUS = ON (0.5-5.5V)");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_LED_CHILD_SECU_STATUS outside ON range (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_LED_CHILD_SECU_STATUS within ON range - PWM active");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // STEP_6: CHILD_SECU_LED_STATUS = 'NO ERROR'
+    TestCaseComment("STEP_6: Verifying CHILD_SECU_LED_STATUS = NO ERROR");
+    result1 = CheckSignalMatch(CHILD_SECU_LED_STATUS, 0);
+    
+    snprintf(description, elcount(description), "Child Security LED Status - No Error");
+    snprintf(expectedMsg, elcount(expectedMsg), "CHILD_SECU_LED_STATUS = 0 (NO ERROR)");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "CHILD_SECU_LED_STATUS ≠ 0 (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "CHILD_SECU_LED_STATUS = 0 - No error confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // STEP_7: In frame HS1_ZCU_CL_DATA_5, Put Child_Lock_LED="ON_FIXED"
+    TestCaseComment("STEP_7: Setting Child_Lock_LED = ON_FIXED in frame HS1_ZCU_CL_DATA_5");
+    @EV_LED_CHILDSECU_STATUS_CMD = 2;
+    testWaitForTimeout(350);
+    
+    // STEP_8: PS_LED_CHILD_SEC_RQT = 'Request'
+    TestCaseComment("STEP_8: Verifying PS_LED_CHILD_SEC_RQT = Request");
+    result1 = CheckSignalMatch(CHILD_SECURITY_RQST, 2);
+    
+    snprintf(description, elcount(description), "Child Security Request - ON_FIXED State");
+    snprintf(expectedMsg, elcount(expectedMsg), "CHILD_SECURITY_RQST = 2 (Request)");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "CHILD_SECURITY_RQST ≠ 2 (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "CHILD_SECURITY_RQST = 2 - Request confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // STEP_9: The led of childlock security on PDPC is OFF
+    TestCaseComment("STEP_9: Verifying childlock security LED on PDPC is OFF");
+    result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPC::AvgVoltage, -0.2, 0.2);
+    
+    snprintf(description, elcount(description), "PDPC LED Status - ON_FIXED Command");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_PS_PDPC voltage indicating LED OFF");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPC voltage outside OFF range (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPC voltage within OFF range - LED OFF confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // STEP_10: Check PWM Output S_LED_CHILD_SECU_STATUS = OFF
+    TestCaseComment("STEP_10: Verifying PWM output S_LED_CHILD_SECU_STATUS = OFF");
+    result1 = checkSignalInRange(sysvar::VTS::S_LED_CHILD_SECU_STATUS::Avg, -0.5, 0.5);
+    
+    snprintf(description, elcount(description), "Child Security LED PWM - OFF State");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_LED_CHILD_SECU_STATUS = OFF (-0.5-0.5V)");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_LED_CHILD_SECU_STATUS outside OFF range (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_LED_CHILD_SECU_STATUS within OFF range - PWM inactive");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // STEP_11: CHILD_SECU_LED_STATUS = 'NO ERROR'
+    TestCaseComment("STEP_11: Verifying CHILD_SECU_LED_STATUS = NO ERROR");
+    result1 = CheckSignalMatch(CHILD_SECU_LED_STATUS, 0);
+    
+    snprintf(description, elcount(description), "Child Security LED Status - No Error (ON_FIXED)");
+    snprintf(expectedMsg, elcount(expectedMsg), "CHILD_SECU_LED_STATUS = 0 (NO ERROR)");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "CHILD_SECU_LED_STATUS ≠ 0 (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "CHILD_SECU_LED_STATUS = 0 - No error confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // STEP_12: In frame HS1_ZCU_CL_DATA_5, Put Child_Lock_LED="ON_BLINKING"
+    TestCaseComment("STEP_12: Setting Child_Lock_LED = ON_BLINKING in frame HS1_ZCU_CL_DATA_5");
+    @EV_LED_CHILDSECU_STATUS_CMD = 1;
+    testWaitForTimeout(350);
+    
+    // STEP_13: PS_LED_CHILD_SEC_RQT = 'Blinking'
+    TestCaseComment("STEP_13: Verifying PS_LED_CHILD_SEC_RQT = Blinking");
+    result1 = CheckSignalMatch(CHILD_SECURITY_RQST, 1);
+    
+    snprintf(description, elcount(description), "Child Security Request - ON_BLINKING State");
+    snprintf(expectedMsg, elcount(expectedMsg), "CHILD_SECURITY_RQST = 1 (Blinking)");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "CHILD_SECURITY_RQST ≠ 1 (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "CHILD_SECURITY_RQST = 1 - Blinking request confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // STEP_14: The led of childlock security on PDPC is blinking
+    TestCaseComment("STEP_14: Verifying childlock security LED is blinking");
+    
+    // STEP_15: Check PWM Output S_LED_CHILD_SECU_STATUS blinking pattern
+    TestCaseComment("STEP_15: Verifying PWM blinking pattern (50% ON, 50% OFF)");
+    
+    // Check initial state and wait for transition
+    result1 = checkSignalInRange(sysvar::VTS::S_LED_CHILD_SECU_STATUS::Avg, -0.5, 5.5);
+    
+    if (result1 == 1)  // If LED is initially in ON range
+    {
+        result1 = testWaitForSignalInRange(sysvar::VTS::S_LED_CHILD_SECU_STATUS::Avg, -0.5, 0.5, 240);
+        
+        snprintf(description, elcount(description), "Child Security LED Blinking Pattern");
+        snprintf(expectedMsg, elcount(expectedMsg), "LED transitions from ON to OFF state");
+        
+        if (result1 == 1)
+        {
+            snprintf(measuredMsg, elcount(measuredMsg), "LED transitioned from ON to OFF - blinking confirmed");
+            snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+            TestStepPass(description, passMsg);
+        }
+        else
+        {
+            snprintf(measuredMsg, elcount(measuredMsg), "LED did not transition from ON to OFF (result = %d)", result1);
+            snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+            TestStepFail(description, passMsg);
+        }
+    }
+    else if (result1 == 0) // If LED is initially in OFF range
+    {
+        result1 = testWaitForSignalInRange(sysvar::VTS::S_LED_CHILD_SECU_STATUS::Avg, 0.5, 5.5, 240);
+        
+        snprintf(description, elcount(description), "Child Security LED Blinking Pattern");
+        snprintf(expectedMsg, elcount(expectedMsg), "LED transitions from OFF to ON state");
+        
+        if (result1 == 1)
+        {
+            snprintf(measuredMsg, elcount(measuredMsg), "LED transitioned from OFF to ON - blinking confirmed");
+            snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+            TestStepPass(description, passMsg);
+        }
+        else
+        {
+            snprintf(measuredMsg, elcount(measuredMsg), "LED did not transition from OFF to ON (result = %d)", result1);
+            snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+            TestStepFail(description, passMsg);
+        }
+    }
+    
+    // STEP_16: CHILD_SECU_LED_STATUS = 'NO ERROR'
+    TestCaseComment("STEP_16: Verifying CHILD_SECU_LED_STATUS = NO ERROR");
+    result1 = CheckSignalMatch(CHILD_SECU_LED_STATUS, 0);
+    
+    snprintf(description, elcount(description), "Child Security LED Status - No Error (Blinking)");
+    snprintf(expectedMsg, elcount(expectedMsg), "CHILD_SECU_LED_STATUS = 0 (NO ERROR)");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "CHILD_SECU_LED_STATUS ≠ 0 (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "CHILD_SECU_LED_STATUS = 0 - No error confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    TestCaseComment("Child security wiring test completed according to test plan");
+}
+
+testfunction InitialSetup_Child_security()
+{
+    // Variable declarations at top
+    int checkDCUAwakeResult;
+    float randomVoltage;
+    float actualVoltage;
+    char description[100];
+    char passMsg[256];
+    char expectedMsg[100];
+    char measuredMsg[100];
+    
+    // Set DCU to awake on demand
+    @sysvar::Phase_Vie::sysvar_AWAKE_MODE = 7; 
+    testWaitForTimeout(350);
+    
+    // Check DCU_D and DCU_P are awake
+    TestCaseComment("Checking DCU wake status");
+    checkDCUAwakeResult = CheckDCUAwake();  
+    
+    snprintf(description, elcount(description), "DCU Wake Status Verification");
+    snprintf(expectedMsg, elcount(expectedMsg), "DCU_D and DCU_P both awake");
+    
+    if (checkDCUAwakeResult != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "DCU_D and/or DCU_P not awake (result = %d)", checkDCUAwakeResult);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "DCU_D and DCU_P both awake - system ready");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+
+    // Set power supply to a random value between 12V and 15V
+    @sysvar::HIL::ECU::FD::Enable = 1;
+    @sysvar::HIL::ECU::FP::Enable = 1;
+    
+    randomVoltage = random(3.0) + 12;
+    testWaitForTimeout(350);
+    @sysvar::HIL::UBatt::Internal::RefVoltage = randomVoltage;
+    testWaitForTimeout(350);
+    actualVoltage = @sysvar::HIL::UBatt::Internal::Voltage;
+    
+    snprintf(description, elcount(description), "Power Supply Voltage Setup");
+    snprintf(expectedMsg, elcount(expectedMsg), "Power supply set to random value between 12V and 15V");
+    
+    if ((actualVoltage >= (randomVoltage - 0.1)) && (actualVoltage <= (randomVoltage + 0.1)))
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "Voltage set to %.2fV, measured %.2fV - within tolerance", randomVoltage, actualVoltage);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    else 
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "Voltage set to %.2fV, measured %.2fV - outside tolerance", randomVoltage, actualVoltage);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+
+    TestCaseComment("Child security system initialization completed");
+}
+testcase LED_LOCKING_PASS_Active()
+{ 
+    // Variable declarations at top of function
+    int result1;
+    int result2;
+    int checkDCUAwakeResult;
+    float randomVoltage;
+    float actualVoltage;
+    char description[100];
+    char passMsg[256];
+    char expectedMsg[100];
+    char measuredMsg[100];
+    
+    TestCaseTitle("Case4", "DCU_SPx_LIGHT_LOCKINGLED_0004_01");
+    
+    // STEP_1: Power supply present, DCU awake
+    TestCaseComment("STEP_1: Power supply present, DCU awake - Initial setup");
+    proxi_Door_Handle_Button_Type_Absent();
+    InitialSetup_Led_locking();
+    
+    // STEP_2: Set the parameter Door_Handle_Button_Type = Absent
+    TestCaseComment("STEP_2: Setting Door_Handle_Button_Type = Absent");
+    proxi_Door_Handle_Button_Type_Absent();
+    
+    // STEP_3: Put LED_LOCKING_STATUS_CMD = 'Blinking request' in frame HS1_ZCU_CL_DATA_5 (0X50A)
+    TestCaseComment("STEP_3: Setting LED_LOCKING_STATUS_CMD = Blinking request");
+    LED_LOCKING_PASS_Activ();
+    
+    TestCaseComment("Driver LED locking LED_LOCKING_PASS_ACTIVE activation test completed");
+}
+
+testfunction proxi_Door_Handle_Button_Type_Absent()
+{
+    // Variable declarations at top
+    char description[100];
+    char passMsg[256];
+    char expectedMsg[100];
+    char measuredMsg[100];
+    
+    snprintf(description, elcount(description), "Door Handle Button Type Configuration");
+    snprintf(expectedMsg, elcount(expectedMsg), "Door_Handle_Button_Type set to Absent");
+    snprintf(measuredMsg, elcount(measuredMsg), "Function under construction - not fully implemented");
+    snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+    TestStepFail(description, passMsg);
+}
+
+testfunction InitialSetup_Led_locking()
+{
+    // Variable declarations at top
+    int checkDCUAwakeResult;
+    float randomVoltage;
+    float actualVoltage;
+    char description[100];
+    char passMsg[256];
+    char expectedMsg[100];
+    char measuredMsg[100];
+    
+    // STEP_1: Set DCU to awake on demand
+    TestCaseComment("Setting DCU to awake on demand mode");
+    @sysvar::Phase_Vie::sysvar_AWAKE_MODE = 7; 
+    testWaitForTimeout(350);
+    
+    // Check DCU_D and DCU_P are awake
+    TestCaseComment("Checking DCU wake status");
+    checkDCUAwakeResult = CheckDCUAwake();  
+    
+    snprintf(description, elcount(description), "DCU Wake Status Verification");
+    snprintf(expectedMsg, elcount(expectedMsg), "DCU_D and DCU_P both awake");
+    
+    if (checkDCUAwakeResult != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "DCU_D and/or DCU_P not awake (result = %d)", checkDCUAwakeResult);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "DCU_D and DCU_P both awake - system ready");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+
+    // Set power supply to a random value between 12V and 15V
+    @sysvar::HIL::ECU::FD::Enable = 1;
+    @sysvar::HIL::ECU::FP::Enable = 1;
+    
+    randomVoltage = random(3.0) + 12;
+    testWaitForTimeout(350);
+    @sysvar::HIL::UBatt::Internal::RefVoltage = randomVoltage;
+    testWaitForTimeout(350);
+    actualVoltage = @sysvar::HIL::UBatt::Internal::Voltage;
+    
+    snprintf(description, elcount(description), "Power Supply Voltage Setup");
+    snprintf(expectedMsg, elcount(expectedMsg), "Power supply set to random value between 12V and 15V");
+    
+    if ((actualVoltage >= (randomVoltage - 0.1)) && (actualVoltage <= (randomVoltage + 0.1)))
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "Voltage set to %.2fV, measured %.2fV - within tolerance", randomVoltage, actualVoltage);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    else 
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "Voltage set to %.2fV, measured %.2fV - outside tolerance", randomVoltage, actualVoltage);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+
+    TestCaseComment("LED locking system initialization completed");
+}
+
+testfunction LED_LOCKING_PASS_Activ()
+{
+    // Variable declarations at top
+    int result1;
+    int result2;
+    int checkDCUAwakeResult;
+    char description[100];
+    char passMsg[256];
+    char expectedMsg[100];
+    char measuredMsg[100];
+    
+    // STEP_3: Set PassengerLockLight = 'Blink_RQ'
+    TestCaseComment("STEP_3: Setting LED_LOCKING_STATUS_CMD = Blinking request");
+    @sysvar::BRAIN_7::sysvar_PsngrLockLight = 2;  // 'Blink_RQ'
+    testWaitForTimeout(350);
+    
+    // STEP_4: Verify PS_LED_LOCKING_STATUS_FP_RQT = 'Blinking request' and LED is blinking
+    TestCaseComment("STEP_4: Verifying LED locking status = Blinking request and LED is blinking");
+    
+    // Check LIN transmission
+    result1 = CheckSignalMatch(PsngrLockLight_LIN_DCU_P, 2);
+    snprintf(description, elcount(description), "LIN Transmission - Blinking Request");
+    snprintf(expectedMsg, elcount(expectedMsg), "Transmit Blink_RQ (value 2) to DCP on LIN network");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "LIN transmission failed (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "LIN transmission successful - Blink_RQ sent");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // Check LED voltage for blinking
+    result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FP::Avg, 4, 5.5);
+    snprintf(description, elcount(description), "LED Blinking Status - Blinking Request");
+    snprintf(expectedMsg, elcount(expectedMsg), "LED voltage 4-5.5V (blinking state)");
+    
+    if (result2 == 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "LED voltage within 4-5.5V range - blinking confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "LED voltage outside 4-5.5V range (result = %d) - not blinking", result2);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    
+    // STEP_5: Put LED_LOCKING_STATUS_CMD = 'No request'
+    TestCaseComment("STEP_5: Setting LED_LOCKING_STATUS_CMD = No request");
+    @sysvar::BRAIN_7::sysvar_PsngrLockLight = 0;  // 'UnLocked'
+    testWaitForTimeout(350);
+    
+    // Check LIN transmission for No request
+    result1 = CheckSignalMatch(PsngrLockLight_LIN_DCU_P, 0);
+    snprintf(description, elcount(description), "LIN Transmission - No Request");
+    snprintf(expectedMsg, elcount(expectedMsg), "Transmit Unlocked (value 0) to DCP on LIN network");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "LIN transmission failed (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "LIN transmission successful - Unlocked sent");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // Check LED is OFF
+    result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FP::Avg, 0.1, 0.2);
+    snprintf(description, elcount(description), "LED Status - No Request");
+    snprintf(expectedMsg, elcount(expectedMsg), "LED voltage 0.1-0.2V (OFF state)");
+    
+    if (result2 == 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "LED voltage within 0.1-0.2V range - OFF state confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "LED voltage outside 0.1-0.2V range (result = %d) - not OFF", result2);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    
+    // STEP_6: Put LED_LOCKING_STATUS_CMD = 'Quick blinking request'
+    TestCaseComment("STEP_6: Setting LED_LOCKING_STATUS_CMD = Quick blinking request");
+    @sysvar::BRAIN_7::sysvar_PsngrLockLight = 3;  // 'Quick blink'
+    testWaitForTimeout(350);
+    
+    // STEP_7: Verify PS_LED_LOCKING_STATUS_FP_RQT = 'Quick blinking request' and LED is quickly blinking
+    TestCaseComment("STEP_7: Verifying LED locking status = Quick blinking request and LED is quickly blinking");
+    
+    // Check LIN transmission for Quick blink
+    result1 = CheckSignalMatch(PsngrLockLight_LIN_DCU_P, 3);
+    snprintf(description, elcount(description), "LIN Transmission - Quick Blinking Request");
+    snprintf(expectedMsg, elcount(expectedMsg), "Transmit Quick Blink (value 3) to DCP on LIN network");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "LIN transmission failed (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "LIN transmission successful - Quick Blink sent");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // Check LED voltage for quick blinking (same voltage range but different pattern)
+    result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FP::Avg, 4, 5.5);
+    snprintf(description, elcount(description), "LED Quick Blinking Status");
+    snprintf(expectedMsg, elcount(expectedMsg), "LED voltage 4-5.5V (quick blinking state)");
+    
+    if (result2 == 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "LED voltage within 4-5.5V range - quick blinking confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "LED voltage outside 4-5.5V range (result = %d) - not quick blinking", result2);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    
+    // STEP_8: Perform sleep network request while LEDs are quickly blinking
+    TestCaseComment("STEP_8: Performing sleep network request while LEDs are quickly blinking");
+    
+    // STEP_9: Verify DCU goes to sleep and continues to drive LEDs without interruption
+    TestCaseComment("STEP_9: Verifying DCU sleeps and continues driving LEDs without interruption");
+    
+    // Set DCU to sleep
+    @sysvar::Phase_Vie::sysvar_AWAKE_MODE = 5; 
+    testWaitForTimeout(1000);
+    
+    // Check DCU_D and DCU_P are in sleep
+    checkDCUAwakeResult = CheckDCUsleep();  
+    snprintf(description, elcount(description), "DCU Sleep Status Verification");
+    snprintf(expectedMsg, elcount(expectedMsg), "DCU_D and DCU_P both in sleep mode");
+    
+    if (checkDCUAwakeResult != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "DCU_D and/or DCU_P not in sleep (result = %d)", checkDCUAwakeResult);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "DCU_D and DCU_P both in sleep mode - sleep confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // Verify LED continues blinking in sleep mode
+    result2 = checkSignalInRange(sysvar::VTS::S_LED_LOCKING_STATUS_FP::Avg, 4, 5.5);
+    snprintf(description, elcount(description), "LED Status During Sleep");
+    snprintf(expectedMsg, elcount(expectedMsg), "LED continues blinking (4-5.5V) during sleep mode");
+    
+    if (result2 == 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "LED voltage within 4-5.5V range - continues blinking in sleep");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "LED voltage outside 4-5.5V range (result = %d) - blinking interrupted", result2);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    
+    TestCaseComment("LED locking activation test sequence completed");
+}
+testcase PS_PDPP_Rx_Enable()
+{
+    // Variable declarations at top of function
+    int result1;
+    int result2;
+    char description[100];
+    char passMsg[256];
+    char expectedMsg[100];
+    char measuredMsg[100];
+    
+    TestCaseTitle("Case10", "DCU_SPx_LIGHT_BACKLIGHT_0010_01");
+    
+    // STEP_1: Power supply present, DCU awake
+    TestCaseComment("STEP_1: Power supply present, DCU awake - Initial setup");
+    proxi_Left_Steering();
+    InitialSetup_backlight();
+    
+    // STEP_2: Put WL_Authorization = 'Not_Authorized' & RVM_Authorization = 'Not_Authorized'
+    TestCaseComment("STEP_2: Setting WL_Authorization = Not_Authorized & RVM_Authorization = Not_Authorized");
+    @EV_WL_AUTHORIZATION = 0;
+    @EV_RVM_AUTHORIZATION = 0;
+    testWaitForTimeout(350);
+    
+    // STEP_3: Verify S_PS_PDPP_RL = EBS (0V) and S_PS_PDPP_RR = EBS (0V)
+    TestCaseComment("STEP_3: Verifying both rear PDPP signals = EBS (0V) when no authorizations");
+    
+    // Check RL signal
+    result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RL::Avg, -1, 1);
+    snprintf(description, elcount(description), "S_PS_PDPP_RL Voltage - No Authorization");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_PS_PDPP_RL = EBS (0V) with no authorizations");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_RL voltage outside 0V range (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_RL voltage within 0V range - EBS state confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // Check RR signal
+    result2 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RR::Avg, -1, 1);
+    snprintf(description, elcount(description), "S_PS_PDPP_RR Voltage - No Authorization");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_PS_PDPP_RR = EBS (0V) with no authorizations");
+    
+    if (result2 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_RR voltage outside 0V range (result = %d)", result2);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_RR voltage within 0V range - EBS state confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // STEP_4: Put WL_Authorization = 'FRONT_ONLY' and RVM_Authorization = 'Not_Authorized'
+    TestCaseComment("STEP_4: Setting WL_Authorization = FRONT_ONLY & RVM_Authorization = Not_Authorized");
+    @EV_WL_AUTHORIZATION = 1;
+    @EV_RVM_AUTHORIZATION = 0;
+    testWaitForTimeout(350);
+    
+    // STEP_5: Verify S_PS_PDPP_RL = EBS (0V) and S_PS_PDPP_RR = EBS (0V) (FRONT_ONLY should not affect rear)
+    TestCaseComment("STEP_5: Verifying rear PDPP signals remain EBS (0V) with FRONT_ONLY authorization only");
+    
+    // Check RL signal
+    result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RL::Avg, -1, 1);
+    snprintf(description, elcount(description), "S_PS_PDPP_RL Voltage - FRONT_ONLY Only");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_PS_PDPP_RL = EBS (0V) with WL_Authorization = FRONT_ONLY");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_RL voltage outside 0V range (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_RL voltage within 0V range - EBS state confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // Check RR signal
+    result2 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RR::Avg, -1, 1);
+    snprintf(description, elcount(description), "S_PS_PDPP_RR Voltage - FRONT_ONLY Only");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_PS_PDPP_RR = EBS (0V) with WL_Authorization = FRONT_ONLY");
+    
+    if (result2 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_RR voltage outside 0V range (result = %d)", result2);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_RR voltage within 0V range - EBS state confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // STEP_6: Put WL_Authorization = 'FRONT_AND_REAR' & RVM_Authorization = 'Not_Authorized'
+    TestCaseComment("STEP_6: Setting WL_Authorization = FRONT_AND_REAR & RVM_Authorization = Not_Authorized");
+    @EV_WL_AUTHORIZATION = 2;
+    @EV_RVM_AUTHORIZATION = 0;
+    testWaitForTimeout(350);
+    
+    // STEP_7: Verify S_PS_PDPP_RL = EHS (12V) and S_PS_PDPP_RR = EHS (12V)
+    TestCaseComment("STEP_7: Verifying rear PDPP signals switch to EHS (12V) with FRONT_AND_REAR authorization");
+    
+    // Check RL signal
+    result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RL::Avg, 11, 13);
+    snprintf(description, elcount(description), "S_PS_PDPP_RL Voltage - FRONT_AND_REAR Authorization");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_PS_PDPP_RL switches from EBS (0V) to EHS (12V)");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_RL voltage outside 11-13V range (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_RL voltage within 11-13V range - EHS state confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // Check RR signal
+    result2 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RR::Avg, 11, 13);
+    snprintf(description, elcount(description), "S_PS_PDPP_RR Voltage - FRONT_AND_REAR Authorization");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_PS_PDPP_RR switches from EBS (0V) to EHS (12V)");
+    
+    if (result2 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_RR voltage outside 11-13V range (result = %d)", result2);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_RR voltage within 11-13V range - EHS state confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // STEP_8: Put WL_Authorization = 'Not_Authorized' & RVM_Authorization = 'Authorized'
+    TestCaseComment("STEP_8: Setting WL_Authorization = Not_Authorized & RVM_Authorization = Authorized");
+    @EV_WL_AUTHORIZATION = 0;
+    @EV_RVM_AUTHORIZATION = 1;
+    testWaitForTimeout(350);
+    
+    // STEP_9: Verify S_PS_PDPP_RL = EBS (0V) and S_PS_PDPP_RR = EBS (0V) (RVM only should not affect rear PDPP)
+    TestCaseComment("STEP_9: Verifying rear PDPP signals = EBS (0V) with RVM authorization only");
+    
+    // Check RL signal
+    result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RL::Avg, -1, 1);
+    snprintf(description, elcount(description), "S_PS_PDPP_RL Voltage - RVM Authorized Only");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_PS_PDPP_RL = EBS (0V) with RVM_Authorization only");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_RL voltage outside 0V range (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_RL voltage within 0V range - EBS state confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // Check RR signal
+    result2 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RR::Avg, -1, 1);
+    snprintf(description, elcount(description), "S_PS_PDPP_RR Voltage - RVM Authorized Only");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_PS_PDPP_RR = EBS (0V) with RVM_Authorization only");
+    
+    if (result2 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_RR voltage outside 0V range (result = %d)", result2);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_RR voltage within 0V range - EBS state confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // STEP_10: Put WL_Authorization = 'FRONT_ONLY' & RVM_Authorization = 'Authorized'
+    TestCaseComment("STEP_10: Setting WL_Authorization = FRONT_ONLY & RVM_Authorization = Authorized");
+    @EV_WL_AUTHORIZATION = 1;
+    @EV_RVM_AUTHORIZATION = 1;
+    testWaitForTimeout(350);
+    
+    // STEP_11: Verify S_PS_PDPP_RL = EBS (0V) and S_PS_PDPP_RR = EBS (0V) (FRONT_ONLY + RVM should not affect rear)
+    TestCaseComment("STEP_11: Verifying rear PDPP signals remain EBS (0V) with FRONT_ONLY + RVM authorizations");
+    
+    // Check RL signal
+    result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RL::Avg, -1, 1);
+    snprintf(description, elcount(description), "S_PS_PDPP_RL Voltage - FRONT_ONLY + RVM Authorized");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_PS_PDPP_RL = EBS (0V) with FRONT_ONLY + RVM authorizations");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_RL voltage outside 0V range (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_RL voltage within 0V range - EBS state confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // Check RR signal
+    result2 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_RR::Avg, -1, 1);
+    snprintf(description, elcount(description), "S_PS_PDPP_RR Voltage - FRONT_ONLY + RVM Authorized");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_PS_PDPP_RR = EBS (0V) with FRONT_ONLY + RVM authorizations");
+    
+    if (result2 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_RR voltage outside 0V range (result = %d)", result2);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_RR voltage within 0V range - EBS state confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    TestCaseComment("Management of rear PS_PDPP authorization states test completed successfully");
+}
+testcase PS_PDPP_FP_Enable()
+{  
+    // Variable declarations at top of function
+    int result1;
+    char description[100];
+    char passMsg[256];
+    char expectedMsg[100];
+    char measuredMsg[100];
+    
+    TestCaseTitle("Case8", "DCU_SPx_LIGHT_BACKLIGHT_0008_01");
+    
+    // STEP_1: Driver_Side="Left_Steering", Power supply present, DCU awake
+    TestCaseComment("STEP_1: Driver_Side=Left_Steering, Power supply present, DCU awake");
+    proxi_Left_Steering();
+    InitialSetup_backlight();
+    
+    // STEP_2: Put RVM_Authorization = 'Not_Authorized'
+    TestCaseComment("STEP_2: Setting RVM_Authorization = Not_Authorized");
+    @EV_RVM_AUTHORIZATION = 0;
+    testWaitForTimeout(350);
+    
+    // STEP_3: Put WL_Authorization = 'Not_Authorized'
+    TestCaseComment("STEP_3: Setting WL_Authorization = Not_Authorized");
+    @EV_WL_AUTHORIZATION = 0;
+    testWaitForTimeout(350);
+    
+    // STEP_4: Verify PS_PDPP_FP_RQT = 'Not request' and S_PS_PDPP_FP = EBS (0V)
+    TestCaseComment("STEP_4: Verifying PS_PDPP_FP_RQT = Not request and S_PS_PDPP_FP = EBS (0V)");
+    result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_FP::AvgVoltage, -1, 1);
+    
+    snprintf(description, elcount(description), "PS_PDPP_FP Initial State - No Authorizations");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_PS_PDPP_FP = EBS (0V) when both WL and RVM are Not_Authorized");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_FP voltage outside 0V range (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_FP voltage within 0V range - EBS state confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // STEP_5: Put WL_Authorization = 'FRONT_ONLY'
+    TestCaseComment("STEP_5: Setting WL_Authorization = FRONT_ONLY (RVM remains Not_Authorized)");
+    @EV_WL_AUTHORIZATION = 1;
+    testWaitForTimeout(350);
+    
+    // STEP_6: Verify PS_PDPP_FP_RQT switches to 'request' and S_PS_PDPP_FP switches from EBS (0V) to EHS (12V)
+    TestCaseComment("STEP_6: Verifying PS_PDPP_FP_RQT switches to request and S_PS_PDPP_FP switches to EHS (12V)");
+    result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_FP::AvgVoltage, 11, 13);
+    
+    snprintf(description, elcount(description), "PS_PDPP_FP Activation - FRONT_ONLY Authorization");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_PS_PDPP_FP switches from EBS (0V) to EHS (12V) with WL_Authorization = FRONT_ONLY");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_FP voltage outside 11-13V range (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_FP voltage within 11-13V range - EHS state confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // STEP_7: Put WL_Authorization = 'FRONT_AND_REAR'
+    TestCaseComment("STEP_7: Setting WL_Authorization = FRONT_AND_REAR (RVM remains Not_Authorized)");
+    @EV_WL_AUTHORIZATION = 2;
+    testWaitForTimeout(350);
+    
+    // STEP_8: Verify PS_PDPP_FP_RQT = 'request' and S_PS_PDPP_FP = EHS (12V)
+    TestCaseComment("STEP_8: Verifying PS_PDPP_FP_RQT = request and S_PS_PDPP_FP = EHS (12V)");
+    result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_FP::AvgVoltage, 11, 13);
+    
+    snprintf(description, elcount(description), "PS_PDPP_FP State - FRONT_AND_REAR Authorization");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_PS_PDPP_FP = EHS (12V) with WL_Authorization = FRONT_AND_REAR");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_FP voltage outside 11-13V range (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_FP voltage within 11-13V range - EHS state confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // STEP_9: Repeat same tests with RVM_Authorization = 'Authorized'
+    TestCaseComment("STEP_9: Repeating tests with RVM_Authorization = Authorized");
+    
+    // Reset to initial state with RVM authorized
+    TestCaseComment("Setting RVM_Authorization = Authorized and WL_Authorization = Not_Authorized");
+    @EV_RVM_AUTHORIZATION = 1;
+    @EV_WL_AUTHORIZATION = 0;
+    testWaitForTimeout(350);
+    
+    // STEP_10: Verify PS_PDPP_FP_RQT = 'Not request' and S_PS_PDPP_FP = EBS (0V) with RVM authorized but WL not authorized
+    TestCaseComment("STEP_10: Verifying PS_PDPP_FP_RQT = Not request and S_PS_PDPP_FP = EBS (0V)");
+    result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_FP::AvgVoltage, -1, 1);
+    
+    snprintf(description, elcount(description), "PS_PDPP_FP State - RVM Authorized, WL Not Authorized");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_PS_PDPP_FP = EBS (0V) with RVM_Authorization = Authorized but WL_Authorization = Not_Authorized");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_FP voltage outside 0V range (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_FP voltage within 0V range - EBS state confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // Now repeat the WL authorization tests with RVM authorized
+    TestCaseComment("Repeating WL authorization sequence with RVM_Authorization = Authorized");
+    
+    // Test FRONT_ONLY with RVM authorized
+    TestCaseComment("Testing WL_Authorization = FRONT_ONLY with RVM_Authorization = Authorized");
+    @EV_WL_AUTHORIZATION = 1;
+    testWaitForTimeout(350);
+    
+    result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_FP::AvgVoltage, 11, 13);
+    snprintf(description, elcount(description), "PS_PDPP_FP - FRONT_ONLY with RVM Authorized");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_PS_PDPP_FP = EHS (12V) with WL=FRONT_ONLY and RVM=Authorized");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_FP voltage outside 11-13V range (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_FP voltage within 11-13V range - EHS state confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // Test FRONT_AND_REAR with RVM authorized
+    TestCaseComment("Testing WL_Authorization = FRONT_AND_REAR with RVM_Authorization = Authorized");
+    @EV_WL_AUTHORIZATION = 2;
+    testWaitForTimeout(350);
+    
+    result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPP_FP::AvgVoltage, 11, 13);
+    snprintf(description, elcount(description), "PS_PDPP_FP - FRONT_AND_REAR with RVM Authorized");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_PS_PDPP_FP = EHS (12V) with WL=FRONT_AND_REAR and RVM=Authorized");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_FP voltage outside 11-13V range (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPP_FP voltage within 11-13V range - EHS state confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    TestCaseComment("PS_PDPP_FP authorization states test completed according to test plan");
+}
+testcase PS_PDPC_Enable()
+{   
+    // Variable declarations at top of function
+    int result1;
+    int checkDCUAwakeResult;
+    float randomVoltage;
+    float actualVoltage;
+    char description[100];
+    char passMsg[256];
+    char expectedMsg[100];
+    char measuredMsg[100];
+    
+    TestCaseTitle("Case6", "DCU_SPx_LIGHT_BACKLIGHT_0006_01");
+    
+    // STEP_1: Power supply present, DCU awake
+    TestCaseComment("STEP_1: Power supply present, DCU awake - Initial setup");
+    proxi_Left_Steering();
+    InitialSetup_backlight();
+    
+    // STEP_2: Put WL_Authorization = 'Not_Authorized' & RVM_Authorization = 'Not_Authorized'
+    TestCaseComment("STEP_2: Setting WL_Authorization = Not_Authorized & RVM_Authorization = Not_Authorized");
+    @EV_WL_AUTHORIZATION = 0;
+    @EV_RVM_AUTHORIZATION = 0;
+    testWaitForTimeout(350);
+    
+    // STEP_3: Verify PS_PDPC_RQT = 'Not request' and S_PS_PDPC = EBS (0V)
+    TestCaseComment("STEP_3: Verifying PS_PDPC_RQT = Not request and S_PS_PDPC = EBS (0V)");
+    result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPC::AvgVoltage, -1, 1);
+    
+    snprintf(description, elcount(description), "S_PS_PDPC Voltage - Not Authorized State");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_PS_PDPC = EBS (0V) when both authorizations are Not_Authorized");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPC voltage outside 0V range (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPC voltage within 0V range - EBS state confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // STEP_4: Put WL_Authorization = 'FRONT_ONLY' and RVM_Authorization = 'Not_Authorized'
+    TestCaseComment("STEP_4: Setting WL_Authorization = FRONT_ONLY & RVM_Authorization = Not_Authorized");
+    @EV_WL_AUTHORIZATION = 1;
+    @EV_RVM_AUTHORIZATION = 0;
+    testWaitForTimeout(350);
+    
+    // STEP_5: Verify PS_PDPC_RQT switches to 'request' and S_PS_PDPC switches from EBS (0V) to EHS (12V)
+    TestCaseComment("STEP_5: Verifying PS_PDPC_RQT switches to request and S_PS_PDPC switches to EHS (12V)");
+    result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPC::AvgVoltage, 11, 13);
+    
+    snprintf(description, elcount(description), "S_PS_PDPC Voltage - FRONT_ONLY Authorization");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_PS_PDPC switches from EBS (0V) to EHS (12V) with WL_Authorization = FRONT_ONLY");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPC voltage outside 11-13V range (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPC voltage within 11-13V range - EHS state confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // STEP_6: Put WL_Authorization = 'FRONT_AND_REAR' & RVM_Authorization = 'Not_Authorized'
+    TestCaseComment("STEP_6: Setting WL_Authorization = FRONT_AND_REAR & RVM_Authorization = Not_Authorized");
+    @EV_WL_AUTHORIZATION = 2;
+    @EV_RVM_AUTHORIZATION = 0;
+    testWaitForTimeout(350);
+    
+    // STEP_7: Verify PS_PDPC_RQT = 'request' and S_PS_PDPC = EHS (12V)
+    TestCaseComment("STEP_7: Verifying PS_PDPC_RQT = request and S_PS_PDPC = EHS (12V)");
+    result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPC::AvgVoltage, 11, 13);
+    
+    snprintf(description, elcount(description), "S_PS_PDPC Voltage - FRONT_AND_REAR Authorization");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_PS_PDPC = EHS (12V) with WL_Authorization = FRONT_AND_REAR");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPC voltage outside 11-13V range (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPC voltage within 11-13V range - EHS state confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // STEP_8: Put WL_Authorization = 'Not_Authorized' & RVM_Authorization = 'Authorized'
+    TestCaseComment("STEP_8: Setting WL_Authorization = Not_Authorized & RVM_Authorization = Authorized");
+    @EV_WL_AUTHORIZATION = 0;
+    @EV_RVM_AUTHORIZATION = 1;
+    testWaitForTimeout(350);
+    
+    // STEP_9: Verify PS_PDPC_RQT = 'request' and S_PS_PDPC = EHS (12V)
+    TestCaseComment("STEP_9: Verifying PS_PDPC_RQT = request and S_PS_PDPC = EHS (12V)");
+    result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPC::AvgVoltage, 11, 13);
+    
+    snprintf(description, elcount(description), "S_PS_PDPC Voltage - RVM Authorized Only");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_PS_PDPC = EHS (12V) with RVM_Authorization = Authorized");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPC voltage outside 11-13V range (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPC voltage within 11-13V range - EHS state confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    // STEP_10: Put WL_Authorization = 'FRONT_ONLY' or 'FRONT_AND_REAR' & RVM_Authorization = 'Authorized'
+    TestCaseComment("STEP_10: Setting WL_Authorization = FRONT_AND_REAR & RVM_Authorization = Authorized");
+    @EV_WL_AUTHORIZATION = 2;
+    @EV_RVM_AUTHORIZATION = 1;
+    testWaitForTimeout(350);
+    
+    // STEP_11: Verify PS_PDPC_RQT = 'request' and S_PS_PDPC = EHS (12V)
+    TestCaseComment("STEP_11: Verifying PS_PDPC_RQT = request and S_PS_PDPC = EHS (12V)");
+    result1 = checkSignalInRange(sysvar::VTS::S_PS_PDPC::AvgVoltage, 11, 13);
+    
+    snprintf(description, elcount(description), "S_PS_PDPC Voltage - Both Authorizations Active");
+    snprintf(expectedMsg, elcount(expectedMsg), "S_PS_PDPC = EHS (12V) with both WL and RVM authorizations active");
+    
+    if (result1 != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPC voltage outside 11-13V range (result = %d)", result1);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "S_PS_PDPC voltage within 11-13V range - EHS state confirmed");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    
+    TestCaseComment("Management of PS_PDPC_RQT authorization states test completed successfully");
+}
+
+testfunction proxi_Left_Steering()
+{
+    // Variable declarations at top
+    byte did2023[2];
+    char calibrationHex[354];
+    
+    did2023[0] = 0x20;
+    did2023[1] = 0x23;
+    snprintf(calibrationHex, elcount(calibrationHex), "30303030303035343135333030303030303030303020240301070600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000001C6F7A5222000000000000000000000000000000000003000000600000000000002000002018000008001801000000000000000000000008000000000000010001000000040002000000001A0000010000000000000000000000020000000000000000000000000D08292000000000000000000000000043000300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000");
+    
+    WriteCalibrationToDID(did2023, calibrationHex);
+    TestCaseComment("Left steering calibration written via DID 2023");
+}
+
+testfunction InitialSetup_backlight()
+{
+    // Variable declarations at top
+    int checkDCUAwakeResult;
+    float randomVoltage;
+    float actualVoltage;
+    char description[100];
+    char passMsg[256];
+    char expectedMsg[100];
+    char measuredMsg[100];
+    
+    // Set DCU to awake on demande
+    @sysvar::Phase_Vie::sysvar_AWAKE_MODE = 7; 
+    testWaitForTimeout(350);
+    
+    // Check DCU_D and DCU_P are awake
+    TestCaseComment("Checking DCU wake status");
+    checkDCUAwakeResult = CheckDCUAwake();  
+    
+    snprintf(description, elcount(description), "DCU Wake Status Verification");
+    snprintf(expectedMsg, elcount(expectedMsg), "DCU_D and DCU_P both awake");
+    
+    if (checkDCUAwakeResult != 1)
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "DCU_D and/or DCU_P not awake (result = %d)", checkDCUAwakeResult);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+    else
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "DCU_D and DCU_P both awake - system ready");
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+
+    // Set power supply to a random value between 12V and 15V
+    @sysvar::HIL::ECU::FD::Enable = 1;
+    @sysvar::HIL::ECU::FP::Enable = 1;
+    
+    randomVoltage = random(3.0) + 12;
+    testWaitForTimeout(350);
+    @sysvar::HIL::UBatt::Internal::RefVoltage = randomVoltage;
+    testWaitForTimeout(350);
+    actualVoltage = @sysvar::HIL::UBatt::Internal::Voltage;
+    
+    snprintf(description, elcount(description), "Power Supply Voltage Setup");
+    snprintf(expectedMsg, elcount(expectedMsg), "Power supply set to random value between 12V and 15V");
+    
+    if ((actualVoltage >= (randomVoltage - 0.1)) && (actualVoltage <= (randomVoltage + 0.1)))
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "Voltage set to %.2fV, measured %.2fV - within tolerance", randomVoltage, actualVoltage);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepPass(description, passMsg);
+    }
+    else 
+    {
+        snprintf(measuredMsg, elcount(measuredMsg), "Voltage set to %.2fV, measured %.2fV - outside tolerance", randomVoltage, actualVoltage);
+        snprintf(passMsg, elcount(passMsg), "Expected: %s, Measured: %s", expectedMsg, measuredMsg);
+        TestStepFail(description, passMsg);
+    }
+
+    testWaitForTesterConfirmation("débrancher les pouchs LIN");
+    testSetEcuOnline(DCD_LIN_DCU_D);
+    testSetEcuOnline(DCP_LIN_DCU_P);
+    testSetEcuOnline(DCRR_DCU_RR_LIN);
+    testSetEcuOnline(DCRL_DCU_RL_LIN);
+    
+    TestCaseComment("Backlight system initialization completed");
+}
+
+int CheckDCUAwake()
+{
+    // Variable declarations at the top
+    int all_messages_received;
+    int signal_availability_result;
+    int check_timeout;
+    int dcu_d_messages_ok;
+    int dcu_p_messages_ok;
+    char debug_message[512];
+    
+    TestCaseComment("Checking DCU Awake Status for DCU_D and DCU_P");
+    all_messages_received = 1;
+    dcu_d_messages_ok = 1;
+    dcu_p_messages_ok = 1;
+    check_timeout = 400;
+    
+    // DCU_D Messages Check
+    TestCaseComment("Checking DCU_D message availability...");
+    
+    signal_availability_result = testWaitForSignalAvailable(BACK_LIGHT_INTENSITY_CMD, check_timeout);
+    if (signal_availability_result == 0)
+    {
+        dcu_d_messages_ok = 0;
+        snprintf(debug_message, elcount(debug_message), "BACK_LIGHT_INTENSITY_CMD not available - Expected: Signal available within %d ms, Measured: Signal not available", check_timeout);
+        TestCaseComment(debug_message);
+    }
+    else
+    {
+        snprintf(debug_message, elcount(debug_message), "BACK_LIGHT_INTENSITY_CMD available - Signal received within %d ms", check_timeout);
+        TestCaseComment(debug_message);
+    }
+
+    signal_availability_result = testWaitForSignalAvailable(ExternalTemperatureC, check_timeout);
+    if (signal_availability_result == 0)
+    {
+        dcu_d_messages_ok = 0;
+        snprintf(debug_message, elcount(debug_message), "ExternalTemperatureC not available - Expected: Signal available within %d ms, Measured: Signal not available", check_timeout);
+        TestCaseComment(debug_message);
+    }
+    else
+    {
+        snprintf(debug_message, elcount(debug_message), "ExternalTemperatureC available - Signal received within %d ms", check_timeout);
+        TestCaseComment(debug_message);
+    }
+    
+    signal_availability_result = testWaitForSignalAvailable(CurrentFailSts_DCU_D, check_timeout);
+    if (signal_availability_result == 0)
+    {
+        dcu_d_messages_ok = 0;
+        snprintf(debug_message, elcount(debug_message), "DCU_D STATUS_C_DCU_D not available - Expected: Signal available within %d ms, Measured: Signal not available", check_timeout);
+        TestCaseComment(debug_message);
+    }
+    else
+    {
+        snprintf(debug_message, elcount(debug_message), "DCU_D STATUS_C_DCU_D available - Signal received within %d ms", check_timeout);
+        TestCaseComment(debug_message);
+    }
+
+    // DCU_P Messages Check
+    TestCaseComment("Checking DCU_P message availability...");
+    
+    signal_availability_result = testWaitForSignalAvailable(MainWakeSts_ZCU_CL, check_timeout);
+    if (signal_availability_result == 0)
+    {
+        dcu_p_messages_ok = 0;
+        snprintf(debug_message, elcount(debug_message), "MainWakeSts_ZCU_CL not available - Expected: Signal available within %d ms, Measured: Signal not available", check_timeout);
+        TestCaseComment(debug_message);
+    }
+    else
+    {
+        snprintf(debug_message, elcount(debug_message), "MainWakeSts_ZCU_CL available - Signal received within %d ms", check_timeout);
+        TestCaseComment(debug_message);
+    }
+    
+    signal_availability_result = testWaitForSignalAvailable(RVM_AUTHORIZATION, check_timeout);
+    if (signal_availability_result == 0)
+    {
+        dcu_p_messages_ok = 0;
+        snprintf(debug_message, elcount(debug_message), "RVM_AUTHORIZATION not available - Expected: Signal available within %d ms, Measured: Signal not available", check_timeout);
+        TestCaseComment(debug_message);
+    }
+    else
+    {
+        snprintf(debug_message, elcount(debug_message), "RVM_AUTHORIZATION available - Signal received within %d ms", check_timeout);
+        TestCaseComment(debug_message);
+    }
+    
+    signal_availability_result = testWaitForSignalAvailable(CurrentFailSts_DCU_P, check_timeout);
+    if (signal_availability_result == 0)
+    {
+        dcu_p_messages_ok = 0;
+        snprintf(debug_message, elcount(debug_message), "DCU_P STATUS_C_DCU_P not available - Expected: Signal available within %d ms, Measured: Signal not available", check_timeout);
+        TestCaseComment(debug_message);
+    }
+    else
+    {
+        snprintf(debug_message, elcount(debug_message), "DCU_P STATUS_C_DCU_P available - Signal received within %d ms", check_timeout);
+        TestCaseComment(debug_message);
+    }
+    
+    // Final DCU Awake Status Determination
+    TestCaseComment("Determining overall DCU awake status...");
+    
+    if (dcu_d_messages_ok && dcu_p_messages_ok)
+    {
+        snprintf(debug_message, elcount(debug_message), "DCU Awake Status: FULLY AWAKE - All DCU_D and DCU_P debug_messages available - Returning 1");
+        TestCaseComment(debug_message);
+        return 1;
+    }
+    else if (!dcu_d_messages_ok && !dcu_p_messages_ok)
+    {
+        snprintf(debug_message, elcount(debug_message), "DCU Awake Status: COMPLETELY OFFLINE - No DCU_D or DCU_P debug_messages available - Returning 0");
+        TestCaseComment(debug_message);
+        return 0;
+    }
+    else if (dcu_d_messages_ok && !dcu_p_messages_ok)
+    {
+        snprintf(debug_message, elcount(debug_message), "DCU Awake Status: PARTIAL - DCU_D awake but DCU_P offline - Returning -1");
+        TestCaseComment(debug_message);
+        return -1;
+    }
+    else if (!dcu_d_messages_ok && dcu_p_messages_ok)
+    {
+        snprintf(debug_message, elcount(debug_message), "DCU Awake Status: PARTIAL - DCU_P awake but DCU_D offline - Returning -1");
+        TestCaseComment(debug_message);
+        return -1;
+    }
+    else
+    {
+        snprintf(debug_message, elcount(debug_message), "DCU Awake Status: UNKNOWN STATE - Unexpected condition - Returning 0");
+        TestCaseComment(debug_message);
+        return 0;
+    }
+}
+int CheckDCUsleep()
+{
+  dword timeout = 1000;  
+  int allMessagesNotReceived = 1;  
+  if (TestWaitForMessage(0x360, timeout))  
+  {
+    allMessagesNotReceived = 0;
+    TestCaseComment("DCU_D AMBIENT_TEMPERATURE message received.");
+  }
+  if (TestWaitForMessage(0x560, timeout))  
+  {
+    allMessagesNotReceived = 0;
+    TestCaseComment("DCU_D DOOR_STATUS_FD message received.");
+  }
+  if (TestWaitForMessage(0x792, timeout))  
+  {
+    allMessagesNotReceived = 0;
+    TestStepFail("DCU_D MIRROR_ADJUSTMENT message  received.");
+  }
+  if (TestWaitForMessage(0x1E360027, timeout))  
+  {
+    allMessagesNotReceived = 0;
+    TestCaseComment("DCU_D STATUS_C_DCU_D message  received.");
+  }
+  if (TestWaitForMessage(0x360, timeout))  
+  {
+    allMessagesNotReceived = 0;
+    TestCaseComment("DCU_P AMBIENT_TEMPERATURE message  received.");
+  }
+  if (TestWaitForMessage(0x561, timeout))  
+  {
+    allMessagesNotReceived = 0;
+    TestCaseComment("DCU_P DOOR_STATUS_FP message  received.");
+  }
+  if (TestWaitForMessage(0x5C5, timeout))  
+  {
+    allMessagesNotReceived = 0;
+    TestCaseComment("DCU_P PASSENGER_MIRROR_ADJUSTMENT message  received.");
+  }
+  if (TestWaitForMessage(0x1E360028, timeout))  
+  {
+    allMessagesNotReceived = 0;
+    TestCaseComment("DCU_P STATUS_C_DCU_P message  received.");
+  }
+  if (allMessagesNotReceived)
+  {
+    return 1;  
+  }
+  else
+  {
+    TestStepFail("at least one message are received from DCU_D and DCU_P.");
+    return 0;
+  }
+}

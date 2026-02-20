@@ -1,0 +1,381 @@
+VERSION ""
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_:
+VAL_TABLE_ VTEV_Autonomous_CMD 3 "Clignotant actifs" 2 "Clignotant gauche actif" 1 "Clignotant droit actif" 0 "Clignotant inactif" ;
+VAL_TABLE_ Vt_ETAT_CPO 1 "OUVERT" 0 "FERME" ;
+VAL_TABLE_ Vt_Ev_EV_RVM_CMD_FD_LIN 7 "Reserved" 6 "Reserved" 5 "Reserved" 4 "Left" 3 "Right" 2 "Down" 1 "Up" 0 "No action" ;
+VAL_TABLE_ Vt_Ev_EV_SELEC_RVM_CMD_LIN 7 "Reserved" 6 "Reserved" 5 "Reserved" 4 "Folding" 3 "HUD" 2 "Right" 1 "Left" 0 "None" ;
+VAL_TABLE_ VT_FLUSH_POSITION_RQST 3 "Reserved" 2 "Retract" 1 "Extract" 0 "None" ;
+VAL_TABLE_ VT_WL_CMD_CENTRAL 7 "Stop" 6 "Half opening position" 5 "Short drop opening" 4 "Automatic opening" 3 "Manual opening" 2 "Automatic closing" 1 "Manual closing" 0 "No request" ;
+VAL_TABLE_ VT_LATCH_CMD 7 "Double unlock" 6 "Internal unlock" 5 "External unlock" 4 "Bounce" 3 "Reserved" 2 "Internal lock" 1 "External lock" 0 "None" ;
+
+
+
+
+EV_ EV_AUTONOMOUS_STATE: 0 [0|0] "" 0 1 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_DURATION_DOW_RL: 0 [0|0] "" 2000 2 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_DURATION_DOW_RR: 0 [0|0] "" 2000 3 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_DURATION_DOW_FP: 0 [0|0] "" 2000 4 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_DURATION_DOW_FD: 0 [0|0] "" 2000 5 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_DOW_XX: 0 [0|0] "" 0 6 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_DOW_RL: 0 [0|0] "" 0 7 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_DOW_RR: 0 [0|0] "" 0 8 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_DOW_FP: 0 [0|0] "" 0 9 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_USES_CASES: 0 [0|0] "" 0 10 DUMMY_NODE_VECTOR8000 Vector__XXX;
+
+EV_ EV_LATCH_FLAG: 0 [0|0] "" 0 11 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_Model_DOOR_LATCH_CMD_XX: 0 [0|0] "" 0 12 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ Switch_mode_VTsystem: 0 [0|1] "" 0 13 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_TIMING_STOP: 0 [0|20480] "" 0 14 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_STOP_ALL_FRAMES: 0 [0|1] "" 0 15 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_KM: 0 [0|0] "" 0 16 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_DURATION_LATCH: 0 [0|0] "" 200 17 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_DURATION_FOLD: 0 [0|0] "" 200 18 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_CRASH_UNLOCK_REQUEST: 0 [0|0] "" 0 19 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_DURATION_COE: 0 [0|0] "" 200 20 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_RADIO_AM_STOP_ON: 0 [0|0] "" 0 21 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_RADIO_AM_STOP_RANDOM_ON: 0 [0|0] "" 0 22 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_RADIO_AM_STOP_DELAY: 0 [100|1048575] "" 60000 23 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_RADIO_AM_STOP_DURATION: 0 [100|1048575] "" 2000 24 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_INTERD_MEMO_DEF: 0 [0|1] "" 0 25 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_DIAG_MUX_ON: 0 [0|1] "" 0 26 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_DEM_EFFAC_DEF: 0 [0|1] "" 0 27 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_PARC_USINE: 0 [0|1] "" 0 28 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_APERTURE_VEHICLE_SPEED: 0 [0|0] "" 0 29 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_LUMINOSITE: 1 [0|255] "" 0 30 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_ANNEE_HORLOGE: 0 [2000|2125] "" 2020 31 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_MOIS_HORLOGE: 0 [0|12] "" 0 32 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_JOUR_HORLOGE: 0 [0|31] "" 0 33 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_MINUTE_HORLOGE: 0 [0|59] "" 0 34 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_HEURE_HORLOGE: 0 [0|23] "" 0 35 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_MANUAL_CLOCK: 0 [0|0] "" 0 36 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_RADIO_AM_ON: 0 [0|0] "" 0 37 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_RADIO_AM_MAX: 0 [144|1711] "" 1711 38 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_RADIO_AM_MIN: 0 [144|1711] "" 144 39 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_AUTHORIZATION_REP_UCE_RR: 0 [0|0] "" 1 40 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_AUTHORIZATION_REP_UCE_RL: 0 [0|0] "" 1 41 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_AUTHORIZATION_REP_UCE_FP: 0 [0|0] "" 1 42 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_AUTHORIZATION_REP_UCE_FD: 0 [0|0] "" 1 43 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_REP_UCE_RR: 0 [0|0] "" 0 44 DUMMY_NODE_VECTOR8000 Vector__XXX;
+
+EV_ EV_REP_UCE_RL: 0 [0|0] "" 0 45 DUMMY_NODE_VECTOR8000 Vector__XXX;
+
+EV_ EV_REP_UCE_FP: 0 [0|0] "" 0 46 DUMMY_NODE_VECTOR8000 Vector__XXX;
+
+EV_ EV_REP_UCE_FD: 0 [0|0] "" 0 47 DUMMY_NODE_VECTOR8000 Vector__XXX;
+
+EV_ EV_T_EXT: 1 [0|0] "Degre C" 20 48 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_AUTONOMOUS_T_OFF: 0 [0|0] "" 400 49 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_AUTONOMOUS_T_ON: 0 [0|0] "" 400 50 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_AUTONOMOUS_STARTER: 0 [0|0] "" 0 51 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_AUTONOMOUS_RUNNING: 0 [0|1] "" 0 52 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_AUTONOMOUS_START: 0 [0|1] "" 0 53 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_DOW_FD: 0 [0|0] "" 0 54 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_RVM_DEFROST_CMD: 0 [0|0] "" 0 55 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_CRASH_UNLOCKING_AUTHOR: 0 [0|0] "" 0 56 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_LED_CHILDSECU_STATUS_CMD: 0 [0|0] "" 0 57 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_LED_LOCKING_STATUS_CMD: 0 [0|0] "" 0 58 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_FLUSH_DELAYED_RETRACT: 0 [0|0] "" 0 59 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_RAPP_MEM_C: 0 [0|0] "" 0 60 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_MISE_MEM_C: 0 [0|0] "" 0 61 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_NUM_MEM_C: 0 [0|14] "" 1 62 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_MODE_ECO: 0 [0|0] "" 0 63 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_SECU_ETAT_SEV: 0 [0|0] "" 0 64 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_RVM_EC_CMD: 0 [0|31] "" 0 65 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_RVM_REV_INDEX_RQST: 0 [0|0] "" 0 66 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_WARNING_MODE: 0 [0|0] "" 0 67 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_MODE_CONFIG_VHL: 0 [0|0] "" 4 68 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_ETAT_CPO_PASS: 0 [0|0] "" 0 69 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_ETAT_CPO_ARG: 0 [0|0] "" 0 70 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_ETAT_CPO_ARD: 0 [0|0] "" 0 71 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_ETAT_CPO_COND: 0 [0|0] "" 0 72 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_MDE_CFG: 0 [0|0] "" 2 73 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_ETAT_CLIGNOTANTS: 0 [0|0] "" 0 74 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_ETAT_JN: 0 [0|0] "" 0 75 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_PREPA_AR_EN_COURS: 0 [0|0] "" 0 76 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_SIMU_RVM_DIR_RIGHT: 0 [0|0] "" 0 77 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_SIMU_RVM_DIR_LEFT: 0 [0|0] "" 0 78 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_SIMU_RVM_DIR_DOWN: 0 [0|0] "" 0 79 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_SIMU_RVM_DIR_UP: 0 [0|0] "" 0 80 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_SIMU_RVM_SELEC: 0 [0|0] "" 0 81 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_RUN_PROFILE_CYC_NB: 0 [1|39321] "" 1 82 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_RUN_PROFILE: 0 [0|0] "" 0 83 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_RVM_CMD_FD_LIN: 0 [0|0] "" 0 84 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_SELEC_RVM_CMD_LIN: 0 [0|0] "" 0 85 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_ETAT_PRINCIP_SEV: 0 [0|0] "" 0 86 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_FLUSH_AUTHORIZATION: 0 [0|0] "" 0 87 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_EXT_AMBIENTE_TEMP: 0 [0|0] "" 0 88 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_LIGHT_RX_THRESHOLD_RQST: 0 [0|0] "" 0 89 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_LIGHT_INT_DOOR_HAND_RQST: 0 [0|0] "" 0 90 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_LIGHT_FX_THRESHOLD_RQST: 0 [0|0] "" 0 91 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_LIGHT_EXTERNAL_LAT_RQST: 0 [0|0] "" 3 92 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_LIGHT_DOOR_POCKET_RQST: 0 [0|0] "" 0 93 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_PROFILE_KEY: 0 [0|0] "" 0 94 DUMMY_NODE_VECTOR8000 Vector__XXX;
+
+EV_ EV_LIN_STATE: 0 [0|0] "" 0 95 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_RVM_FOLDING_CMD: 0 [0|0] "" 0 96 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_RADIO_AM_BAND_FREQUENCY: 0 [144|1711] "" 144 97 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_RVM_BSD_CMD_FP: 0 [0|0] "" 0 98 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_RVM_BSD_CMD_FD: 0 [0|0] "" 0 99 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_RVM_BLINKER_CMD_FR: 0 [0|0] "" 0 100 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_RVM_BLINKER_CMD_FL: 0 [0|0] "" 0 101 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_RVM_AUTHORIZATION: 0 [0|0] "" 0 102 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_WL_AUTHORIZATION: 0 [0|0] "" 0 103 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_State_VSM: 0 [0|0] "" 0 104 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_WakeUp_Frame_Delay: 0 [0|65535] "" 100 105 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_WakeUp_Frame_Activated: 0 [0|1] "" 1 106 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_PROFILE_ERRORS: 0 [0|1] "" 0 107 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_PROFILE_ERRORS_INFORMATION: 0 [0|0] "" 0 108 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_PROFILE_FILENAME: 0 [0|0] "" 0 109 DUMMY_NODE_VECTOR8000 Vector__XXX;
+
+EV_ EV_PROFILE_CREATE_PROFILE: 0 [0|1] "" 0 110 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_PROFILE_CREATE_SEGMENT: 0 [0|1] "" 0 111 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_PROFILE_DURATION: 0 [0|0] "" 0 112 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_PROFILE_CYCLICAL: 0 [0|1] "" 0 113 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_PROFILE_VOLT_END: 1 [0|0] "" 0 114 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_PROFILE_VOLT_START: 1 [0|0] "" 0 115 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_FLUSH_POSITION_RQST_RR: 0 [0|0] "" 0 116 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_FLUSH_POSITION_RQST_RL: 0 [0|0] "" 0 117 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_FLUSH_POSITION_RQST_FP: 0 [0|0] "" 0 118 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_FLUSH_POSITION_RQST_FD: 0 [0|0] "" 0 119 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_WL_CMD_CENTRAL_RR: 0 [0|0] "" 0 120 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_WL_CMD_CENTRAL_RL: 0 [0|0] "" 0 121 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_WL_CMD_CENTRAL_FP: 0 [0|0] "" 0 122 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_WL_CMD_CENTRAL_FD: 0 [0|0] "" 0 123 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_DOOR_LATCH_CMD_RR: 0 [0|0] "" 0 124 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_DOOR_LATCH_CMD_RL: 0 [0|0] "" 0 125 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_DOOR_LATCH_CMD_FD: 0 [0|0] "" 0 126 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_DOOR_LATCH_CMD_FP: 0 [0|0] "" 0 127 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_Time2Crash: 0 [0|0] "" 0 128 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_FLUSH_POSITION_RQST_XX: 0 [0|0] "" 0 129 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_INFO_CRASH: 0 [0|0] "" 0 130 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_DOOR_LATCH_CMD_XX: 0 [0|0] "" 0 131 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_WL_CMD_CENTRAL_XX: 0 [0|0] "" 0 132 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_SECURED_BAD_ALL: 0 [0|0] "" 0 133 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_SECURED_BAD_CHK: 0 [0|0] "" 0 134 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_SECURED_INHIBIT: 0 [0|0] "" 1 135 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_SECURED_BAD_CPT: 0 [0|0] "" 0 136 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_SECURED_CHKINI: 0 [0|0] "" 12 137 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_Time2Wake: 0 [0|65535] "" 100 138 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_Time2Sleep: 0 [0|65535] "" 1000 139 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EV_Life_Phase: 0 [0|7] "" 0 140 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+BA_DEF_  "BusType" STRING ;
+BA_DEF_DEF_  "BusType" "";
+VAL_ EV_AUTONOMOUS_STATE 3 "Clignotant actifs" 2 "Clignotant gauche actif" 1 "Clignotant droit actif" 0 "Clignotant inactif" ;
+VAL_ EV_CRASH_UNLOCK_REQUEST 1 "Request" 0 "No Request" ;
+VAL_ EV_APERTURE_VEHICLE_SPEED 31 "INVALID" 30 "INVALID" 29 "INVALID" 28 "INVALID" 27 "INVALID" 26 "INVALID" 25 "INVALID" 24 "MORE_THAN_239" 23 "230_TO_239" 22 "220_TO_229" 21 "210_TO_219" 20 "200_TO_209" 19 "190_TO_199" 18 "180_TO_189" 17 "170_TO_179" 16 "160_TO_169" 15 "150_TO_159" 14 "140_TO_149" 13 "130_TO_139" 12 "120_TO_129" 11 "110_TO_119" 10 "100_TO_109" 9 "90_TO_99" 8 "80_TO_89" 7 "70_TO_79" 6 "60_TO_69" 5 "50_TO_59" 4 "40_TO_49" 3 "30_TO_39" 2 "20_TO_29" 1 "10_TO_19" 0 "LESS_THAN_9" ;
+VAL_ EV_DOW_FD 3 "Clignotants actifs" 2 "Clignotant gauche actif" 1 "Clignotant droit actif" 0 "Clignotant inactif" ;
+VAL_ EV_RVM_DEFROST_CMD 1 "REQUEST" 0 "NO REQUEST" ;
+VAL_ EV_CRASH_UNLOCKING_AUTHOR 3 "INVALID" 2 "NOT_AUTHORIZED" 1 "AUTHORIZED" 0 "INVALID" ;
+VAL_ EV_LED_CHILDSECU_STATUS_CMD 3 "RESERVED" 2 "ON_FIXED" 1 "ON_BLINKING" 0 "OFF" ;
+VAL_ EV_LED_LOCKING_STATUS_CMD 3 "Quick blinking request" 2 "Blinking Request" 1 "Request" 0 "Not request" ;
+VAL_ EV_FLUSH_DELAYED_RETRACT 3 "STOP" 2 "RESERVED" 1 "SET" 0 "NONE" ;
+VAL_ EV_RAPP_MEM_C 1 "Rappel" 0 "Pas de rappel" ;
+VAL_ EV_MISE_MEM_C 1 "Mise en memoire" 0 "Pas de mise en Memoire" ;
+VAL_ EV_MODE_ECO 1 "Mode ECO Demande" 0 "Pas de mode ECO" ;
+VAL_ EV_SECU_ETAT_SEV 15 "Invalide" 14 "Invalide" 13 "Invalide" 12 "Invalide" 11 "Invalide" 10 "Valide" 9 "Invalide" 8 "Invalide" 7 "Invalide" 6 "Invalide" 5 "Invalide" 4 "Invalide" 3 "Invalide" 2 "Invalide" 1 "Invalide" 0 "Invalide" ;
+VAL_ EV_RVM_REV_INDEX_RQST 1 "REQUEST" 0 "NO REQUEST" ;
+VAL_ EV_WARNING_MODE 1 "Autonom Warning Mode" 0 "Piloted Warning Mode" ;
+VAL_ EV_MODE_CONFIG_VHL 15 "Invalide" 6 "APV" 5 "Show room" 4 "Client" 3 "Stockage / Transport" 2 "Controle" 1 "Usine" 0 "Montage" ;
+VAL_ EV_ETAT_CPO_PASS 1 "OUVERT" 0 "FERME" ;
+VAL_ EV_ETAT_CPO_ARG 1 "OUVERT" 0 "FERME" ;
+VAL_ EV_ETAT_CPO_ARD 1 "OUVERT" 0 "FERME" ;
+VAL_ EV_ETAT_CPO_COND 1 "OUVERT" 0 "FERME" ;
+VAL_ EV_MDE_CFG 3 "Libre" 2 "Client" 1 "Libre" 0 "Usine" ;
+VAL_ EV_ETAT_CLIGNOTANTS 3 "Clignotants actifs" 2 "Clignotant gauche actif" 1 "Clignotant droit actif" 0 "Clignotant inactif" ;
+VAL_ EV_ETAT_JN 1 "Nuit" 0 "Jour" ;
+VAL_ EV_PREPA_AR_EN_COURS 3 "Reserve" 2 "Preparation" 1 "Pas de preparation" 0 "Reserve" ;
+VAL_ EV_RVM_CMD_FD_LIN 7 "Reserved" 6 "Reserved" 5 "Reserved" 4 "Left" 3 "Right" 2 "Down" 1 "Up" 0 "No action" ;
+VAL_ EV_SELEC_RVM_CMD_LIN 7 "Reserved" 6 "Reserved" 5 "Reserved" 4 "Folding" 3 "HUD" 2 "Right" 1 "Left" 0 "None" ;
+VAL_ EV_LIGHT_RX_THRESHOLD_RQST 7 "reserved" 6 "Lighting level 6" 5 "Lighting level 5" 4 "Lighting level 4" 3 "Lighting level 3" 2 "Lighting level 2" 1 "Lighting level 1" 0 "Not request" ;
+VAL_ EV_LIGHT_INT_DOOR_HAND_RQST 7 "reserved" 6 "Lighting level 6" 5 "Lighting level 5" 4 "Lighting level 4" 3 "Lighting level 3" 2 "Lighting level 2" 1 "Lighting level 1" 0 "Not request" ;
+VAL_ EV_LIGHT_FX_THRESHOLD_RQST 7 "reserved" 6 "Lighting level 6" 5 "Lighting level 5" 4 "Lighting level 4" 3 "Lighting level 3" 2 "Lighting level 2" 1 "Lighting level 1" 0 "Not request" ;
+VAL_ EV_LIGHT_EXTERNAL_LAT_RQST 3 "Without ramp off" 2 "With ramp off" 1 "Without ramp on" 0 "With ramp on" ;
+VAL_ EV_LIGHT_DOOR_POCKET_RQST 7 "reserved" 6 "Lighting level 6" 5 "Lighting level 5" 4 "Lighting level 4" 3 "Lighting level 3" 2 "Lighting level 2" 1 "Lighting level 1" 0 "Not request" ;
+VAL_ EV_RVM_FOLDING_CMD 3 "Reserved" 2 "Unfolding" 1 "Folding" 0 "No request" ;
+VAL_ EV_RVM_BSD_CMD_FP 7 "Reserved" 6 "Reserved" 5 "Reserved" 4 "Night blinking request" 3 "Day blinking request" 2 "Night request" 1 "Day request" 0 "No request" ;
+VAL_ EV_RVM_BSD_CMD_FD 7 "Reserved" 6 "Reserved" 5 "Reserved" 4 "Night blinking request" 3 "Day blinking request" 2 "Night request" 1 "Day request" 0 "No request" ;
+VAL_ EV_RVM_BLINKER_CMD_FR 1 "Request" 0 "No request" ;
+VAL_ EV_RVM_BLINKER_CMD_FL 1 "Request" 0 "No request" ;
+VAL_ EV_RVM_AUTHORIZATION 1 "Authorized" 0 "Not authorized" ;
+VAL_ EV_WL_AUTHORIZATION 3 "Reserved" 2 "Front and rear" 1 "Front only" 0 "Not authorized" ;
+VAL_ EV_PROFILE_CYCLICAL 1 "Non-Cyclical" 0 "Cyclical" ;
+VAL_ EV_FLUSH_POSITION_RQST_RR 3 "Reserved" 2 "Retract" 1 "Extract" 0 "None" ;
+VAL_ EV_FLUSH_POSITION_RQST_RL 3 "Reserved" 2 "Retract" 1 "Extract" 0 "None" ;
+VAL_ EV_FLUSH_POSITION_RQST_FP 3 "Reserved" 2 "Retract" 1 "Extract" 0 "None" ;
+VAL_ EV_FLUSH_POSITION_RQST_FD 3 "Reserved" 2 "Retract" 1 "Extract" 0 "None" ;
+VAL_ EV_WL_CMD_CENTRAL_RR 7 "Stop" 6 "Half opening position" 5 "Short drop opening" 4 "Automatic opening" 3 "Manual opening" 2 "Automatic closing" 1 "Manual closing" 0 "No request" ;
+VAL_ EV_WL_CMD_CENTRAL_RL 7 "Stop" 6 "Half opening position" 5 "Short drop opening" 4 "Automatic opening" 3 "Manual opening" 2 "Automatic closing" 1 "Manual closing" 0 "No request" ;
+VAL_ EV_WL_CMD_CENTRAL_FP 7 "Stop" 6 "Half opening position" 5 "Short drop opening" 4 "Automatic opening" 3 "Manual opening" 2 "Automatic closing" 1 "Manual closing" 0 "No request" ;
+VAL_ EV_WL_CMD_CENTRAL_FD 7 "Stop" 6 "Half opening position" 5 "Short drop opening" 4 "Automatic opening" 3 "Manual opening" 2 "Automatic closing" 1 "Manual closing" 0 "No request" ;
+VAL_ EV_DOOR_LATCH_CMD_RR 7 "Double unlock" 6 "Internal unlock" 5 "External unlock" 4 "Bounce" 3 "Reserved" 2 "Internal lock" 1 "External lock" 0 "None" ;
+VAL_ EV_DOOR_LATCH_CMD_RL 7 "Double unlock" 6 "Internal unlock" 5 "External unlock" 4 "Bounce" 3 "Reserved" 2 "Internal lock" 1 "External lock" 0 "None" ;
+VAL_ EV_DOOR_LATCH_CMD_FD 7 "Double unlock" 6 "Internal unlock" 5 "External unlock" 4 "Bounce" 3 "Reserved" 2 "Internal lock" 1 "External lock" 0 "None" ;
+VAL_ EV_DOOR_LATCH_CMD_FP 7 "Double unlock" 6 "Internal unlock" 5 "External unlock" 4 "Bounce" 3 "Reserved" 2 "Internal lock" 1 "External lock" 0 "None" ;
+

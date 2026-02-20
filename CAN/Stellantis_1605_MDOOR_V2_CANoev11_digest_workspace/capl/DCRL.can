@@ -1,0 +1,11 @@
+/*@!Encoding:1252*/
+on sysvar sysvar::LIN_DCRL::sysvar_RL_Lk_Sw
+{
+	setSignal(Dr_Lk_Sw_DCU_RL_LIN, @this);
+}
+	
+	
+on sysvar sysvar::LIN_DCRL::sysvar_PW_Adj_RL
+{
+	setSignal(PW_Adj_RL_DCU_RL_LIN, @this);
+}

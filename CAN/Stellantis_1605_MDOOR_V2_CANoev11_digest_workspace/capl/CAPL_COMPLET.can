@@ -1,0 +1,286 @@
+/*@!Encoding:1252*/
+/* LP3 Lighting */
+/* ESSAI : Lighting FunctionManagement V2 */
+
+variables
+{
+    const int TAILLE_LIGHTING_VARIABLES = 16; // Nombre de variables système de l'essai 
+    const int TAILLE_CONTROL_VARIABLES = 6; // Nombre de variables de contrôle (pour commander les variables système)
+    const int MAX_ERROR_MESSAGE_LENGTH = 256; // Taille maximale des messages d'erreur
+   
+  
+    // Tableau des noms des variables système
+    char Lighting_Variables[TAILLE_LIGHTING_VARIABLES][128] = {
+        "S_DOOR_THRESHOLD_LIGHTING_FD::Avg", 
+        "S_DOOR_THRESHOLD_LIGHTING_FD::PWMDC", 
+        "S_DOOR_THRESHOLD_LIGHTING_FP::Avg", 
+        "S_DOOR_THRESHOLD_LIGHTING_FP::PWMDC",
+        "S_DOOR_THRESHOLD_LIGHTING_RL::Avg", 
+        "S_DOOR_THRESHOLD_LIGHTING_RL::PWMDC",
+        "S_DOOR_THRESHOLD_LIGHTING_RR::Avg", 
+        "S_DOOR_THRESHOLD_LIGHTING_RR::PWMDC",
+        "S_EMPTY_DOOR_POCKET_LIGHTING_FD::Avg",
+        "S_EMPTY_DOOR_POCKET_LIGHTING_FD::PWMDC",
+        "S_EMPTY_DOOR_POCKET_LIGHTING_FP::Avg",
+        "S_EMPTY_DOOR_POCKET_LIGHTING_FP::PWMDC",
+        "S_EMPTY_DOOR_POCKET_LIGHTING_RL::Avg",
+        "S_EMPTY_DOOR_POCKET_LIGHTING_RL::PWMDC",
+        "S_EMPTY_DOOR_POCKET_LIGHTING_RR::Avg",
+        "S_EMPTY_DOOR_POCKET_LIGHTING_RR::PWMDC"
+    };
+
+    // Tableau des variables de contrôle
+    double controle_variables[TAILLE_CONTROL_VARIABLES] = {
+        0.0, // PuddleLight_Drv
+        0.0, // PuddleLight_Psng
+        0.0, // PuddleLight_RearL
+        0.0, // PuddleLight_RearR
+        0.0, // AmbMapPocket
+        0.0  // PuddleLight_XX
+    };
+}
+
+/***** Fonction Dynamique_PuddleLight : pour variation dynamique des variables de 0 à 100 avec une résolution de 0.5 *****/
+void Dynamique_PuddleLight(double controle_variables[], int index)
+{
+    double value;
+    long counter;
+  
+    if (index < 0 || index >= TAILLE_CONTROL_VARIABLES) {
+        write("Erreur : index %d hors limites pour controle_variables (taille %d)", index, TAILLE_CONTROL_VARIABLES);
+        return;
+    }
+
+  
+
+    for (value = 0.0; value <= 100.0; value += 0.5)
+    {
+        controle_variables[index] = value;
+        write("Setting control variable[%d] to %.1f", index, value);
+        counter = TestWaitForTimeout(50);
+    }
+}
+// un testcase englobe les testfunctions ==>main function c'est le testcase
+/******** Fonction : ResetControleVariables : RAZ des variables de controle ***********/
+void ResetControleVariables()
+{
+    int i;
+  for (i = 0; i < TAILLE_CONTROL_VARIABLES; i++) {
+        controle_variables[i] = 0.0;
+    }
+}
+
+
+/**************************************************/
+/***** Fonction NothingOccursOnAllDCU : STEP 4 de l'essai *****/
+testcase NothingOccursOnAllDCU()
+{
+   
+  
+    char errorMessage[MAX_ERROR_MESSAGE_LENGTH] = "Lighting FunctionManagement_V2::'STEP 4'::Failed because: "; 
+    int hasError; // Indicateur d'erreur
+    double value;
+    int i;
+    @sysvar::Phase_Vie::sysvar_AWAKE_MODE=7; // il faut  un reveil/endormissement pour chaque fonction si demandé par l'essai si non juste Endormissement a la fin
+  
+    hasError = 0;  // Initialisation explicite au début de la fonction
+  
+    for (i = 0; i < TAILLE_LIGHTING_VARIABLES; i++)   // Parcourir toutes les variables système pour vérifier qu'elles respectent la plage [0, 0.2]
+    {
+        value = sysGetVariableFloat("@sysvar::VTS", Lighting_Variables[i]); // Récupération de la valeur de la variable système depuis le tableau Lighting_Variables
+
+        if (value < 0.0 || value > 0.2) // Vérification si la valeur est hors de la plage autorisée
+        {
+            if (strlen(errorMessage) + strlen(Lighting_Variables[i]) < MAX_ERROR_MESSAGE_LENGTH - 2) // Vérification longueur msg d'erreur
+            {
+                strncat(errorMessage, Lighting_Variables[i], MAX_ERROR_MESSAGE_LENGTH - strlen(errorMessage) - 1); // Ajout du nom de la variable au message d'erreur
+                strncat(errorMessage, ", ", MAX_ERROR_MESSAGE_LENGTH - strlen(errorMessage) - 1); // Ajout d'une virgule pour séparer les noms
+            }
+            hasError = 1; // Erreur détectée
+        }
+    }
+
+    // Résultat du test
+    if (hasError)
+    {
+        TestStepFail(errorMessage); // Échec du test avec le message d'erreur
+    }
+    else
+    {
+        TestStepPass("STEP 4 Passed"); // Succès du test
+    }
+}
+
+/***** Fonction Variation_DOOR_THRESHOLD_LIGHTING : STEP 6/8/10/12/14 *****/
+testcase Variation_DOOR_THRESHOLD_LIGHTING()
+{
+ 
+  
+    char errorMessage[MAX_ERROR_MESSAGE_LENGTH] = "Lighting Adjustment FAILED: ";
+    int hasError ;
+    double value;
+    int i, j;
+    @sysvar::Phase_Vie::sysvar_AWAKE_MODE=7;
+    hasError = 0;// Initialisation explicite au début de la fonction
+  // ResetControleVariables(); // Réinitialisation des variables de contrôle
+  
+    // Parcourir toutes les variables système une par une
+    for (i = 0; i < TAILLE_LIGHTING_VARIABLES; i++) 
+    {
+        // Faire varier dynamiquement la variable système en cours
+       Dynamique_PuddleLight(controle_variables, i);
+
+        // Vérifier la variable système en cours de variation
+        value = sysGetVariableFloat("@sysvar::VTS", Lighting_Variables[i]); // Récupération de la valeur après variation
+        if (value < 0.0 || value > 100.0) // Vérification si la valeur est hors de la plage attendue
+        {
+            if (strlen(errorMessage) + strlen(Lighting_Variables[i]) < MAX_ERROR_MESSAGE_LENGTH - 2) 
+            {
+                strncat(errorMessage, Lighting_Variables[i], MAX_ERROR_MESSAGE_LENGTH - strlen(errorMessage) - 1);
+                strncat(errorMessage, ", ", MAX_ERROR_MESSAGE_LENGTH - strlen(errorMessage) - 1);
+            }
+            hasError = 1; // Indique qu'une erreur a été détectée
+        }
+
+        // Vérifier que les autres variables système restent dans la plage [0, 0.2]
+        for (j = 0; j < TAILLE_LIGHTING_VARIABLES; j++)
+        {
+            if (j != i) // Ne pas vérifier la variable en cours de variation
+            {
+                value = sysGetVariableFloat("@sysvar::VTS", Lighting_Variables[j]); // Récupération de la valeur de la variable
+
+                if (value < 0.0 || value > 0.2) // Vérification si la valeur est hors de la plage autorisée
+                {
+                    if (strlen(errorMessage) + strlen(Lighting_Variables[j]) < MAX_ERROR_MESSAGE_LENGTH - 2) 
+                    {
+                        strncat(errorMessage, Lighting_Variables[j], MAX_ERROR_MESSAGE_LENGTH - strlen(errorMessage) - 1);
+                        strncat(errorMessage, ", ", MAX_ERROR_MESSAGE_LENGTH - strlen(errorMessage) - 1);
+                    }
+                    hasError = 1; // Indique qu'une erreur a été détectée
+                }
+            }
+        }
+    }
+
+    // Résultat du test
+    if (hasError)
+    {
+        TestStepFail(errorMessage); // Échec du test avec le message d'erreur
+    }
+    else
+    {
+        TestStepPass("Lighting Adjustment Passed"); // Succès du test
+    }
+}
+
+/***** Vérification que toutes les sorties d'éclairage sont activées *****/
+testcase AllTheLightingOutputsAreActivated()
+{
+    char errorMessage[MAX_ERROR_MESSAGE_LENGTH] = "Lighting Outputs Activation FAILED: "; // Message d'erreur initial
+    int hasError; // Indicateur d'erreur
+    double value; 
+    int i; 
+    @sysvar::Phase_Vie::sysvar_AWAKE_MODE=7;
+    hasError = 0; // Initialisation explicite au début de la fonction
+  // ResetControleVariables(); // Réinitialisation des variables de contrôle
+  
+    // Étape 1 : Faire varier PuddleLight_XX
+    Dynamique_PuddleLight(controle_variables, 5); // Faire varier la variable de contrôle PuddleLight_XX
+
+    // Étape 2 : Faire varier AmbMapPocket
+    Dynamique_PuddleLight(controle_variables, 4); // Faire varier la variable de contrôle AmbMapPocket
+
+    // Étape 3 : Vérifier que toutes les variables système varient correctement
+    for (i = 0; i < TAILLE_LIGHTING_VARIABLES; i++)
+    {
+        value = sysGetVariableFloat("@sysvar::VTS", Lighting_Variables[i]); // Récupération de la valeur de la variable système
+
+        if (value < 0.0 || value > 100.0) // Vérification si la valeur est hors de la plage autorisée
+        {
+            if (strlen(errorMessage) + strlen(Lighting_Variables[i]) < MAX_ERROR_MESSAGE_LENGTH - 2)
+            {
+                strncat(errorMessage, Lighting_Variables[i], MAX_ERROR_MESSAGE_LENGTH - strlen(errorMessage) - 1); // Ajout du nom de la variable au message d'erreur
+                strncat(errorMessage, ", ", MAX_ERROR_MESSAGE_LENGTH - strlen(errorMessage) - 1); // Ajout d'une virgule pour séparer les noms
+            }
+            hasError = 1; // Indique qu'une erreur a été détectée
+        }
+    }
+
+    // Résultat du test
+    if (hasError)
+    {
+        TestStepFail(errorMessage); // Échec du test avec le message d'erreur
+    }
+    else
+    {
+        TestStepPass("All Lighting Outputs Activated Successfully"); // Succès du test
+    }
+}
+
+/***** Vérification que toutes les variables restent dans la plage [0, 0.2] à 120% *****/
+testcase NothingOccursOnAllDCUAt120Percent()
+{
+    char errorMessage[MAX_ERROR_MESSAGE_LENGTH] = "Test FAILED:";
+   int hasError; 
+   int i; 
+   double value; 
+  @sysvar::Phase_Vie::sysvar_AWAKE_MODE=7; // reveil reseau
+   hasError = 0; // Initialisation explicite au début de la fonction
+   //ResetControleVariables(); // Réinitialisation des variables de contrôle
+  
+    // Étape 1 : Fixer les valeurs des variables de contrôle à 300
+    controle_variables[5] = 120.0; // PuddleLight_XX
+    controle_variables[4] = 120.0; // AmbMapPocket
+
+    // Étape 2 : Vérifier que toutes les variables système restent dans la plage [0, 0.2]
+    for (i = 0; i < TAILLE_LIGHTING_VARIABLES; i++)
+    {
+      
+      value = sysGetVariableFloat("@sysvar::VTS", Lighting_Variables[i]); // Récupération de la valeur de la variable système
+
+        if (value < 0.0 || value > 0.2) // Vérification si la valeur est hors de la plage autorisée
+        {
+            if (strlen(errorMessage) + strlen(Lighting_Variables[i]) < MAX_ERROR_MESSAGE_LENGTH - 2)
+            {
+                strncat(errorMessage, Lighting_Variables[i], MAX_ERROR_MESSAGE_LENGTH - strlen(errorMessage) - 1); // Ajout du nom de la variable au message d'erreur
+                strncat(errorMessage, ", ", MAX_ERROR_MESSAGE_LENGTH - strlen(errorMessage) - 1); // Ajout d'une virgule pour séparer les noms
+            }
+            hasError = 1; // Indique qu'une erreur a été détectée
+        }
+    }
+
+    // Résultat du test
+    if (hasError)
+    {
+        TestStepFail(errorMessage); 
+    }
+    else
+    {
+        TestStepPass("Test Passed"); 
+    }
+      @Phase_Vie::sysvar_AWAKE_MODE = 5; //wait bus sleep
+}
+
+/***** Exécution principale des tests *****/
+MainTest()
+{
+    NothingOccursOnAllDCU(); // Vérifie les conditions initiales ( tout à 0)
+  
+  TestWaitForTimeout(100); // rajout delay 100ms entre chaque fonction 
+  
+    Variation_DOOR_THRESHOLD_LIGHTING(); // Fait varier les valeurs des variables de contrôle
+  
+  TestWaitForTimeout(100);
+  
+    NothingOccursOnAllDCU(); 
+  
+    AllTheLightingOutputsAreActivated(); // Vérifie que toutes les sorties d'éclairage sont activées
+  
+  TestWaitForTimeout(100);
+  
+    NothingOccursOnAllDCUAt120Percent(); // Vérifie que toutes les variables restent dans la plage à 120%
+  
+  TestWaitForTimeout(100);
+  
+    ResetControleVariables(); 
+}

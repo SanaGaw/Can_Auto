@@ -1,0 +1,224 @@
+/**********************************************************************
+* Fichier LDF genere le 19-oct-2018 à 12h0min16sec
+* Par Anas SABIR (E536554)
+* Messagerie Reseau pour la messagerie (LIN_DCU_FD en version 1.2)
+* Messagerie à usage interne PSA, ne pas diffuser
+* ATTENTION : un certain nombre de trames ou signaux ont ete
+* ignores lors de la generation. Effectuez un test de coherence
+* complet sur la matrice synthèse reseau LIN
+**********************************************************************/
+
+LIN_description_file;
+LIN_protocol_version = "2.1";
+LIN_language_version = "2.1";
+LIN_speed = 19.2 kbps;
+
+Nodes {
+  Master: DCU_FD, 5 ms, 0.05 ms ;
+  Slaves: MECHA_ADJUST_COMMAND_RVM_HUD ;
+}
+
+Signals {
+  CDE_PV_LIN: 8, 0, DCU_FD, MECHA_ADJUST_COMMAND_RVM_HUD ;
+  RESP_ERROR_MECHA_ADJUST_COMMAND_RVM_HUD: 1, 0, MECHA_ADJUST_COMMAND_RVM_HUD, DCU_FD ;
+  SELEC_RVM_CMD_LIN: 3, 0, MECHA_ADJUST_COMMAND_RVM_HUD, DCU_FD ;
+  RVM_CMD_FD_LIN: 3, 0, MECHA_ADJUST_COMMAND_RVM_HUD, DCU_FD ;
+  FOLDING_RQST: 1, 0, MECHA_ADJUST_COMMAND_RVM_HUD, DCU_FD ;
+  HW_STATUS: 1, 0, MECHA_ADJUST_COMMAND_RVM_HUD, DCU_FD ;
+  STATUS_RVM_COMMAND: 1, 0, MECHA_ADJUST_COMMAND_RVM_HUD, DCU_FD ;
+  LIN_COMMAND_REFERENCE: 24, {0, 0, 0}, MECHA_ADJUST_COMMAND_RVM_HUD, DCU_FD ;
+  ETAT_JN: 1, 0, DCU_FD, MECHA_ADJUST_COMMAND_RVM_HUD ;
+  LUMINOSITE: 4, 0, DCU_FD, MECHA_ADJUST_COMMAND_RVM_HUD ;
+  SECU_ETAT_SEV: 4, 0, DCU_FD, MECHA_ADJUST_COMMAND_RVM_HUD ;
+  CDE_REG_MAN_VTH_HAUTEUR: 2, 0, MECHA_ADJUST_COMMAND_RVM_HUD, DCU_FD ;
+}
+
+Diagnostic_signals {
+  MasterReqB0: 8, 0 ;
+  MasterReqB1: 8, 0 ;
+  MasterReqB2: 8, 0 ;
+  MasterReqB3: 8, 0 ;
+  MasterReqB4: 8, 0 ;
+  MasterReqB5: 8, 0 ;
+  MasterReqB6: 8, 0 ;
+  MasterReqB7: 8, 0 ;
+  SlaveRespB0: 8, 0 ;
+  SlaveRespB1: 8, 0 ;
+  SlaveRespB2: 8, 0 ;
+  SlaveRespB3: 8, 0 ;
+  SlaveRespB4: 8, 0 ;
+  SlaveRespB5: 8, 0 ;
+  SlaveRespB6: 8, 0 ;
+  SlaveRespB7: 8, 0 ;
+}
+
+
+
+Frames {
+  ETAT_MECHA_ADJUST_COMMAND_RVM_HUD: 1, MECHA_ADJUST_COMMAND_RVM_HUD, 8 {
+    RESP_ERROR_MECHA_ADJUST_COMMAND_RVM_HUD, 17 ;
+    SELEC_RVM_CMD_LIN, 9 ;
+    RVM_CMD_FD_LIN, 12 ;
+    FOLDING_RQST, 16 ;
+    HW_STATUS, 15 ;
+    STATUS_RVM_COMMAND, 8 ;
+    LIN_COMMAND_REFERENCE, 32 ;
+    CDE_REG_MAN_VTH_HAUTEUR, 18 ;
+  }
+  CDE_MECHA_ADJUST_COMMAND_RVM_HUD: 2, DCU_FD, 2 {
+    ETAT_JN, 10 ;
+    LUMINOSITE, 0 ;
+    SECU_ETAT_SEV, 4 ;
+  }
+  CDE_RESEAU_LIN_DCU_FD: 59, DCU_FD, 8 {
+    CDE_PV_LIN, 0 ;
+  }
+}
+
+
+
+Diagnostic_frames {
+  MasterReq: 0x3c {
+    MasterReqB0, 0 ;
+    MasterReqB1, 8 ;
+    MasterReqB2, 16 ;
+    MasterReqB3, 24 ;
+    MasterReqB4, 32 ;
+    MasterReqB5, 40 ;
+    MasterReqB6, 48 ;
+    MasterReqB7, 56 ;
+  }
+  SlaveResp: 0x3d {
+    SlaveRespB0, 0 ;
+    SlaveRespB1, 8 ;
+    SlaveRespB2, 16 ;
+    SlaveRespB3, 24 ;
+    SlaveRespB4, 32 ;
+    SlaveRespB5, 40 ;
+    SlaveRespB6, 48 ;
+    SlaveRespB7, 56 ;
+  }
+}
+
+Node_attributes {
+  MECHA_ADJUST_COMMAND_RVM_HUD{
+    LIN_protocol = "2.1" ;
+    configured_NAD = 0x1 ;
+    initial_NAD = 0x1 ;
+    product_id = 0x1, 0x1, 1 ;
+    response_error = RESP_ERROR_MECHA_ADJUST_COMMAND_RVM_HUD ;
+    P2_min = 50 ms ;
+    ST_min = 0 ms ;
+    N_As_timeout = 1000 ms ;
+    N_Cr_timeout = 1000 ms ;
+    configurable_frames {
+      ETAT_MECHA_ADJUST_COMMAND_RVM_HUD ;
+      CDE_MECHA_ADJUST_COMMAND_RVM_HUD ;
+      CDE_RESEAU_LIN_DCU_FD ;
+    }
+  }
+}
+
+Schedule_tables {
+ SCH_DCU_1 {
+    CDE_MECHA_ADJUST_COMMAND_RVM_HUD delay 5 ms ;
+    ETAT_MECHA_ADJUST_COMMAND_RVM_HUD delay 10 ms ;
+  }
+ Sch_prep_mev_LIN {
+  CDE_RESEAU_LIN_DCU_FD delay 10 ms ;
+  CDE_RESEAU_LIN_DCU_FD delay 10 ms ;
+  }
+}
+
+
+Signal_encoding_types {
+  CDE_PV_LIN_Cod {
+    logical_value, 0, "Preparation à la mise en veille" ;
+    logical_value, 1, "Autorisation du reveil" ;
+  }
+  CDE_REG_MAN_VTH_HAUTEUR_Cod {
+    logical_value, 0, "NO_COMMAND" ;
+    logical_value, 1, "RISE_COMMAND" ;
+    logical_value, 2, "LOWER_COMMAND" ;
+    logical_value, 3, "NOT_USED" ;
+  }
+  ETAT_JN_Cod {
+    logical_value, 0, "Etat Jour" ;
+    logical_value, 1, "Etat Nuit" ;
+  }
+  FOLDING_RQST_Cod {
+    logical_value, 0, "No request" ;
+    logical_value, 1, "Request" ;
+  }
+  HW_STATUS_Cod {
+    logical_value, 0, "Available" ;
+    logical_value, 1, "HW issue" ;
+  }
+  LIN_COMMAND_REFERENCE_Cod {
+    bcd_value ;
+  }
+  LUMINOSITE_Cod {
+    physical_value, 0, 15, 1, 0 ;
+  }
+  RESP_ERROR_MECHA_ADJUST_COMMAND_RVM_HUD_Cod {
+    logical_value, 0, "Aucune erreur detectee" ;
+    logical_value, 1, "Erreur detectee" ;
+  }
+  RVM_CMD_FD_LIN_Cod {
+    logical_value, 0, "No action" ;
+    logical_value, 1, "Up" ;
+    logical_value, 2, "Down" ;
+    logical_value, 3, "Right" ;
+    logical_value, 4, "Left" ;
+    logical_value, 5, "Reserved" ;
+    logical_value, 6, "Reserved" ;
+    logical_value, 7, "Reserved" ;
+  }
+  SECU_ETAT_SEV_Cod {
+    logical_value, 0, "Information Etat principal SEV invalide" ;
+    logical_value, 1, "Information Etat principal SEV invalide" ;
+    logical_value, 2, "Information Etat principal SEV invalide" ;
+    logical_value, 3, "Information Etat principal SEV invalide" ;
+    logical_value, 4, "Information Etat principal SEV invalide" ;
+    logical_value, 5, "Information Etat principal SEV invalide" ;
+    logical_value, 6, "Information Etat principal SEV invalide" ;
+    logical_value, 7, "Information Etat principal SEV invalide" ;
+    logical_value, 8, "Information Etat principal SEV invalide" ;
+    logical_value, 9, "Information Etat principal SEV invalide" ;
+    logical_value, 10, "Information Etat principal SEV valide" ;
+    logical_value, 11, "Information Etat principal SEV invalide" ;
+    logical_value, 12, "Information Etat principal SEV invalide" ;
+    logical_value, 13, "Information Etat principal SEV invalide" ;
+    logical_value, 14, "Information Etat principal SEV invalide" ;
+    logical_value, 15, "Information Etat principal SEV invalide" ;
+  }
+  SELEC_RVM_CMD_LIN_Cod {
+    logical_value, 0, "None" ;
+    logical_value, 1, "Left" ;
+    logical_value, 2, "Right" ;
+    logical_value, 3, "HUD" ;
+    logical_value, 4, "Folding" ;
+    logical_value, 5, "reserved" ;
+    logical_value, 6, "reserved" ;
+    logical_value, 7, "reserved" ;
+  }
+  STATUS_RVM_COMMAND_Cod {
+    logical_value, 0, "RVM command available" ;
+    logical_value, 1, "RVM command blocked" ;
+  }
+}
+
+Signal_representation {
+  CDE_PV_LIN_Cod: CDE_PV_LIN ;
+  CDE_REG_MAN_VTH_HAUTEUR_Cod: CDE_REG_MAN_VTH_HAUTEUR ;
+  ETAT_JN_Cod: ETAT_JN ;
+  FOLDING_RQST_Cod: FOLDING_RQST ;
+  HW_STATUS_Cod: HW_STATUS ;
+  LIN_COMMAND_REFERENCE_Cod: LIN_COMMAND_REFERENCE ;
+  LUMINOSITE_Cod: LUMINOSITE ;
+  RESP_ERROR_MECHA_ADJUST_COMMAND_RVM_HUD_Cod: RESP_ERROR_MECHA_ADJUST_COMMAND_RVM_HUD ;
+  RVM_CMD_FD_LIN_Cod: RVM_CMD_FD_LIN ;
+  SECU_ETAT_SEV_Cod: SECU_ETAT_SEV ;
+  SELEC_RVM_CMD_LIN_Cod: SELEC_RVM_CMD_LIN ;
+  STATUS_RVM_COMMAND_Cod: STATUS_RVM_COMMAND ;
+}

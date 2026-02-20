@@ -1,0 +1,18 @@
+/*@!Encoding:1252*/
+includes
+{
+  
+}
+
+variables
+{
+  
+}
+
+
+on envVar EV_LIN_STATE{
+	if(getvalue(this) == 1)
+		linStartScheduler();
+	else
+		linStopScheduler();
+}

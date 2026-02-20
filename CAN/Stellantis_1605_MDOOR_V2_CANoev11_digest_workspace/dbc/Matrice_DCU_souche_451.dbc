@@ -1,0 +1,1034 @@
+VERSION ""
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: VSM DCU_FD DCU_FP DCU_RL DCU_RR CONTI_PROCESS
+
+
+BO_ 2047 HS5_DIAG_UDS_ON_CAN: 8 VSM
+ SG_ BLOC_UDS : 7|64@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+
+BO_ 677 HS5_RADIO_BAND_FREQ: 5 VSM
+ SG_ RADIO_AM_BAND_FREQUENCY : 23|11@0+ (1,144) [144|1710] "KHz"  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+
+BO_ 889 HS5_REVEIL_DCU_FP: 2 DCU_FP
+ SG_ LOCK_UNLOCK_PUSH_CHGT : 13|1@0+ (1,0) [0|0] ""  VSM
+ SG_ FLUSH_POSITION_CHGT : 15|1@0+ (1,0) [0|0] ""  VSM
+ SG_ OPEN_DOOR_CHGT : 12|1@0+ (1,0) [0|0] ""  VSM
+ SG_ KEY_BOLT_CHGT : 14|1@0+ (1,0) [0|0] ""  VSM
+
+BO_ 54 HS5_COMMANDES_VSM: 8 VSM
+ SG_ COM_DIAG_INT_AUTOR : 36|1@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ DEM_EFFAC_DEF : 38|1@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ DIAG_MUX_ON : 37|1@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ NUM_MEM_C : 3|4@0+ (1,0) [1|14] ""  DCU_FD,DCU_FP
+ SG_ RAPP_MEM_C : 5|1@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP
+ SG_ ETAT_JN : 29|1@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ MODE_ECO : 23|1@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ MISE_MEM_C : 4|1@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP
+ SG_ LUMINOSITE : 27|4@0+ (1,0) [0|15] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ SECU_ETAT_SEV : 63|4@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ PHASE_VIE : 34|3@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ INTERD_MEMO_DEF : 35|1@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+
+BO_ 1921 HS5_DCU_SUP_XCP_RES_FD: 8 DCU_FD
+ SG_ DCU_SUP_XCP_RES : 7|64@0+ (1,0) [0|0] ""  CONTI_PROCESS
+
+BO_ 1017 HS5_VERSION_DCU_FP: 8 DCU_FP
+ SG_ VER_LOG_JOUR : 15|8@0+ (1,0) [1|31] "Jour"  VSM
+ SG_ DIGIT_2 : 51|4@0+ (1,0) [0|0] ""  VSM
+ SG_ DIGIT_1 : 55|4@0+ (1,0) [0|15] ""  VSM
+ SG_ NUM_UCE : 7|8@0+ (1,0) [0|254] ""  VSM
+ SG_ NUM_EDITION : 63|8@0+ (1,0) [0|254] ""  VSM
+ SG_ VER_LOG_ANNEE : 31|8@0+ (1,2000) [2000|2200] ""  VSM
+ SG_ VER_LOG_MOIS : 23|8@0+ (1,0) [1|12] "Mois"  VSM
+ SG_ IDENT_LOGIC : 39|16@0+ (1,0) [0|65534] ""  VSM
+
+BO_ 57 HS5_STAT_DCU_FP: 7 DCU_FP
+ SG_ FLUSH_STATUS_FP : 9|1@0+ (1,0) [0|0] ""  VSM
+ SG_ DOOR_KEY_RQST_FP : 13|2@0+ (1,0) [0|0] ""  VSM
+ SG_ RECALL_RVM_ONGOING_FP : 26|1@0+ (1,0) [0|0] ""  VSM
+ SG_ RVM_BSD_HW_ERROR_FP : 25|1@0+ (1,0) [0|0] ""  VSM
+ SG_ FLUSH_ACTION_FP : 31|2@0+ (1,0) [0|0] ""  VSM
+ SG_ EXT_AMBIENTE_TEMP_FP : 23|8@0+ (0.5,-40) [-40|85] "Degre C"  VSM
+ SG_ RVM_EXT_MEMO_ONGOING_FP : 24|1@0+ (1,0) [0|0] ""  VSM
+ SG_ WL_POSITION_FP : 47|11@0+ (1,-1023) [-1023|1023] "Sans unité"  VSM
+ SG_ WL_CALIB_STATUS_FP : 33|1@0+ (1,0) [0|0] ""  VSM
+ SG_ DOOR_OPENING_STATE_FP : 15|2@0+ (1,0) [0|0] ""  VSM
+ SG_ CPT_PROCESS_4B_079 : 3|4@0+ (1,0) [0|15] ""  VSM
+ SG_ FLUSH_POSITION_FP : 29|3@0+ (1,0) [0|0] ""  VSM
+ SG_ LOCK_PUSH_USER_RQST_FP : 39|2@0+ (1,0) [0|0] ""  VSM
+ SG_ UNLOCK_PUSH_USER_RQST_FP : 35|2@0+ (1,0) [0|0] ""  VSM
+ SG_ POS_RVM_FOLD_FP : 37|2@0+ (1,0) [0|0] ""  VSM
+ SG_ DOOR_LOCKING_STATE_FP : 11|2@0+ (1,0) [0|0] ""  VSM
+ SG_ DCU_COM_STATUS_FP : 8|1@0+ (1,0) [0|0] ""  VSM
+ SG_ CHKSUM_TRAME_4B_079 : 7|4@0+ (1,0) [0|0] ""  VSM
+ SG_ WL_MVT_FP : 49|2@0+ (1,0) [0|0] ""  VSM
+
+BO_ 44 HS5_CMD_DCU_2: 8 VSM
+ SG_ APERTURE_VEHICLE_SPEED : 7|5@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ WL_CMD_CENTRAL_FP : 2|3@0+ (1,0) [0|0] ""  DCU_FP
+ SG_ RVM_REV_INDEX_RQST : 24|1@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP
+ SG_ RVM_EC_CMD : 29|5@0+ (1,0) [0|31] ""  DCU_FD,DCU_FP
+ SG_ RVM_AUTHORIZATION : 20|1@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP
+ SG_ WL_AUTHORIZATION : 55|2@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ WL_CMD_CENTRAL_RL : 15|3@0+ (1,0) [0|0] ""  DCU_RL
+ SG_ WL_CMD_CENTRAL_RR : 12|3@0+ (1,0) [0|0] ""  DCU_RR
+ SG_ RVM_FOLDING_CMD : 41|2@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP
+ SG_ RVM_DEFROST_CMD : 30|1@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP
+ SG_ RVM_BLINKER_CMD_FR : 31|1@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP
+ SG_ RVM_BLINKER_CMD_FL : 19|1@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP
+ SG_ RVM_BSD_CMD_FL : 44|3@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP
+ SG_ RVM_BSD_CMD_FR : 18|3@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP
+ SG_ WL_CMD_CENTRAL_FD : 9|3@0+ (1,0) [0|0] ""  DCU_FD
+ SG_ WARNING_MODE : 53|1@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP
+
+BO_ 58 HS5_STAT_DCU_RL: 7 DCU_RL
+ SG_ CPT_PROCESS_4B_03A : 3|4@0+ (1,0) [0|15] ""  VSM
+ SG_ FLUSH_POSITION_RL : 29|3@0+ (1,0) [0|0] ""  VSM
+ SG_ WL_CALIB_STATUS_RL : 33|1@0+ (1,0) [0|0] ""  VSM
+ SG_ WL_POSITION_RL : 47|11@0+ (1,-1023) [-1023|1023] "Sans unité"  VSM
+ SG_ DOOR_OPENING_STATE_RL : 15|2@0+ (1,0) [0|0] ""  VSM
+ SG_ DOOR_CHILD_LATCH_STATE_RL : 32|1@0+ (1,0) [0|0] ""  VSM
+ SG_ FLUSH_ACTION_RL : 31|2@0+ (1,0) [0|0] ""  VSM
+ SG_ FLUSH_STATUS_RL : 9|1@0+ (1,0) [0|0] ""  VSM
+ SG_ DCU_COM_STATUS_RL : 8|1@0+ (1,0) [0|0] ""  VSM
+ SG_ WL_MVT_RL : 49|2@0+ (1,0) [0|0] ""  VSM
+ SG_ CHKSUM_TRAME_4B_03A : 7|4@0+ (1,0) [0|0] ""  VSM
+
+BO_ 59 HS5_STAT_DCU_RR: 7 DCU_RR
+ SG_ CPT_PROCESS_4B_03B : 3|4@0+ (1,0) [0|15] ""  VSM
+ SG_ FLUSH_POSITION_RR : 29|3@0+ (1,0) [0|0] ""  VSM
+ SG_ FLUSH_STATUS_RR : 9|1@0+ (1,0) [0|0] ""  VSM
+ SG_ DCU_COM_STATUS_RR : 8|1@0+ (1,0) [0|0] ""  VSM
+ SG_ WL_POSITION_RR : 47|11@0+ (1,-1023) [-1023|1023] "Sans unité"  VSM
+ SG_ WL_CALIB_STATUS_RR : 33|1@0+ (1,0) [0|0] ""  VSM
+ SG_ DOOR_OPENING_STATE_RR : 15|2@0+ (1,0) [0|0] ""  VSM
+ SG_ DOOR_CHILD_LATCH_STATE_RR : 32|1@0+ (1,0) [0|0] ""  VSM
+ SG_ FLUSH_ACTION_RR : 31|2@0+ (1,0) [0|0] ""  VSM
+ SG_ WL_MVT_RR : 49|2@0+ (1,0) [0|0] ""  VSM
+ SG_ CHKSUM_TRAME_4B_03B : 7|4@0+ (1,0) [0|0] ""  VSM
+
+BO_ 1616 HS5_REP_DIAG_DCU_FD: 8 DCU_FD
+ SG_ DATA_DIAG : 7|64@0+ (1,0) [0|0] ""  VSM
+
+BO_ 890 HS5_REVEIL_DCU_RL: 2 DCU_RL
+ SG_ FLUSH_POSITION_CHGT : 15|1@0+ (1,0) [0|0] ""  VSM
+ SG_ OPEN_DOOR_CHGT : 12|1@0+ (1,0) [0|0] ""  VSM
+
+BO_ 891 HS5_REVEIL_DCU_RR: 2 DCU_RR
+ SG_ FLUSH_POSITION_CHGT : 15|1@0+ (1,0) [0|0] ""  VSM
+ SG_ OPEN_DOOR_CHGT : 12|1@0+ (1,0) [0|0] ""  VSM
+
+BO_ 1018 HS5_VERSION_DCU_RL: 8 DCU_RL
+ SG_ VER_LOG_JOUR : 15|8@0+ (1,0) [1|31] "Jour"  VSM
+ SG_ DIGIT_2 : 51|4@0+ (1,0) [0|0] ""  VSM
+ SG_ DIGIT_1 : 55|4@0+ (1,0) [0|15] ""  VSM
+ SG_ NUM_UCE : 7|8@0+ (1,0) [0|254] ""  VSM
+ SG_ NUM_EDITION : 63|8@0+ (1,0) [0|254] ""  VSM
+ SG_ VER_LOG_ANNEE : 31|8@0+ (1,2000) [2000|2200] ""  VSM
+ SG_ VER_LOG_MOIS : 23|8@0+ (1,0) [1|12] "Mois"  VSM
+ SG_ IDENT_LOGIC : 39|16@0+ (1,0) [0|65534] ""  VSM
+
+BO_ 1019 HS5_VERSION_DCU_RR: 8 DCU_RR
+ SG_ VER_LOG_JOUR : 15|8@0+ (1,0) [1|31] "Jour"  VSM
+ SG_ DIGIT_2 : 51|4@0+ (1,0) [0|0] ""  VSM
+ SG_ DIGIT_1 : 55|4@0+ (1,0) [0|15] ""  VSM
+ SG_ NUM_UCE : 7|8@0+ (1,0) [0|254] ""  VSM
+ SG_ NUM_EDITION : 63|8@0+ (1,0) [0|254] ""  VSM
+ SG_ VER_LOG_ANNEE : 31|8@0+ (1,2000) [2000|2200] ""  VSM
+ SG_ VER_LOG_MOIS : 23|8@0+ (1,0) [1|12] "Mois"  VSM
+ SG_ IDENT_LOGIC : 39|16@0+ (1,0) [0|65534] ""  VSM
+
+BO_ 824 HS5_DCU_FD_INSTRUM: 8 DCU_FD
+ SG_ CRASH_INTERRUPT : 62|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ WL_MOT_CMD_REAR : 61|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ WL_MOT_CMD_FRONT : 59|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ WL_AP_STATE_REAR : 57|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ WL_AP_STATE_FRONT : 56|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ WL_MOT_AVER_CUR_REAR : 43|12@0+ (1,0) [0|2550] "" Vector__XXX
+ SG_ WL_MOT_AVER_CUR_FRONT : 39|12@0+ (1,0) [0|2550] "" Vector__XXX
+ SG_ WL_MOT_SPEED_REAR : 31|8@0+ (1,0) [0|255] "" Vector__XXX
+ SG_ WL_MOT_SPEED_FRONT : 23|8@0+ (1,0) [0|255] "" Vector__XXX
+ SG_ WL_MOT_INT_TEMP_REAR : 15|8@0- (1,0) [-128|127] "" Vector__XXX
+ SG_ WL_MOT_INT_TEMP_FRONT : 7|8@0- (1,0) [-128|127] "" Vector__XXX
+
+BO_ 825 HS5_DCU_FP_INSTRUM: 8 DCU_FP
+ SG_ CRASH_INTERRUPT : 62|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ WL_MOT_CMD_REAR : 61|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ WL_MOT_CMD_FRONT : 59|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ WL_AP_STATE_REAR : 57|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ WL_AP_STATE_FRONT : 56|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ WL_MOT_AVER_CUR_REAR : 43|12@0+ (1,0) [0|4095] "" Vector__XXX
+ SG_ WL_MOT_AVER_CUR_FRONT : 39|12@0+ (1,0) [0|4095] "" Vector__XXX
+ SG_ WL_MOT_SPEED_REAR : 31|8@0+ (1,0) [0|255] "" Vector__XXX
+ SG_ WL_MOT_SPEED_FRONT : 23|8@0+ (1,0) [0|255] "" Vector__XXX
+ SG_ WL_MOT_INT_TEMP_REAR : 15|8@0- (1,0) [-128|127] "" Vector__XXX
+ SG_ WL_MOT_INT_TEMP_FRONT : 7|8@0- (1,0) [-128|127] "" Vector__XXX
+
+BO_ 827 HS5_DCU_RR_INSTRUM: 8 DCU_RR
+ SG_ CRASH_INTERRUPT : 62|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ WL_MOT_CMD_REAR : 61|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ WL_MOT_CMD_FRONT : 59|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ WL_AP_STATE_REAR : 57|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ WL_AP_STATE_FRONT : 56|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ WL_MOT_AVER_CUR_REAR : 43|12@0+ (1,0) [0|4095] "" Vector__XXX
+ SG_ WL_MOT_AVER_CUR_FRONT : 39|12@0+ (1,0) [0|4095] "" Vector__XXX
+ SG_ WL_MOT_SPEED_REAR : 31|8@0+ (1,0) [0|255] "" Vector__XXX
+ SG_ WL_MOT_SPEED_FRONT : 23|8@0+ (1,0) [0|255] "" Vector__XXX
+ SG_ WL_MOT_INT_TEMP_REAR : 15|8@0- (1,0) [-128|127] "" Vector__XXX
+ SG_ WL_MOT_INT_TEMP_FRONT : 7|8@0- (1,0) [-128|127] "" Vector__XXX
+
+BO_ 1617 HS5_REP_DIAG_DCU_FP: 8 DCU_FP
+ SG_ DATA_DIAG : 7|64@0+ (1,0) [0|0] ""  VSM
+
+BO_ 1623 HS5_REP_DIAG_DCU_RL: 8 DCU_RL
+ SG_ DATA_DIAG : 7|64@0+ (1,0) [0|0] ""  VSM
+
+BO_ 826 HS5_DCU_RL_INSTRUM: 8 DCU_RL
+ SG_ CRASH_INTERRUPT : 62|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ WL_MOT_CMD_REAR : 61|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ WL_MOT_CMD_FRONT : 59|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ WL_AP_STATE_REAR : 57|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ WL_AP_STATE_FRONT : 56|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ WL_MOT_AVER_CUR_REAR : 43|12@0+ (1,0) [0|4095] "" Vector__XXX
+ SG_ WL_MOT_AVER_CUR_FRONT : 39|12@0+ (1,0) [0|4095] "" Vector__XXX
+ SG_ WL_MOT_SPEED_REAR : 31|8@0+ (1,0) [0|255] "" Vector__XXX
+ SG_ WL_MOT_SPEED_FRONT : 23|8@0+ (1,0) [0|255] "" Vector__XXX
+ SG_ WL_MOT_INT_TEMP_REAR : 15|8@0- (1,0) [-128|127] "" Vector__XXX
+ SG_ WL_MOT_INT_TEMP_FRONT : 7|8@0- (1,0) [-128|127] "" Vector__XXX
+
+BO_ 1624 HS5_REP_DIAG_DCU_RR: 8 DCU_RR
+ SG_ DATA_DIAG : 7|64@0+ (1,0) [0|0] ""  VSM
+
+BO_ 1986 HS5_DCU_SUP_EOL_FD_REQ: 8 CONTI_PROCESS
+ SG_ DCU_SUP_EOL_REQ : 7|64@0+ (1,0) [0|0] ""  DCU_FD
+
+BO_ 1987 HS5_DCU_SUP_EOL_FD_RES: 8 DCU_FD
+ SG_ DCU_SUP_EOL_RES : 7|64@0+ (1,0) [0|0] ""  CONTI_PROCESS
+
+BO_ 1988 HS5_DCU_SUP_EOL_FP_REQ: 8 CONTI_PROCESS
+ SG_ DCU_SUP_EOL_REQ : 7|64@0+ (1,0) [0|0] ""  DCU_FP
+
+BO_ 1989 HS5_DCU_SUP_EOL_FP_RES: 8 DCU_FP
+ SG_ DCU_SUP_EOL_RES : 7|64@0+ (1,0) [0|0] ""  CONTI_PROCESS
+
+BO_ 1990 HS5_DCU_SUP_EOL_RL_REQ: 8 CONTI_PROCESS
+ SG_ DCU_SUP_EOL_REQ : 7|64@0+ (1,0) [0|0] ""  DCU_RL
+
+BO_ 1991 HS5_DCU_SUP_EOL_RL_RES: 8 DCU_RL
+ SG_ DCU_SUP_EOL_RES : 7|64@0+ (1,0) [0|0] ""  CONTI_PROCESS
+
+BO_ 1992 HS5_DCU_SUP_EOL_RR_REQ: 8 CONTI_PROCESS
+ SG_ DCU_SUP_EOL_REQ : 7|64@0+ (1,0) [0|0] ""  DCU_RR
+
+BO_ 1993 HS5_DCU_SUP_EOL_RR_RES: 8 DCU_RR
+ SG_ DCU_SUP_EOL_RES : 7|64@0+ (1,0) [0|0] ""  CONTI_PROCESS
+
+BO_ 952 HS5_SUPERVISION_DCU_FD: 8 DCU_FD
+ SG_ ETAT_NM : 3|1@0+ (1,0) [0|0] ""  VSM
+ SG_ BIT_NERR : 4|1@0+ (1,0) [0|0] ""  VSM
+ SG_ C_DEFAUT_BUSOFF : 31|8@0+ (1,0) [0|255] ""  VSM
+ SG_ UCE_ABS_CLIMAV : 47|8@0+ (1,0) [0|0] ""  VSM
+ SG_ PERTE_COM : 5|1@0+ (1,0) [0|0] ""  VSM
+ SG_ C_DEFAUT_NERR : 15|8@0+ (1,0) [0|255] ""  VSM
+ SG_ C_DEFAUT_N_AS : 23|8@0+ (1,0) [0|255] ""  VSM
+ SG_ C_DEFAUT_PERTE_COM : 39|8@0+ (1,0) [0|255] ""  VSM
+
+BO_ 953 HS5_SUPERVISION_DCU_FP: 8 DCU_FP
+ SG_ ETAT_NM : 3|1@0+ (1,0) [0|0] ""  VSM
+ SG_ BIT_NERR : 4|1@0+ (1,0) [0|0] ""  VSM
+ SG_ C_DEFAUT_BUSOFF : 31|8@0+ (1,0) [0|255] ""  VSM
+ SG_ UCE_ABS_CLIMAV : 47|8@0+ (1,0) [0|0] ""  VSM
+ SG_ PERTE_COM : 5|1@0+ (1,0) [0|0] ""  VSM
+ SG_ C_DEFAUT_NERR : 15|8@0+ (1,0) [0|255] ""  VSM
+ SG_ C_DEFAUT_N_AS : 23|8@0+ (1,0) [0|255] ""  VSM
+ SG_ C_DEFAUT_PERTE_COM : 39|8@0+ (1,0) [0|255] ""  VSM
+
+BO_ 954 HS5_SUPERVISION_DCU_RL: 8 DCU_RL
+ SG_ ETAT_NM : 3|1@0+ (1,0) [0|0] ""  VSM
+ SG_ BIT_NERR : 4|1@0+ (1,0) [0|0] ""  VSM
+ SG_ C_DEFAUT_BUSOFF : 31|8@0+ (1,0) [0|255] ""  VSM
+ SG_ UCE_ABS_CLIMAV : 47|8@0+ (1,0) [0|0] ""  VSM
+ SG_ PERTE_COM : 5|1@0+ (1,0) [0|0] ""  VSM
+ SG_ C_DEFAUT_NERR : 15|8@0+ (1,0) [0|255] ""  VSM
+ SG_ C_DEFAUT_N_AS : 23|8@0+ (1,0) [0|255] ""  VSM
+ SG_ C_DEFAUT_PERTE_COM : 39|8@0+ (1,0) [0|255] ""  VSM
+
+BO_ 955 HS5_SUPERVISION_DCU_RR: 8 DCU_RR
+ SG_ ETAT_NM : 3|1@0+ (1,0) [0|0] ""  VSM
+ SG_ BIT_NERR : 4|1@0+ (1,0) [0|0] ""  VSM
+ SG_ C_DEFAUT_BUSOFF : 31|8@0+ (1,0) [0|255] ""  VSM
+ SG_ UCE_ABS_CLIMAV : 47|8@0+ (1,0) [0|0] ""  VSM
+ SG_ PERTE_COM : 5|1@0+ (1,0) [0|0] ""  VSM
+ SG_ C_DEFAUT_NERR : 15|8@0+ (1,0) [0|255] ""  VSM
+ SG_ C_DEFAUT_N_AS : 23|8@0+ (1,0) [0|255] ""  VSM
+ SG_ C_DEFAUT_PERTE_COM : 39|8@0+ (1,0) [0|255] ""  VSM
+
+BO_ 1016 HS5_VERSION_DCU_FD: 8 DCU_FD
+ SG_ VER_LOG_JOUR : 15|8@0+ (1,0) [1|31] "Jour"  VSM
+ SG_ DIGIT_2 : 51|4@0+ (1,0) [0|0] ""  VSM
+ SG_ DIGIT_1 : 55|4@0+ (1,0) [0|15] ""  VSM
+ SG_ NUM_UCE : 7|8@0+ (1,0) [0|254] ""  VSM
+ SG_ NUM_EDITION : 63|8@0+ (1,0) [0|254] ""  VSM
+ SG_ VER_LOG_ANNEE : 31|8@0+ (1,2000) [2000|2200] ""  VSM
+ SG_ VER_LOG_MOIS : 23|8@0+ (1,0) [1|12] "Mois"  VSM
+ SG_ IDENT_LOGIC : 39|16@0+ (1,0) [0|65534] ""  VSM
+
+BO_ 1142 HS5_ACK_EVT_DEF: 1 VSM
+ SG_ REP_UCE : 7|8@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+
+BO_ 1872 HS5_REQ_DIAG_DCU_FD: 8 VSM
+ SG_ DATA_DIAG : 7|64@0+ (1,0) [0|0] ""  DCU_FD
+
+BO_ 1873 HS5_REQ_DIAG_DCU_FP: 8 VSM
+ SG_ DATA_DIAG : 7|64@0+ (1,0) [0|0] ""  DCU_FP
+
+BO_ 1879 HS5_REQ_DIAG_DCU_RL: 8 VSM
+ SG_ DATA_DIAG : 7|64@0+ (1,0) [0|0] ""  DCU_RL
+
+BO_ 1880 HS5_REQ_DIAG_DCU_RR: 8 VSM
+ SG_ DATA_DIAG : 7|64@0+ (1,0) [0|0] ""  DCU_RR
+
+BO_ 1020 HS5_EVT_DEFAUT_DCU_FD: 8 DCU_FD
+ SG_ BLOC_DIAG4 m3 : 3|60@0+ (1,0) [0|0] ""  VSM
+ SG_ BLOC_DIAG3 m2 : 3|60@0+ (1,0) [0|0] ""  VSM
+ SG_ BLOC_DIAG2 m1 : 3|60@0+ (1,0) [0|0] ""  VSM
+ SG_ NUM_TRAME M : 5|2@0+ (1,0) [0|0] ""  VSM
+ SG_ BLOC_DIAG m0 : 3|60@0+ (1,0) [0|0] ""  VSM
+ SG_ NB_TRAME : 7|2@0+ (1,0) [0|0] ""  VSM
+
+BO_ 1021 HS5_EVT_DEFAUT_DCU_FP: 8 DCU_FP
+ SG_ BLOC_DIAG3 m2 : 3|60@0+ (1,0) [0|0] ""  VSM
+ SG_ BLOC_DIAG2 m1 : 3|60@0+ (1,0) [0|0] ""  VSM
+ SG_ BLOC_DIAG m0 : 3|60@0+ (1,0) [0|0] ""  VSM
+ SG_ NUM_TRAME M : 5|2@0+ (1,0) [0|0] ""  VSM
+ SG_ BLOC_DIAG4 m3 : 3|60@0+ (1,0) [0|0] ""  VSM
+ SG_ NB_TRAME : 7|2@0+ (1,0) [0|0] ""  VSM
+
+BO_ 1022 HS5_EVT_DEFAUT_DCU_RL: 8 DCU_RL
+ SG_ BLOC_DIAG4 m3 : 3|60@0+ (1,0) [0|0] ""  VSM
+ SG_ BLOC_DIAG2 m1 : 3|60@0+ (1,0) [0|0] ""  VSM
+ SG_ BLOC_DIAG m0 : 3|60@0+ (1,0) [0|0] ""  VSM
+ SG_ NUM_TRAME M : 5|2@0+ (1,0) [0|0] ""  VSM
+ SG_ BLOC_DIAG3 m2 : 3|60@0+ (1,0) [0|0] ""  VSM
+ SG_ NB_TRAME : 7|2@0+ (1,0) [0|0] ""  VSM
+
+BO_ 1023 HS5_EVT_DEFAUT_DCU_RR: 8 DCU_RR
+ SG_ BLOC_DIAG4 m3 : 3|60@0+ (1,0) [0|0] ""  VSM
+ SG_ BLOC_DIAG3 m2 : 3|60@0+ (1,0) [0|0] ""  VSM
+ SG_ BLOC_DIAG m0 : 3|60@0+ (1,0) [0|0] ""  VSM
+ SG_ NUM_TRAME M : 5|2@0+ (1,0) [0|0] ""  VSM
+ SG_ BLOC_DIAG2 m1 : 3|60@0+ (1,0) [0|0] ""  VSM
+ SG_ NB_TRAME : 7|2@0+ (1,0) [0|0] ""  VSM
+
+BO_ 1925 HS5_DCU_SUP_XCP_RES_RL: 8 DCU_RL
+ SG_ DCU_SUP_XCP_RES : 7|64@0+ (1,0) [0|0] ""  CONTI_PROCESS
+
+BO_ 1927 HS5_DCU_SUP_XCP_RES_RR: 8 DCU_RR
+ SG_ DCU_SUP_XCP_RES : 7|64@0+ (1,0) [0|0] ""  CONTI_PROCESS
+
+BO_ 1920 HS5_DCU_SUP_XCP_REQ_FD: 8 CONTI_PROCESS
+ SG_ DCU_SUP_XCP_REQ : 7|64@0+ (1,0) [0|0] ""  DCU_FD
+
+BO_ 1922 HS5_DCU_SUP_XCP_REQ_FP: 8 CONTI_PROCESS
+ SG_ DCU_SUP_XCP_REQ : 7|64@0+ (1,0) [0|0] ""  DCU_FP
+
+BO_ 1924 HS5_DCU_SUP_XCP_REQ_RL: 8 CONTI_PROCESS
+ SG_ DCU_SUP_XCP_REQ : 7|64@0+ (1,0) [0|0] ""  DCU_RL
+
+BO_ 246 HS5_DONNEES_VSM_LENTES: 8 VSM
+ SG_ ETAT_CLIGNOTANTS : 57|2@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP
+ SG_ ETAT_PRINCIP_SEV : 4|2@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ PARC_USINE : 5|1@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ T_EXT : 47|8@0+ (0.5,-40) [-40|87.5] "Degre C"  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ KM_TOTAL : 23|24@0+ (0.1,0) [0|1677721.4] "km"  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ MDE_CFG : 7|2@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+
+BO_ 566 HS5_DONNEES_VSM_LENTES_2: 8 VSM
+ SG_ CPT_TEMPOREL : 15|32@0+ (0.1,0) [0|429496729.3] "s"  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ ETAT_CPO_COND : 46|1@0+ (1,0) [0|0] ""  DCU_FD
+ SG_ MODE_CONFIG_VHL : 3|4@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ CTX_JDD : 44|5@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ ETAT_CPO_PASS : 57|1@0+ (1,0) [0|0] ""  DCU_FP
+ SG_ COMPTEUR_RAZ_GCT : 55|8@0+ (1,0) [0|253] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ ETAT_CPO_ARG : 60|1@0+ (1,0) [0|0] ""  DCU_RL
+ SG_ ETAT_CPO_ARD : 61|1@0+ (1,0) [0|0] ""  DCU_RR
+
+BO_ 184 HS5_STAT_DCU_FD_2: 4 DCU_FD
+ SG_ CHILD_SECU_LED_STATUS : 16|1@0+ (1,0) [0|0] ""  VSM
+ SG_ CDE_REG_MAN_VTH_HAUTEUR : 31|2@0+ (1,0) [0|0] ""  VSM
+ SG_ RVM_SELECTOR_INFO : 9|3@0+ (1,0) [0|0] ""  VSM
+ SG_ WL_USER_DISTANT_CMD_FP : 1|3@0+ (1,0) [0|0] ""  DCU_FP
+ SG_ WL_USER_DISTANT_CMD_RL : 4|3@0+ (1,0) [0|0] ""  DCU_FP,DCU_RL
+ SG_ WL_USER_DISTANT_CMD_RR : 7|3@0+ (1,0) [0|0] ""  DCU_FP,DCU_RR
+ SG_ RVM_FOLDING_LOCAL_RQST : 11|2@0+ (1,0) [0|0] ""  VSM
+ SG_ RVM_USER_RQST_FP : 19|3@0+ (1,0) [0|0] ""  DCU_FP
+
+BO_ 42 HS5_CMD_DCU: 8 VSM
+ SG_ FLUSH_POSITION_RQST_FD : 19|2@0+ (1,0) [0|0] ""  DCU_FD
+ SG_ FLUSH_POSITION_RQST_FP : 17|2@0+ (1,0) [0|0] ""  DCU_FP
+ SG_ DOOR_LATCH_CMD_FD : 15|3@0+ (1,0) [0|0] ""  DCU_FD
+ SG_ DOOR_LATCH_CMD_FP : 12|3@0+ (1,0) [0|0] ""  DCU_FP
+ SG_ DOOR_LATCH_CMD_RL : 9|3@0+ (1,0) [0|0] ""  DCU_RL
+ SG_ DOOR_LATCH_CMD_RR : 22|3@0+ (1,0) [0|0] ""  DCU_RR
+ SG_ CPT_PROCESS_4B_02C : 3|4@0+ (1,0) [0|15] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ CRASH_UNLOCKING_AUTHOR : 24|2@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ FLUSH_AUTORIZATION : 27|1@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ PREPA_AR_EN_COURS : 52|2@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ FLUSH_POSITION_RQST_RL : 31|2@0+ (1,0) [0|0] ""  DCU_RL
+ SG_ FLUSH_POSITION_RQST_RR : 29|2@0+ (1,0) [0|0] ""  DCU_RR
+ SG_ FLUSH_DELAYED_RETRACT : 26|2@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ LED_CHILDSECU_STATUS_CMD : 38|2@0+ (1,0) [0|0] ""  DCU_FD
+ SG_ LIGHT_FX_THRESHOLD_RQST : 45|3@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP
+ SG_ LIGHT_RX_THRESHOLD_RQST : 55|3@0+ (1,0) [0|0] ""  DCU_RL,DCU_RR
+ SG_ LIGHT_DOOR_POCKET_RQST : 34|3@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ LIGHT_INT_DOOR_HAND_RQST : 42|3@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ LIGHT_EXTERNAL_LAT_RQST : 47|2@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP
+ SG_ LED_LOCKING_STATUS_CMD : 36|2@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP
+ SG_ CHKSUM_TRAME_4B_02C : 7|4@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+
+BO_ 56 HS5_STAT_DCU_FD: 8 DCU_FD
+ SG_ FLUSH_POSITION_FD : 29|3@0+ (1,0) [0|0] ""  VSM
+ SG_ FLUSH_ACTION_FD : 31|2@0+ (1,0) [0|0] ""  VSM
+ SG_ DOOR_KEY_RQST_FD : 13|2@0+ (1,0) [0|0] ""  VSM
+ SG_ RECALL_RVM_ONGOING_FD : 26|1@0+ (1,0) [0|0] ""  VSM
+ SG_ RVM_EXT_MEMO_ONGOING_FD : 24|1@0+ (1,0) [0|0] ""  VSM
+ SG_ RVM_BSD_HW_ERROR_FD : 25|1@0+ (1,0) [0|0] ""  VSM
+ SG_ EXT_AMBIENTE_TEMP_FD : 23|8@0+ (0.5,-40) [-40|85] "Degre C"  VSM
+ SG_ WL_POSITION_FD : 47|11@0+ (1,-1023) [-1023|1023] "Sans unité"  VSM
+ SG_ FLUSH_STATUS_FD : 9|1@0+ (1,0) [0|0] ""  VSM
+ SG_ CPT_PROCESS_4B_078 : 3|4@0+ (1,0) [0|15] ""  VSM
+ SG_ UNLOCK_PUSH_USER_RQST_FD : 35|2@0+ (1,0) [0|0] ""  VSM
+ SG_ LOCK_PUSH_USER_RQST_FD : 39|2@0+ (1,0) [0|0] ""  VSM
+ SG_ DCU_COM_STATUS_FD : 8|1@0+ (1,0) [0|0] ""  VSM
+ SG_ DOOR_OPENING_STATE_FD : 15|2@0+ (1,0) [0|0] ""  VSM
+ SG_ POS_RVM_FOLD_FD : 37|2@0+ (1,0) [0|0] ""  VSM
+ SG_ CHILD_SECURITY_RQST : 52|1@0+ (1,0) [0|0] ""  VSM
+ SG_ FUEL_TRAP_PUSH_USER_RQST : 51|1@0+ (1,0) [0|0] ""  VSM
+ SG_ TAILGATE_PUSH_USER_RQST : 50|1@0+ (1,0) [0|0] ""  VSM
+ SG_ DOOR_LOCKING_STATE_FD : 11|2@0+ (1,0) [0|0] ""  VSM
+ SG_ WL_CALIB_STATUS_FD : 33|1@0+ (1,0) [0|0] ""  VSM
+ SG_ CHKSUM_TRAME_4B_078 : 7|4@0+ (1,0) [0|0] ""  VSM
+ SG_ WL_MVT_FD : 49|2@0+ (1,0) [0|0] ""  VSM
+
+BO_ 1923 HS5_DCU_SUP_XCP_RES_FP: 8 DCU_FP
+ SG_ DCU_SUP_XCP_RES : 7|64@0+ (1,0) [0|0] ""  CONTI_PROCESS
+
+BO_ 1926 HS5_DCU_SUP_XCP_REQ_RR: 8 CONTI_PROCESS
+ SG_ DCU_SUP_XCP_REQ : 7|64@0+ (1,0) [0|0] ""  DCU_RR
+
+BO_ 630 HS5_DONNEES_VSM_LENTES_3: 8 VSM
+ SG_ ANNEE_HORLOGE : 6|7@0+ (1,2000) [0|125] "An"  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ MOIS_HORLOGE : 11|4@0+ (1,0) [0|0] ""  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ MINUTE_HORLOGE : 37|6@0+ (1,0) [0|59] "min"  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ JOUR_HORLOGE : 21|6@0+ (1,0) [1|31] "jour"  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+ SG_ HEURE_HORLOGE : 28|5@0+ (1,0) [0|23] "heure"  DCU_FD,DCU_FP,DCU_RR,DCU_RL
+
+BO_ 888 HS5_REVEIL_DCU_FD: 2 DCU_FD
+ SG_ FLUSH_POSITION_CHGT : 15|1@0+ (1,0) [0|0] ""  VSM
+ SG_ USER_ACTION : 11|1@0+ (1,0) [0|0] ""  VSM
+ SG_ OPEN_DOOR_CHGT : 12|1@0+ (1,0) [0|0] ""  VSM
+ SG_ KEY_BOLT_CHGT : 14|1@0+ (1,0) [0|0] ""  VSM
+ SG_ LOCK_UNLOCK_PUSH_CHGT : 13|1@0+ (1,0) [0|0] ""  VSM
+
+
+
+CM_ SG_ 2047 BLOC_UDS "Donnees DIAG UDS on CAN";
+CM_ SG_ 677 RADIO_AM_BAND_FREQUENCY "AM radio  frequency  listened";
+CM_ BO_ 889 "Trame de reveil BTA";
+CM_ SG_ 889 LOCK_UNLOCK_PUSH_CHGT "Demande de verrouillage ou deverrouillage push";
+CM_ SG_ 889 FLUSH_POSITION_CHGT "Effet dynamo detécté sur flush handle";
+CM_ SG_ 889 OPEN_DOOR_CHGT "Valeur capteur porte ouverte changée";
+CM_ SG_ 889 KEY_BOLT_CHGT "Mouvement clé dans verrou";
+CM_ SG_ 54 COM_DIAG_INT_AUTOR "L'outil de diagnostic interne a l'autorisation de communiquer sur les réseaux";
+CM_ SG_ 54 DEM_EFFAC_DEF "Effacement global des defauts";
+CM_ SG_ 54 DIAG_MUX_ON "Autorisation de supervision reseau";
+CM_ SG_ 54 NUM_MEM_C "Numero de la memoire a prendre en compte conducteur";
+CM_ SG_ 54 RAPP_MEM_C "Ordre de rappel de memoire conducteur";
+CM_ SG_ 54 ETAT_JN "Etat Jour/Nuit";
+CM_ SG_ 54 MODE_ECO "Information par la BSI de la mise en mode economie";
+CM_ SG_ 54 MISE_MEM_C "Ordre de mise en memoire conducteur";
+CM_ SG_ 54 LUMINOSITE "Niveau de Luminosite a appliquer";
+CM_ SG_ 54 SECU_ETAT_SEV "Securisation Etat principal SEV";
+CM_ SG_ 54 PHASE_VIE "Phase de vie du reseau";
+CM_ SG_ 54 INTERD_MEMO_DEF "Interdiction de memorisation des defauts";
+CM_ SG_ 1017 VER_LOG_JOUR "Version du logiciel";
+CM_ SG_ 1017 DIGIT_2 "Numero de generation (2eme Digit)";
+CM_ SG_ 1017 DIGIT_1 "Numero de generation (1er Digit)";
+CM_ SG_ 1017 NUM_UCE "Numero d'UCE";
+CM_ SG_ 1017 NUM_EDITION "Numero d'edition de la messagerie.";
+CM_ SG_ 1017 VER_LOG_ANNEE "Version du logiciel";
+CM_ SG_ 1017 VER_LOG_MOIS "Version du logiciel";
+CM_ SG_ 1017 IDENT_LOGIC "Caracterise l'identification du logiciel.";
+CM_ SG_ 57 FLUSH_STATUS_FP "Current operational status of the driver powered flush handle";
+CM_ SG_ 57 DOOR_KEY_RQST_FP "Information d'action sur le verrou de la porte avant passager";
+CM_ SG_ 57 RECALL_RVM_ONGOING_FP "Memorization recall on going front passanger";
+CM_ SG_ 57 RVM_BSD_HW_ERROR_FP "LED BSD statut front passenger";
+CM_ SG_ 57 FLUSH_ACTION_FP "User action detected on the flush handle";
+CM_ SG_ 57 EXT_AMBIENTE_TEMP_FP "External temperature sensor front driver side";
+CM_ SG_ 57 RVM_EXT_MEMO_ONGOING_FP "Front passenger external mirror memorization on going";
+CM_ SG_ 57 WL_POSITION_FP "Window lifter position";
+CM_ SG_ 57 WL_CALIB_STATUS_FP "calibration window lifter state";
+CM_ SG_ 57 DOOR_OPENING_STATE_FP "Etat d'ouverture de la porte avant passager";
+CM_ SG_ 57 CPT_PROCESS_4B_079 "Compteur de process 4 bits";
+CM_ SG_ 57 FLUSH_POSITION_FP "Current position of the front passenger powered flush handle";
+CM_ SG_ 57 LOCK_PUSH_USER_RQST_FP "Locking command request front passenger";
+CM_ SG_ 57 UNLOCK_PUSH_USER_RQST_FP "Unlocking command request front passenger";
+CM_ SG_ 57 POS_RVM_FOLD_FP "rear view folding position front passenger";
+CM_ SG_ 57 DOOR_LOCKING_STATE_FP "Etat de verrouillage extérieure de la serrure de la porte avant passager";
+CM_ SG_ 57 DCU_COM_STATUS_FP "Communication status of front passenger DCU";
+CM_ SG_ 57 CHKSUM_TRAME_4B_079 "CHK_INI=0xB";
+CM_ SG_ 57 WL_MVT_FP "Front passenger WL movement";
+CM_ SG_ 44 APERTURE_VEHICLE_SPEED "Vehicle speed step";
+CM_ SG_ 44 WL_CMD_CENTRAL_FP "Window lifter centralized command";
+CM_ SG_ 44 RVM_REV_INDEX_RQST "Rear view indexing request";
+CM_ SG_ 44 RVM_EC_CMD "External rear view EC command";
+CM_ SG_ 44 RVM_AUTHORIZATION "Authorization of external rear view mirrors";
+CM_ SG_ 44 WL_AUTHORIZATION "Window lifter authorisation";
+CM_ SG_ 44 WL_CMD_CENTRAL_RL "Window lifter centralized command";
+CM_ SG_ 44 WL_CMD_CENTRAL_RR "Window lifter centralized command";
+CM_ SG_ 44 RVM_FOLDING_CMD "Folding/unfolding request";
+CM_ SG_ 44 RVM_DEFROST_CMD "Defrosting request";
+CM_ SG_ 44 RVM_BLINKER_CMD_FR "rear view blinker command front right";
+CM_ SG_ 44 RVM_BLINKER_CMD_FL "rear view blinker command front left";
+CM_ SG_ 44 RVM_BSD_CMD_FL "BSD LED command front passenger";
+CM_ SG_ 44 RVM_BSD_CMD_FR "BSD LED command driver";
+CM_ SG_ 44 WL_CMD_CENTRAL_FD "Window lifter centralized command";
+CM_ SG_ 44 WARNING_MODE "Warning Mode";
+CM_ SG_ 58 CPT_PROCESS_4B_03A "Compteur de process 4 bits";
+CM_ SG_ 58 FLUSH_POSITION_RL "Current position of the rear left powered flush handle";
+CM_ SG_ 58 WL_CALIB_STATUS_RL "calibration window lifter state";
+CM_ SG_ 58 WL_POSITION_RL "Window lifter position";
+CM_ SG_ 58 DOOR_OPENING_STATE_RL "Etat d'ouverture de la porte arrière gauche";
+CM_ SG_ 58 DOOR_CHILD_LATCH_STATE_RL "Information d'état de verrouillage intérieur de la porte arrière gauche";
+CM_ SG_ 58 FLUSH_ACTION_RL "User action detected on the flush handle";
+CM_ SG_ 58 FLUSH_STATUS_RL "Current operational status of the rear left powered flush handle";
+CM_ SG_ 58 DCU_COM_STATUS_RL "Communication status of rear left passenger DCU";
+CM_ SG_ 58 WL_MVT_RL "Rear left WL movement";
+CM_ SG_ 58 CHKSUM_TRAME_4B_03A "CHK_INI=0xD";
+CM_ SG_ 59 CPT_PROCESS_4B_03B "Compteur de process 4 bits";
+CM_ SG_ 59 FLUSH_POSITION_RR "Current position of the rear right powered flush handle";
+CM_ SG_ 59 FLUSH_STATUS_RR "Current operational status of the front right powered flush handle";
+CM_ SG_ 59 DCU_COM_STATUS_RR "Communication status of rear right passenger DCU";
+CM_ SG_ 59 WL_POSITION_RR "Window lifter position";
+CM_ SG_ 59 WL_CALIB_STATUS_RR "calibration window lifter state";
+CM_ SG_ 59 DOOR_OPENING_STATE_RR "Etat d'ouverture de la porte arrière droite";
+CM_ SG_ 59 DOOR_CHILD_LATCH_STATE_RR "Information d'état de verrouillage intérieur de la porte arrière droite";
+CM_ SG_ 59 FLUSH_ACTION_RR "User action detected on the flush handle";
+CM_ SG_ 59 WL_MVT_RR "Rear right WL movement";
+CM_ SG_ 59 CHKSUM_TRAME_4B_03B "CHK_INI = 0xE";
+CM_ SG_ 1616 DATA_DIAG "Donnees diagnostic";
+CM_ BO_ 890 "Trame de reveil BTA";
+CM_ SG_ 890 FLUSH_POSITION_CHGT "Effet dynamo detécté sur flush handle";
+CM_ SG_ 890 OPEN_DOOR_CHGT "Valeur capteur porte ouverte changée";
+CM_ BO_ 891 "Trame de reveil BTA";
+CM_ SG_ 891 FLUSH_POSITION_CHGT "Effet dynamo detécté sur flush handle";
+CM_ SG_ 891 OPEN_DOOR_CHGT "Valeur capteur porte ouverte changée";
+CM_ SG_ 1018 VER_LOG_JOUR "Version du logiciel";
+CM_ SG_ 1018 DIGIT_2 "Numero de generation (2eme Digit)";
+CM_ SG_ 1018 DIGIT_1 "Numero de generation (1er Digit)";
+CM_ SG_ 1018 NUM_UCE "Numero d'UCE";
+CM_ SG_ 1018 NUM_EDITION "Numero d'edition de la messagerie.";
+CM_ SG_ 1018 VER_LOG_ANNEE "Version du logiciel";
+CM_ SG_ 1018 VER_LOG_MOIS "Version du logiciel";
+CM_ SG_ 1018 IDENT_LOGIC "Caracterise l'identification du logiciel.";
+CM_ SG_ 1019 VER_LOG_JOUR "Version du logiciel";
+CM_ SG_ 1019 DIGIT_2 "Numero de generation (2eme Digit)";
+CM_ SG_ 1019 DIGIT_1 "Numero de generation (1er Digit)";
+CM_ SG_ 1019 NUM_UCE "Numero d'UCE";
+CM_ SG_ 1019 NUM_EDITION "Numero d'edition de la messagerie.";
+CM_ SG_ 1019 VER_LOG_ANNEE "Version du logiciel";
+CM_ SG_ 1019 VER_LOG_MOIS "Version du logiciel";
+CM_ SG_ 1019 IDENT_LOGIC "Caracterise l'identification du logiciel.";
+CM_ SG_ 824 WL_AP_STATE_REAR "AP status";
+CM_ SG_ 824 WL_AP_STATE_FRONT "AP status";
+CM_ SG_ 824 WL_MOT_AVER_CUR_REAR "Resolution : 0.1A/unit";
+CM_ SG_ 824 WL_MOT_AVER_CUR_FRONT "Resolution : 0.1A/unit";
+CM_ SG_ 824 WL_MOT_SPEED_REAR "Round per rotor rotation";
+CM_ SG_ 824 WL_MOT_SPEED_FRONT "Round per rotor rotation";
+CM_ SG_ 825 WL_AP_STATE_REAR "AP status";
+CM_ SG_ 825 WL_AP_STATE_FRONT "AP status";
+CM_ SG_ 825 WL_MOT_AVER_CUR_REAR "Resolution : 0.1A/unit";
+CM_ SG_ 825 WL_MOT_AVER_CUR_FRONT "Resolution : 0.1A/unit";
+CM_ SG_ 825 WL_MOT_SPEED_REAR "Round per rotor rotation";
+CM_ SG_ 825 WL_MOT_SPEED_FRONT "Round per rotor rotation";
+CM_ SG_ 827 WL_AP_STATE_REAR "AP status";
+CM_ SG_ 827 WL_AP_STATE_FRONT "AP status";
+CM_ SG_ 827 WL_MOT_AVER_CUR_REAR "Resolution : 0.1A/unit";
+CM_ SG_ 827 WL_MOT_AVER_CUR_FRONT "Resolution : 0.1A/unit";
+CM_ SG_ 827 WL_MOT_SPEED_REAR "Round per rotor rotation";
+CM_ SG_ 827 WL_MOT_SPEED_FRONT "Round per rotor rotation";
+CM_ SG_ 1617 DATA_DIAG "Donnees diagnostic";
+CM_ SG_ 1623 DATA_DIAG "Donnees diagnostic";
+CM_ SG_ 826 WL_AP_STATE_REAR "AP status";
+CM_ SG_ 826 WL_AP_STATE_FRONT "AP status";
+CM_ SG_ 826 WL_MOT_AVER_CUR_REAR "Resolution : 0.1A/unit";
+CM_ SG_ 826 WL_MOT_AVER_CUR_FRONT "Resolution : 0.1A/unit";
+CM_ SG_ 826 WL_MOT_SPEED_REAR "Round per rotor rotation";
+CM_ SG_ 826 WL_MOT_SPEED_FRONT "Round per rotor rotation";
+CM_ SG_ 1624 DATA_DIAG "Donnees diagnostic";
+CM_ SG_ 952 ETAT_NM "Etat de la tache de supervision";
+CM_ SG_ 952 BIT_NERR "Etat du bit NERR";
+CM_ SG_ 952 C_DEFAUT_BUSOFF "Compteur tournant incremente de 1 a chaque defaut BUS_OFF, il est initialise a 0";
+CM_ SG_ 952 UCE_ABS_CLIMAV "Calculateur(s) supervise(s) absent(s) par la  CLIMAV";
+CM_ SG_ 952 PERTE_COM "Defaut perte COM";
+CM_ SG_ 952 C_DEFAUT_NERR "Valeur du compteur C_DEF_NERR en fonction du diagnostic de ligne";
+CM_ SG_ 952 C_DEFAUT_N_AS "Compteur tournant incremente a chaque detection  message non emis d'un message apres 1 tentative sur timeout N_As, il est initialise a 0.";
+CM_ SG_ 952 C_DEFAUT_PERTE_COM "Compteur tournant incremente de 1 a chaque transition PERTE_COM, il est initialise a 0";
+CM_ SG_ 953 ETAT_NM "Etat de la tache de supervision";
+CM_ SG_ 953 BIT_NERR "Etat du bit NERR";
+CM_ SG_ 953 C_DEFAUT_BUSOFF "Compteur tournant incremente de 1 a chaque defaut BUS_OFF, il est initialise a 0";
+CM_ SG_ 953 UCE_ABS_CLIMAV "Calculateur(s) supervise(s) absent(s) par la  CLIMAV";
+CM_ SG_ 953 PERTE_COM "Defaut perte COM";
+CM_ SG_ 953 C_DEFAUT_NERR "Valeur du compteur C_DEF_NERR en fonction du diagnostic de ligne";
+CM_ SG_ 953 C_DEFAUT_N_AS "Compteur tournant incremente a chaque detection  message non emis d'un message apres 1 tentative sur timeout N_As, il est initialise a 0.";
+CM_ SG_ 953 C_DEFAUT_PERTE_COM "Compteur tournant incremente de 1 a chaque transition PERTE_COM, il est initialise a 0";
+CM_ SG_ 954 ETAT_NM "Etat de la tache de supervision";
+CM_ SG_ 954 BIT_NERR "Etat du bit NERR";
+CM_ SG_ 954 C_DEFAUT_BUSOFF "Compteur tournant incremente de 1 a chaque defaut BUS_OFF, il est initialise a 0";
+CM_ SG_ 954 UCE_ABS_CLIMAV "Calculateur(s) supervise(s) absent(s) par la  CLIMAV";
+CM_ SG_ 954 PERTE_COM "Defaut perte COM";
+CM_ SG_ 954 C_DEFAUT_NERR "Valeur du compteur C_DEF_NERR en fonction du diagnostic de ligne";
+CM_ SG_ 954 C_DEFAUT_N_AS "Compteur tournant incremente a chaque detection  message non emis d'un message apres 1 tentative sur timeout N_As, il est initialise a 0.";
+CM_ SG_ 954 C_DEFAUT_PERTE_COM "Compteur tournant incremente de 1 a chaque transition PERTE_COM, il est initialise a 0";
+CM_ SG_ 955 ETAT_NM "Etat de la tache de supervision";
+CM_ SG_ 955 BIT_NERR "Etat du bit NERR";
+CM_ SG_ 955 C_DEFAUT_BUSOFF "Compteur tournant incremente de 1 a chaque defaut BUS_OFF, il est initialise a 0";
+CM_ SG_ 955 UCE_ABS_CLIMAV "Calculateur(s) supervise(s) absent(s) par la  CLIMAV";
+CM_ SG_ 955 PERTE_COM "Defaut perte COM";
+CM_ SG_ 955 C_DEFAUT_NERR "Valeur du compteur C_DEF_NERR en fonction du diagnostic de ligne";
+CM_ SG_ 955 C_DEFAUT_N_AS "Compteur tournant incremente a chaque detection  message non emis d'un message apres 1 tentative sur timeout N_As, il est initialise a 0.";
+CM_ SG_ 955 C_DEFAUT_PERTE_COM "Compteur tournant incremente de 1 a chaque transition PERTE_COM, il est initialise a 0";
+CM_ SG_ 1016 VER_LOG_JOUR "Version du logiciel";
+CM_ SG_ 1016 DIGIT_2 "Numero de generation (2eme Digit)";
+CM_ SG_ 1016 DIGIT_1 "Numero de generation (1er Digit)";
+CM_ SG_ 1016 NUM_UCE "Numero d'UCE";
+CM_ SG_ 1016 NUM_EDITION "Numero d'edition de la messagerie.";
+CM_ SG_ 1016 VER_LOG_ANNEE "Version du logiciel";
+CM_ SG_ 1016 VER_LOG_MOIS "Version du logiciel";
+CM_ SG_ 1016 IDENT_LOGIC "Caracterise l'identification du logiciel.";
+CM_ SG_ 1142 REP_UCE "Voir STD diagnostic JDD";
+CM_ SG_ 1872 DATA_DIAG "Donnees diagnostic";
+CM_ SG_ 1873 DATA_DIAG "Donnees diagnostic";
+CM_ SG_ 1879 DATA_DIAG "Donnees diagnostic";
+CM_ SG_ 1880 DATA_DIAG "Donnees diagnostic";
+CM_ SG_ 1020 BLOC_DIAG4 "Voir STD diagnostic JDD";
+CM_ SG_ 1020 BLOC_DIAG3 "Voir STD diagnostic JDD";
+CM_ SG_ 1020 BLOC_DIAG2 "Voir STD diagnostic JDD";
+CM_ SG_ 1020 NUM_TRAME "Numero de la trame d'evenements defauts en cours d'emission. Voir STD diagnostic JDD";
+CM_ SG_ 1020 BLOC_DIAG "Voir STD diagnostic JDD";
+CM_ SG_ 1020 NB_TRAME "Nombre de trame d'evenements defauts. Voir STD diagnostic JDD";
+CM_ SG_ 1021 BLOC_DIAG3 "Voir STD diagnostic JDD";
+CM_ SG_ 1021 BLOC_DIAG2 "Voir STD diagnostic JDD";
+CM_ SG_ 1021 BLOC_DIAG "Voir STD diagnostic JDD";
+CM_ SG_ 1021 NUM_TRAME "Numero de la trame d'evenements defauts en cours d'emission. Voir STD diagnostic JDD";
+CM_ SG_ 1021 BLOC_DIAG4 "Voir STD diagnostic JDD";
+CM_ SG_ 1021 NB_TRAME "Nombre de trame d'evenements defauts. Voir STD diagnostic JDD";
+CM_ SG_ 1022 BLOC_DIAG4 "Voir STD diagnostic JDD";
+CM_ SG_ 1022 BLOC_DIAG2 "Voir STD diagnostic JDD";
+CM_ SG_ 1022 BLOC_DIAG "Voir STD diagnostic JDD";
+CM_ SG_ 1022 NUM_TRAME "Numero de la trame d'evenements defauts en cours d'emission. Voir STD diagnostic JDD";
+CM_ SG_ 1022 BLOC_DIAG3 "Voir STD diagnostic JDD";
+CM_ SG_ 1022 NB_TRAME "Nombre de trame d'evenements defauts. Voir STD diagnostic JDD";
+CM_ SG_ 1023 BLOC_DIAG4 "Voir STD diagnostic JDD";
+CM_ SG_ 1023 BLOC_DIAG3 "Voir STD diagnostic JDD";
+CM_ SG_ 1023 BLOC_DIAG "Voir STD diagnostic JDD";
+CM_ SG_ 1023 NUM_TRAME "Numero de la trame d'evenements defauts en cours d'emission. Voir STD diagnostic JDD";
+CM_ SG_ 1023 BLOC_DIAG2 "Voir STD diagnostic JDD";
+CM_ SG_ 1023 NB_TRAME "Nombre de trame d'evenements defauts. Voir STD diagnostic JDD";
+CM_ SG_ 246 ETAT_CLIGNOTANTS "Etat des clignotants";
+CM_ SG_ 246 ETAT_PRINCIP_SEV "Etat principal SEV";
+CM_ SG_ 246 PARC_USINE "Configuration materielle parc";
+CM_ SG_ 246 T_EXT "Temperature exterieure";
+CM_ SG_ 246 KM_TOTAL "Totalisateur kilometrage vehicule";
+CM_ SG_ 246 MDE_CFG "Mode de configuration";
+CM_ SG_ 566 CPT_TEMPOREL "Compteur temporel vehicule";
+CM_ SG_ 566 ETAT_CPO_COND "Etat d'ouverture de la porte conducteur";
+CM_ SG_ 566 MODE_CONFIG_VHL "Mode de configuration du vehicule";
+CM_ SG_ 566 CTX_JDD "Contexte JDD";
+CM_ SG_ 566 ETAT_CPO_PASS "Etat de la porte coté passager";
+CM_ SG_ 566 COMPTEUR_RAZ_GCT "Compteur de RAZ";
+CM_ SG_ 566 ETAT_CPO_ARG "Etat de la porte ARG";
+CM_ SG_ 566 ETAT_CPO_ARD "Etat de la porte ARD";
+CM_ SG_ 184 CHILD_SECU_LED_STATUS "Error Status of the LED used for the Electric Child Security feature";
+CM_ SG_ 184 CDE_REG_MAN_VTH_HAUTEUR "commande utilisateur de reglage de l'image de la VTH vers le haut ou le bas";
+CM_ SG_ 184 RVM_SELECTOR_INFO "Rear view selector information";
+CM_ SG_ 184 WL_USER_DISTANT_CMD_FP "Window lifter front passenger distant command";
+CM_ SG_ 184 WL_USER_DISTANT_CMD_RL "Window lifter rear left distant command";
+CM_ SG_ 184 WL_USER_DISTANT_CMD_RR "Window lifter rear right distant command";
+CM_ SG_ 184 RVM_FOLDING_LOCAL_RQST "Folding local user request";
+CM_ SG_ 184 RVM_USER_RQST_FP "rear view mirror front passenger command";
+CM_ SG_ 42 FLUSH_POSITION_RQST_FD "Request to electrically extract or retract the driver powered flush handle";
+CM_ SG_ 42 FLUSH_POSITION_RQST_FP "Request to electrically extract or retract the front passenger powered flush handle";
+CM_ SG_ 42 DOOR_LATCH_CMD_FD "Commande de la serrure de la porte avant conducteur";
+CM_ SG_ 42 DOOR_LATCH_CMD_FP "Commande de la serrure de la porte avant passager";
+CM_ SG_ 42 DOOR_LATCH_CMD_RL "Commande de la seruure de la porte arrière gauche";
+CM_ SG_ 42 DOOR_LATCH_CMD_RR "Commande de la seruure de la porte arrière droite";
+CM_ SG_ 42 CPT_PROCESS_4B_02C "Compteur de process 4 bits";
+CM_ SG_ 42 CRASH_UNLOCKING_AUTHOR "Authorization to take into account CRASH INFO";
+CM_ SG_ 42 FLUSH_AUTORIZATION "Autorization for every powered flush handle module to electrically extract or retract its associated handle or to react to user mechanical demand";
+CM_ SG_ 42 PREPA_AR_EN_COURS "Preparation AR en cours";
+CM_ SG_ 42 FLUSH_POSITION_RQST_RL "Request to electrically extract or retract the rear left powered flush handle";
+CM_ SG_ 42 FLUSH_POSITION_RQST_RR "Request to electrically extract or retract the rear right powered flush handle";
+CM_ SG_ 42 FLUSH_DELAYED_RETRACT "Request to start a delayed automatic flush handle retraction";
+CM_ SG_ 42 LED_CHILDSECU_STATUS_CMD "LED child security status driving request";
+CM_ SG_ 42 LIGHT_FX_THRESHOLD_RQST "Front door threshold lighting request";
+CM_ SG_ 42 LIGHT_RX_THRESHOLD_RQST "Rear door threshold lighting request";
+CM_ SG_ 42 LIGHT_DOOR_POCKET_RQST "Door empty pocket lighting request";
+CM_ SG_ 42 LIGHT_INT_DOOR_HAND_RQST "Interior handle lighting request";
+CM_ SG_ 42 LIGHT_EXTERNAL_LAT_RQST "Rear view welcome lighting request";
+CM_ SG_ 42 LED_LOCKING_STATUS_CMD "LED locking status driving request";
+CM_ SG_ 42 CHKSUM_TRAME_4B_02C "CHK_INI=0xB";
+CM_ SG_ 56 FLUSH_POSITION_FD "Current position of the driver powered flush handle";
+CM_ SG_ 56 FLUSH_ACTION_FD "User action detected on the flush handle";
+CM_ SG_ 56 DOOR_KEY_RQST_FD "Information d'action sur le verrou de la porte avant conducteur";
+CM_ SG_ 56 RECALL_RVM_ONGOING_FD "Memorization recall on going driver";
+CM_ SG_ 56 RVM_EXT_MEMO_ONGOING_FD "Memorization recall on going driver";
+CM_ SG_ 56 RVM_BSD_HW_ERROR_FD "LED BSD statut driver";
+CM_ SG_ 56 EXT_AMBIENTE_TEMP_FD "External temperature sensor front driver side";
+CM_ SG_ 56 WL_POSITION_FD "Window lifter position";
+CM_ SG_ 56 FLUSH_STATUS_FD "Current operational status of the driver powered flush handle";
+CM_ SG_ 56 CPT_PROCESS_4B_078 "Compteur de process 4 bits";
+CM_ SG_ 56 UNLOCK_PUSH_USER_RQST_FD "Unlocking command request driver";
+CM_ SG_ 56 LOCK_PUSH_USER_RQST_FD "Locking command request driver";
+CM_ SG_ 56 DCU_COM_STATUS_FD "Communication status of driver DCU";
+CM_ SG_ 56 DOOR_OPENING_STATE_FD "Etat d'ouverture de la porte avant conducteur";
+CM_ SG_ 56 POS_RVM_FOLD_FD "rear view folding position driver";
+CM_ SG_ 56 CHILD_SECURITY_RQST "Child security request";
+CM_ SG_ 56 FUEL_TRAP_PUSH_USER_RQST "Fuel trap command request";
+CM_ SG_ 56 TAILGATE_PUSH_USER_RQST "Motorized tailgate command request";
+CM_ SG_ 56 DOOR_LOCKING_STATE_FD "Etat de verrouillage extérieure de la serrure de la porte avant conducteur";
+CM_ SG_ 56 WL_CALIB_STATUS_FD "calibration window lifter state";
+CM_ SG_ 56 CHKSUM_TRAME_4B_078 "CHK_INI=0xB";
+CM_ SG_ 56 WL_MVT_FD "Diver WL movement";
+CM_ SG_ 630 ANNEE_HORLOGE "Donne la valeur du parametre ANNEE de l'horloge";
+CM_ SG_ 630 MOIS_HORLOGE "Mois de l'horloge";
+CM_ SG_ 630 MINUTE_HORLOGE "Minute de l'horloge";
+CM_ SG_ 630 JOUR_HORLOGE "Jour de l'horloge";
+CM_ SG_ 630 HEURE_HORLOGE "Heure de l'horloge";
+CM_ BO_ 888 "Trame de reveil BTA";
+CM_ SG_ 888 FLUSH_POSITION_CHGT "Effet dynamo detécté sur flush handle";
+CM_ SG_ 888 USER_ACTION "Demande de commande trappe à carburant";
+CM_ SG_ 888 OPEN_DOOR_CHGT "Valeur capteur porte ouverte changée";
+CM_ SG_ 888 KEY_BOLT_CHGT "Mouvement clé dans verrou";
+CM_ SG_ 888 LOCK_UNLOCK_PUSH_CHGT "Demande de verrouillage ou deverrouillage push";
+BA_DEF_ BO_  "ModeTransmission" ENUM  "P","E","P+E";
+BA_DEF_ BO_  "Période" INT 0 0;
+BA_DEF_DEF_  "ModeTransmission" "P";
+BA_DEF_DEF_  "Période" 100;
+BA_ "ModeTransmission" BO_ 2047 1;
+BA_ "Période" BO_ 2047 0;
+BA_ "ModeTransmission" BO_ 677 0;
+BA_ "Période" BO_ 677 100;
+BA_ "ModeTransmission" BO_ 889 1;
+BA_ "Période" BO_ 889 0;
+BA_ "ModeTransmission" BO_ 54 2;
+BA_ "Période" BO_ 54 100;
+BA_ "ModeTransmission" BO_ 1921 1;
+BA_ "Période" BO_ 1921 0;
+BA_ "ModeTransmission" BO_ 1017 1;
+BA_ "Période" BO_ 1017 0;
+BA_ "ModeTransmission" BO_ 57 2;
+BA_ "Période" BO_ 57 200;
+BA_ "ModeTransmission" BO_ 44 2;
+BA_ "Période" BO_ 44 200;
+BA_ "ModeTransmission" BO_ 58 2;
+BA_ "Période" BO_ 58 200;
+BA_ "ModeTransmission" BO_ 59 2;
+BA_ "Période" BO_ 59 200;
+BA_ "ModeTransmission" BO_ 1616 1;
+BA_ "Période" BO_ 1616 0;
+BA_ "ModeTransmission" BO_ 890 1;
+BA_ "Période" BO_ 890 0;
+BA_ "ModeTransmission" BO_ 891 1;
+BA_ "Période" BO_ 891 0;
+BA_ "ModeTransmission" BO_ 1018 1;
+BA_ "Période" BO_ 1018 0;
+BA_ "ModeTransmission" BO_ 1019 1;
+BA_ "Période" BO_ 1019 0;
+BA_ "ModeTransmission" BO_ 824 2;
+BA_ "Période" BO_ 824 1000;
+BA_ "ModeTransmission" BO_ 825 2;
+BA_ "Période" BO_ 825 1000;
+BA_ "ModeTransmission" BO_ 827 2;
+BA_ "Période" BO_ 827 1000;
+BA_ "ModeTransmission" BO_ 1617 1;
+BA_ "Période" BO_ 1617 0;
+BA_ "ModeTransmission" BO_ 1623 1;
+BA_ "Période" BO_ 1623 0;
+BA_ "ModeTransmission" BO_ 826 2;
+BA_ "Période" BO_ 826 1000;
+BA_ "ModeTransmission" BO_ 1624 1;
+BA_ "Période" BO_ 1624 0;
+BA_ "ModeTransmission" BO_ 1986 1;
+BA_ "Période" BO_ 1986 0;
+BA_ "ModeTransmission" BO_ 1987 1;
+BA_ "Période" BO_ 1987 0;
+BA_ "ModeTransmission" BO_ 1988 1;
+BA_ "Période" BO_ 1988 0;
+BA_ "ModeTransmission" BO_ 1989 1;
+BA_ "Période" BO_ 1989 0;
+BA_ "ModeTransmission" BO_ 1990 1;
+BA_ "Période" BO_ 1990 0;
+BA_ "ModeTransmission" BO_ 1991 1;
+BA_ "Période" BO_ 1991 0;
+BA_ "ModeTransmission" BO_ 1992 1;
+BA_ "Période" BO_ 1992 0;
+BA_ "ModeTransmission" BO_ 1993 1;
+BA_ "Période" BO_ 1993 0;
+BA_ "ModeTransmission" BO_ 952 0;
+BA_ "Période" BO_ 952 1000;
+BA_ "ModeTransmission" BO_ 953 0;
+BA_ "Période" BO_ 953 1000;
+BA_ "ModeTransmission" BO_ 954 0;
+BA_ "Période" BO_ 954 1000;
+BA_ "ModeTransmission" BO_ 955 0;
+BA_ "Période" BO_ 955 1000;
+BA_ "ModeTransmission" BO_ 1016 1;
+BA_ "Période" BO_ 1016 0;
+BA_ "ModeTransmission" BO_ 1142 1;
+BA_ "Période" BO_ 1142 0;
+BA_ "ModeTransmission" BO_ 1872 1;
+BA_ "Période" BO_ 1872 0;
+BA_ "ModeTransmission" BO_ 1873 1;
+BA_ "Période" BO_ 1873 0;
+BA_ "ModeTransmission" BO_ 1879 1;
+BA_ "Période" BO_ 1879 0;
+BA_ "ModeTransmission" BO_ 1880 1;
+BA_ "Période" BO_ 1880 0;
+BA_ "ModeTransmission" BO_ 1020 1;
+BA_ "Période" BO_ 1020 0;
+BA_ "ModeTransmission" BO_ 1021 1;
+BA_ "Période" BO_ 1021 0;
+BA_ "ModeTransmission" BO_ 1022 1;
+BA_ "Période" BO_ 1022 0;
+BA_ "ModeTransmission" BO_ 1023 1;
+BA_ "Période" BO_ 1023 0;
+BA_ "ModeTransmission" BO_ 1925 1;
+BA_ "Période" BO_ 1925 0;
+BA_ "ModeTransmission" BO_ 1927 1;
+BA_ "Période" BO_ 1927 0;
+BA_ "ModeTransmission" BO_ 1920 1;
+BA_ "Période" BO_ 1920 0;
+BA_ "ModeTransmission" BO_ 1922 1;
+BA_ "Période" BO_ 1922 0;
+BA_ "ModeTransmission" BO_ 1924 1;
+BA_ "Période" BO_ 1924 0;
+BA_ "ModeTransmission" BO_ 246 2;
+BA_ "Période" BO_ 246 500;
+BA_ "ModeTransmission" BO_ 566 2;
+BA_ "Période" BO_ 566 1000;
+BA_ "ModeTransmission" BO_ 184 2;
+BA_ "Période" BO_ 184 200;
+BA_ "ModeTransmission" BO_ 42 2;
+BA_ "Période" BO_ 42 200;
+BA_ "ModeTransmission" BO_ 56 2;
+BA_ "Période" BO_ 56 200;
+BA_ "ModeTransmission" BO_ 1923 1;
+BA_ "Période" BO_ 1923 0;
+BA_ "ModeTransmission" BO_ 1926 1;
+BA_ "Période" BO_ 1926 0;
+BA_ "ModeTransmission" BO_ 630 2;
+BA_ "Période" BO_ 630 1000;
+BA_ "ModeTransmission" BO_ 888 1;
+BA_ "Période" BO_ 888 0;
+VAL_ 889 FLUSH_POSITION_CHGT 0 "Cause n'ayant pas provoque le reveil" 1 "Cause du reveil" ;
+VAL_ 889 OPEN_DOOR_CHGT 0 "Cause n'ayant pas provoque le reveil" 1 "Cause du reveil" ;
+VAL_ 54 COM_DIAG_INT_AUTOR 0 "non autorisée" 1 "autorisée" ;
+VAL_ 54 DEM_EFFAC_DEF 0 "Pas de demande" 1 "Demande d'effacement" ;
+VAL_ 54 DIAG_MUX_ON 0 "Pas d'autorisation" 1 "Autorisation" ;
+VAL_ 54 RAPP_MEM_C 0 "Pas de rappel" 1 "Rappel" ;
+VAL_ 54 ETAT_JN 0 "Etat Jour" 1 "Etat Nuit" ;
+VAL_ 54 MODE_ECO 0 "Pas de mode ECO" 1 "Mode ECO Demande" ;
+VAL_ 54 MISE_MEM_C 0 "Pas de mise en Memoire" 1 "Mise en Memoire" ;
+VAL_ 54 SECU_ETAT_SEV 0 "Information Etat principal SEV invalide" 1 "Information Etat principal SEV invalide" 2 "Information Etat principal SEV invalide" 3 "Information Etat principal SEV invalide" 4 "Information Etat principal SEV invalide" 5 "Information Etat principal SEV invalide" 6 "Information Etat principal SEV invalide" 7 "Information Etat principal SEV invalide" 8 "Information Etat principal SEV invalide" 9 "Information Etat principal SEV invalide" 10 "Information Etat principal SEV valide" 11 "Information Etat principal SEV invalide" 12 "Information Etat principal SEV invalide" 13 "Information Etat principal SEV invalide" 14 "Information Etat principal SEV invalide" 15 "Information Etat principal SEV invalide" ;
+VAL_ 54 PHASE_VIE 0 "Veille" 1 "Mode normal" 2 "Mise en veille" 3 "Reveil" 4 "COM_OFF" 5 "Inutilise" 6 "Inutilise" 7 "Inutilise" ;
+VAL_ 54 INTERD_MEMO_DEF 0 "Memorisation autorisee" 1 "Memorisation interdite" ;
+VAL_ 1017 DIGIT_2 15 "Valeur forcée" ;
+VAL_ 57 FLUSH_STATUS_FP 0 "DEFECTIVE" 1 "OPERATIONAL" ;
+VAL_ 57 DOOR_KEY_RQST_FP 0 "NONE" 1 "ACTION" 2 "LOCK" 3 "UNLOCK" ;
+VAL_ 57 RECALL_RVM_ONGOING_FP 0 "IN_PROGRESS" 1 "NOT_IN_PROGRESS" ;
+VAL_ 57 RVM_BSD_HW_ERROR_FP 0 "NO ERROR" 1 "ERROR" ;
+VAL_ 57 FLUSH_ACTION_FP 0 "NONE" 1 "EXTRACTED_PUSHED" 2 "RETRACTED_PUSHED" 3 "BACKUP_RETRACTED_PUSHED" ;
+VAL_ 57 RVM_EXT_MEMO_ONGOING_FP 0 "IN_PROGRESS" 1 "NOT_IN_PROGRESS" ;
+VAL_ 57 WL_CALIB_STATUS_FP 0 "Calibrated" 1 "Decalibrated" ;
+VAL_ 57 DOOR_OPENING_STATE_FP 0 "DEFECTIVE" 1 "CLOSED" 2 "OPEN" 3 "NOT AVAILABLE" ;
+VAL_ 57 FLUSH_POSITION_FP 0 "RESERVED" 1 "EXTRACTED" 2 "TRANSIT" 3 "RESERVED" 4 "RETRACTED" 5 "BACKUP_RETRACTED" 6 "RESERVED" 7 "RESERVED" ;
+VAL_ 57 LOCK_PUSH_USER_RQST_FP 0 "Not request" 1 "Short request" 2 "Long request" 3 "reserved" ;
+VAL_ 57 UNLOCK_PUSH_USER_RQST_FP 0 "Not request" 1 "Short request" 2 "Long request" 3 "reserved" ;
+VAL_ 57 POS_RVM_FOLD_FP 0 "RESERVED" 1 "FOLD" 2 "UNFOLD" 3 "UNKNOW" ;
+VAL_ 57 DOOR_LOCKING_STATE_FP 0 "NOT_AVAILABLE" 1 "LOCKED" 2 "UNLOCKED" 3 "RESERVED" ;
+VAL_ 57 DCU_COM_STATUS_FP 0 "OFF" 1 "ON" ;
+VAL_ 57 WL_MVT_FP 0 "No movement" 1 "Moving down" 2 "Moving up" 3 "Reserved" ;
+VAL_ 44 APERTURE_VEHICLE_SPEED 0 "LESS_THAN_9" 1 "10_TO_19" 2 "20_TO_29" 3 "30_TO_39" 4 "40_TO_49" 5 "50_TO_59" 6 "60_TO_69" 7 "70_TO_79" 8 "80_TO_89" 9 "90_TO_99" 10 "100_TO_109" 11 "110_TO_119" 12 "120_TO_129" 13 "130_TO_139" 14 "140_TO_149" 15 "150_TO_159" 16 "160_TO_169" 17 "170_TO_179" 18 "180_TO_189" 19 "190_TO_199" 20 "200_TO_209" 21 "210_TO_219" 22 "220_TO_229" 23 "230_TO_239" 24 "MORE_THAN_239" 25 "INVALID" 26 "INVALID" 27 "INVALID" 28 "INVALID" 29 "INVALID" 30 "INVALID" 31 "INVALID" ;
+VAL_ 44 WL_CMD_CENTRAL_FP 0 "No request" 1 "Manual closing" 2 "Automatic closing" 3 "Manual opening" 4 "Automatic opening" 5 "Short drop position" 6 "Half opening position" 7 "Stop" ;
+VAL_ 44 RVM_REV_INDEX_RQST 0 "NO REQUEST" 1 "REQUEST" ;
+VAL_ 44 RVM_AUTHORIZATION 0 "NOT_AUTHORIZED" 1 "AUTHORIZED" ;
+VAL_ 44 WL_AUTHORIZATION 0 "Not authorized" 1 "Front only" 2 "Front and rear" 3 "Reserved" ;
+VAL_ 44 WL_CMD_CENTRAL_RL 0 "No request" 1 "Manual closing" 2 "Automatic closing" 3 "Manual opening" 4 "Automatic opening" 5 "Short drop position" 6 "Half opening position" 7 "Stop" ;
+VAL_ 44 WL_CMD_CENTRAL_RR 0 "No request" 1 "Manual closing" 2 "Automatic closing" 3 "Manual opening" 4 "Automatic opening" 5 "Short drop position" 6 "Half opening position" 7 "Stop" ;
+VAL_ 44 RVM_FOLDING_CMD 0 "NO REQUEST" 1 "FOLDING" 2 "UNFOLDING" 3 "RESERVED" ;
+VAL_ 44 RVM_DEFROST_CMD 0 "NO REQUEST" 1 "REQUEST" ;
+VAL_ 44 RVM_BLINKER_CMD_FR 0 "NO REQUEST" 1 "REQUEST" ;
+VAL_ 44 RVM_BLINKER_CMD_FL 0 "NO REQUEST" 1 "REQUEST" ;
+VAL_ 44 RVM_BSD_CMD_FL 0 "No request" 1 "Night request" 2 "Day request" 3 "Night blinking request" 4 "Day blinking request" 5 "Reserved" 6 "Reserved" 7 "Reserved" ;
+VAL_ 44 RVM_BSD_CMD_FR 0 "No request" 1 "Night request" 2 "Day request" 3 "Night blinking request" 4 "Day blinking request" 5 "Reserved" 6 "Reserved" 7 "Reserved" ;
+VAL_ 44 WL_CMD_CENTRAL_FD 0 "No request" 1 "Manual closing" 2 "Automatic closing" 3 "Manual opening" 4 "Automatic opening" 5 "Short drop position" 6 "Half opening position" 7 "Stop" ;
+VAL_ 44 WARNING_MODE 0 "Piloted Warning Mode" 1 "Autonom Warning Mode" ;
+VAL_ 58 FLUSH_POSITION_RL 0 "RESERVED" 1 "EXTRACTED" 2 "TRANSIT" 3 "RESERVED" 4 "RETRACTED" 5 "BACKUP_RETRACTED" 6 "RESERVED" 7 "RESERVED" ;
+VAL_ 58 WL_CALIB_STATUS_RL 0 "Calibrated" 1 "Decalibrated" ;
+VAL_ 58 DOOR_OPENING_STATE_RL 0 "DEFECTIVE" 1 "CLOSED" 2 "OPEN" 3 "NOT AVAILABLE" ;
+VAL_ 58 DOOR_CHILD_LATCH_STATE_RL 0 "UNLOCKED" 1 "LOCKED" ;
+VAL_ 58 FLUSH_ACTION_RL 0 "NONE" 1 "EXTRACTED_PUSHED" 2 "RETRACTED_PUSHED" 3 "BACKUP_RETRACTED_PUSHED" ;
+VAL_ 58 FLUSH_STATUS_RL 0 "DEFECTIVE" 1 "OPERATIONAL" ;
+VAL_ 58 DCU_COM_STATUS_RL 0 "OFF" 1 "ON" ;
+VAL_ 58 WL_MVT_RL 0 "No movement" 1 "Moving down" 2 "Moving up" 3 "Reserved" ;
+VAL_ 59 FLUSH_POSITION_RR 0 "RESERVED" 1 "EXTRACTED" 2 "TRANSIT" 3 "RESERVED" 4 "RETRACTED" 5 "BACKUP_RETRACTED" 6 "RESERVED" 7 "RESERVED" ;
+VAL_ 59 FLUSH_STATUS_RR 0 "DEFECTIVE" 1 "OPERATIONAL" ;
+VAL_ 59 DCU_COM_STATUS_RR 0 "OFF" 1 "ON" ;
+VAL_ 59 WL_CALIB_STATUS_RR 0 "Calibrated" 1 "Decalibrated" ;
+VAL_ 59 DOOR_OPENING_STATE_RR 0 "DEFECTIVE" 1 "CLOSED" 2 "OPEN" 3 "NOT AVAILABLE" ;
+VAL_ 59 DOOR_CHILD_LATCH_STATE_RR 0 "UNLOCKED" 1 "LOCKED" ;
+VAL_ 59 FLUSH_ACTION_RR 0 "NONE" 1 "EXTRACTED_PUSHED" 2 "RETRACTED_PUSHED" 3 "BACKUP_RETRACTED_PUSHED" ;
+VAL_ 59 WL_MVT_RR 0 "No movement" 1 "Moving down" 2 "Moving up" 3 "Reserved" ;
+VAL_ 890 FLUSH_POSITION_CHGT 0 "Cause n'ayant pas provoque le reveil" 1 "Cause du reveil" ;
+VAL_ 890 OPEN_DOOR_CHGT 0 "Cause n'ayant pas provoque le reveil" 1 "Cause du reveil" ;
+VAL_ 891 FLUSH_POSITION_CHGT 0 "Cause n'ayant pas provoque le reveil" 1 "Cause du reveil" ;
+VAL_ 891 OPEN_DOOR_CHGT 0 "Cause n'ayant pas provoque le reveil" 1 "Cause du reveil" ;
+VAL_ 1018 DIGIT_2 15 "Valeur forcée" ;
+VAL_ 1019 DIGIT_2 15 "Valeur forcée" ;
+VAL_ 824 CRASH_INTERRUPT 1 "Active" 0 "Not active" ;
+VAL_ 824 WL_MOT_CMD_REAR 3 "Brake" 2 "Closing direction" 1 "Opening direction" 0 "No action" ;
+VAL_ 824 WL_MOT_CMD_FRONT 3 "Brake" 2 "Closing direction" 1 "Opening direction" 0 "No action" ;
+VAL_ 824 WL_AP_STATE_REAR 1 "Active" 0 "Not active" ;
+VAL_ 824 WL_AP_STATE_FRONT 1 "Active" 0 "Not active" ;
+VAL_ 825 CRASH_INTERRUPT 1 "Active" 0 "Not active" ;
+VAL_ 825 WL_MOT_CMD_REAR 3 "Brake" 2 "Closing direction" 1 "Opening direction" 0 "No action" ;
+VAL_ 825 WL_MOT_CMD_FRONT 3 "Brake" 2 "Closing direction" 1 "Opening direction" 0 "No action" ;
+VAL_ 825 WL_AP_STATE_REAR 1 "Active" 0 "Not active" ;
+VAL_ 825 WL_AP_STATE_FRONT 1 "Active" 0 "Not active" ;
+VAL_ 827 CRASH_INTERRUPT 1 "Active" 0 "Not active" ;
+VAL_ 827 WL_MOT_CMD_REAR 3 "Brake" 2 "Closing direction" 1 "Opening direction" 0 "No action" ;
+VAL_ 827 WL_MOT_CMD_FRONT 3 "Brake" 2 "Closing direction" 1 "Opening direction" 0 "No action" ;
+VAL_ 827 WL_AP_STATE_REAR 1 "Active" 0 "Not active" ;
+VAL_ 827 WL_AP_STATE_FRONT 1 "Active" 0 "Not active" ;
+VAL_ 826 CRASH_INTERRUPT 1 "Active" 0 "Not active" ;
+VAL_ 826 WL_MOT_CMD_REAR 3 "Brake" 2 "Closing direction" 1 "Opening direction" 0 "No action" ;
+VAL_ 826 WL_MOT_CMD_FRONT 3 "Brake" 2 "Closing direction" 1 "Opening direction" 0 "No action" ;
+VAL_ 826 WL_AP_STATE_REAR 1 "Active" 0 "Not active" ;
+VAL_ 826 WL_AP_STATE_FRONT 1 "Active" 0 "Not active" ;
+VAL_ 952 ETAT_NM 0 "NM inactive" 1 "NM active" ;
+VAL_ 952 BIT_NERR 0 "Pas de defaut" 1 "Defaut present" ;
+VAL_ 952 UCE_ABS_CLIMAV 0 "Pas de calculateur d'absent." 18 "BSI absent." ;
+VAL_ 952 PERTE_COM 0 "Pas de defaut" 1 "Defaut present" ;
+VAL_ 953 ETAT_NM 0 "NM inactive" 1 "NM active" ;
+VAL_ 953 BIT_NERR 0 "Pas de defaut" 1 "Defaut present" ;
+VAL_ 953 UCE_ABS_CLIMAV 0 "Pas de calculateur d'absent." 18 "BSI absent." ;
+VAL_ 953 PERTE_COM 0 "Pas de defaut" 1 "Defaut present" ;
+VAL_ 954 ETAT_NM 0 "NM inactive" 1 "NM active" ;
+VAL_ 954 BIT_NERR 0 "Pas de defaut" 1 "Defaut present" ;
+VAL_ 954 UCE_ABS_CLIMAV 0 "Pas de calculateur d'absent." 18 "BSI absent." ;
+VAL_ 954 PERTE_COM 0 "Pas de defaut" 1 "Defaut present" ;
+VAL_ 955 ETAT_NM 0 "NM inactive" 1 "NM active" ;
+VAL_ 955 BIT_NERR 0 "Pas de defaut" 1 "Defaut present" ;
+VAL_ 955 UCE_ABS_CLIMAV 0 "Pas de calculateur d'absent." 18 "BSI absent." ;
+VAL_ 955 PERTE_COM 0 "Pas de defaut" 1 "Defaut present" ;
+VAL_ 1016 DIGIT_2 15 "Valeur forcée" ;
+VAL_ 1020 NUM_TRAME 0 "Invalide" 1 "Premiere trame" 2 "Seconde trame" 3 "Troisieme trame" ;
+VAL_ 1020 NB_TRAME 0 "Invalide" 1 "1 trame" 2 "2 trames" 3 "3 trames" ;
+VAL_ 1021 NUM_TRAME 0 "Invalide" 1 "Premiere trame" 2 "Seconde trame" 3 "Troisieme trame" ;
+VAL_ 1021 NB_TRAME 0 "Invalide" 1 "1 trame" 2 "2 trames" 3 "3 trames" ;
+VAL_ 1022 NUM_TRAME 0 "Invalide" 1 "Premiere trame" 2 "Seconde trame" 3 "Troisieme trame" ;
+VAL_ 1022 NB_TRAME 0 "Invalide" 1 "1 trame" 2 "2 trames" 3 "3 trames" ;
+VAL_ 1023 NUM_TRAME 0 "Invalide" 1 "Premiere trame" 2 "Seconde trame" 3 "Troisieme trame" ;
+VAL_ 1023 NB_TRAME 0 "Invalide" 1 "1 trame" 2 "2 trames" 3 "3 trames" ;
+VAL_ 246 ETAT_CLIGNOTANTS 0 "Clignotant inactif" 1 "Clignotant droit actif" 2 "Clignotant gauche actif" 3 "Clignotant gauche et clignotant droit actifs" ;
+VAL_ 246 ETAT_PRINCIP_SEV 0 "Arret" 1 "Contact" 2 "DEM" 3 "non utilisé" ;
+VAL_ 246 PARC_USINE 0 "Pas en parc" 1 "En parc" ;
+VAL_ 246 MDE_CFG 0 "Usine" 1 "Libre" 2 "Client" 3 "Libre" ;
+VAL_ 566 ETAT_CPO_COND 0 "FERME" 1 "OUVERT" ;
+VAL_ 566 MODE_CONFIG_VHL 0 "Montage" 1 "Usine" 2 "Controle" 3 "Stockage / Transport" 4 "Client" 5 "Show room" 6 "APV" 15 "Invalide" ;
+VAL_ 566 ETAT_CPO_PASS 0 "FERME" 1 "OUVERTE" ;
+VAL_ 566 ETAT_CPO_ARG 0 "FERME" 1 "OUVERTE" ;
+VAL_ 566 ETAT_CPO_ARD 0 "FERME" 1 "OUVERTE" ;
+VAL_ 184 CHILD_SECU_LED_STATUS 0 "NO ERROR" 1 "ERROR" ;
+VAL_ 184 CDE_REG_MAN_VTH_HAUTEUR 0 "NO_COMMAND" 1 "RISE_COMMAND" 2 "LOWER_COMMAND" 3 "NOT USED" ;
+VAL_ 184 RVM_SELECTOR_INFO 0 "Neutral" 1 "HUD" 2 "Right" 3 "Left" 4 "Folding" 5 "Reserved" 6 "Reserved" 7 "Reserved" ;
+VAL_ 184 WL_USER_DISTANT_CMD_FP 0 "No request" 1 "Manual closing" 2 "Automatic closing" 3 "Manual opening" 4 "Automatic opening" 5 "Reserved" 6 "Reserved" 7 "Reserved" ;
+VAL_ 184 WL_USER_DISTANT_CMD_RL 0 "No request" 1 "Manual closing" 2 "Automatic closing" 3 "Manual opening" 4 "Automatic opening" 5 "Reserved" 6 "Reserved" 7 "Reserved" ;
+VAL_ 184 WL_USER_DISTANT_CMD_RR 0 "No request" 1 "Manual closing" 2 "Automatic closing" 3 "Manual opening" 4 "Automatic opening" 5 "Reserved" 6 "Reserved" 7 "Reserved" ;
+VAL_ 184 RVM_FOLDING_LOCAL_RQST 0 "NO REQUEST" 1 "REQUEST" 2 "INVALID" 3 "RESERVED" ;
+VAL_ 184 RVM_USER_RQST_FP 0 "No request" 1 "Moving down" 2 "Moving up" 3 "Moving left" 4 "Moving right" 5 "reserved" 6 "reserved" 7 "reserved" ;
+VAL_ 42 FLUSH_POSITION_RQST_FD 0 "NONE" 1 "EXTRACT" 2 "RETRACT" 3 "RESERVED" ;
+VAL_ 42 FLUSH_POSITION_RQST_FP 0 "NONE" 1 "EXTRACT" 2 "RETRACT" 3 "RESERVED" ;
+VAL_ 42 DOOR_LATCH_CMD_FD 0 "NONE" 1 "EXTERNAL_LOCK" 2 "INTERNAL_LOCK" 3 "RESERVED" 4 "BOUNCE" 5 "EXTERNAL_UNLOCK" 6 "INTERNAL_UNLOCK" 7 "DOUBLE_UNLOCK" ;
+VAL_ 42 DOOR_LATCH_CMD_FP 0 "NONE" 1 "EXTERNAL_LOCK" 2 "INTERNAL_LOCK" 3 "RESERVED" 4 "BOUNCE" 5 "EXTERNAL_UNLOCK" 6 "INTERNAL_UNLOCK" 7 "DOUBLE_UNLOCK" ;
+VAL_ 42 DOOR_LATCH_CMD_RL 0 "NONE" 1 "EXTERNAL_LOCK" 2 "INTERNAL_LOCK" 3 "RESERVED" 4 "BOUNCE" 5 "EXTERNAL_UNLOCK" 6 "INTERNAL_UNLOCK" 7 "DOUBLE_UNLOCK" ;
+VAL_ 42 DOOR_LATCH_CMD_RR 0 "NONE" 1 "EXTERNAL_LOCK" 2 "INTERNAL_LOCK" 3 "RESERVED" 4 "BOUNCE" 5 "EXTERNAL_UNLOCK" 6 "INTERNAL_UNLOCK" 7 "DOUBLE_UNLOCK" ;
+VAL_ 42 CRASH_UNLOCKING_AUTHOR 0 "INVALID" 1 "AUTHORIZED" 2 "NOT_AUTHORIZED" 3 "INVALID" ;
+VAL_ 42 FLUSH_AUTORIZATION 0 "INACTIVE" 1 "ACTIVE" ;
+VAL_ 42 PREPA_AR_EN_COURS 0 "Reserve" 1 "Pas de preparation redemarrage en cours" 2 "Preparation redemarrage en cours" 3 "Reserve" ;
+VAL_ 42 FLUSH_POSITION_RQST_RL 0 "NONE" 1 "EXTRACT" 2 "RETRACT" 3 "RESERVED" ;
+VAL_ 42 FLUSH_POSITION_RQST_RR 0 "NONE" 1 "EXTRACT" 2 "RETRACT" 3 "RESERVED" ;
+VAL_ 42 FLUSH_DELAYED_RETRACT 0 "NONE" 1 "SET" 2 "RESERVED" 3 "STOP" ;
+VAL_ 42 LED_CHILDSECU_STATUS_CMD 0 "OFF" 1 "ON_BLINKING" 2 "ON_FIXED" 3 "RESERVED" ;
+VAL_ 42 LIGHT_FX_THRESHOLD_RQST 0 "Not request" 1 "Lighting level 1" 2 "Lighting level 2" 3 "Lighting level 3" 4 "Lighting level 4" 5 "Lighting level 5" 6 "Lighting level 6" 7 "reserved" ;
+VAL_ 42 LIGHT_RX_THRESHOLD_RQST 0 "Not request" 1 "Lighting level 1" 2 "Lighting level 2" 3 "Lighting level 3" 4 "Lighting level 4" 5 "Lighting level 5" 6 "Lighting level 6" 7 "reserved" ;
+VAL_ 42 LIGHT_DOOR_POCKET_RQST 0 "Not request" 1 "Lighting level 1" 2 "Lighting level 2" 3 "Lighting level 3" 4 "Lighting level 4" 5 "Lighting level 5" 6 "Lighting level 6" 7 "reserved" ;
+VAL_ 42 LIGHT_INT_DOOR_HAND_RQST 0 "Not request" 1 "Lighting level 1" 2 "Lighting level 2" 3 "Lighting level 3" 4 "Lighting level 4" 5 "Lighting level 5" 6 "Lighting level 6" 7 "reserved" ;
+VAL_ 42 LIGHT_EXTERNAL_LAT_RQST 0 "With ramp on" 1 "Without ramp on" 2 "With ramp off" 3 "Without ramp off" ;
+VAL_ 42 LED_LOCKING_STATUS_CMD 0 "Not request" 1 "Request" 2 "Blinking request" 3 "Quick blinking request" ;
+VAL_ 56 FLUSH_POSITION_FD 0 "RESERVED" 1 "EXTRACTED" 2 "TRANSIT" 3 "RESERVED" 4 "RETRACTED" 5 "BACKUP_RETRACTED" 6 "RESERVED" 7 "RESERVED" ;
+VAL_ 56 FLUSH_ACTION_FD 0 "NONE" 1 "EXTRACTED_PUSHED" 2 "RETRACTED_PUSHED" 3 "BACKUP_RETRACTED_PUSHED" ;
+VAL_ 56 DOOR_KEY_RQST_FD 0 "NONE" 1 "ACTION" 2 "LOCK" 3 "UNLOCK" ;
+VAL_ 56 RECALL_RVM_ONGOING_FD 0 "IN_PROGRESS" 1 "NOT_IN_PROGRESS" ;
+VAL_ 56 RVM_EXT_MEMO_ONGOING_FD 0 "IN_PROGRESS" 1 "NOT_IN_PROGRESS" ;
+VAL_ 56 RVM_BSD_HW_ERROR_FD 0 "NO ERROR" 1 "ERROR" ;
+VAL_ 56 FLUSH_STATUS_FD 0 "DEFECTIVE" 1 "OPERATIONAL" ;
+VAL_ 56 UNLOCK_PUSH_USER_RQST_FD 0 "Not request" 1 "Short request" 2 "Long request" 3 "reserved" ;
+VAL_ 56 LOCK_PUSH_USER_RQST_FD 0 "Not request" 1 "Short request" 2 "Long request" 3 "reserved" ;
+VAL_ 56 DCU_COM_STATUS_FD 0 "OFF" 1 "ON" ;
+VAL_ 56 DOOR_OPENING_STATE_FD 0 "DEFECTIVE" 1 "CLOSED" 2 "OPEN" 3 "NOT AVAILABLE" ;
+VAL_ 56 POS_RVM_FOLD_FD 0 "RESERVED" 1 "FOLD" 2 "UNFOLD" 3 "UNKNOW" ;
+VAL_ 56 CHILD_SECURITY_RQST 0 "NO REQUEST" 1 "REQUEST" ;
+VAL_ 56 FUEL_TRAP_PUSH_USER_RQST 0 "NO REQUEST" 1 "REQUEST" ;
+VAL_ 56 TAILGATE_PUSH_USER_RQST 0 "NO REQUEST" 1 "REQUEST" ;
+VAL_ 56 DOOR_LOCKING_STATE_FD 0 "NOT_AVAILABLE" 1 "LOCKED" 2 "UNLOCKED" 3 "RESERVED" ;
+VAL_ 56 WL_CALIB_STATUS_FD 0 "Calibrated" 1 "Decalibrated" ;
+VAL_ 56 WL_MVT_FD 0 "No movement" 1 "Moving down" 2 "Moving up" 3 "Reserved" ;
+VAL_ 630 MOIS_HORLOGE 0 "Valeur non utilisee (0000)" 1 "Janvier" 2 "Fevrier" 3 "Mars" 4 "Avril" 5 "Mai" 6 "Juin" 7 "Juillet" 8 "Aout" 9 "Septembre" 10 "Octobre" 11 "Novembre" 12 "Decembre" 13 "Valeur non utilisee (1101)" 14 "Indisponible" 15 "Invalide" ;
+VAL_ 888 FLUSH_POSITION_CHGT 0 "Cause n'ayant pas provoque le reveil" 1 "Cause du reveil" ;
+VAL_ 888 OPEN_DOOR_CHGT 0 "Cause n'ayant pas provoque le reveil" 1 "Cause du reveil" ;
+

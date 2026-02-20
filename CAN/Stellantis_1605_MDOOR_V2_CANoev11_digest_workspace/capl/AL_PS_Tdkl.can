@@ -1,0 +1,144 @@
+/*@!Encoding:1252*/
+includes
+{ 
+  #include "OSI_NL_Tcp.cin"
+  #include "OSI_AL_PS_Utils.cin"
+
+  #include "PL_PS_TDK-Lambda-G.cin"
+  //#include "PL_PS_TDK-Lambda-Z.cin"
+}
+
+variables
+{
+  char _AL_Version[256] = "AL 2.0";
+
+  msTimer measureTimer; 
+}
+
+on preStop { cancelTimer(measureTimer); }
+
+//-----------------------------------------------------------------------------
+void MainTest()
+{
+  GeneralCollectVersions(sysvar::LANdevice::PS_Tdkl::Versions);
+  
+  @LANdevice::PS_Tdkl::States::Running = 1;
+
+  GeneralInit(@LANdevice::PS_Tdkl::Params::Tcp::IpPortSim);
+  PL_Init();
+
+  Dev_SetName(sysvar::LANdevice::PS_Tdkl::Params::Name,
+              @LANdevice::General::DeviceNameLengthForTrace);
+  Dev_SetStopOnError(   @LANdevice::PS_Tdkl::Params::StopOnError);
+  Dev_SetTimeoutRx(     @LANdevice::PS_Tdkl::Params::TimeoutRx);
+  Dev_SetTimeoutRetries(@LANdevice::PS_Tdkl::Params::TimeoutRetries);
+  
+  Nl_SetIpAddress(sysvar::LANdevice::PS_Tdkl::Params::Tcp::IpAddress);
+  Nl_SetPort(     sysvar::LANdevice::PS_Tdkl::Params::Tcp::IpPort);
+  Nl_SetSimulation(@LANdevice::General::Simulation);
+
+  @LANdevice::PS_Tdkl::Params::Trace =   @LANdevice::General::Trace;
+  @LANdevice::PS_Tdkl::Params::Measure = @LANdevice::General::Measure;
+
+  LanQ_Work();
+
+  @LANdevice::PS_Tdkl::States::Connected = 0;
+  @LANdevice::PS_Tdkl::States::Running =   0;
+  
+}
+
+//-----------------------------------------------------------------------------
+on sysvar_update LANdevice::General::Trace   { @LANdevice::PS_Tdkl::Params::Trace =   @this; }
+on sysvar_update LANdevice::General::Measure { @LANdevice::PS_Tdkl::Params::Measure = @this; }
+on sysvar_update LANdevice::PS_Tdkl::Params::Trace { Dev_SetTrace(@this); }
+
+//-----------------------------------------------------------------------------
+on sysvar_update LANdevice::PS_Tdkl::Identify { PL_Identify(  @this); }
+on sysvar_update LANdevice::PS_Tdkl::Enable   { PL_SetEnable( @this); }
+
+on sysvar LANdevice::PS_Tdkl::RefVoltage { AL_SetVoltage(this, @LANdevice::PS_Tdkl::MaxVoltage); }
+on sysvar LANdevice::PS_Tdkl::RefCurrent { AL_SetCurrent(this, @LANdevice::PS_Tdkl::MaxCurrent); }
+
+//-----------------------------------------------------------------------------
+// OnDemand
+//-----------------------------------------------------------------------------
+on sysvar_update LANdevice::PS_Tdkl::VoltageOnDemand { if (@this) PL_GetVoltage(sysvar::LANdevice::PS_Tdkl::Voltage, this); }
+on sysvar_update LANdevice::PS_Tdkl::CurrentOnDemand { if (@this) PL_GetCurrent(sysvar::LANdevice::PS_Tdkl::Current, this); }
+
+//-----------------------------------------------------------------------------
+// Measurement timer
+//-----------------------------------------------------------------------------
+on timer measureTimer
+{
+  if (@LANdevice::PS_Tdkl::Params::Measure)
+  {
+    PL_GetVoltage(sysvar::LANdevice::PS_Tdkl::Voltage);
+    PL_GetCurrent(sysvar::LANdevice::PS_Tdkl::Current);
+  }
+
+  LanQ_QueueTimerCb();
+}
+
+/// <Callbacks>
+//-----------------------------------------------------------------------------
+// Called from NL
+//-----------------------------------------------------------------------------
+void OnSetStartValues()
+{
+  @LANdevice::PS_Tdkl::States::Connected = 1;
+
+  if (Dev_DebugPrints) write("%9.3f Dev_SetStartValues", Uti_TimeNow_s());
+
+  //PL_SetLock(  1);
+  PL_SetEnable(@LANdevice::PS_Tdkl::Enable);
+  PL_SetFbp(   0);
+  
+  AL_SetVoltage(sysvar::LANdevice::PS_Tdkl::RefVoltage, @LANdevice::PS_Tdkl::MaxVoltage);
+  AL_SetCurrent(sysvar::LANdevice::PS_Tdkl::RefCurrent, @LANdevice::PS_Tdkl::MaxCurrent);
+  
+  PL_GetLock(sysvar::LANdevice::PS_Tdkl::LockState);
+  PL_GetId(  sysvar::LANdevice::PS_Tdkl::Ident);
+
+  LanQ_QueueTimerCb();
+}
+
+//-----------------------------------------------------------------------------
+// Called from PL
+//-----------------------------------------------------------------------------
+void OnSetStopValues()
+{
+  PL_SetEnable(0);
+  PL_SetLock(  0);
+  PL_Identify( 0);
+}
+
+//-----------------------------------------------------------------------------
+/// <Callbacks>
+void OnGenericCommand(long  cmd,
+                      long  iPar1,   long  iPar2, long iPar3,
+                      char  sPar1[], char  sPar2[],
+                      float fPar1,   float fPar2) {}
+/// <Callbacks>
+void OnTimerCb(char id[]) { setTimer(measureTimer, @LANdevice::PS_Tdkl::Params::MeasureRate); }
+/// <Callbacks>
+void OnStringCb(char varName[], char value[]) {}
+/// <Callbacks>
+void OnIntCb(char varName[], float value) {}
+/// <Callbacks>
+void OnFloatCb(char varName[], float value) {}
+/// <Callbacks>
+void OnFloatValueCb(long maxValues, long index, float value, char id[]) {}
+/// <Callbacks>
+void OnFloatValuesAvgMinMaxCb(float last, float avg, float min, float max, long valCount, char id[]) {}
+/// <Callbacks>
+void OnEventInProgress(enum EventAction action, char id[]) {}
+/// <Callbacks>
+void OnEventProcessed(enum EventAction action, char id[]) {}
+/// <Callbacks>
+void OnSendGetError() { PL_GetError(); }
+
+//-----------------------------------------------------------------------------
+void AL_GetVersion(char version[])
+{
+  strncpy(version, _AL_Version, elcount(version));
+}

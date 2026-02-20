@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<systemvariables version="4">
+  <namespace name="" comment="" interface="">
+    <namespace name="POSTURAL_COMFORT_REQ_HS" comment="" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Driver_MovReq_synchro" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="3" maxValuePhys="3">
+        <valuetable name="MirrorMovReq" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="NoMovementRequested" displayString="NoMovementRequested" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Increment" displayString="Increment" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="Decrement" displayString="Decrement" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="Jump" displayString="Jump" />
+        </valuetable>
+      </variable>
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="sysvar_Pass_MovReq_synchro" comment="" bitcount="32" isSigned="false" encoding="65001" type="int" startValue="0" minValue="0" minValuePhys="0" maxValue="3" maxValuePhys="3">
+        <valuetable name="MirrorMovReq" definesMinMax="false">
+          <valuetableentry value="0" lowerBound="0" upperBound="0" description="NoMovementRequested" displayString="NoMovementRequested" />
+          <valuetableentry value="1" lowerBound="1" upperBound="1" description="Increment" displayString="Increment" />
+          <valuetableentry value="2" lowerBound="2" upperBound="2" description="Decrement" displayString="Decrement" />
+          <valuetableentry value="3" lowerBound="3" upperBound="3" description="Jump" displayString="Jump" />
+        </valuetable>
+      </variable>
+    </namespace>
+  </namespace>
+</systemvariables>

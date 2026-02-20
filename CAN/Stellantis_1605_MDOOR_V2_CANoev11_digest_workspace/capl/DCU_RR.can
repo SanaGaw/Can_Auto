@@ -1,0 +1,127 @@
+/*@!Encoding:1252*/
+includes
+{
+	#include "SetUp_VTSystem.cin"
+}
+
+variables
+{
+	/* ------------------------- */
+	/* ----  Miscellaneous  ---- */
+	/* ------------------------- */
+	
+	int 		PVMThreshold = 4;
+	float 	PWMDuration = 0.05;
+	
+}
+
+
+on start{
+	/* ------------------*/
+	/* ----  VT1004  ----*/
+	/* ------------------*/
+		//Ch17 -> S_DOWN_WL_RR
+		// Alim puissance PWM	
+		SetUp_VT1004("VTS::S_DOWN_WL_RR", 0, PWMDuration , PVMThreshold);
+		@sysvar::VTS::S_DOWN_WL_RR::RelayOrgLoad = 1;
+	
+		//Ch18 -> S_UP_WL_RR
+		// Alim puissance PWM	
+		SetUp_VT1004("VTS::S_UP_WL_RR", 0, PWMDuration , PVMThreshold);
+		@sysvar::VTS::S_UP_WL_RR::RelayOrgLoad = 1;
+	
+		//Ch19 -> S_MOTOR_EXTRACT_RR
+		// Sortie TOR+
+		SetUp_VT1004("VTS::S_MOTOR_EXTRACT_RR", 0);
+		@sysvar::VTS::S_MOTOR_EXTRACT_RR::RelayOrgLoad = 1;
+	
+		//Ch20 -> S_MOTOR_RETRACT_RR
+		// Sortie TOR+
+		SetUp_VT1004("VTS::S_MOTOR_RETRACT_RR", 0);
+		@sysvar::VTS::S_MOTOR_RETRACT_RR::RelayOrgLoad = 1;
+	
+	
+	/* ------------------*/
+	/* ----  VT2516  ----*/
+	/* ------------------*/
+	
+		//Ch20 -> INFO_CPO_RR
+		// Entrée Analogique
+		sysvar::VTS::VT2516_2.SetThreshold1_8(PVMThreshold);
+		sysvar::VTS::INFO_CPO_RR.SetPWMVoltageHigh(10);
+		sysvar::VTS::INFO_CPO_RR.SetPWMVoltageLow(0);
+	
+
+		//Ch21 -> SENSOR_POSITION_RR
+		// Entrée Analogique
+		@sysvar::VTS::SENSOR_POSITION_RR::RelayOrgComponent = 1;
+		
+	
+	/* ------------------*/
+	/* ----  VT2848  ----*/
+	/* ------------------*/
+		
+		//Global
+		sysvar::VTS::VT2848_2.SetOutputSource(6,1);	//Channels 73-76
+		sysvar::VTS::VT2848_2.SetOutputSource(7,1);	//Channels 77-80
+		sysvar::VTS::VT2848_2.SetOutputSource(8,1);	//Channels 81-84
+		sysvar::VTS::VT2848_2.SetOutputSource(9,1);	//Channels 85-88
+		sysvar::VTS::VT2848_2.SetOutputSource(10,1);	//Channels 89-92
+	
+	
+		//Ch75 -> CMD_PDPP_WL_UP_RR
+		// Entrée Analogique Tor+
+		SetUp_VT2848("VTS::CMD_PDPP_WL_UP_RR",1,0);
+	
+		//Ch76 -> CMD_PDPP_WL_DOWN_RR
+		// Entrée Analogique Tor+
+		SetUp_VT2848("VTS::CMD_PDPP_WL_DOWN_RR",1,0);
+	
+		//Ch77 -> INFO_CEV_RR
+		// Entrée Analogique Tor-
+		SetUp_VT2848("VTS::INFO_CEV_RR",1,0);
+	
+		//Ch78 -> INFO_CHILD_LOCK_RR
+		// Entrée Analogique Tor-
+		SetUp_VT2848("VTS::INFO_CHILD_LOCK_RR",1,0);
+	
+		//Ch80 -> S_LATCH_EXT_LOCK_RR
+		// Sortie Tor-/Tor+/HI
+		SetUp_VT2848("VTS::S_LATCH_EXT_LOCK_RR",1,0);
+	
+		//Ch81 -> S_LATCH_COM_RR
+		// Sortie Tor-/Tor+/HI
+		SetUp_VT2848("VTS::S_LATCH_COM_RR",1,0);
+	
+		//Ch82 -> S_LATCH_INT_LOCK_RR
+		// Sortie Tor-/Tor+/HI
+		SetUp_VT2848("VTS::S_LATCH_INT_LOCK_RR",1,0);
+	
+		//Ch83 -> S_DOOR_THRESHOLD_LIGHTING_RR
+		// Sortie PWM
+		SetUp_VT2848("VTS::S_DOOR_THRESHOLD_LIGHTING_RR",0,1);
+	
+		//Ch84 -> S_EMPTY_DOOR_POCKET_LIGHTING_RR
+		// Sortie PWM
+		SetUp_VT2848("VTS::S_EMPTY_DOOR_POCKET_LIGHTING_RR",0,1);
+	
+		//Ch85 -> S_INT_DOOR_HANDLE_LIGHTING_RR
+		// Sortie PWM
+		SetUp_VT2848("VTS::S_INT_DOOR_HANDLE_LIGHTING_RR",0,1);
+	
+		//Ch86 -> S_RHEOST_LED_DOOR_RR
+		// Sortie PWM
+		SetUp_VT2848("VTS::S_RHEOST_LED_DOOR_RR",0,1);
+	
+		//Ch87 -> PS_HE_COE_FLUSH_RR
+		// Sortie Analogique
+		// /!\
+	
+		//Ch88 -> S_PS_PDPP_RR
+		// Sortie Numérique Tor+
+		SetUp_VT2848("VTS::S_PS_PDPP_RR",1,0);
+	
+		//Ch89 -> S_PS_LED_PDPP_RR__NOT_USED
+		// Sortie PWM
+		SetUp_VT2848("VTS::S_PS_LED_PDPP_RR__NOT_USED",2,1);	
+}
